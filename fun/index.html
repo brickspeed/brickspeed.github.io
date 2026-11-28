@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="bs-build" content="1795890357">
+<meta name="bs-build" content="1795890670">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -6032,7 +6032,7 @@ function xOrient(scene,p,id){var T=THREE,pts=[],v=new T.Vector3();
   grab();if(!pts.length)return;var ext=function(k){var lo=1e9,hi=-1e9;pts.forEach(function(q){lo=Math.min(lo,q[k]);hi=Math.max(hi,q[k])});return [lo,hi]};
   var ex=ext(0),ez=ext(2);if(ex[1]-ex[0]>ez[1]-ez[0]){scene.rotation.y+=Math.PI/2;grab();ez=ext(2)}
   var L=ez[1]-ez[0],wid=function(z0,z1){var lo=1e9,hi=-1e9,ylo=1e9,yhi=-1e9;pts.forEach(function(q){if(q[2]>=z0&&q[2]<=z1){lo=Math.min(lo,q[0]);hi=Math.max(hi,q[0]);ylo=Math.min(ylo,q[1]);yhi=Math.max(yhi,q[1])}});return hi>lo?(hi-lo)*(yhi-ylo):0};
-  var front=wid(ez[0],ez[0]+L*.18),back=wid(ez[1]-L*.18,ez[1]);if(front>back)scene.rotation.y+=Math.PI;if(id==='x')scene.rotation.y+=Math.PI   /* the car's nose came out wider than its tail: flip */}
+  var front=wid(ez[0],ez[0]+L*.18),back=wid(ez[1]-L*.18,ez[1]);if(front>back)scene.rotation.y+=Math.PI;if(id==='x'||id==='xr')scene.rotation.y+=Math.PI   /* the car's nose came out wider than its tail: flip */}
 try{window.xOrient=xOrient}catch(e){}
 
 /* ===== BRICK RING PIT ROAD + REAL RACE =====
