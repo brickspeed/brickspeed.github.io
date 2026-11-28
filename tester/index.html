@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795880501">
+<meta name="bs-build" content="1795881899">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -10619,13 +10619,13 @@ function sh2Next(){var id=SH2Q[0];if(id==null)return;var done=function(u){var L=
     setTimeout(function(){var u=shoot(),L=SH2W[id]||[];L.forEach(function(f){try{f(u)}catch(e){}});setTimeout(function(){var u2=shoot();SH2.sc.remove(g);done(u2)},1400)},120)}catch(e){done(null)}}
 function sh2Img(el,id){sh2Shot(id,function(u){if(u&&el.isConnected){el.style.backgroundImage='url('+u+')';el.classList.add('ok')}})}
 function sh2BunHtml(){var d=storeData(),w=wallet(),T=sh2Today();var h='';T.bun.forEach(function(b){var c=sh2Char(b.ch),g=ST_GLOW.filter(function(q){return q.id===b.glow})[0],t=ST_TRAIL.filter(function(q){return q.id===b.trail})[0],p=sh2BunPrice(b,d),f=sh2BunFull(b),got=d.bund2&&d.bund2[b.id];if(!c)return;
-    h+='<button type="button" class="sh2-bn'+(got||!p?' done':'')+(w<p&&p?' no':'')+'" data-bn="'+b.id+'" style="--bc:'+b.col+'"><span class="off">-30%</span><span class="hd"><b>'+b.name+'</b><i>BUNDLE</i></span><span class="pv" data-pv="'+c.id+'"></span>'
+    h+='<button type="button" class="sh2-bn'+(got||!p?' done':'')+(w<p&&p?' no':'')+'" data-bn="'+b.id+'" style="--bc:'+b.col+'"><span class="off">-30%</span><span class="hd"><b>'+b.name+'</b><i>BUNDLE</i></span><canvas class="pv" data-pv="'+c.id+'"></canvas>'
      +'<span class="its"><span style="--fr:'+c.col+'">🚗 '+c.name+'</span><span>✨ '+g.n+' GLOW</span><span>💨 '+t.n+' TRAIL</span></span><span class="bp">'+(got||!p?'OWNED ✓':'<s>🪙 '+f+'</s> 🪙 '+p)+'</span></button>'});
   return h}
 function sh2DrHtml(){var d=storeData(),w=wallet(),T=sh2Today(),RN=['','RARE','SUPER RARE','EPIC','LEGENDARY'],h='';T.drv.forEach(function(id){var c=sh2Char(id);if(!c)return;var own=owned(id),p=chPrice(c),rr=rarOf(id);
-    h+='<button type="button" class="sh2-dr'+(own?' done':'')+(!own&&w<p?' no':'')+'" data-dr="'+id+'" style="--bc:'+c.col+'"><span class="pv" data-pv="'+id+'"></span><b>'+c.name+'</b><small>'+(RN[rr]||'')+' · '+(c.ab||'')+'</small><span class="bp">'+(own?'OWNED ✓':'🪙 '+p)+'</span></button>'});
+    h+='<button type="button" class="sh2-dr'+(own?' done':'')+(!own&&w<p?' no':'')+'" data-dr="'+id+'" style="--bc:'+c.col+'"><canvas class="pv" data-pv="'+id+'"></canvas><b>'+c.name+'</b><small>'+(RN[rr]||'')+' · '+(c.ab||'')+'</small><span class="bp">'+(own?'OWNED ✓':'🪙 '+p)+'</span></button>'});
   return h}
-function sh2Bind(root){[].forEach.call(root.querySelectorAll('.pv[data-pv]'),function(el){sh2Img(el,el.dataset.pv)});[].forEach.call(root.querySelectorAll('[data-bn]'),function(el){el.onclick=function(){sh2Open('bn',el.dataset.bn)}});[].forEach.call(root.querySelectorAll('[data-dr]'),function(el){el.onclick=function(){sh2Open('dr',el.dataset.dr)}})}
+function sh2Bind(root){[].forEach.call(root.querySelectorAll('.pv[data-pv]'),function(el){sh2Live(el,el.dataset.pv)});[].forEach.call(root.querySelectorAll('[data-bn]'),function(el){el.onclick=function(){sh2Open('bn',el.dataset.bn)}});[].forEach.call(root.querySelectorAll('[data-dr]'),function(el){el.onclick=function(){sh2Open('dr',el.dataset.dr)}})}
 function sh2Draw(){var b=$('bslBund'),c=$('bslChS');if(b){b.innerHTML=sh2BunHtml();sh2Bind(b)}if(c){c.innerHTML=sh2DrHtml();sh2Bind(c)}}
 setInterval(function(){[].forEach.call(document.querySelectorAll('.sh2T'),function(e){e.textContent='NEW IN '+sh2Left()});var e=$('sh2T');if(e)e.textContent='NEW IN '+sh2Left();if(SH2.day&&SH2.day!==sh2Day()&&$('bslPStore')&&$('bslPStore').classList.contains('on'))storeDraw();SH2.day=sh2Day()},1000);
 /* detail: big spinning 3D car + BUY */
@@ -10669,6 +10669,28 @@ function sh2Looks(){var d=storeData(),w=wallet();function looks(L,key,box){var e
  +'#sh2Ov canvas{width:100%;height:min(46dvh,320px);display:block;touch-action:none;cursor:grab}#sh2Ov .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;font:800 15px system-ui;cursor:pointer;z-index:2}'
  +'#sh2Ov small{font:800 10px system-ui;letter-spacing:.16em;color:#ffd23c}#sh2Ov h3{margin:2px 0 6px;font:900 italic 26px system-ui}#sh2Ov p{margin:0 0 8px;font:600 12px/1.4 system-ui;opacity:.85}#sh2Ov ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:5px}#sh2Ov li{font:700 12px system-ui;background:rgba(255,255,255,.07);border-radius:9px;padding:6px 8px;border-left:4px solid var(--sw,#fff)}'
  +'#sh2Ov .buy{width:100%;border:0;border-radius:12px;background:#ffd23c;color:#111;font:900 16px system-ui;padding:12px;cursor:pointer}#sh2Ov .buy[disabled]{background:#1fd38a}#sh2Ov .nt{display:block;margin-top:6px;font:700 10px system-ui;opacity:.6;text-align:center}@media (max-width:600px){#sh2Ov .card{grid-template-columns:1fr}}';document.head.appendChild(st)})();
+
+/* ===== spinning 3D cars in the shop cards: one renderer draws every visible card ===== */
+var SHL={R:null,sc:null,cam:null,cars:{},list:[],raf:0,last:0};
+function sh2Live(cv,id){SHL.list=SHL.list.filter(function(x){return x.cv.isConnected&&x.cv!==cv});SHL.list.push({cv:cv,id:id,ph:Math.random()*6});if(!SHL.raf)SHL.raf=requestAnimationFrame(sh2Tick)}
+function sh2Car(id){var T=window.THREE,o=SHL.cars[id];if(o)return o;var c=sh2Char(id);if(!c||!T||!window.BSMakeCar)return null;var m;try{m=window.BSMakeCar(c)}catch(e){return null}var g=new T.Group();g.add(m);g.visible=false;SHL.sc.add(g);o=SHL.cars[id]={g:g,m:m,fit:0};return o}
+function sh2Tick(now){SHL.raf=0;SHL.list=SHL.list.filter(function(x){return x.cv.isConnected});if(!SHL.list.length)return;SHL.raf=requestAnimationFrame(sh2Tick);if(now-SHL.last<33)return;SHL.last=now;
+  var T=window.THREE;if(!T||!window.BSMakeCar)return;
+  try{if(!SHL.R){var cv=document.createElement('canvas');SHL.R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});SHL.R.setPixelRatio(1);SHL.R.setSize(360,270,false);SHL.R.outputEncoding=T.sRGBEncoding;
+      SHL.sc=new T.Scene();SHL.sc.add(new T.HemisphereLight(0xffffff,0x334466,1.1));var dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(4,8,6);SHL.sc.add(dl);SHL.cam=new T.PerspectiveCamera(30,360/270,.1,100)}
+    var vis=SHL.list.filter(function(x){var r=x.cv.getBoundingClientRect();return r.width>4&&r.height>4&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight});
+    vis.forEach(function(x){var o=sh2Car(x.id);if(!o)return;for(var k in SHL.cars)SHL.cars[k].g.visible=false;o.g.visible=true;
+      if(!o.box||(o.fit++%45===0)){var bx=new T.Box3().setFromObject(o.m),sz=new T.Vector3(),ct=new T.Vector3();bx.getSize(sz);bx.getCenter(ct);o.m.position.x-=ct.x;o.m.position.z-=ct.z;o.box={r:Math.max(sz.x,sz.z,sz.y*1.5)||4,y:sz.y/2}}
+      o.g.rotation.y=now/1000*.8+x.ph;var r=o.box.r;SHL.cam.position.set(r*1.25,r*.55+o.box.y,r*1.25);SHL.cam.lookAt(0,o.box.y*.8,0);SHL.R.render(SHL.sc,SHL.cam);
+      var c2=x.cv,b=c2.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1),W=Math.round(b.width*dp),H=Math.round(b.height*dp);if(c2.width!==W||c2.height!==H){c2.width=W;c2.height=H}
+      var g=c2.getContext('2d'),src=SHL.R.domElement,sc=Math.min(W/360,H/270)*1.08,dw=360*sc,dh=270*sc;g.clearRect(0,0,W,H);g.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh)})}catch(e){}}
+(function(){var st=document.createElement('style');st.textContent=
+ /* fit the phone screen: smaller headers and cards when the screen is short */
+ '#oshop .sh2-bn .pv,#oshop .sh2-dr .pv{display:block;width:100%;aspect-ratio:auto;background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,.14),transparent 62%)}#oshop .sh2-dr .pv{height:clamp(70px,24vh,130px)}'
+ +'#oshop .sh2-row{grid-template-columns:repeat(2,minmax(260px,360px))!important}#oshop .sh2-bn{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:8px}#oshop .sh2-bn .pv{grid-row:1/4;grid-column:1;height:100%;min-height:clamp(90px,30vh,180px)}#oshop .sh2-bn .hd{grid-column:2}#oshop .sh2-bn .its{grid-column:2;align-content:start;flex-direction:column}#oshop .sh2-bn .bp{grid-column:2;font-size:12px}#oshop .sh2-bn .off{right:auto;left:8px}'
+ +'@media (max-height:520px){#oshop .shh{font-size:15px!important;margin:2px 0 4px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#oshop .shh small{font-size:9px!important}#oshop .tabs button{padding-top:5px!important;padding-bottom:5px!important}'
+ +'#oshop .skc{min-height:0!important;padding:6px 6px!important;gap:2px!important}#oshop .skc .ic{font-size:24px!important;height:30px!important;flex:none!important}#oshop .skc small{-webkit-line-clamp:2}#oshop .skc .pb2{font-size:11px!important;padding-top:4px!important;padding-bottom:4px!important}#oshop .skc .sw{height:20px;margin:4px auto}'
+ +'#oshop .ptgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important;gap:6px!important}#oshop .sh2-dr{padding:5px!important;gap:2px}#oshop .sh2-dr b{font-size:12px}#oshop .sh2-dr .bp{padding:4px;font-size:12px}}';document.head.appendChild(st)})();
 
 /* ===== BrickSpeed account: email sign-in + cloud save (Firebase Auth + Firestore REST, no SDK) ===== */
 var ACC_KEY='AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',ACC_DB='https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents';
@@ -11295,7 +11317,7 @@ function osDraw(){var A=window.OSA,d=storeData(),w=wallet(),TEST=/\/tester\//.te
  $('osDr').innerHTML=sh2DrHtml();sh2Bind($('osDr'));$('osBu').innerHTML=sh2BunHtml();sh2Bind($('osBu'));
  /* upgrades */
  h='';var IC={engine:'⚙️',armor:'🛡️',boost:'🔥',grip:'🛞'};ST_UP.forEach(function(u){var lv=d.up[u.id]||0,mx=lv>=3;h+='<button class="skc'+(mx?' own on':'')+'" data-up="'+u.id+'" style="--fr:#3dff8a"><span class="ic">'+IC[u.id]+'</span><b>'+u.n+'</b><small>'+u.d+'</small><span class="lvb">'+[0,1,2].map(function(k){return '<i'+(k<lv?' class="on"':'')+'></i>'}).join('')+'</span><span class="pb2">'+(mx?'MAX':coin+' '+ST_UPP[lv])+'</span></button>'});
- $('osUp').innerHTML=h;[].forEach.call($('osUp').children,function(el){el.onclick=function(){var x=document.querySelector('#bslUpg .bsl-si[data-up="'+el.dataset.up+'"]');if(x){x.click();osDraw()}}});
+ $('osUp').innerHTML=h;[].forEach.call($('osUp').children,function(el){el.onclick=function(){var d2=storeData(),id=el.dataset.up,lv=d2.up[id]||0;if(lv>=3){toast('Already max level');return}if(!spend(ST_UPP[lv])){toast('Not enough online coins');return}d2=storeData();d2.up[id]=lv+1;jset('bs-store',d2);vib(25);toast(id.toUpperCase()+' LEVEL '+(lv+1)+'!');osDraw()}});
  /* glow & trail */
  h='';[['glow',ST_GLOW,'GLOW'],['trail',ST_TRAIL,'TRAIL']].forEach(function(g){g[1].forEach(function(it){var own=d.own[g[0]+':'+it.id],eq=d[g[0]]===it.id;h+='<button class="skc'+(own?' own':'')+(eq?' on':'')+'" data-k="'+g[0]+'" data-id="'+it.id+'" style="--fr:'+(it.c.charAt(0)==='#'?it.c:'#ffd23a')+'"><span class="sw" style="background:'+it.c+';color:'+(it.c.charAt(0)==='#'?it.c:'#fff')+'"></span><b>'+it.n+'</b><small>'+g[2]+'</small><span class="pb2">'+(eq?'IN USE':own?'USE':coin+' '+it.p)+'</span></button>'})});
  $('osLk').innerHTML=h;[].forEach.call($('osLk').children,function(el){el.onclick=function(){var x=document.querySelector((el.dataset.k==='glow'?'#bslGlowS':'#bslTrailS')+' .bsl-si[data-id="'+el.dataset.id+'"]');if(x){x.click();osDraw()}}})}
