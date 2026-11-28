@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795882887">
+<meta name="bs-build" content="1795884618">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -10034,7 +10034,7 @@ function draw(){var c=cur(),o=gameOpts(),md=o.mode||'race',n=NETo();if(!c)return
  $('bslPlateN').textContent=c.name;$('bslPlateA').textContent=c.ab+' · '+(c.a2||'').toUpperCase();$('bslPlateLv').textContent='LV '+level(c.id);
  $('bslVMode').textContent=modeOf(md).n.toUpperCase()+' · '+(md==='tag'?(o.arena==='city'?'TAG CITY':'TAG FUNPARK'):md==='bomb'?'BOMB RANGE':md==='koth'?'SNOW PEAK':md==='potato'?'THE FIELD':md==='lava'?'LAVA FLOOR':md==='story'?'BRICK TOWN':mapName(o.map).toUpperCase()+(md==='race'?' · '+o.laps+' LAP'+(o.laps>1?'S':''):''))+(+o.teams&&md!=='race'&&md!=='battle'?' · TEAMS':'');try{var mt=$('bslTMode'),mp=mt.querySelector('.mpic');if(!mp){mp=document.createElement('span');mp.className='mpic';mt.insertBefore(mp,mt.firstChild)}var im=mImg(md);mp.style.setProperty('--mimg',im?'url('+im+')':'none')}catch(e){}
  var sp=PROF?PROF.sp:0;$('bslVPaint').textContent=sp?PAINTS[sp].n:'NO GLOW';$('bslPaintSw').style.setProperty('--pc',pc);
- var P=pending();coinsAll();$('bslCoinP').textContent='';$('bslGemN').textContent=PROF?PROF.g:0;
+ var P=pending();coinsAll();$('bslCoinP').textContent='';$('bslGemN').textContent=storeData().gems||0;
  $('bslVSync').textContent=!PROF?(P.t?P.t+' COINS SAVED ON THIS PHONE':'CONNECT YOUR PAD'):P.t||P.x?'+'+P.t+' COINS TO SEND':'ALL SENT ✓';
  $('bslNameT').textContent=myName();$('bslTitleT').textContent=TITLES[PROF?PROF.ti:0];$('bslStageName').textContent=myName();
  var chip=$('bslRoomChip'),pb=$('bslPlay');
@@ -10793,7 +10793,7 @@ function advDraw(){var ov=$('wtAdv');if(!ov)return;var A=advData(),t=wtAdvDay(),
 function advTap(i,b){var A=advData(),t=wtAdvDay();if(A.o[i]){toast('Already opened');return}if(i>t){toast('Door '+i+' opens on December '+i);vib(20);return}if(i<t){toast('You missed this one. Come every day!');return}
   A.o[i]=1;jset(WT_TEST?'bs-adv-t':'bs-adv',A);b.classList.add('pop');vib([30,40,90]);var got=wtGive(ADV[i-1]);toast('🎁 Door '+i+': '+got);setTimeout(function(){advDraw();wtChips()},450)}
 /* ---- 🎟 BRICKSPEED PASS (online season): 30 levels, free row + premium row ---- */
-var PASS_LV=30,PASS_XP=60,PASS_PRICE=1500,PASS_SEASON='W26',PASS_END=new Date(2027,1,1);
+var PASS_LV=30,PASS_XP=60,PASS_PRICE=120,PASS_SEASON='W26',PASS_END=new Date(2027,1,1);
 var PASS_F=[],PASS_P=[];(function(){for(var l=1;l<=PASS_LV;l++){PASS_F.push(l%5===0?{box:l>=25?3:l>=15?2:1}:l%3===0?{pp:25}:{c:40+l*4});PASS_P.push(l===30?{box:4,c:500}:l%5===0?{box:l>=15?3:2}:l%4===1?(l%8===1?{glow:1}:{trail:1}):l%3===0?{icon:1}:{c:80+l*6})}})();
 function passData(){var P=jget(WT_TEST?'bs-pass-t':'bs-pass');if(!P||P.s!==PASS_SEASON)P={s:PASS_SEASON,xp:0,prem:0,f:{},p:{}};return P}
 function passLv(P){return Math.min(PASS_LV,Math.floor(P.xp/PASS_XP))}
@@ -10807,10 +10807,10 @@ function passDraw(){var ov=$('wtPass');if(!ov)return;var P=passData(),l=passLv(P
     h+='<div class="col'+(got?' got':'')+(i===l+1?' cur':'')+'"><div class="cell fr'+(P.f[i]?' done':got?' ready':'')+'"'+(got&&!P.f[i]?' data-cl="f" data-l="'+i+'"':'')+'>'+wtRwHtml(fr)+(P.f[i]?'<em>✓</em>':got?'<em>CLAIM</em>':'')+'</div>'
      +'<div class="lv">'+i+'</div><div class="cell pr'+(P.p[i]?' done':got&&P.prem?' ready':'')+(P.prem?'':' locked')+'"'+(got&&P.prem&&!P.p[i]?' data-cl="p" data-l="'+i+'"':'')+'>'+wtRwHtml(pr)+(P.p[i]?'<em>✓</em>':!P.prem?'<em>🔒</em>':got?'<em>CLAIM</em>':'')+'</div></div>'}
   ov.innerHTML='<div class="wt-card pass"><button type="button" class="x" aria-label="Close">✕</button><div class="wt-h"><b>🎟 BRICKSPEED <i>PASS</i></b><small>WINTER SEASON · ENDS IN '+days+' DAYS · WIN RACES TO EARN XP</small></div>'
-   +'<div class="ps-top"><span class="lvl">LV <b>'+l+'</b>/'+PASS_LV+'</span><span class="bar"><i style="width:'+(l>=PASS_LV?100:into/PASS_XP*100)+'%"></i></span><span class="xp">'+(l>=PASS_LV?'MAX':into+' / '+PASS_XP+' XP')+'</span>'+(P.prem?'<span class="pm on">⭐ PREMIUM</span>':'<button type="button" class="buyp">⭐ PREMIUM · <i class="wcoin"></i>'+PASS_PRICE+'</button>')+'</div>'
+   +'<div class="ps-top"><span class="lvl">LV <b>'+l+'</b>/'+PASS_LV+'</span><span class="bar"><i style="width:'+(l>=PASS_LV?100:into/PASS_XP*100)+'%"></i></span><span class="xp">'+(l>=PASS_LV?'MAX':into+' / '+PASS_XP+' XP')+'</span>'+(P.prem?'<span class="pm on">⭐ PREMIUM</span>':'<button type="button" class="buyp">⭐ PREMIUM · '+PASS_PRICE+' 💎</button><span class="gh">YOU HAVE '+(storeData().gems||0)+' 💎</span>')+'</div>'
    +'<div class="ps-rows"><div class="rl"><span>FREE</span><span></span><span>⭐ PREMIUM</span></div><div class="ps-tr">'+h+'</div></div></div>'}
 function passClaim(row,i){var P=passData();if(i>passLv(P))return;if(row==='p'&&!P.prem){passBuy();return}var k=row==='f'?'f':'p';if(P[k][i])return;P[k][i]=1;jset(WT_TEST?'bs-pass-t':'bs-pass',P);var got=wtGive((row==='f'?PASS_F:PASS_P)[i-1]);vib([30,40,80]);toast('🎟 Level '+i+': '+got);passDraw();wtChips()}
-function passBuy(){var P=passData();if(P.prem)return;if(wallet()<PASS_PRICE){toast('You need '+(PASS_PRICE-wallet())+' more online coins');vib(30);return}if(!spend(PASS_PRICE)){toast('Not enough online coins');return}P=passData();P.prem=1;jset(WT_TEST?'bs-pass-t':'bs-pass',P);vib([40,40,120]);toast('⭐ PREMIUM PASS UNLOCKED!');passDraw();wtChips()}
+function passBuy(){var P=passData();if(P.prem)return;var d=storeData();if((d.gems||0)<PASS_PRICE){toast('You need '+(PASS_PRICE-(d.gems||0))+' more 💎 gems. Get them in the shop.');vib(30);var ov=$('wtPass');if(ov)ov.classList.remove('on');try{osGo('gems')}catch(e){}return}d.gems-=PASS_PRICE;jset('bs-store',d);try{gemChip()}catch(e){}P=passData();P.prem=1;jset(WT_TEST?'bs-pass-t':'bs-pass',P);vib([40,40,120]);toast('⭐ PREMIUM PASS UNLOCKED!');passDraw();wtChips()}
 /* XP from races and story jobs */
 (function(){var be=window.BSEarn;if(be)window.BSEarn=function(place,online,mode,laps,real){var r=be.apply(this,arguments);try{passXP(mode==='race'?(10+([0,15,10,6,3,2,1][place]||0))*Math.min(3,1+(Math.max(1,+laps||1)-1)*.5)*(online?1.5:1):(online?12:8))}catch(e){}return r};
   var bs=window.BSEarnStory;if(bs)window.BSEarnStory=function(n){var r=bs.apply(this,arguments);try{passXP(6)}catch(e){}return r}})();
@@ -10832,7 +10832,7 @@ setTimeout(function(){try{if(advDue()&&document.getElementById('bsl').classList.
  +'.adv-g .dr>b{position:absolute;top:2px;left:5px;font:900 13px system-ui;text-shadow:0 2px 0 #000}.adv-g .dr .lk{font-size:16px;opacity:.6}.adv-g .dr em{font:900 8px system-ui;letter-spacing:.08em;font-style:normal}.adv-g .dr.today{border-color:#ffd23c;box-shadow:0 0 18px #ffd23c;animation:wtp 1.4s infinite}.adv-g .dr.today em{color:#ffd23c}.adv-g .dr.open{opacity:.65}.adv-g .dr.open em{color:#3dff8a}.adv-g .dr.miss{filter:grayscale(.8);opacity:.5}.adv-g .dr.big{border-color:#ffd23c}.adv-g .dr.pop{animation:wtpop .45s}@keyframes wtpop{50%{transform:scale(1.25) rotate(-6deg)}}'
  +'.wr{display:inline-flex;align-items:center;gap:2px;font:900 11px system-ui;white-space:nowrap}.wr small{font:800 7px system-ui;margin-left:1px}.wr.box{font-size:14px}.rw{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}.wcoin{display:inline-block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#ffc400 55%,#b07a00);vertical-align:-1px;margin-right:2px}'
  +'.ps-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.ps-top .lvl{font:900 italic 18px system-ui}.ps-top .lvl b{color:#ffd23c;font-size:24px}.ps-top .bar{flex:1;min-width:120px;height:12px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden}.ps-top .bar i{display:block;height:100%;background:linear-gradient(90deg,#3dff8a,#ffd23c)}.ps-top .xp{font:800 11px system-ui;opacity:.8}'
- +'.ps-top .buyp{border:0;border-radius:11px;background:linear-gradient(90deg,#ffd23c,#ff8a1f);color:#111;font:900 13px system-ui;padding:8px 12px;cursor:pointer}.ps-top .pm{font:900 12px system-ui;color:#ffd23c}'
+ +'.ps-top .buyp{border:0;border-radius:11px;background:linear-gradient(90deg,#ffd23c,#ff8a1f);color:#111;font:900 13px system-ui;padding:8px 12px;cursor:pointer}.ps-top .pm{font:900 12px system-ui;color:#ffd23c}.ps-top .gh{font:800 10px system-ui;color:#e6b8ff}'
  +'.ps-rows{display:flex;gap:6px}.ps-rows .rl{display:grid;grid-template-rows:1fr 22px 1fr;font:900 9px system-ui;letter-spacing:.1em;color:#9fc0ff;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg)}.ps-tr{flex:1;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}'
  +'.ps-tr .col{flex:0 0 74px;display:grid;grid-template-rows:84px 22px 84px;gap:4px;scroll-snap-align:center}.ps-tr .lv{display:grid;place-items:center;font:900 12px system-ui;border-radius:8px;background:rgba(255,255,255,.08)}.ps-tr .col.got .lv{background:#ffd23c;color:#111}.ps-tr .col.cur .lv{outline:2px solid #3dff8a}'
  +'.ps-tr .cell{position:relative;border-radius:12px;border:2px solid #ffffff22;background:rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px}.ps-tr .cell.pr{background:linear-gradient(160deg,rgba(255,210,60,.18),rgba(255,138,31,.08));border-color:#ffd23c55}.ps-tr .cell.locked{filter:grayscale(.6);opacity:.7}'
@@ -11370,7 +11370,7 @@ function osCss(){if($('oshopCss'))return;var st=document.createElement('style');
  '@media (max-height:420px){#oshop .bxgrid{height:auto}#oshop .oh h2{font-size:21px}}';document.head.appendChild(st)}
 function osBuild(){if($('oshop'))return;osCss();var A=window.OSA,d=document.createElement('div');d.id='oshop';
  d.innerHTML='<div class="oh"><button class="ob" id="osBack" type="button" aria-label="Back">‹</button><h2>ONLINE <i>SHOP</i></h2><span class="wal"><span class="coin" aria-hidden="true"></span><span id="osWal">0</span></span><span id="osTst"></span></div>'+
-  '<div class="tabs" id="osTabs"><button data-s="boxes" class="on">BOXES</button><button data-s="drivers">DRIVERS</button><button data-s="bundles">BUNDLES</button><button data-s="levels">DRIVER UPGRADES</button><button data-s="icons">ICONS</button><button data-s="upgrades">CAR PARTS</button><button data-s="base">BASE</button><button data-s="looks">GLOW &amp; TRAIL</button></div>'+
+  '<div class="tabs" id="osTabs"><button data-s="boxes" class="on">BOXES</button><button data-s="drivers">DRIVERS</button><button data-s="bundles">BUNDLES</button><button data-s="levels">DRIVER UPGRADES</button><button data-s="icons">ICONS</button><button data-s="upgrades">CAR PARTS</button><button data-s="base">BASE</button><button data-s="gems">💎 GEMS</button><button data-s="looks">GLOW &amp; TRAIL</button></div>'+
   '<div class="shrow" id="osRow">'+
    '<div class="shsec" data-s="boxes"><div class="shh">BOXES <small>A NEW DRIVER FOR ONLINE · TAP TO OPEN</small></div><div class="bxgrid" id="osBx"></div></div>'+
    '<div class="shsec" data-s="drivers"><div class="shh">DRIVERS OF THE DAY <small>TAP ONE TO SEE IT IN 3D</small><span class="sh2T"></span></div><div class="sh2-drs" id="osDr"></div></div>'+
@@ -11379,6 +11379,7 @@ function osBuild(){if($('oshop'))return;osCss();var A=window.OSA,d=document.crea
    '<div class="shsec" data-s="icons"><div class="shh">PLAYER ICONS <small>YOUR FRIENDS AND TEAM SEE IT</small></div><div class="ptgrid" id="osIc"></div></div>'+
    '<div class="shsec" data-s="upgrades"><div class="shh">CAR PARTS <small>STORY · TAG · LAB · PARTY (RACES STAY FAIR)</small></div><div class="ptgrid" id="osUp"></div></div>'+
    '<div class="shsec" data-s="base"><div class="shh">BASE UPGRADES <small>STORY MODE · YOUR HIDEOUT</small></div><div class="ptgrid" id="osBase"></div></div>'+
+   '<div class="shsec" data-s="gems"><div class="shh">💎 GEMS <small>LIKE ON THE PAD · FOR THE BRICKSPEED PASS</small></div><div class="ptgrid" id="osGem"></div></div>'+
    '<div class="shsec" data-s="looks"><div class="shh">GLOW &amp; TRAIL <small>UNDER AND BEHIND YOUR CAR</small></div><div class="ptgrid" id="osLk"></div></div></div>'+
   '<div class="ov2" id="osOpen"><div class="ostage" id="osStage"><div class="beams" aria-hidden="true"></div><div class="rays" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div><div class="lightup" aria-hidden="true"></div>'+
    '<div class="scene big" aria-hidden="true"><div class="jmp" id="osJmp"><div class="rig" id="osRig"></div></div></div><div class="ring" aria-hidden="true"></div>'+
@@ -11397,6 +11398,7 @@ function osDraw(){var A=window.OSA,d=storeData(),w=wallet(),TEST=/\/tester\//.te
   h+='<button class="bx r'+r+'" data-r="'+r+'" style="--bc:'+c+';--bl:'+A.shade(c,1.35)+';--bd:'+A.shade(c,.45)+'"><span class="bglow" aria-hidden="true"></span>'+(r==4?A.CROWN:'')+'<span class="bn"><b>'+OS_RN[r]+'</b></span>'+A.miniBox(r)+
    '<span class="bc">'+(pool.length?pool.length+' NEW DRIVER'+(pool.length>1?'S':'')+' · POWER · ICONS':'POWER POINTS · ICONS · COINS')+'</span><span class="bp'+(poor?' poor':'')+'"><b>OPEN</b><span>'+coin+OS_COST[r]+'</span></span></button>'}
  $('osBx').innerHTML=h;[].forEach.call($('osBx').children,function(b){b.onclick=function(){osOpenBox(+b.dataset.r)}});
+   try{osGemsDraw()}catch(e){}
  /* drivers of the day + bundles of the day (3D previews, new every day) */
  $('osDr').innerHTML=sh2DrHtml();sh2Bind($('osDr'));$('osBu').innerHTML=sh2BunHtml();sh2Bind($('osBu'));
  /* upgrades */
@@ -11517,6 +11519,16 @@ var _osD1=osDraw;osDraw=function(){_osD1();try{osBaseDraw()}catch(e){}};
 '@keyframes osRays{to{transform:rotate(360deg)}}'+
 '.ostage.kb2::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:calc(.3 + var(--p,0)*.6);background:radial-gradient(circle at 50% 55%,rgba(63,139,255,.35),transparent 50%)}';
 document.head.appendChild(st)})();
+
+/* ===== 💎 GEMS (online, same packs as the pad): coins → gems ===== */
+var GEM_TOK=[50,200,500],GEM_GET=[5,22,60];
+function gemsOnl(){return storeData().gems||0}
+function osGemsDraw(){var el=$('osGem');if(!el)return;var w=wallet(),coin='<span class="coin" aria-hidden="true"></span>',h='';
+  for(var k=0;k<3;k++)h+='<button class="skc gpk'+(w<GEM_TOK[k]?' poor':'')+'" data-gk="'+k+'" style="--fr:#c45bff">'+(k===2?'<span class="gbest">BEST VALUE</span>':'')+'<span class="ic">'+'💎'.repeat(k+1)+'</span><b>'+GEM_GET[k]+' GEMS</b><small>YOU HAVE '+gemsOnl()+' 💎</small><span class="pb2">'+coin+' '+GEM_TOK[k]+'</span></button>';
+  el.innerHTML=h;[].forEach.call(el.children,function(b){b.onclick=function(){var k=+b.dataset.gk;if(!spend(GEM_TOK[k])){toast('You need '+(GEM_TOK[k]-wallet())+' more online coins');vib(30);return}var d=storeData();d.gems=(d.gems||0)+GEM_GET[k];jset('bs-store',d);vib([20,30,60]);toast('+'+GEM_GET[k]+' 💎 GEMS');try{osConf(['#c45bff','#f1c9ff','#fff'],90)}catch(e){}osDraw();try{gemChip()}catch(e){}}})}
+function gemChip(){var n=$('bslGemN');if(n)n.textContent=gemsOnl()}
+setInterval(gemChip,1500);
+(function(){var g=$('bslGems');if(g){g.style.cursor='pointer';g.onclick=function(){vib(10);osGo('gems')}}var st=document.createElement('style');st.textContent='#oshop .gpk .gbest{position:absolute;top:6px;right:6px;background:#ff2d55;color:#fff;font:900 9px system-ui;border-radius:6px;padding:2px 5px}#oshop .gpk.poor .pb2{opacity:.6}';document.head.appendChild(st)})();
 /* ===== Tutorial: dims the screen, lights up one thing, you tap it.
    Part 1 (first visit): driver -> Race -> first track -> laps -> DONE -> PLAY.
    Part 2 (after that first race): what the pad is and how coins get to it. ===== */
