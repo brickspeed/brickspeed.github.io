@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795879057">
+<meta name="bs-build" content="1795880350">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -9394,9 +9394,9 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
     <div class="bsl-row" id="bslArenaRow"><span>TAG MAP</span><div class="bsl-seg" id="bslArena"></div></div>
     <div class="bsl-row" id="bslTeamsRow"><span>TEAMS</span><div class="bsl-seg" id="bslTeams"></div></div><p class="bsl-note" id="bslModeNote"></p></div></div>
   <div class="bslp" id="bslPPaint"><div class="bslp-h"><button class="bsl-ib" data-back type="button" aria-label="Back">‹</button><h2>Glow &amp; <i>trail</i></h2><span class="sub">OTHER PLAYERS SEE IT ONLINE</span><span class="bsl-sp"></span><button class="bsl-btn" data-back type="button">DONE</button></div>
-   <div class="bslp-b"><div class="bsl-banner" id="bslPaintBan" hidden></div><div class="bsl-pgrid" id="bslPaints"></div><p class="bsl-note">Get new glows in the pad shop (gems) or in the BrickSpeed Pass. The glow shines under your car and leaves a light trail when you drive fast.</p></div></div>
+   <div class="bslp-b"><div class="bsl-banner" id="bslPaintBan" hidden></div><div class="bsl-grp">PAD GLOWS</div><div class="bsl-pgrid" id="bslPaints"></div><div class="bsl-wallet" id="bslLookW"></div><div class="bsl-grp">ONLINE UNDERGLOW · BUY WITH ONLINE COINS</div><div class="bsl-sgrid" id="bslGlowS"></div><div class="bsl-grp">TRAIL · BUY WITH ONLINE COINS</div><div class="bsl-sgrid" id="bslTrailS"></div><p class="bsl-note">Get new glows in the pad shop (gems) or in the BrickSpeed Pass. The glow shines under your car and leaves a light trail when you drive fast.</p></div></div>
   <div class="bslp" id="bslPStore"><div class="bslp-h"><button class="bsl-ib" data-back type="button" aria-label="Back">‹</button><h2>Online <i>store</i></h2><span class="sub" id="bslStoreSub"></span><span class="bsl-sp"></span><button class="bsl-btn" data-back type="button">DONE</button></div>
-   <div class="bslp-b"><div class="bsl-wallet" id="bslWallet"></div><div class="bsl-grp">BUNDLES · ONLINE ONLY</div><div class="bsl-sgrid" id="bslBund"></div><div class="bsl-grp">CHARACTERS · UNLOCKED FOR ONLINE PLAY</div><div class="bsl-sgrid" id="bslChS"></div><div class="bsl-grp">UPGRADES · STORY, TAG, LAB AND PARTY MODES (RACES STAY FAIR)</div><div class="bsl-sgrid" id="bslUpg"></div><div class="bsl-grp">UNDERGLOW</div><div class="bsl-sgrid" id="bslGlowS"></div><div class="bsl-grp">TRAIL</div><div class="bsl-sgrid" id="bslTrailS"></div>
+   <div class="bslp-b"><div class="bsl-wallet" id="bslWallet"></div><div class="bsl-grp sh2-h">🎁 BUNDLES OF THE DAY <span id="sh2T"></span></div><div class="sh2-row" id="bslBund"></div><div class="bsl-grp">🚗 DRIVERS OF THE DAY · TAP ONE TO SEE IT IN 3D</div><div class="sh2-drs" id="bslChS"></div><div class="bsl-sgrid" id="bslUpg" hidden></div>
    <p class="bsl-note">You pay with the coins you won online that are not on your pad yet. Pad coins and gems stay in the pad shop.</p></div></div>
   <div class="bslp" id="bslPTop"><div class="bslp-h"><button class="bsl-ib" data-back type="button" aria-label="Back">‹</button><h2>World <i>top 10</i></h2><span class="sub">BEST LAP PER TRACK</span></div>
    <div class="bslp-b"><div class="bsl-seg" id="bslTopTabs"></div><ol class="bsl-lb" id="bslTop"></ol></div></div>
@@ -9964,14 +9964,9 @@ function storeBundles(d,w){var h='';ST_BUND.forEach(function(b){var got=d.bund&&
     jset('bs-store',d2);vib(40);toast(b.n+' BUNDLE!'+(got.length?' New driver: '+got.join(', '):''));storeDraw();draw()}})}
 function storeDraw(){var d=storeData(),w=wallet(),TEST=/\/tester\//.test(location.pathname)||/gtest/.test(location.pathname);$('bslWallet').innerHTML='🪙 ONLINE COINS <b>'+w.toLocaleString()+'</b><span style="opacity:.7;font-size:12px;margin-left:auto">win them in Story, races and party modes</span>'+(TEST?'<button class="bsl-tst" id="bslT1k" type="button">+1000 TEST</button>':'');
   if(TEST)$('bslT1k').onclick=function(){var d3=storeData();d3.test=(d3.test||0)+1000;jset('bs-store',d3);toast('+1000 test coins (only on the test page)');storeDraw()};
-  storeChars(d,w);storeBundles(d,w);
+  sh2Draw();
   $('bslStoreSub').textContent=PROF?'PAD '+PROF.nm:'NO PAD · GUEST';
-  var h='';ST_UP.forEach(function(u){var lv=d.up[u.id]||0,mx=lv>=3,p=ST_UPP[lv];h+='<button class="bsl-si'+(!mx&&w<p?' no':'')+'" data-up="'+u.id+'"><b>'+u.n+'</b><small>'+u.d+'</small><span class="lv">'+[0,1,2].map(function(k){return '<i'+(k<lv?' class="on"':'')+'></i>'}).join('')+'</span><span class="pr">'+(mx?'MAX LEVEL':'🪙 '+p)+'</span></button>'});$('bslUpg').innerHTML=h;
-  function looks(L,key,box){var h2='';L.forEach(function(g){var own=d.own[key+':'+g.id],eq=d[key]===g.id;h2+='<button class="bsl-si'+(eq?' eq':'')+(!own&&w<g.p?' no':'')+'" data-k="'+key+'" data-id="'+g.id+'"><span class="sw" style="background:'+g.c+'"></span><b>'+g.n+'</b><span class="pr">'+(eq?'ON · TAP TO TURN OFF':own?'OWNED · TAP TO USE':'🪙 '+g.p)+'</span></button>'});$(box).innerHTML=h2}
-  looks(ST_GLOW,'glow','bslGlowS');looks(ST_TRAIL,'trail','bslTrailS');
-  [].forEach.call(document.querySelectorAll('#bslUpg .bsl-si'),function(b){b.onclick=function(){var d2=storeData(),id=b.dataset.up,lv=d2.up[id]||0;if(lv>=3){toast('Already max level');return}if(!spend(ST_UPP[lv])){toast('Not enough online coins');return}d2=storeData();d2.up[id]=lv+1;jset('bs-store',d2);vib(25);toast(id.toUpperCase()+' LEVEL '+(lv+1)+'!');storeDraw()}});
-  [].forEach.call(document.querySelectorAll('#bslGlowS .bsl-si,#bslTrailS .bsl-si'),function(b){b.onclick=function(){var d2=storeData(),k=b.dataset.k,id=b.dataset.id,L=k==='glow'?ST_GLOW:ST_TRAIL,g=L.filter(function(q){return q.id===id})[0];
-    if(!d2.own[k+':'+id]){if(!spend(g.p)){toast('Not enough online coins');return}d2=storeData();d2.own[k+':'+id]=1;toast('Bought '+g.n+'!');vib(25)}d2[k]=d2[k]===id?'':id;jset('bs-store',d2);storeDraw()}})}
+}
    // coins a phone without a pad can save up (6 days of online play; at most 4 batches, the pad remembers the last 4)
 function guestT(E){var t=E.cur.t;(E.gq||[]).forEach(function(b){t+=b.t});return t}
 function freeze(E){if(!E.cur.t&&!E.cur.x)return;if(!E.pad){if(E.cur.t>=500||E.cur.x>=500){(E.gq=E.gq||[]).push(E.cur);E.cur=newBatch()}return}var c=E.cur;c.k=onlSum(E.pad,c.b,c.t,c.x);E.sent.push(c);E.cur=newBatch()}
@@ -10124,7 +10119,7 @@ function modeDraw(){var o=gameOpts(),md=o.mode||'race',lock=inRoom()&&!isHost(),
 // paints (bought on the pad)
 function glowSvg(c,body){var s=carSvg(body);if(!c)return s;return s.replace('<ellipse cx="60" cy="62" rx="50" ry="5" fill="#000" opacity=".45"/>','<ellipse cx="60" cy="61" rx="56" ry="8" fill="'+c+'" opacity=".55" style="filter:blur(3px)"/><ellipse cx="60" cy="61" rx="40" ry="3.5" fill="'+c+'"/><path d="M2 36h16M0 44h20M4 52h12" stroke="'+c+'" stroke-width="4" stroke-linecap="round" opacity=".9"/>')}
 function carSvg(c){return '<svg viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="62" rx="50" ry="5" fill="#000" opacity=".45"/><path d="M10 46c0-8 6-12 14-13l14-13c4-4 9-5 15-5h18c6 0 10 2 14 6l11 12c8 1 14 5 14 13v4H10z" fill="'+c+'" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M42 31l9-9h18l10 9z" fill="#9fe3ff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="52" r="10" fill="#111"/><circle cx="32" cy="52" r="4" fill="#9aa4b2"/><circle cx="90" cy="52" r="10" fill="#111"/><circle cx="90" cy="52" r="4" fill="#9aa4b2"/></svg>'}
-function paintDraw(){var sk=PROF?PROF.sk:1,sp=PROF?PROF.sp:0,c=cur(),h='';$('bslPaintBan').hidden=!!PROF;if(!PROF)$('bslPaintBan').textContent='🎨 Glows come from your pad. Press ONLINE on your pad to bring them here.';
+function paintDraw(){try{sh2Looks()}catch(e){}var sk=PROF?PROF.sk:1,sp=PROF?PROF.sp:0,c=cur(),h='';$('bslPaintBan').hidden=!!PROF;if(!PROF)$('bslPaintBan').textContent='🎨 Glows come from your pad. Press ONLINE on your pad to bring them here.';
  PAINTS.forEach(function(p,i){var own=(sk>>i)&1,col=p.c||c.col;h+='<button class="bsl-pc'+(own?'':' lock')+'" type="button" data-i="'+i+'" style="--pc:'+col+'" aria-pressed="'+(sp===i)+'">'+glowSvg(p.c,c.col)+'<b>'+(i?p.n:'NO GLOW')+'</b><small>'+(sp===i?'IN USE':own?'TAP TO USE':'GET IT ON THE PAD')+'</small></button>'});
  var g=$('bslPaints');g.innerHTML=h;[].forEach.call(g.children,function(b){b.onclick=function(){var i=+b.dataset.i;if(!PROF||!((PROF.sk>>i)&1)){toast('Buy the '+PAINTS[i].n+' glow in the pad shop');return}
   PROF.sp=i;jset('bs-prof',PROF);paintDraw();draw();R3&&(R3.id=null);carSet();if(inRoom()&&window.BSMP.pickChar)window.BSMP.pickChar(chars().indexOf(cur()));vib(10);toast((i?PAINTS[i].n+' glow on':'Glow off')+' (here; the pad keeps its own)')}})}
@@ -10590,6 +10585,89 @@ function profOpen(){var old=document.getElementById('bsProf');if(old)old.remove(
     if(b.classList.contains('cp')){try{navigator.clipboard.writeText(myCode()).then(function(){toast('Code copied')},function(){})}catch(x){}return}
     if(b.dataset.ic){if(b.classList.contains('lk')){el.remove();osGo('icons');return}var dd=storeData();dd.icon=b.dataset.ic;jset('bs-store',dd);try{draw()}catch(x){}profOpen()}})}
 function ST_COUNT(){return 15}
+
+/* ================= ONLINE STORE like the pad: daily bundles + 5 drivers of the day, with 3D previews ================= */
+var SH2={snap:{},R:null,day:'',ov:null,ovR:null,ovRaf:0};
+function sh2Day(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function sh2Left(){var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);var s=Math.max(0,Math.floor((m-n)/1000)),h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60;return h+'h '+(mi<10?'0':'')+mi+'m '+(se<10?'0':'')+se+'s'}
+function sh2Hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function sh2Pool(){return chars().filter(function(c){return !isSecret(c.id)&&c.id!=='x'})}
+/* today's shop is picked once a day and stays the same all day */
+function sh2Today(){var day=sh2Day(),T=jget('bs-shop2');if(T&&T.day===day)return T;var P=sh2Pool(),key=function(c){return sh2Hash(day+c.id)};
+  var not=P.filter(function(c){return !owned(c.id)}).sort(function(a,b){return key(a)-key(b)}),yes=P.filter(function(c){return owned(c.id)}).sort(function(a,b){return key(a)-key(b)});
+  var drv=not.concat(yes).slice(0,5).map(function(c){return c.id});
+  var gl=ST_GLOW.slice().sort(function(a,b){return sh2Hash(day+a.id)-sh2Hash(day+b.id)}),tr=ST_TRAIL.slice().sort(function(a,b){return sh2Hash(day+'t'+a.id)-sh2Hash(day+'t'+b.id)});
+  var bc=not.slice(5).concat(not.slice(0,5)),bun=[];for(var i=0;i<2;i++){var c=bc[i]||not[i]||P[(sh2Hash(day+i)%P.length)];bun.push({id:day+'#'+i,ch:c.id,glow:gl[i%gl.length].id,trail:tr[i%tr.length].id,name:i?'NIGHT RIDER':'STREET KING',col:i?'#7a5cff':'#ff8a1f'})}
+  T={day:day,drv:drv,bun:bun};jset('bs-shop2',T);return T}
+function sh2Char(id){var r=null;chars().forEach(function(c){if(c.id===id)r=c});return r}
+function sh2BunFull(b){var c=sh2Char(b.ch),g=ST_GLOW.filter(function(q){return q.id===b.glow})[0],t=ST_TRAIL.filter(function(q){return q.id===b.trail})[0];return (c?chPrice(c):0)+(g?g.p:0)+(t?t.p:0)}
+function sh2BunPrice(b,d){var c=sh2Char(b.ch),own=c&&owned(c.id),g=ST_GLOW.filter(function(q){return q.id===b.glow})[0],t=ST_TRAIL.filter(function(q){return q.id===b.trail})[0];
+  var p=(c&&!own?chPrice(c):0)+(g&&!d.own['glow:'+g.id]?g.p:0)+(t&&!d.own['trail:'+t.id]?t.p:0);return Math.round(p*.7/10)*10}
+/* 3D snapshot of a driver's car (one small renderer for all cards) */
+/* 3D snapshot of a driver's car: one small renderer, one car at a time */
+var SH2Q=[],SH2W={};
+function sh2Shot(id,cb){if(SH2.snap[id]&&!SH2W[id]){cb(SH2.snap[id]);return}(SH2W[id]=SH2W[id]||[]).push(cb);if(SH2W[id].length===1){SH2Q.push(id);if(SH2Q.length===1)sh2Next()}}
+function sh2Next(){var id=SH2Q[0];if(id==null)return;var done=function(u){var L=SH2W[id]||[];delete SH2W[id];if(u)SH2.snap[id]=u;L.forEach(function(f){try{f(u)}catch(e){}});SH2Q.shift();setTimeout(sh2Next,30)};
+  var T=window.THREE,c=sh2Char(id);if(!T||!c||!window.BSMakeCar){done(null);return}
+  try{if(!SH2.R){var cv=document.createElement('canvas');SH2.R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});SH2.R.setSize(320,240,false);SH2.R.outputEncoding=T.sRGBEncoding;
+      SH2.sc=new T.Scene();SH2.sc.add(new T.HemisphereLight(0xffffff,0x334466,1.1));var dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(4,8,6);SH2.sc.add(dl);SH2.cam=new T.PerspectiveCamera(30,320/240,.1,100)}
+    var m=window.BSMakeCar(c),g=new T.Group();g.add(m);SH2.sc.add(g);
+    var shoot=function(){var bx=new T.Box3().setFromObject(m),sz=new T.Vector3(),ct=new T.Vector3();bx.getSize(sz);bx.getCenter(ct);var r=Math.max(sz.x,sz.z,sz.y*1.6)||4;
+      g.rotation.y=-.75;SH2.cam.position.set(ct.x+r*1.3,ct.y+r*.7,ct.z+r*1.3);SH2.cam.lookAt(ct.x,ct.y,ct.z);SH2.R.render(SH2.sc,SH2.cam);return SH2.R.domElement.toDataURL('image/png')};
+    /* first picture fast, a second one once the 3D model has loaded */
+    setTimeout(function(){var u=shoot(),L=SH2W[id]||[];L.forEach(function(f){try{f(u)}catch(e){}});setTimeout(function(){var u2=shoot();SH2.sc.remove(g);done(u2)},1400)},120)}catch(e){done(null)}}
+function sh2Img(el,id){sh2Shot(id,function(u){if(u&&el.isConnected){el.style.backgroundImage='url('+u+')';el.classList.add('ok')}})}
+function sh2BunHtml(){var d=storeData(),w=wallet(),T=sh2Today();var h='';T.bun.forEach(function(b){var c=sh2Char(b.ch),g=ST_GLOW.filter(function(q){return q.id===b.glow})[0],t=ST_TRAIL.filter(function(q){return q.id===b.trail})[0],p=sh2BunPrice(b,d),f=sh2BunFull(b),got=d.bund2&&d.bund2[b.id];if(!c)return;
+    h+='<button type="button" class="sh2-bn'+(got||!p?' done':'')+(w<p&&p?' no':'')+'" data-bn="'+b.id+'" style="--bc:'+b.col+'"><span class="off">-30%</span><span class="hd"><b>'+b.name+'</b><i>BUNDLE</i></span><span class="pv" data-pv="'+c.id+'"></span>'
+     +'<span class="its"><span style="--fr:'+c.col+'">🚗 '+c.name+'</span><span>✨ '+g.n+' GLOW</span><span>💨 '+t.n+' TRAIL</span></span><span class="bp">'+(got||!p?'OWNED ✓':'<s>🪙 '+f+'</s> 🪙 '+p)+'</span></button>'});
+  return h}
+function sh2DrHtml(){var d=storeData(),w=wallet(),T=sh2Today(),RN=['','RARE','SUPER RARE','EPIC','LEGENDARY'],h='';T.drv.forEach(function(id){var c=sh2Char(id);if(!c)return;var own=owned(id),p=chPrice(c),rr=rarOf(id);
+    h+='<button type="button" class="sh2-dr'+(own?' done':'')+(!own&&w<p?' no':'')+'" data-dr="'+id+'" style="--bc:'+c.col+'"><span class="pv" data-pv="'+id+'"></span><b>'+c.name+'</b><small>'+(RN[rr]||'')+' · '+(c.ab||'')+'</small><span class="bp">'+(own?'OWNED ✓':'🪙 '+p)+'</span></button>'});
+  return h}
+function sh2Bind(root){[].forEach.call(root.querySelectorAll('.pv[data-pv]'),function(el){sh2Img(el,el.dataset.pv)});[].forEach.call(root.querySelectorAll('[data-bn]'),function(el){el.onclick=function(){sh2Open('bn',el.dataset.bn)}});[].forEach.call(root.querySelectorAll('[data-dr]'),function(el){el.onclick=function(){sh2Open('dr',el.dataset.dr)}})}
+function sh2Draw(){var b=$('bslBund'),c=$('bslChS');if(b){b.innerHTML=sh2BunHtml();sh2Bind(b)}if(c){c.innerHTML=sh2DrHtml();sh2Bind(c)}}
+setInterval(function(){[].forEach.call(document.querySelectorAll('.sh2T'),function(e){e.textContent='NEW IN '+sh2Left()});var e=$('sh2T');if(e)e.textContent='NEW IN '+sh2Left();if(SH2.day&&SH2.day!==sh2Day()&&$('bslPStore')&&$('bslPStore').classList.contains('on'))storeDraw();SH2.day=sh2Day()},1000);
+/* detail: big spinning 3D car + BUY */
+function sh2Open(kind,id){var d=storeData(),w=wallet(),T=sh2Today(),b=kind==='bn'?T.bun.filter(function(q){return q.id===id})[0]:null,c=sh2Char(b?b.ch:id);if(!c)return;
+  var ov=SH2.ov;if(!ov){ov=SH2.ov=document.createElement('div');ov.id='sh2Ov';document.body.appendChild(ov);ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.x'))sh2Close()})}
+  var p=b?sh2BunPrice(b,d):(owned(c.id)?0:chPrice(c)),got=b?(d.bund2&&d.bund2[b.id])||!p:owned(c.id);
+  var g=b?ST_GLOW.filter(function(q){return q.id===b.glow})[0]:null,t=b?ST_TRAIL.filter(function(q){return q.id===b.trail})[0]:null;
+  ov.innerHTML='<div class="card" style="--bc:'+(b?b.col:c.col)+'"><button type="button" class="x" aria-label="Close">✕</button><canvas></canvas><div class="info"><small>'+(b?'BUNDLE · -30%':'DRIVER OF THE DAY')+'</small><h3>'+(b?b.name:c.name)+'</h3><p>'+(b?'':(c.desc||''))+'</p>'
+   +(b?'<ul><li style="--sw:'+c.col+'">🚗 <b>'+c.name+'</b> '+(owned(c.id)?'(you have it)':'')+'</li><li style="--sw:'+g.c+'">✨ <b>'+g.n+'</b> underglow '+(d.own['glow:'+g.id]?'(you have it)':'')+'</li><li style="--sw:'+t.c+'">💨 <b>'+t.n+'</b> trail '+(d.own['trail:'+t.id]?'(you have it)':'')+'</li></ul>':'<ul><li>⚡ <b>'+(c.ab||'')+'</b> '+(c.a2||'')+'</li><li>⏱ cooldown '+(c.cd||'')+'</li></ul>')
+   +'<button type="button" class="buy"'+(got?' disabled':'')+'>'+(got?'OWNED ✓':(w<p?'🔒 ':'')+'BUY · 🪙 '+p)+'</button><span class="nt">NEW IN '+sh2Left()+'</span></div></div>';
+  ov.classList.add('on');
+  ov.querySelector('.buy').onclick=function(){if(got)return;if(!spend(p)){toast('Not enough online coins');vib(40);return}var d2=storeData();d2.chars=d2.chars||{};
+    if(!owned(c.id))d2.chars[c.id]=1;if(b){d2.own['glow:'+g.id]=1;d2.own['trail:'+t.id]=1;if(!d2.glow)d2.glow=g.id;if(!d2.trail)d2.trail=t.id;d2.bund2=d2.bund2||{};d2.bund2[b.id]=1}
+    jset('bs-store',d2);vib([30,40,80]);toast(b?b.name+' BUNDLE! '+c.name+' + '+g.n+' glow + '+t.n+' trail':c.name+' is yours!');sh2Close();try{storeDraw()}catch(e){}try{osDraw()}catch(e){}try{draw()}catch(e){}};
+  /* live 3D */
+  var Th=window.THREE,cv=ov.querySelector('canvas');if(!Th||!window.BSMakeCar)return;try{if(SH2.ovR)SH2.ovR.dispose();var R=SH2.ovR=new Th.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.outputEncoding=Th.sRGBEncoding;
+    var sc=new Th.Scene();sc.add(new Th.HemisphereLight(0xffffff,0x334466,1.1));var dl=new Th.DirectionalLight(0xffffff,1.1);dl.position.set(4,8,6);sc.add(dl);
+    var flo=new Th.Mesh(new Th.CircleGeometry(4.5,40),new Th.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.25}));flo.rotation.x=-Math.PI/2;sc.add(flo);
+    var m=window.BSMakeCar(c),hold=new Th.Group();hold.add(m);sc.add(hold);var cam=new Th.PerspectiveCamera(30,1,.1,100),ang=0,dragX=null;
+    cv.onpointerdown=function(e){dragX=e.clientX};cv.onpointermove=function(e){if(dragX!=null){ang+=(e.clientX-dragX)*.01;dragX=e.clientX}};cv.onpointerup=cv.onpointercancel=function(){dragX=null};
+    var loop=function(){if(!ov.classList.contains('on')){SH2.ovRaf=0;return}SH2.ovRaf=requestAnimationFrame(loop);var r2=cv.getBoundingClientRect();if(r2.width&&(cv.width!==Math.round(r2.width*Math.min(2,devicePixelRatio||1)))){R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(r2.width,r2.height,false);cam.aspect=r2.width/r2.height;cam.updateProjectionMatrix()}
+      var bx=new Th.Box3().setFromObject(m),sz=new Th.Vector3(),ct=new Th.Vector3();bx.getSize(sz);bx.getCenter(ct);var rr=Math.max(sz.x,sz.z,sz.y*1.6)||4;if(dragX==null)ang+=.01;hold.rotation.y=ang;cam.position.set(rr*1.5,rr*.7,rr*1.5);cam.lookAt(0,ct.y,0);m.position.set(-0,m.position.y,0);R.render(sc,cam)};
+    cancelAnimationFrame(SH2.ovRaf);loop()}catch(e){}}
+function sh2Close(){if(SH2.ov)SH2.ov.classList.remove('on')}
+/* glow + trail live in the GLOW & TRAIL panel now */
+function sh2Looks(){var d=storeData(),w=wallet();function looks(L,key,box){var el=$(box);if(!el)return;var h2='';L.forEach(function(g){var own=d.own[key+':'+g.id],eq=d[key]===g.id;h2+='<button type="button" class="bsl-si'+(eq?' eq':'')+(!own&&w<g.p?' no':'')+'" data-k="'+key+'" data-id="'+g.id+'"><span class="sw" style="background:'+g.c+'"></span><b>'+g.n+'</b><span class="pr">'+(eq?'ON · TAP TO TURN OFF':own?'OWNED · TAP TO USE':'🪙 '+g.p)+'</span></button>'});el.innerHTML=h2}
+  looks(ST_GLOW,'glow','bslGlowS');looks(ST_TRAIL,'trail','bslTrailS');var wl=$('bslLookW');if(wl)wl.innerHTML='🪙 ONLINE COINS <b>'+w.toLocaleString()+'</b>';
+  [].forEach.call(document.querySelectorAll('#bslGlowS .bsl-si,#bslTrailS .bsl-si'),function(b){b.onclick=function(){var d2=storeData(),k=b.dataset.k,id=b.dataset.id,L=k==='glow'?ST_GLOW:ST_TRAIL,g=L.filter(function(q){return q.id===id})[0];
+    if(!d2.own[k+':'+id]){if(!spend(g.p)){toast('Not enough online coins');return}d2=storeData();d2.own[k+':'+id]=1;toast('Bought '+g.n+'!');vib(25)}d2[k]=d2[k]===id?'':id;jset('bs-store',d2);sh2Looks();try{draw()}catch(e){}}})}
+(function(){var st=document.createElement('style');st.textContent=
+ '#bslPStore .sh2-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:12px}#bslPStore .sh2-drs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}@media (max-width:700px){#bslPStore .sh2-drs{grid-template-columns:repeat(3,minmax(0,1fr))}}'
+ +'.sh2-bn,.sh2-dr{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:8px;border-radius:16px;border:3px solid var(--bc);background:linear-gradient(170deg,color-mix(in srgb,var(--bc) 35%,#0d1435),#0a0f26 70%);color:#fff;cursor:pointer;text-align:left;font-family:system-ui;overflow:hidden}'
+ +'.sh2-bn .off{position:absolute;top:8px;right:8px;background:#ff2d55;color:#fff;font:900 12px system-ui;border-radius:8px;padding:2px 7px;z-index:2;transform:rotate(6deg)}.sh2-bn .hd b{display:block;font:900 italic 17px system-ui}.sh2-bn .hd i{font:800 9px system-ui;letter-spacing:.16em;color:var(--bc);font-style:normal}'
+ +'.sh2-bn .pv,.sh2-dr .pv{display:block;aspect-ratio:16/10;border-radius:10px;background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,.14),transparent 60%) center/contain no-repeat;max-width:100%}.sh2-bn .pv.ok,.sh2-dr .pv.ok{background-size:contain,auto}'
+ +'.sh2-bn .its{display:flex;flex-wrap:wrap;gap:4px}.sh2-bn .its span{font:800 10px system-ui;background:rgba(255,255,255,.1);border-radius:6px;padding:2px 6px}.sh2-bn .bp,.sh2-dr .bp{margin-top:auto;text-align:center;background:#ffd23c;color:#111;border-radius:10px;font:900 13px system-ui;padding:6px}.sh2-bn .bp s{opacity:.55;font-weight:700;margin-right:4px}'
+ +'.sh2-dr b{font:900 italic 13px system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sh2-dr small{font:700 9px system-ui;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sh2-bn.done .bp,.sh2-dr.done .bp{background:#1fd38a}.sh2-bn.no .bp,.sh2-dr.no .bp{background:#5a5f73;color:#ff8a8a}'
+ +'.sh2-h{display:flex;align-items:center;gap:10px}.sh2-h span{margin-left:auto;font:800 10px system-ui;letter-spacing:.08em;color:#ffd23c}'
+ +'#oshop .sh2-row{display:grid;grid-template-columns:repeat(2,minmax(230px,280px));gap:10px}#oshop .sh2-drs{display:grid;grid-template-columns:repeat(5,minmax(130px,160px));gap:8px;align-items:start}#oshop .sh2-dr .pv{aspect-ratio:4/3}#oshop .sh2T{font:800 10px system-ui;letter-spacing:.08em;color:#ffd23c;margin-left:6px}'
+ +'#oshop #osTabs [data-s=levels],#oshop #osTabs [data-s=looks],#oshop #osRow .shsec[data-s=levels],#oshop #osRow .shsec[data-s=looks]{display:none!important}'
+ +'#sh2Ov{position:fixed;inset:0;z-index:9800;display:none;place-items:center;background:rgba(3,6,16,.75);font-family:system-ui}#sh2Ov.on{display:grid}#sh2Ov .card{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;width:min(820px,94vw);max-height:92dvh;padding:14px;border-radius:22px;border:3px solid var(--bc);background:linear-gradient(170deg,color-mix(in srgb,var(--bc) 30%,#0d1435),#0a0f26 70%);color:#fff}'
+ +'#sh2Ov canvas{width:100%;height:min(46dvh,320px);display:block;touch-action:none;cursor:grab}#sh2Ov .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;font:800 15px system-ui;cursor:pointer;z-index:2}'
+ +'#sh2Ov small{font:800 10px system-ui;letter-spacing:.16em;color:#ffd23c}#sh2Ov h3{margin:2px 0 6px;font:900 italic 26px system-ui}#sh2Ov p{margin:0 0 8px;font:600 12px/1.4 system-ui;opacity:.85}#sh2Ov ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:5px}#sh2Ov li{font:700 12px system-ui;background:rgba(255,255,255,.07);border-radius:9px;padding:6px 8px;border-left:4px solid var(--sw,#fff)}'
+ +'#sh2Ov .buy{width:100%;border:0;border-radius:12px;background:#ffd23c;color:#111;font:900 16px system-ui;padding:12px;cursor:pointer}#sh2Ov .buy[disabled]{background:#1fd38a}#sh2Ov .nt{display:block;margin-top:6px;font:700 10px system-ui;opacity:.6;text-align:center}@media (max-width:600px){#sh2Ov .card{grid-template-columns:1fr}}';document.head.appendChild(st)})();
 
 /* ===== BrickSpeed account: email sign-in + cloud save (Firebase Auth + Firestore REST, no SDK) ===== */
 var ACC_KEY='AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',ACC_DB='https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents';
@@ -11188,8 +11266,8 @@ function osBuild(){if($('oshop'))return;osCss();var A=window.OSA,d=document.crea
   '<div class="tabs" id="osTabs"><button data-s="boxes" class="on">BOXES</button><button data-s="drivers">DRIVERS</button><button data-s="bundles">BUNDLES</button><button data-s="levels">DRIVER UPGRADES</button><button data-s="icons">ICONS</button><button data-s="upgrades">CAR PARTS</button><button data-s="base">BASE</button><button data-s="looks">GLOW &amp; TRAIL</button></div>'+
   '<div class="shrow" id="osRow">'+
    '<div class="shsec" data-s="boxes"><div class="shh">BOXES <small>A NEW DRIVER FOR ONLINE · TAP TO OPEN</small></div><div class="bxgrid" id="osBx"></div></div>'+
-   '<div class="shsec" data-s="drivers"><div class="shh">DRIVERS <small>UNLOCKED FOR BRICKSPEED ONLINE</small></div><div class="ptgrid" id="osDr"></div></div>'+
-   '<div class="shsec" data-s="bundles"><div class="shh">BUNDLES <small>ONLINE ONLY · ONE OF EACH</small></div><div class="ptgrid" id="osBu"></div></div>'+
+   '<div class="shsec" data-s="drivers"><div class="shh">DRIVERS OF THE DAY <small>TAP ONE TO SEE IT IN 3D</small><span class="sh2T"></span></div><div class="sh2-drs" id="osDr"></div></div>'+
+   '<div class="shsec" data-s="bundles"><div class="shh">BUNDLES OF THE DAY <small>DRIVER + GLOW + TRAIL · 30% OFF</small><span class="sh2T"></span></div><div class="sh2-row" id="osBu"></div></div>'+
    '<div class="shsec" data-s="levels"><div class="shh">DRIVER UPGRADES <small>POWER POINTS FROM BOXES + COINS · SHORTER ABILITY COOLDOWN</small> <span class="ppw" id="osPP"></span></div><div class="ptgrid" id="osLv"></div></div>'+
    '<div class="shsec" data-s="icons"><div class="shh">PLAYER ICONS <small>YOUR FRIENDS AND TEAM SEE IT</small></div><div class="ptgrid" id="osIc"></div></div>'+
    '<div class="shsec" data-s="upgrades"><div class="shh">CAR PARTS <small>STORY · TAG · LAB · PARTY (RACES STAY FAIR)</small></div><div class="ptgrid" id="osUp"></div></div>'+
@@ -11212,14 +11290,8 @@ function osDraw(){var A=window.OSA,d=storeData(),w=wallet(),TEST=/\/tester\//.te
   h+='<button class="bx r'+r+'" data-r="'+r+'" style="--bc:'+c+';--bl:'+A.shade(c,1.35)+';--bd:'+A.shade(c,.45)+'"><span class="bglow" aria-hidden="true"></span>'+(r==4?A.CROWN:'')+'<span class="bn"><b>'+OS_RN[r]+'</b></span>'+A.miniBox(r)+
    '<span class="bc">'+(pool.length?pool.length+' NEW DRIVER'+(pool.length>1?'S':'')+' · POWER · ICONS':'POWER POINTS · ICONS · COINS')+'</span><span class="bp'+(poor?' poor':'')+'"><b>OPEN</b><span>'+coin+OS_COST[r]+'</span></span></button>'}
  $('osBx').innerHTML=h;[].forEach.call($('osBx').children,function(b){b.onclick=function(){osOpenBox(+b.dataset.r)}});
- /* drivers */
- h='';A.CH.forEach(function(c,i){if(i>=12)return;var pad=PROF&&((PROF.m>>>i)&1),onl=d.chars&&d.chars[PADIDS[i]],free=c[2]==0,ow=pad||onl||free,p=OS_CHP[c[2]];
-  h+='<button class="skc'+(ow?' own on':'')+'" data-i="'+i+'" style="--fr:'+A.RC[Math.max(1,c[2])]+';--c1:'+c[3]+'"><span class="who">'+A.charArt(i)+'</span><b>'+c[0]+'</b><small>'+c[1]+' · '+(OS_RN[c[2]]||'BASIC')+'</small><span class="pb2">'+(pad?'ON YOUR PAD':onl?'OWNED ONLINE':free?'FREE':coin+' '+p)+'</span></button>'});
- $('osDr').innerHTML=h;[].forEach.call($('osDr').children,function(b){b.onclick=function(){var i=+b.dataset.i,c=A.CH[i];if(osOwnedIdx(i)){toast(c[0]+' is already yours');return}if(!spend(OS_CHP[c[2]])){toast('Not enough online coins');return}
-   var d2=storeData();d2.chars=d2.chars||{};d2.chars[PADIDS[i]]=1;jset('bs-store',d2);vib(30);toast(c[0]+' unlocked for online!');osDraw()}});
- /* bundles */
- h='';ST_BUND.forEach(function(b){var got=d.bund&&d.bund[b.id];h+='<button class="skc'+(got?' own on':'')+'" data-b="'+b.id+'" style="--fr:#ffd23a"><span class="ic">'+b.i+'</span><b>'+b.n+'</b><small>'+b.d+'</small><span class="pb2">'+(got?'BOUGHT':coin+' '+b.p)+'</span></button>'});
- $('osBu').innerHTML=h;[].forEach.call($('osBu').children,function(el){el.onclick=function(){var x=document.querySelector('#bslBund .bsl-si[data-b="'+el.dataset.b+'"]');if(x){x.click();osDraw()}}});
+ /* drivers of the day + bundles of the day (3D previews, new every day) */
+ $('osDr').innerHTML=sh2DrHtml();sh2Bind($('osDr'));$('osBu').innerHTML=sh2BunHtml();sh2Bind($('osBu'));
  /* upgrades */
  h='';var IC={engine:'⚙️',armor:'🛡️',boost:'🔥',grip:'🛞'};ST_UP.forEach(function(u){var lv=d.up[u.id]||0,mx=lv>=3;h+='<button class="skc'+(mx?' own on':'')+'" data-up="'+u.id+'" style="--fr:#3dff8a"><span class="ic">'+IC[u.id]+'</span><b>'+u.n+'</b><small>'+u.d+'</small><span class="lvb">'+[0,1,2].map(function(k){return '<i'+(k<lv?' class="on"':'')+'></i>'}).join('')+'</span><span class="pb2">'+(mx?'MAX':coin+' '+ST_UPP[lv])+'</span></button>'});
  $('osUp').innerHTML=h;[].forEach.call($('osUp').children,function(el){el.onclick=function(){var x=document.querySelector('#bslUpg .bsl-si[data-up="'+el.dataset.up+'"]');if(x){x.click();osDraw()}}});
