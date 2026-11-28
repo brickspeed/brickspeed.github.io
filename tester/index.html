@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795881899">
+<meta name="bs-build" content="1795882165">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -10689,8 +10689,8 @@ function sh2Tick(now){SHL.raf=0;SHL.list=SHL.list.filter(function(x){return x.cv
  '#oshop .sh2-bn .pv,#oshop .sh2-dr .pv{display:block;width:100%;aspect-ratio:auto;background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,.14),transparent 62%)}#oshop .sh2-dr .pv{height:clamp(70px,24vh,130px)}'
  +'#oshop .sh2-row{grid-template-columns:repeat(2,minmax(260px,360px))!important}#oshop .sh2-bn{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:8px}#oshop .sh2-bn .pv{grid-row:1/4;grid-column:1;height:100%;min-height:clamp(90px,30vh,180px)}#oshop .sh2-bn .hd{grid-column:2}#oshop .sh2-bn .its{grid-column:2;align-content:start;flex-direction:column}#oshop .sh2-bn .bp{grid-column:2;font-size:12px}#oshop .sh2-bn .off{right:auto;left:8px}'
  +'@media (max-height:520px){#oshop .shh{font-size:15px!important;margin:2px 0 4px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#oshop .shh small{font-size:9px!important}#oshop .tabs button{padding-top:5px!important;padding-bottom:5px!important}'
- +'#oshop .skc{min-height:0!important;padding:6px 6px!important;gap:2px!important}#oshop .skc .ic{font-size:24px!important;height:30px!important;flex:none!important}#oshop .skc small{-webkit-line-clamp:2}#oshop .skc .pb2{font-size:11px!important;padding-top:4px!important;padding-bottom:4px!important}#oshop .skc .sw{height:20px;margin:4px auto}'
- +'#oshop .ptgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important;gap:6px!important}#oshop .sh2-dr{padding:5px!important;gap:2px}#oshop .sh2-dr b{font-size:12px}#oshop .sh2-dr .bp{padding:4px;font-size:12px}}';document.head.appendChild(st)})();
+ +'#oshop .shrow .skc{min-height:0!important;padding:6px 6px!important;gap:2px!important}#oshop .shrow .skc .ic{font-size:24px!important;height:30px!important;flex:none!important}#oshop .shrow .skc small{-webkit-line-clamp:2}#oshop .shrow .skc .pb2{font-size:11px!important;padding-top:4px!important;padding-bottom:4px!important}#oshop .shrow .skc .sw{height:20px;margin:4px auto}'
+ +'#oshop .shrow .ptgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important;gap:6px!important;padding-bottom:4px!important}#oshop .shrow .ptgrid .skc{height:calc(100dvh - 188px)!important;max-height:190px;min-height:0!important;justify-content:space-between!important}#oshop .shrow .ptgrid .skc small{-webkit-line-clamp:3}#oshop #osIc{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))!important}#oshop .shrow #osIc .skc{height:auto!important;max-height:none;padding:6px!important}#oshop #osIc .pb2{width:100%}#oshop .sh2-dr{padding:5px!important;gap:2px}#oshop .sh2-dr b{font-size:12px}#oshop .sh2-dr .bp{padding:4px;font-size:12px}}';document.head.appendChild(st)})();
 
 /* ===== BrickSpeed account: email sign-in + cloud save (Firebase Auth + Firestore REST, no SDK) ===== */
 var ACC_KEY='AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',ACC_DB='https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents';
@@ -11379,7 +11379,7 @@ window.BSMyIcon=function(){var d=storeData();return d.icon||'flag'};
 window.BSIconHtml=function(id,sz){var ic=osIconById(id||'flag');if(ic&&ic.drv==null&&!ic.e)ic=null;return osIconHtml(ic||OS_ICONS[2],sz)};
 function osIconsDraw(){var A=window.OSA,d=storeData(),coin='<span class="coin" aria-hidden="true"></span>',cur=d.icon||'flag',h='';
  OS_ICONS.forEach(function(ic){var own=osIconOwned(ic,d),eq=cur===ic.id,nm=ic.drv!=null?A.CH[ic.drv][0]:ic.n;
-  h+='<button class="skc icc'+(own?' own':'')+(eq?' on':'')+'" data-ic="'+ic.id+'" style="--fr:'+(A.RC[ic.r]||'#8ea5cc')+'">'+osIconHtml(ic,64)+'<b>'+nm+'</b><small>'+(OS_RN[ic.r]||'')+'</small><span class="pb2">'+(eq?'IN USE':own?'USE':coin+' '+ic.p)+'</span></button>'});
+  h+='<button class="skc icc'+(own?' own':'')+(eq?' on':'')+'" data-ic="'+ic.id+'" title="'+nm+'" style="--fr:'+(A.RC[ic.r]||'#8ea5cc')+'">'+osIconHtml(ic,64)+'<span class="pb2">'+(eq?'IN USE':own?'USE':coin+' '+ic.p)+'</span></button>'});
  $('osIc').innerHTML=h;[].forEach.call($('osIc').children,function(b){b.onclick=function(){var ic=osIconById(b.dataset.ic),d2=storeData();if(!osIconOwned(ic,d2)){if(!spend(ic.p)){toast('Not enough online coins');vib(30);return}d2=storeData();d2.icons=d2.icons||{};d2.icons[ic.id]=1;osConf([A.RC[ic.r]||'#ffd23a','#fff'],70);toast('New icon!')}
   d2.icon=ic.id;jset('bs-store',d2);vib(20);osIconsDraw();try{iconChip()}catch(e){}}})}
 /* ===== DRIVER UPGRADES (like the pad): power points + coins, up to level 10 ===== */
