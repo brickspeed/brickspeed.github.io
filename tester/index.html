@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795878473">
+<meta name="bs-build" content="1795879057">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -9935,7 +9935,7 @@ function earn(){var E=jget('bs-earn')||{};if(!E.cur)E.cur=newBatch();if(!E.sent)
 function saveEarn(E){jset('bs-earn',E)}
 function pending(){var E=earn(),t=E.cur.t,x=E.cur.x;E.sent.concat(E.gq||[]).forEach(function(s){t+=s.t;x+=s.x});return {t:t,x:x}}
 window.BSEarn=function(place,online,mode,laps,real){var E=earn(),c,x,L=Math.max(1,Math.min(99,+laps||1)),lm=1+(L-1)*.6+(real?.5:0);
- if(mode==='race'){c=online?[0,30,20,15,10,10,10][place]||10:[0,10,6,4,2,2,2][place]||2;x=online?20:10;c=Math.round(c*lm);x=Math.round(x*Math.min(lm,4))}else{c=online?12:4;x=online?15:6}
+ if(mode==='race'){c=[0,50,30,20,10,5,2][place]||2;x=online?20:10;c=Math.round(c*lm);x=Math.round(x*Math.min(lm,4))}else{c=online?12:4;x=online?15:6}
  c=Math.min(c,Math.max(0,DAYMAX-E.dt));x=Math.min(x,Math.max(0,DAYMAX-E.dx));if(!E.pad){var room=Math.max(0,GUEST_MAX-guestT(E));c=Math.min(c,room);if(!room&&!x)return 'PHONE FULL: GET A PAD'}if(!c&&!x)return 'DAILY COIN LIMIT';
  E.cur.t+=c;E.cur.x+=x;E.dt+=c;E.dx+=x;if(E.cur.t>=500||E.cur.x>=500)freeze(E);saveEarn(E);draw();return '+'+c+' COINS · +'+x+' XP'};
 /* story jobs pay their own coins (same daily limit as online races) */
