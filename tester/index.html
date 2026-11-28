@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795886020">
+<meta name="bs-build" content="1795886372">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -5096,6 +5096,7 @@ function collide(){
     if(A.out||B.out)continue;
     if(A.inPit&&B.inPit&&window.BSF1)continue;   /* pit lane: cars pass through each other so nobody gets stuck behind a car in its box */
     if((A.remote&&B.remote)||A.left||B.left)continue;
+    if(A.ball||B.ball||A.inBall||B.inBall)continue;   /* snowman's snowball: a tank, it just rolls them up */
     if(Math.abs((A.y||0)-(B.y||0))>2)continue;   /* one on the bridge, one under it */
     if(race.on&&(race.vanishUntil>t||race.noclipUntil>t)&&(A.me||B.me))continue;   /* ninja / noclip: nobody can block you */
     var pen=d<5.2?carPen(A,B):null;
@@ -6348,13 +6349,13 @@ function snowBall(c){if(c.ball)return;var R=3,g=new T.Group(),sp=new T.Mesh(new 
   /* coal eyes + carrot so you know it's the snowman */var coal=new T.MeshStandardMaterial({color:0x111111,roughness:.6});[-.6,.6].forEach(function(s){var e=new T.Mesh(new T.SphereGeometry(.22,8,6),coal);e.position.set(s,.8,R*.93);sp.add(e)});var nose=new T.Mesh(new T.ConeGeometry(.25,1.1,8),plastic(0xff7a1a,.5));nose.rotation.x=Math.PI/2;nose.position.set(0,.3,R+.4);sp.add(nose);
   scene.add(g);c.ball={g:g,sp:sp,R:R,dist:0,caught:[],t0:t,roll:0};if(c.model)c.model.visible=false;if(c.me){race.selfMul=1.15;race.selfUntil=t+9}else try{fxLocal(c,'mul',1.15,9)}catch(e){}
   try{shock(c.x,(c.y||0)+.3,c.z,0xbfe6ff,14);debris(c.x,c.y||0,c.z,[0xffffff,0xbfe6ff],16)}catch(e){}XM.balls.push(c)}
-function xmBallTick(c,dt){var B=c.ball,R=B.R,y=(c.y||0)+R*.92;B.g.position.set(c.x,y,c.z);B.g.rotation.y=c.va!=null?c.va:c.a;B.dist+=Math.abs(c.v)*dt;B.roll+=c.v*dt/R;B.sp.rotation.x=B.roll;if(c.model)c.model.visible=false;
+function xmBallTick(c,dt){var B=c.ball,R=B.R,y=(c.y||0)+R*.92;c.kx=c.kz=0;c.spin=0;if(c.hit)c.hit=0;B.g.position.set(c.x,y,c.z);B.g.rotation.y=c.va!=null?c.va:c.a;B.dist+=Math.abs(c.v)*dt;B.roll+=c.v*dt/R;B.sp.rotation.x=B.roll;if(c.model)c.model.visible=false;
   /* catch cars it rolls over */
   cars.forEach(function(o){if(o===c||o.left||o.finished||o.inBall||o.ball)return;if(Math.hypot(o.x-c.x,o.z-c.z)<R+2.6&&Math.abs((o.y||0)-(c.y||0))<3){o.inBall=c;B.caught.push({o:o,a:Math.random()*6.28,b:.6+Math.random()*1.8});
     try{fxLocal(o,'stop',0,30)}catch(e){}if(o.remote)hit(o,'stop',0,6);tag(o,'❄ ROLLED UP!','#bfe6ff',2);if(o.me){comic('ROLLED UP!','#bfe6ff');try{flash('rgba(220,240,255,.5)')}catch(e){}}if(c.me)toast3('GOT '+o.d.name+'!','They roll with you');try{debris(o.x,o.y||0,o.z,[0xffffff,0xbfe6ff],10)}catch(e){}}});
   /* stuck cars ride on the ball's surface */
   var v=new T.Vector3();B.caught.forEach(function(q){var o=q.o,a=q.a+B.roll;v.set(Math.sin(q.b)*Math.sin(a)*R*.95,Math.cos(q.b)*R*.95,Math.sin(q.b)*Math.cos(a)*R*.95);v.applyAxisAngle(new T.Vector3(0,1,0),B.g.rotation.y);
-    o.x=c.x+v.x*.3;o.z=c.z+v.z*.3;o.k=c.k;o.v=0;o.prog=(c.prog||0)-1;o.lap=Math.floor(o.prog/N);if(o.model){o.model.position.set(c.x+v.x,y+v.y,c.z+v.z);o.model.rotation.set(a,B.g.rotation.y,q.b)}});
+    o.x=c.x;o.z=c.z;o.k=c.k;o.v=0;o.kx=o.kz=0;o.spin=0;o.prog=(c.prog||0)-1;o.lap=Math.floor(o.prog/N);if(o.model){o.model.position.set(c.x+v.x,y+v.y,c.z+v.z);o.model.rotation.set(a,B.g.rotation.y,q.b)}});
   if(B.dist>=100||t-B.t0>9)snowBurst(c)}
 function snowBurst(c){var B=c.ball;if(!B)return;scene.remove(B.g);c.ball=null;if(c.model)c.model.visible=!(c.me&&view==='cockpit');XM.balls=XM.balls.filter(function(x){return x!==c});
   try{debris(c.x,(c.y||0)+1,c.z,[0xffffff,0xdff4ff,0xbfe6ff],30);shock(c.x,(c.y||0)+.3,c.z,0xffffff,18);if(c.me){comic('SPLAT!','#bfe6ff');kick(.35,1.2)}}catch(e){}
