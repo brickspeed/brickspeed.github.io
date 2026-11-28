@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795886372">
+<meta name="bs-build" content="1795888220">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -5204,7 +5204,7 @@ var STK={t:0,s:0,tOn:false,used:false};
   var LYS=[['#stkL','GAS'],['#stkR','STEER'],['#stkW','WHEEL'],['.pads','BOOST · CAM'],['#abil','ABILITY'],['.drb','DRIFT'],['#gearbox','GEARS'],['#stkM','STEER MODE'],['#lyB','⚙']];
   function lyGet(){try{var L=JSON.parse(localStorage.getItem('bs-layout')||'{}')||{};if(L['.abar']){var o=L['.abar'];delete L['.abar'];if(!L['#abil'])L['#abil']=o;try{localStorage.setItem('bs-layout',JSON.stringify(L))}catch(_){}}return L}catch(_){return {}}}
   function lySet(L){try{localStorage.setItem('bs-layout',JSON.stringify(L))}catch(_){}}
-  function lyApply(){try{if(localStorage.getItem('bs-layout-v')!=='3'){localStorage.removeItem('bs-layout');localStorage.setItem('bs-layout-v','3')}}catch(_){}var L=lyGet(),fix=false;LYS.forEach(function(q){var el=hero.querySelector(q[0]);if(!el)return;var v=L[q[0]];el.style.transform=v?'translate('+(v.x||0)+'px,'+(v.y||0)+'px) scale('+(v.s||1)+')':'';el.style.transformOrigin='center';if(v){var r=el.getBoundingClientRect();if(r.width>2&&(r.right<20||r.bottom<20||r.left>innerWidth-20||r.top>innerHeight-20)){delete L[q[0]];el.style.transform='';fix=true}}});if(fix)lySet(L)}
+  function lyApply(){try{if(localStorage.getItem('bs-layout-v')!=='3'){localStorage.removeItem('bs-layout');localStorage.setItem('bs-layout-v','3')}}catch(_){}var L=lyGet(),fix=false;LYS.forEach(function(q){var el=hero.querySelector(q[0]);if(!el)return;var v=L[q[0]];el.style.transform=v?'translate('+(v.x||0)+'px,'+(v.y||0)+'px) scale('+(v.s||1)+')':'';el.style.transformOrigin='center';if(v){var r=el.getBoundingClientRect();if(r.width>2&&(r.right<20||r.bottom<20||r.left>innerWidth-20||r.top>innerHeight-20)){el.style.transform=''}}});if(fix)lySet(L)}
   lyApply();window.addEventListener('resize',lyApply);
   var LB=document.getElementById('lyB');if(LB)LB.addEventListener('click',function(e){e.stopPropagation();lyOpen()});
   function lyOpen(){var L=lyGet(),O=document.createElement('div');O.className='lyO';document.body.appendChild(O);var sel=null,hs=[];
@@ -10748,7 +10748,7 @@ function sh2Tick(now){SHL.raf=0;SHL.list=SHL.list.filter(function(x){return x.cv
 
 /* ===== BrickSpeed account: email sign-in + cloud save (Firebase Auth + Firestore REST, no SDK) ===== */
 var ACC_KEY='AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',ACC_DB='https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents';
-var ACC_SYNC=['bs-store','bs-earn','bsStory','bs-maps','bs-mp-name','bs-tag','bs-friends','bs-hangar','bsSteer','bsTut','bs-adv','bs-pass','bs-votes'];
+var ACC_SYNC=['bs-store','bs-earn','bsStory','bs-maps','bs-mp-name','bs-tag','bs-friends','bs-hangar','bsSteer','bsTut','bs-adv','bs-pass','bs-votes','bs-layout','bs-layout-v'];
 function accGet(){try{return JSON.parse(localStorage.getItem('bs-acc')||'null')}catch(e){return null}}
 function accSet(a){try{a?localStorage.setItem('bs-acc',JSON.stringify(a)):localStorage.removeItem('bs-acc')}catch(e){}}
 function accErr(m){m=String(m||'');var M={EMAIL_EXISTS:'That email already has an account. Log in instead.',EMAIL_NOT_FOUND:'No account with that email.',INVALID_PASSWORD:'Wrong password.',INVALID_LOGIN_CREDENTIALS:'Wrong email or password.',INVALID_EMAIL:'That email does not look right.',MISSING_PASSWORD:'Type a password.',USER_DISABLED:'This account is disabled.'};
@@ -10924,7 +10924,7 @@ function mmCurve(P,per){var out=[],n=P.length;if(n<3)return out;per=per||14;for(
 function mmNear(w){var C=mmCurve(MM.pts,16),bi=-1,bd=1e9;C.forEach(function(p,i){var d=Math.hypot(p[0]-w[0],p[1]-w[1]);if(d<bd){bd=d;bi=i}});return bi<0?null:{p:C[bi],d:bd}}
 function mmLen(C){var L=0;for(var i=0;i<C.length;i++){var a=C[i],b=C[(i+1)%C.length];L+=Math.hypot(b[0]-a[0],b[1]-a[1])}return L}
 /* problems that would break a race: too short, the road touching itself, corners tighter than a car can take */
-function mmCheck(){var P=MM.pts;if(P.length<4)return {ok:false,msg:'Draw a loop: start and finish in the same place'};if(MM.open)return {ok:false,msg:'✂️ The track has a gap. Use the ✏️ PENCIL to join the ends',bad:mmGapMid()};
+function mmCheck(){var P=MM.pts;if(P.length<4)return {ok:false,msg:'Draw a loop: start and finish in the same place'};if(MM.open)return {ok:false,msg:(MM.pieces&&MM.pieces.length?'✂️ The track is in '+(MM.pieces.length+1)+' pieces. Use the ✏️ PENCIL to join the red ends':'✂️ The track has a gap. Use the ✏️ PENCIL to join the ends'),bad:mmGapMid()};
   var stp=MM.props.filter(function(q){return q.t==='start'})[0];if(!stp)return {ok:false,msg:'🏁 Put a START / FINISH line on the road (PROPS)'};P=mmWithStart(P,MM.props);var C=mmCurve(P,20),L=mmLen(C),n=C.length;
   if(L<260)return {ok:false,msg:'Too short ('+Math.round(L)+' m). Make it at least 260 m'};if(L>3000)return {ok:false,msg:'Too long ('+Math.round(L)+' m). Keep it under 3000 m'};
   var acc=[0];for(var i=1;i<n;i++)acc.push(acc[i-1]+Math.hypot(C[i][0]-C[i-1][0],C[i][1]-C[i-1][1]));
@@ -10953,7 +10953,9 @@ function mmDraw(){var cv=$('mmCv');if(!cv)return;try{MM.chk=MM.pts.length?mmChec
   if(MM.raw&&MM.raw.length>1){g.strokeStyle='#ffd23c';g.lineWidth=4;g.lineCap=g.lineJoin='round';g.beginPath();MM.raw.forEach(function(p,i){i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1]))});g.stroke()}
   var P=MM.pts;if(P.length>=(MM.open?2:3)){var C=MM.open?mmCurveOpen(P,16):mmCurve(P,16);var path=function(){g.beginPath();C.forEach(function(p,i){i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1]))});if(!MM.open)g.closePath()};
     g.lineCap=g.lineJoin='round';path();g.strokeStyle=th.c;g.lineWidth=Math.max(6,16*V.s);g.stroke();path();g.strokeStyle='#1a1d24';g.lineWidth=Math.max(4,13*V.s);g.stroke();path();g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=1;g.setLineDash([5,7]);g.stroke();g.setLineDash([]);
-    if(MM.open){[C[0],C[C.length-1]].forEach(function(e){g.fillStyle='#ff3b6b';g.beginPath();g.arc(X(e[0]),Y(e[1]),7,0,7);g.fill()})}
+    if(MM.open){(MM.pieces||[]).forEach(function(Pc){if(Pc.length<2)return;var C2=mmCurveOpen(Pc,16),pth=function(){g.beginPath();C2.forEach(function(p,i){i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1]))})};g.lineCap=g.lineJoin='round';pth();g.strokeStyle=th.c;g.lineWidth=Math.max(6,16*V.s);g.stroke();pth();g.strokeStyle='#1a1d24';g.lineWidth=Math.max(4,13*V.s);g.stroke();pth();g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=1;g.setLineDash([5,7]);g.stroke();g.setLineDash([]);
+      [C2[0],C2[C2.length-1]].forEach(function(e){g.fillStyle='#ff3b6b';g.beginPath();g.arc(X(e[0]),Y(e[1]),7,0,7);g.fill()})});
+      [C[0],C[C.length-1]].forEach(function(e){g.fillStyle='#ff3b6b';g.beginPath();g.arc(X(e[0]),Y(e[1]),7,0,7);g.fill()})}
     var stq=MM.props.filter(function(q){return q.t==='start'})[0];if(stq&&!MM.open)try{var As=mmAlong(P),ss=As.s(stq.at);C=[As.at(ss),As.at(ss+1),As.at(ss+3)]}catch(e){}
     if(stq&&!MM.open){/* start/finish + direction arrow */var a=C[0],b=C[2],an=Math.atan2(b[1]-a[1],b[0]-a[0]);g.save();g.translate(X(a[0]),Y(a[1]));g.rotate(an);for(var q=-3;q<3;q++){g.fillStyle=(q%2)?'#fff':'#111';g.fillRect(-2,q*Math.max(2,2.2*V.s),4,Math.max(2,2.2*V.s))}
     g.fillStyle='#3dff8a';g.beginPath();g.moveTo(26,0);g.lineTo(14,-7);g.lineTo(14,7);g.closePath();g.fill();g.restore()}
@@ -10970,16 +10972,16 @@ function mmDraw(){var cv=$('mmCv');if(!cv)return;try{MM.chk=MM.pts.length?mmChec
   if(!P.length&&!(MM.raw&&MM.raw.length)){g.fillStyle='rgba(255,255,255,.75)';g.font='800 15px system-ui';g.textAlign='center';g.fillText('✏️ Draw your track with your finger',V.w/2,V.h/2-8);g.font='600 12px system-ui';g.fillText('Make a loop: end where you started',V.w/2,V.h/2+12)}
   MM.chk=P.length?mmCheck():null;var st=$('mmSt');if(st){st.textContent=MM.chk?MM.chk.msg:'';st.style.color=MM.chk&&!MM.chk.ok?'#ff6b6b':'#3dff8a'}
   [].forEach.call(document.querySelectorAll('#mmTools [data-t]'),function(b){b.setAttribute('aria-pressed',b.dataset.t===MM.tool)});
-  var ds=$('mmDsub'),dh=$('mmDhint');if(ds){ds.hidden=dh.hidden=MM.tool!=='draw';[].forEach.call(ds.querySelectorAll('[data-d]'),function(b){b.setAttribute('aria-pressed',b.dataset.d===(MM.dsub||'pen'))});dh.textContent=MM.open?'✂️ There is a gap: draw from one red end to the other to join it':MM.dsub==='rub'?'Rub over the road to cut it. Then draw a new piece with the pencil.':MM.pts.length>=4?'Draw from the road back to the road to change that part. Draw a new loop away from it to start over.':'Draw a loop: end where you started'}
+  var ds=$('mmDsub'),dh=$('mmDhint');if(ds){ds.hidden=dh.hidden=MM.tool!=='draw';[].forEach.call(ds.querySelectorAll('[data-d]'),function(b){b.setAttribute('aria-pressed',b.dataset.d===(MM.dsub||'pen'))});dh.textContent=MM.open?'✂️ There is a gap: draw from one red end to the other to join it':MM.dsub==='rub'?'Rub over the road to take that part away. Everything else stays.':MM.pts.length>=4?'Draw from the road back to the road to change that part. Draw a new loop away from it to start over.':'Draw a loop: end where you started'}
   var pal=$('mmPal');if(pal){pal.hidden=MM.tool!=='props';[].forEach.call(pal.querySelectorAll('[data-p]'),function(b){b.setAttribute('aria-pressed',b.dataset.p===MM.prop)})}var pc=$('mmPc');if(pc)pc.textContent=(MM.dpend!=null&&MM.props[MM.dpend]&&!MM.props[MM.dpend].at2)?'🌀 Tap where the drift zone ENDS':MM.prop==='hill'?'Hills close together make a BIGGER hill · HOLD a hill to set how steep':MM.prop==='drift'?'Tap the START, then the END of the zone':MM.prop==='bridge'?'Tap each place where the road crosses itself: one bridge per crossing':MM.prop==='start'?'Tap the road where the race starts and finishes':MM.props.length?MM.props.length+' / 30 PROPS · tap a prop to remove it':'Tap the road to place';
   [].forEach.call(document.querySelectorAll('#mmThemes [data-th]'),function(b){b.setAttribute('aria-pressed',b.dataset.th===MM.theme)})}
 /* the finger stroke becomes control points every ~32 m */
 function mmFromStroke(raw){if(raw.length<6)return null;var out=[raw[0]],acc=0;for(var i=1;i<raw.length;i++){acc+=Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]);if(acc>=32){out.push(raw[i]);acc=0}}
   var last=out[out.length-1];if(out.length>3&&Math.hypot(last[0]-out[0][0],last[1]-out[0][1])<16)out.pop();return out.length>=4?out.map(function(p){return [Math.round(p[0]*10)/10,Math.round(p[1]*10)/10]}):null}
-function mmPush(){MM.hist.push(JSON.stringify({p:MM.pts,q:MM.props,o:!!MM.open}));if(MM.hist.length>40)MM.hist.shift()}
+function mmPush(){MM.hist.push(JSON.stringify({p:MM.pts,q:MM.props,o:!!MM.open,s:MM.pieces||[]}));if(MM.hist.length>40)MM.hist.shift()}
 function mmBind(cv){var drag=-1,ins=-1;
   cv.addEventListener('pointerdown',function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}var w=mmToW(cv,e),V=mmView(cv),R=16/V.s;
-    if(MM.tool==='draw'){if(MM.dsub==='rub'){if(MM.pts.length<2){toast('Nothing left to rub out');return}mmPush();MM.rub=w;mmRub(w,V);return}MM.raw=[w];mmDraw();return}
+    if(MM.tool==='draw'){if(MM.dsub==='rub'){if(MM.pts.length<2&&!(MM.pieces||[]).length){toast('Nothing left to rub out');return}mmPush();MM.rub=w;mmRub(w,V);return}MM.raw=[w];mmDraw();return}
     if(MM.tool==='props'){if(MM.pts.length<4){toast('Draw the track first');return}if(MM.open){toast('Join the gap with the ✏️ PENCIL first');return}var hit=-1,hd=14/V.s;MM.props.forEach(function(q,i){var d=Math.hypot(q.at[0]-w[0],q.at[1]-w[1]);if(q.at2)d=Math.min(d,Math.hypot(q.at2[0]-w[0],q.at2[1]-w[1]));if(d<hd){hd=d;hit=i}});
       if(hit>=0&&MM.props[hit].t==='hill'){var hq=MM.props[hit];MM.hold={q:hq,t:setTimeout(function(){MM.hold=null;vib(25);mmSteep(hq)},450),rm:function(){mmPush();var i2=MM.props.indexOf(hq);if(i2>=0)MM.props.splice(i2,1);vib(10);mmDraw()}};return}
       if(hit>=0){mmPush();MM.props.splice(hit,1);MM.dpend=null;vib(10);mmDraw();return}var nr=mmNear(w);if(!nr||nr.d>18/V.s+8){toast('Tap on the road');return}
@@ -11022,15 +11024,15 @@ function mmOpen(m){var o=$('mmk');if(!o){o=document.createElement('div');o.id='m
   [].forEach.call(o.querySelectorAll('#mmThemes [data-th]'),function(b){b.onclick=function(){MM.theme=b.dataset.th;mmDraw();if(MM3.on)try{mm3dBuild()}catch(e){}}});
   [].forEach.call(o.querySelectorAll('#mmDsub [data-d]'),function(b){b.onclick=function(){MM.dsub=b.dataset.d;mmDraw()}});
   [].forEach.call(o.querySelectorAll('#mmPal [data-p]'),function(b){b.onclick=function(){if(MM.dpend!=null&&MM.props[MM.dpend]&&!MM.props[MM.dpend].at2)MM.props.splice(MM.dpend,1);MM.dpend=null;MM.prop=b.dataset.p;mmDraw()}});
-  $('mmUndo').onclick=function(){var h=MM.hist.pop();if(h!=null){var o2=JSON.parse(h);if(Array.isArray(o2)){MM.pts=o2}else{MM.pts=o2.p;MM.props=o2.q||[];MM.open=!!o2.o}mmDraw()}};
-  $('mmClr').onclick=function(){if(!MM.pts.length)return;mmPush();MM.pts=[];MM.props=[];MM.open=false;MM.tool='draw';mmDraw()};
+  $('mmUndo').onclick=function(){var h=MM.hist.pop();if(h!=null){var o2=JSON.parse(h);if(Array.isArray(o2)){MM.pts=o2}else{MM.pts=o2.p;MM.props=o2.q||[];MM.open=!!o2.o;MM.pieces=o2.s||[]}mmDraw()}};
+  $('mmClr').onclick=function(){if(!MM.pts.length)return;mmPush();MM.pts=[];MM.props=[];MM.open=false;MM.pieces=[];MM.tool='draw';mmDraw()};
   $('mmRev').onclick=function(){if(MM.pts.length<3||MM.open)return;mmPush();MM.pts=[MM.pts[0]].concat(MM.pts.slice(1).reverse());mmDraw();toast('Driving direction flipped')};
   $('mmTest').onclick=function(){mmTest()};$('mmSave').onclick=function(){mmSave(true)};
   $('mmRnd').onclick=function(){mmRandom()};$('mmGet').onclick=function(){mmGetCode($('mmCode').value)};$('mmPop').onclick=function(){mmBrowse('plays')};$('mmNew').onclick=function(){mmBrowse('t')};
   $('mmName').addEventListener('change',function(){var v=(this.value||'').trim().toUpperCase().replace(/[<>&"]/g,'').slice(0,18);if(v&&MM.id&&mmLoad().some(function(q){return q.id===MM.id})){mmRename(MM.id,v);toast('Renamed to "'+v+'"')}});
   $('mmCode').addEventListener('input',function(){this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
   window.addEventListener('resize',function(){if(o.classList.contains('on'))mmDraw()})}
-  MM.hist=[];MM.dpend=null;MM.open=false;if(m){MM.pts=m.pts.map(function(p){return p.slice()});MM.props=(m.props||[]).map(function(q){var o={t:q.t,at:q.at.slice()};if(q.at2)o.at2=q.at2.slice();if(q.st)o.st=q.st;return o});MM.theme=m.theme||'ring';MM.name=m.name||'';MM.id=m.id;MM.tool='move';if(!MM.props.some(function(q){return q.t==='start'}))MM.props.push({t:'start',at:MM.pts[0].slice()})}else if(!MM.pts.length){MM.id=null;MM.name='';MM.props=[];MM.tool='draw'}
+  MM.hist=[];MM.dpend=null;MM.open=false;MM.pieces=[];if(m){MM.pts=m.pts.map(function(p){return p.slice()});MM.props=(m.props||[]).map(function(q){var o={t:q.t,at:q.at.slice()};if(q.at2)o.at2=q.at2.slice();if(q.st)o.st=q.st;return o});MM.theme=m.theme||'ring';MM.name=m.name||'';MM.id=m.id;MM.tool='move';if(!MM.props.some(function(q){return q.t==='start'}))MM.props.push({t:'start',at:MM.pts[0].slice()})}else if(!MM.pts.length){MM.id=null;MM.name='';MM.props=[];MM.tool='draw'}
   $('mmName').value=MM.name;o.classList.add('on');mmList();setTimeout(mmDraw,30)}
 function mmClose(){var o=$('mmk');if(o){o.classList.remove('on');o.classList.remove('big')}mm3dShow(false);if(MM.tool==='3d')MM.tool='move';try{draw()}catch(e){}}
 function mmCur(){MM.name=($('mmName').value||'').trim().toUpperCase().slice(0,18)||'MY TRACK';return {id:MM.id||(Date.now().toString(36)),name:MM.name,theme:MM.theme,pts:MM.pts.map(function(p){return p.slice()}),props:MM.props.map(function(q){var o={t:q.t,at:q.at.slice()};if(q.at2)o.at2=q.at2.slice();if(q.st)o.st=q.st;return o}),t:Date.now()}}
@@ -11230,17 +11232,18 @@ function mmSteep(q){var w=$('mmStp');if(w)w.remove();var box=document.querySelec
   w.querySelector('button').onclick=function(){w.remove();toast('⛰️ Hill: '+(q.st||11)+'°')}}
 
 /* ===== 🧽 rubber: rub over the road to take out that part (the ends join up again) ===== */
-function mmRub(w,V){var r=10+8/V.s,P=MM.pts,n=P.length,rm=P.map(function(p){return Math.hypot(p[0]-w[0],p[1]-w[1])<=r});if(rm.indexOf(true)<0){
-    /* between two points: cut that piece of road */var C=MM.open?mmCurveOpen(P,16):mmCurve(P,16),hit=-1;C.forEach(function(p,i){if(Math.hypot(p[0]-w[0],p[1]-w[1])<r*.7)hit=i});if(hit<0){mmDraw();return}var seg=Math.floor(hit/16);
-    if(MM.open){if(seg>=n-1){mmDraw();return}if(seg===0)rm[0]=true;else if(seg===n-2)rm[n-1]=true;else{mmCutOpenAt(seg);return}}else{MM.pts=P.slice(seg+1).concat(P.slice(0,seg+1));MM.open=true;mmPropsTidy();vib(12);mmDraw();return}}
-  if(!MM.open){var i0=rm.indexOf(false);if(i0<0){toast('Use CLEAR to remove everything');return}var rot=P.slice(i0).concat(P.slice(0,i0)),rr=rm.slice(i0).concat(rm.slice(0,i0)),first=rr.indexOf(true),last=rr.lastIndexOf(true);
-    for(var k=first;k<=last;k++)if(!rr[k]){toast('Cut one piece at a time');mmDraw();return}MM.pts=rot.slice(last+1).concat(rot.slice(0,first));MM.open=true}
-  else{var a=0,b=n-1;while(a<n&&rm[a])a++;while(b>=0&&rm[b])b--;var mid=false;for(var k2=a;k2<=b;k2++)if(rm[k2])mid=true;if(mid){var j=rm.indexOf(true,a);mmCutOpenAt(j);return}MM.pts=P.slice(a,b+1)}
-  if(MM.pts.length<2){MM.pts=[];MM.open=false;MM.props=[];toast('Track rubbed out');mmDraw();return}mmPropsTidy();vib(6);mmDraw()}
-/* an open track cut again in the middle: keep the longer piece */
-function mmCutOpenAt(j){var P=MM.pts,A=P.slice(0,j),B=P.slice(j+1);MM.pts=A.length>=B.length?A:B;if(MM.pts.length<2){MM.pts=[];MM.open=false}toast('✂️ Cut. The shorter piece was removed');mmPropsTidy();vib(12);mmDraw()}
+function mmRub(w,V){var r=10+8/V.s,near=function(p){return Math.hypot(p[0]-w[0],p[1]-w[1])<=r};
+  var L=MM.open?[MM.pts].concat(MM.pieces||[]):[MM.pts],out=[],changed=false;
+  L.forEach(function(P,pi){if(!P||P.length<2)return;var closed=!MM.open&&pi===0,n=P.length,rm=P.map(near),cutSeg=-1;
+    if(rm.indexOf(true)<0){var C=closed?mmCurve(P,16):mmCurveOpen(P,16),hit=-1;C.forEach(function(p,i){if(Math.hypot(p[0]-w[0],p[1]-w[1])<r*.7)hit=i});if(hit>=0){cutSeg=Math.floor(hit/16);if(!closed&&cutSeg>=n-1)cutSeg=-1}}
+    if(rm.indexOf(true)<0&&cutSeg<0){out.push(P);return}changed=true;
+    var Q=P,M=rm;if(closed){/* start right after something that gets removed, so every piece comes out in order */var st;if(cutSeg>=0)st=cutSeg+1;else{st=0;for(var k=0;k<n;k++)if(rm[k]&&!rm[(k+1)%n]){st=(k+1)%n;break}}Q=P.slice(st).concat(P.slice(0,st));M=rm.slice(st).concat(rm.slice(0,st));if(cutSeg>=0)cutSeg=-1}
+    var run=[];for(var k2=0;k2<Q.length;k2++){if(M[k2]){if(run.length>=2)out.push(run);run=[];continue}run.push(Q[k2]);if(k2===cutSeg){if(run.length>=2)out.push(run);run=[]}}if(run.length>=2)out.push(run)});
+  if(!changed){mmDraw();return}
+  out.sort(function(a,b){return b.length-a.length});if(!out.length){MM.pts=[];MM.pieces=[];MM.open=false;MM.props=[];toast('Track rubbed out');mmDraw();return}
+  MM.pts=out[0];MM.pieces=out.slice(1);MM.open=true;mmPropsTidy();vib(6);mmDraw()}
 /* props that are now far from the road go away */
-function mmPropsTidy(){if(MM.pts.length<2)return;var C=MM.open?mmCurveOpen(MM.pts,16):mmCurve(MM.pts,16),nd=function(a){var b=1e9;C.forEach(function(p){b=Math.min(b,Math.hypot(p[0]-a[0],p[1]-a[1]))});return b};
+function mmPropsTidy(){if(MM.pts.length<2)return;var C=MM.open?mmCurveOpen(MM.pts,16):mmCurve(MM.pts,16);(MM.pieces||[]).forEach(function(Pc){if(Pc.length>=2)C=C.concat(mmCurveOpen(Pc,16))});var nd=function(a){var b=1e9;C.forEach(function(p){b=Math.min(b,Math.hypot(p[0]-a[0],p[1]-a[1]))});return b};
   MM.props=MM.props.filter(function(q){return nd(q.at)<14&&(!q.at2||nd(q.at2)<14)})}
 /* ===== ✏️ pencil on an existing track: a stroke from the road back to the road replaces the part in between ===== */
 function mmSplice(raw){if(raw.length<4)return false;if(MM.open)return mmJoin(raw);var C=mmCurve(MM.pts,16),near=function(w){var b=1e9;C.forEach(function(p){b=Math.min(b,Math.hypot(p[0]-w[0],p[1]-w[1]))});return b};
@@ -11266,13 +11269,17 @@ function mmCurveOpen(P,per){var n=P.length,out=[];if(n<2)return P.slice();per=pe
   for(var i=1;i<n;i++){var p0=Q[i-1],p1=Q[i],p2=Q[i+1],p3=Q[i+2];for(var k=0;k<per;k++){var t=k/per,t2=t*t,t3=t2*t;out.push([.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)])}}out.push(P[n-1].slice());return out}
 function mmGapMid(){var P=MM.pts;if(P.length<2)return null;var a=P[0],b=P[P.length-1];return [(a[0]+b[0])/2,(a[1]+b[1])/2]}
 /* pencil on an open track: from one end to the other closes it */
-function mmJoin(raw){var P=MM.pts,n=P.length,a=raw[0],z=raw[raw.length-1],e0=P[0],e1=P[n-1],d=function(p,q){return Math.hypot(p[0]-q[0],p[1]-q[1])};
+function mmJoin(raw){var d=function(p,q){return Math.hypot(p[0]-q[0],p[1]-q[1])},a=raw[0],z=raw[raw.length-1],L=[MM.pts].concat(MM.pieces||[]);
   var pc=[],acc=0;for(var i=1;i<raw.length;i++){acc+=d(raw[i],raw[i-1]);if(acc>=32){pc.push(raw[i]);acc=0}}if(pc.length&&d(pc[pc.length-1],z)<14)pc.pop();
-  if(d(a,e1)<25&&d(z,e0)<25){mmPush();MM.pts=P.concat(pc)}else if(d(a,e0)<25&&d(z,e1)<25){mmPush();MM.pts=P.concat(pc.slice().reverse())}
-  else if(d(a,e1)<25&&!(d(z,e0)<25)){mmPush();MM.pts=P.concat(pc,[z]);mmPropsTidy();toast('Keep going: end your line on the other red end');return true}
-  else if(d(a,e0)<25){mmPush();MM.pts=[z].concat(pc.slice().reverse(),P);toast('Keep going: end your line on the other red end');return true}
-  else{toast('Start your line on one of the red ends');return true}
-  MM.pts=MM.pts.map(function(p){return [Math.round(p[0]*10)/10,Math.round(p[1]*10)/10]});MM.open=false;vib(25);toast('✏️ Track joined!');return true}
+  var endAt=function(p,skip){var best=null,bd=25;L.forEach(function(P,pi){[0,P.length-1].forEach(function(ix,e){if(skip&&skip.p===pi&&skip.e===e)return;var dd=d(p,P[ix]);if(dd<bd){bd=dd;best={p:pi,e:e}}})});return best};
+  var A=endAt(a);if(!A){toast('Start your line on one of the red ends');return true}var Z=endAt(z,A);
+  var tail=function(P,e){return e===1?P.slice():P.slice().reverse()},head=function(P,e){return e===0?P.slice():P.slice().reverse()};
+  mmPush();var rest=L.filter(function(_,pi){return pi!==A.p&&(!Z||pi!==Z.p)}),pa=tail(L[A.p],A.e);
+  if(Z&&Z.p===A.p){if(L.length>1){toast('Join the other pieces first, then close the loop');MM.hist.pop();return true}
+    MM.pts=pa.concat(pc);MM.pieces=[];MM.pts=MM.pts.map(function(p){return [Math.round(p[0]*10)/10,Math.round(p[1]*10)/10]});MM.open=false;vib(25);toast('✏️ Track joined!');return true}
+  var merged=Z?pa.concat(pc,head(L[Z.p],Z.e)):pa.concat(pc,[z]);rest.push(merged);rest.sort(function(x,y){return y.length-x.length});
+  MM.pts=rest[0].map(function(p){return [Math.round(p[0]*10)/10,Math.round(p[1]*10)/10]});MM.pieces=rest.slice(1);MM.open=true;mmPropsTidy();vib(15);
+  toast(Z?(MM.pieces.length?'✏️ Joined! '+MM.pieces.length+' more piece'+(MM.pieces.length>1?'s':'')+' to join':'✏️ Joined! Now close the loop: draw from one red end to the other'):'Keep going: end your line on a red end');return true}
 /* the race starts at the START prop: put a point there and make it the first one */
 function mmWithStart(P,props){var st=(props||[]).filter(function(q){return q.t==='start'})[0];if(!st||!P||P.length<4)return P;try{var A=mmAlong(P),s0=A.s(st.at),per=20,n=P.length,i=0;
   while(i<n-1&&A.acc[(i+1)*per]<=s0)i++;var pt=A.at(s0),out;if(Math.hypot(pt[0]-P[i][0],pt[1]-P[i][1])<4)out=P.slice(i).concat(P.slice(0,i));
@@ -11289,7 +11296,7 @@ function mmWithStart(P,props){var st=(props||[]).filter(function(q){return q.t==
 setInterval(function(){if(!window.BSMMTest)return;var b=document.getElementById('pickc');if(b&&b.textContent!=='✏️ Back to editor')b.textContent='✏️ Back to editor'},300);
 
 /* ＋ NEW TRACK: an empty page (your saved tracks stay saved) */
-function mmNew(){mmPush();MM.id=null;MM.name='';MM.pts=[];MM.props=[];MM.open=false;MM.dpend=null;MM.tool='draw';MM.dsub='pen';var ni=$('mmName');if(ni)ni.value='';if(MM3.on)mm3dShow(false);mmList();mmDraw();toast('✏️ New track: draw a loop');vib(15)}
+function mmNew(){mmPush();MM.id=null;MM.name='';MM.pts=[];MM.props=[];MM.open=false;MM.pieces=[];MM.dpend=null;MM.tool='draw';MM.dsub='pen';var ni=$('mmName');if(ni)ni.value='';if(MM3.on)mm3dShow(false);mmList();mmDraw();toast('✏️ New track: draw a loop');vib(15)}
 (function(){var st=document.createElement('style');st.textContent='#mmk .mm-new{width:100%;min-height:36px;border:2px dashed #3dff8a;background:rgba(61,255,138,.1);color:#3dff8a;border-radius:11px;font:900 12px system-ui;letter-spacing:.08em;cursor:pointer}';document.head.appendChild(st)})();
 
 /* ===== 🏆 best laps on a public track ===== */
