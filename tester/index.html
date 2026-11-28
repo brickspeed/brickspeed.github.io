@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795885330">
+<meta name="bs-build" content="1795886020">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -10529,7 +10529,8 @@ setInterval(function(){try{var n=NETo();if(!n||!n.on||!n.host||!n.rematch||n.rac
 /* ================= OPERATOR: signed gifts =================
    The operator device keeps a private key (made on that device, never leaves it). The game only trusts gifts signed with it.
    Tap the BRICKSPEED logo 7 times to open the operator panel. Anyone can redeem a gift code in the panel's REDEEM box. */
-var OP_PUB='BSOP-BK13Spgjih195p8qI8Vnp5RlC7cJVsCULzDQH-uxE3yqTEFBm67tsAo2lFRl7u989Y5Wgugb7J-VVfCZyN4X19U';  /* operator public key (BSOP-…), safe to publish */
+var OP_PUB='BSOP-BK13Spgjih195p8qI8Vnp5RlC7cJVsCULzDQH-uxE3yqTEFBm67tsAo2lFRl7u989Y5Wgugb7J-VVfCZyN4X19U';  /* operator public keys (BSOP-…), safe to publish */
+var OP_PUBS=[OP_PUB,'BSOP-BAzdw6UFe73NsQ40Sp_AyVHcmoxIPEBKnE8ew0bS_RPLP_SiFe69m546izES10PMSk4HQ-pLTFI92VDLVcbZOcQ'];
 function b64u(buf){var b=new Uint8Array(buf),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function ub64(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 var OPC=window.crypto&&crypto.subtle,OPA={name:'ECDSA',namedCurve:'P-256'},OPS={name:'ECDSA',hash:'SHA-256'};
@@ -10538,7 +10539,8 @@ function opMake(){return OPC.generateKey(OPA,true,['sign','verify']).then(functi
 function opSign(to,rw){var o=opKeyGet();if(!o)return Promise.reject('no key');var pl={v:1,to:to,r:rw,n:b64u(crypto.getRandomValues(new Uint8Array(9))),ts:Date.now()},js=b64u(new TextEncoder().encode(JSON.stringify(pl)));
   return OPC.importKey('jwk',o.priv,OPA,false,['sign']).then(function(k){return OPC.sign(OPS,k,new TextEncoder().encode(js))}).then(function(sig){return 'BSG1.'+js+'.'+b64u(sig)})}
 function opVerify(tok){try{var p=String(tok||'').trim().split('.');if(p.length!==3||p[0]!=='BSG1'||!OP_PUB||!OPC)return Promise.resolve(null);
-  return OPC.importKey('raw',ub64(OP_PUB.replace(/^BSOP-/,'')),OPA,false,['verify']).then(function(k){return OPC.verify(OPS,k,ub64(p[2]),new TextEncoder().encode(p[1]))}).then(function(ok){if(!ok)return null;var pl=JSON.parse(new TextDecoder().decode(ub64(p[1])));return pl}).catch(function(){return null})}catch(e){return Promise.resolve(null)}}
+  /* a gift is good if any operator signed it */
+  return OP_PUBS.reduce(function(pr,pub){return pr.then(function(ok){if(ok)return true;return OPC.importKey('raw',ub64(pub.replace(/^BSOP-/,'')),OPA,false,['verify']).then(function(k){return OPC.verify(OPS,k,ub64(p[2]),new TextEncoder().encode(p[1]))}).catch(function(){return false})})},Promise.resolve(false)).then(function(ok){if(!ok)return null;var pl=JSON.parse(new TextDecoder().decode(ub64(p[1])));return pl}).catch(function(){return null})}catch(e){return Promise.resolve(null)}}
 /* remember everyone I meet in online rooms, so the operator can gift them */
 setInterval(function(){try{var n=NETo();if(!n||!n.on||!n.players)return;var M=jget('bsMet')||[],ch=false;n.players.forEach(function(p){var fc=String(p.fc||'').toUpperCase();if(!/^[A-Z0-9]{4}$/.test(fc)||fc===myCode())return;var e=M.filter(function(q){return q.c===fc})[0];if(!e){M.unshift({c:fc,n:String(p.name||'PLAYER').slice(0,12)});ch=true}else if(p.name&&e.n!==p.name){e.n=String(p.name).slice(0,12);ch=true}});if(ch)jset('bsMet',M.slice(0,60))}catch(e){}},3000);
 function giftDesc(r){r=String(r||'');if(r.indexOf('|')>=0){var parts=r.split('|').map(giftDesc1);return {e:'🎁',t:parts.map(function(x){return x.t}).join(' + '),list:parts}}return giftDesc1(r)}
@@ -10569,7 +10571,7 @@ function outbox(){return jget('bsOutbox')||[]}function outboxSave(L){jset('bsOut
 function outboxTry(it,cb){if(!window.BSFriend||!window.BSFriend.gift){cb&&cb(null);return}window.BSFriend.gift(it.to,it.tok,function(r){var L=outbox(),x=L.filter(function(q){return q.tok===it.tok})[0];if(x){x.st=r===true?'ok':r===false?'had':'wait';x.at=Date.now();outboxSave(L)}cb&&cb(r);opDrawOut()})}
 setInterval(function(){var o=opKeyGet();if(!o)return;outbox().forEach(function(it){if(it.st!=='wait')return;try{window.BSFriend&&window.BSFriend.watch&&window.BSFriend.watch(it.to)}catch(e){}var lv=window.BSFriend&&window.BSFriend.live?window.BSFriend.live(it.to):undefined;if(lv||Date.now()-(it.at||0)>30000){it.at=Date.now();outboxTry(it)}})},5000);
 function opDrawOut(){var el=document.querySelector('#bsOp .ob');if(!el)return;var L=outbox().slice().reverse().slice(0,8);el.innerHTML=L.length?L.map(function(it){var g=giftDesc(it.r);return '<div><span>'+g.e+' '+g.t+' → <b>'+esc(it.nm||it.to)+'</b></span><em class="'+(it.st==='ok'||it.st==='had'?'ok':'')+'">'+(it.st==='ok'?'DELIVERED ✓':it.st==='had'?'ALREADY HAD IT':'WAITING…')+'</em>'+(it.st==='wait'?'<button type="button" data-cp="'+it.tok+'">CODE</button>':'')+'</div>'}).join(''):'<div><span style="opacity:.6">Nothing sent yet</span></div>'}
-function opOpen(mode){var o=opKeyGet(),act=!!(o&&OP_PUB&&o.pub===OP_PUB),el=document.getElementById('bsOp');if(el)el.remove();el=document.createElement('div');el.id='bsOp';
+function opOpen(mode){var o=opKeyGet(),act=!!(o&&OP_PUBS.indexOf(o.pub)>=0),el=document.getElementById('bsOp');if(el)el.remove();el=document.createElement('div');el.id='bsOp';
   var inboxOnly=mode==='inbox'||mode===true,people=[];friends().forEach(function(f){people.push({c:f.c,n:f.n||f.c,k:'FRIEND'})});(jget('bsMet')||[]).forEach(function(m){if(!people.some(function(q){return q.c===m.c}))people.push({c:m.c,n:m.n,k:'MET ONLINE'})});
   var live=function(c){try{return !!(window.BSFriend&&window.BSFriend.live&&window.BSFriend.live(c))}catch(e){return false}};people.forEach(function(q){try{window.BSFriend.watch(q.c)}catch(e){}});
   var h='<div class="bx"><div class="hd"><span class="ic">'+(inboxOnly?'🎁':'⚙')+'</span><div><h3>'+(inboxOnly?'GIFTS':'OPERATOR CONSOLE')+'</h3><small>'+(inboxOnly?'YOUR CODE · '+myCode():'SEND REWARDS TO PLAYERS')+'</small></div><button class="x" type="button" aria-label="Close">✕</button></div><div class="bd">';
