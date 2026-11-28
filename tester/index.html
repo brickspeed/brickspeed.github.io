@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795877078">
+<meta name="bs-build" content="1795878473">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -6915,7 +6915,9 @@ function joinRoom(qcode,onFail){
     NET.myPid=id;var conn=peer.connect(roomId(code),{reliable:true});NET.hostConn=conn;NET.conns.H=conn;
     conn.on('open',function(){send(conn,Object.assign({t:'hello',name:NET.name,char:myChar().id},meCos(),{fc:window.BSMyCode?window.BSMyCode():''}))});
     conn.on('data',function(m){clientData(m,code)});
-    conn.on('close',function(){if(NET.on){mpMsg('The host left the room.');if(race.on&&race.mp){toast3('HOST LEFT','The room is closed')}}mpLeave(true);MPUI.box.hidden=race.on;});
+    conn.on('close',function(){var goOn=NET.on&&race.on&&race.mp;if(NET.on)mpMsg('The host left the room.');mpLeave(true);MPUI.box.hidden=race.on;
+      if(goOn){race.mp=false;race.syncAt=0;cars.forEach(function(c){if(c.me)return;if(String(c.pid||'').charAt(0)==='B'){c.remote=false;c.v=c.v||0;c.steer=c.steer||0;if(c.lane==null){c.lane=0;c.laneT=0;c.laneTimer=2}}else{c.left=true;c.model.visible=false;if(c.nameTag)c.nameTag.visible=false}});
+        try{toast3('HOST LEFT','The race goes on!')}catch(e){}}});
   });
   peer.on('error',function(e){var f=NET.qmFail;if(f&&e&&e.type==='peer-unavailable'){NET.qmFail=null;mpLeave(true);f('empty');return}mpMsg(errText(e));mpLeave(true)});
   if(onFail)setTimeout(function(){if(NET.qmFail===onFail&&!NET.on){NET.qmFail=null;mpLeave(true);onFail('slow')}},12000);
@@ -10225,12 +10227,13 @@ $('bslFAdd').onclick=function(){var n=$('bslFAddN').value,c=String($('bslFAddC')
 $('bslMyShare').onclick=function(){var c=myCode(),url=location.origin+location.pathname+'?room='+c+'#lobby',txt='Add me on BrickSpeed! My code: '+c;
  if(navigator.share){navigator.share({title:'BrickSpeed',text:txt,url:url}).catch(function(){});return}
  try{navigator.clipboard.writeText(txt+' · '+url).then(function(){toast('Your code is copied. Send it to your friends!')},function(){toast('Your code: '+c)})}catch(e){toast('Your code: '+c)}};
-$('bslTeam').addEventListener('click',function(e){var b=e.target.closest('[data-inv]');if(!b)return;vib(10);if(inRoom()){var iv=$('bslInvite');if(iv&&!iv.hidden)iv.click()}else $('bslCreate').click()});
+$('bslTeam').addEventListener('click',function(e){var b=e.target.closest('[data-inv]');if(!b)return;vib(10);fdOpen()});
 $('bslPl').addEventListener('click',function(e){var b=e.target.closest('[data-af]');if(!b||b.classList.contains('on'))return;if(addFriend(b.dataset.an,b.dataset.af)){toast(b.dataset.an+' is now your friend!');vib(15);$('bslPl').__h='';frDraw()}});
 function doJoin(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(code.length!==4){frMsg('Type the 4-letter room code.');return}if(!window.BSMP){frMsg('Online rooms are still loading. Try again in a second.');return}window.BSMP.join(myName(),code);frMsg('Joining room '+code+'…')}
 $('bslJoin').onclick=function(){doJoin($('bslCode').value)};$('bslCode').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doJoin($('bslCode').value)}});
 $('bslLeave').onclick=function(){if(window.BSMP)window.BSMP.leave();frMsg('You left the room.');draw()};
-$('bslInvite').onclick=function(){var n=NETo();if(!n||!n.on)return;var url=location.origin+location.pathname+'?room='+n.code+'#lobby',txt='Race me on BrickSpeed! Room '+n.code+': '+url;
+$('bslInvite').onclick=function(){vib(10);fdOpen()};
+function shareRoom(){var n=NETo();if(!n||!n.on)return;var url=location.origin+location.pathname+'?room='+n.code+'#lobby',txt='Race me on BrickSpeed! Room '+n.code+': '+url;
  if(navigator.share){navigator.share({title:'BrickSpeed race',text:'Race me on BrickSpeed! Room '+n.code,url:url}).catch(function(){});return}
  try{navigator.clipboard.writeText(txt).then(function(){toast('Invite link copied. Send it to your friends!')},function(){toast('Room code: '+n.code)})}catch(e){toast('Room code: '+n.code)}};
 // settings
@@ -10413,7 +10416,7 @@ function fdBuild(){if(FD.el)return FD.el;var d=document.createElement('div');d.i
  '<ul id="bfdList"></ul><div class="add"><input id="bfdN" maxlength="12" placeholder="NAME" autocomplete="off"><input id="bfdC" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off"><button type="button" id="bfdAdd">ADD</button></div><div class="me">YOUR CODE <b id="bfdMe">----</b></div></aside>';
  document.getElementById('bsl').appendChild(d);FD.el=d;
  d.querySelector('.sh').onclick=fdClose;d.querySelector('.x').onclick=fdClose;
- $('bfdCreate').onclick=function(){vib(10);if(inRoom()){var iv=$('bslInvite');if(iv&&!iv.hidden)iv.click();return}$('bslCreate').click();setTimeout(fdDraw,800)};
+ $('bfdCreate').onclick=function(){vib(10);if(inRoom()){shareRoom();return}$('bslCreate').click();setTimeout(fdDraw,800)};
  $('bfdMore').onclick=function(){fdClose();panel('bslPFr')};
  $('bfdAdd').onclick=function(){var n=$('bfdN').value.trim()||'FRIEND',c=$('bfdC').value.trim();if(addFriend(n,c)){$('bfdN').value='';$('bfdC').value='';toast(n.toUpperCase()+' added!');fstT=0;fdDraw()}else toast('Check the 4-letter code')};
  $('bfdList').onclick=function(e){var j=e.target.closest('[data-j]'),iv=e.target.closest('[data-iv]');
