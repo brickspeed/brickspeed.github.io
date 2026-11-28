@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795880350">
+<meta name="bs-build" content="1795880501">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -8999,6 +8999,7 @@ body.bsl-on.racing .hero .hud,body.bsl-on.racing .hero .pads{visibility:visible}
 .bsl-box h3{margin:0;font:800 italic 21px/1 var(--display);letter-spacing:.03em}
 .bsl-in{height:44px;border-radius:12px;border:2px solid #2a3c6e;background:#050a18;color:#fff;padding:0 12px;font:800 italic 22px var(--display);letter-spacing:.08em;text-transform:uppercase;min-width:0;width:100%;user-select:text;-webkit-user-select:text}
 .bsl-join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#bslRoomChip.off{display:none!important}#bslX{display:none!important}#bslFrIn #bslPCount,#bslFrIn .bsl-box:last-child>.bsl-grp{display:none!important}#bslFrIn #bslCodeL{display:none!important}#bslFrIn .bsl-code{gap:8px}#bslFrIn .bsl-code::before{content:'ROOM';font:800 11px var(--hud);letter-spacing:.16em;color:var(--mute)}#bslFrIn .bsl-code b{font-size:clamp(20px,5.5vh,30px);letter-spacing:.12em}#bslFrIn .bsl-box{padding-top:10px;padding-bottom:10px;gap:8px}
 .bsl-code{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .bsl-code b{font:900 italic clamp(36px,10vh,54px)/1 var(--display);letter-spacing:.14em;color:#ffcf00;text-shadow:0 3px 0 #000}
 .bsl-pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -10429,7 +10430,7 @@ function fdDraw(){if(!FD.el||!FD.el.classList.contains('on'))return;$('bfdMe').t
    (q.s==='room'?'<button type="button" class="jn" data-j="'+esc(f.c)+'">JOIN</button>':'')+'<button type="button" class="iv" data-iv="'+esc(f.c)+'" data-n="'+esc(f.n)+'">INVITE</button></li>'});
  if(!a.length)h='<li class="none">No friends yet. Add one below with their 4-letter code.</li>';
  var L=$('bfdList');if(L.__h!==h){L.__h=h;L.innerHTML=h}$('bfdOn').textContent=on+' ONLINE';
- var n=NETo(),r=$('bfdRoom');if(inRoom()&&n&&n.code&&!n.qm){r.hidden=false;r.innerHTML='YOUR ROOM <b>'+esc(n.code)+'</b> · '+n.players.length+'/6';$('bfdCreate').textContent='📨 SHARE INVITE'}else{r.hidden=true;$('bfdCreate').textContent='＋ CREATE ROOM'}}
+ var n=NETo(),r=$('bfdRoom');if(inRoom()&&n&&n.code&&!n.qm){r.hidden=false;r.innerHTML='YOUR ROOM <b>'+esc(n.code)+'</b>';$('bfdCreate').textContent='📨 SHARE INVITE'}else{r.hidden=true;$('bfdCreate').textContent='＋ CREATE ROOM'}}
 function fdInvite(code,name,btn){if(!window.BSFriend||!window.BSFriend.invite){toast('Invites need the online game');return}
  if(!inRoom()){FD.pend={c:code,n:name};$('bslCreate').click();toast('Making your room…');return}
  var n=NETo();if(!n||!n.code||n.qm){toast('Make your own room first');return}if(btn){btn.textContent='SENT ✓';btn.disabled=true}
