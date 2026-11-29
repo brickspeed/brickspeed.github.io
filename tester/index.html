@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795967726">
+<meta name="bs-build" content="1795969006">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -7398,11 +7398,11 @@ function joinRoom(qcode,onFail){
     NET.myPid=id;var conn=peer.connect(roomId(code),{reliable:true});NET.hostConn=conn;NET.conns.H=conn;
     conn.on('open',function(){send(conn,Object.assign({t:'hello',name:NET.name,char:myChar().id},meCos(),{fc:window.BSMyCode?window.BSMyCode():''}))});
     conn.on('data',function(m){clientData(m,code)});
-    conn.on('close',function(){var goOn=NET.on&&race.on&&race.mp;if(NET.on)mpMsg('The host left the room.');mpLeave(true);MPUI.box.hidden=race.on;
+    conn.on('close',function(){if(NET.peer!==peer)return;var goOn=NET.on&&race.on&&race.mp;if(NET.on)mpMsg('The host left the room.');mpLeave(true);MPUI.box.hidden=race.on;
       if(goOn){race.mp=false;race.syncAt=0;cars.forEach(function(c){if(c.me)return;if(String(c.pid||'').charAt(0)==='B'){c.remote=false;c.v=c.v||0;c.steer=c.steer||0;if(c.lane==null){c.lane=0;c.laneT=0;c.laneTimer=2}}else{c.left=true;c.model.visible=false;if(c.nameTag)c.nameTag.visible=false}});
         try{toast3('HOST LEFT','The race goes on!')}catch(e){}}});
   });
-  peer.on('error',function(e){var f=NET.qmFail;if(f&&e&&e.type==='peer-unavailable'){NET.qmFail=null;mpLeave(true);f('empty');return}mpMsg(errText(e));mpLeave(true)});
+  peer.on('error',function(e){if(NET.peer!==peer)return;var f=NET.qmFail;if(f&&e&&e.type==='peer-unavailable'){NET.qmFail=null;mpLeave(true);f('empty');return}mpMsg(errText(e));mpLeave(true)});
   if(onFail)setTimeout(function(){if(NET.qmFail===onFail&&!NET.on){NET.qmFail=null;mpLeave(true);onFail('slow')}},12000);
 }
 /* quick match: try QUICK rooms 1-4. Join one that is waiting; if nobody is in it, become its host and wait for others */
@@ -10972,8 +10972,9 @@ window.BSOnInvite=function(name,fc,room){if(fc&&fc===myCode())return;if(window._
  b.innerHTML='<i class="av">'+esc((name||'?').charAt(0).toUpperCase())+'</i><span><b>'+esc(name||'A friend')+'</b><em>invites you to play · room '+esc(room)+'</em></span><button type="button">JOIN</button><i class="bar"></i>';
  document.body.appendChild(b);requestAnimationFrame(function(){b.classList.add('on')});try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}
  var gone=function(){b.classList.remove('on');setTimeout(function(){b.remove()},400)},tm=setTimeout(gone,5000);
- b.querySelector('button').onclick=function(){clearTimeout(tm);gone();var ex=document.getElementById('rexit');var racing=B.classList.contains('racing');
-  if(racing&&ex){ex.click()}setTimeout(function(){try{if(inRoom()){var lv=$('bslLeave');if(lv)lv.click()}}catch(e){}setTimeout(function(){panel('bslPFr');doJoin(room)},inRoom()?700:50)},racing?900:0)}};
+ b.querySelector('button').onclick=function(){clearTimeout(tm);gone();var ex=document.getElementById('rexit');if(document.body.classList.contains('racing')&&ex)ex.click();toast('Joining '+(name||'your friend')+'…');
+  var tries=0,go=function(){if(document.body.classList.contains('racing')&&tries++<20){setTimeout(go,250);return}try{panel('bslPFr')}catch(e){}doJoin(room);
+   /* check it worked; try once more if not */setTimeout(function(){var n=NETo();if(n&&n.on&&n.code===room)return;doJoin(room);setTimeout(function(){var n2=NETo();if(!(n2&&n2.on))toast('Could not join '+(name||'the room')+'. Is their room still open?')},7000)},7000)};go()}};
 window.panel=panel;window.toast=window.toast||toast;
 /* HANGAR (Story): pick a driver without leaving the game */
 window.BSHangarPick=function(cb){var L=chars(),c0=cur(),d=document.createElement('div');d.id='hangPick';
@@ -11312,7 +11313,7 @@ function wtAdvDay(){var d=wtNow();if(d.getMonth()===11)return d.getDate();return
 /* ---- give rewards ---- */
 function wtCoins(n){if(WT_TEST){var dt=storeData();dt.test=(dt.test||0)+n;jset('bs-store',dt);try{coinsSync()}catch(e){}return}var E=earn();E.cur.t+=n;if(E.cur.t>=500||E.cur.x>=500)freeze(E);saveEarn(E);try{coinsSync()}catch(e){}try{draw()}catch(e){}}
 function wtPP(n){var d=storeData();d.pp=(d.pp||0)+n;jset('bs-store',d)}
-function wtIcon(){var d=storeData(),L=(typeof OS_ICONS!=='undefined'?OS_ICONS:[]).filter(function(ic){return ic.r<=3&&!osIconOwned(ic,d)&&ic.drv==null});if(!L.length){wtCoins(120);return '120 coins'}var ic=L[(Math.random()*L.length)|0];d.icons=d.icons||{};d.icons[ic.id]=1;jset('bs-store',d);return ic.n+' icon'}
+function wtIcon(){var d=storeData(),L=(typeof OS_ICONS!=='undefined'?OS_ICONS:[]).filter(function(ic){return ic.r<=3&&!osIconOwned(ic,d)&&ic.drv==null});if(!L.length){wtCoins(120);return '120 coins'}var ic=L[(Math.random()*L.length)|0];window.WT_LASTIC=ic;d.icons=d.icons||{};d.icons[ic.id]=1;jset('bs-store',d);return ic.n+' icon'}
 function wtLook(k){var d=storeData(),L=(k==='glow'?ST_GLOW:ST_TRAIL).filter(function(g){return !d.own[k+':'+g.id]});if(!L.length){wtCoins(150);return '150 coins'}var g=L[(Math.random()*L.length)|0];d.own[k+':'+g.id]=1;if(!d[k])d[k]=g.id;jset('bs-store',d);return g.n+' '+k}
 function wtBox(r){try{osShow();setTimeout(function(){try{osOpenBox(r,true)}catch(e){}},350)}catch(e){}return ['','Rare','Super Rare','Epic','Legendary'][r]+' box'}
 function wtGive(rw){var out=[];if(rw.c){wtCoins(rw.c);out.push(rw.c+' coins')}if(rw.pp){wtPP(rw.pp);out.push(rw.pp+' power')}if(rw.icon)out.push(wtIcon());if(rw.glow)out.push(wtLook('glow'));if(rw.trail)out.push(wtLook('trail'));if(rw.box)out.push(wtBox(rw.box));return out.join(' + ')}
@@ -11346,7 +11347,7 @@ function passDraw(keep){var ov=$('wtPass');if(!ov)return;var _tr=ov.querySelecto
   ov.innerHTML='<div class="wt-card pass"><button type="button" class="x" aria-label="Close">✕</button><div class="wt-h"><b>🎟 BRICKSPEED <i>PASS</i></b><small>WINTER SEASON · ENDS IN '+days+' DAYS · WIN RACES TO EARN XP</small></div>'
    +'<div class="ps-top"><span class="lvl">LV <b>'+l+'</b>/'+PASS_LV+'</span><span class="bar"><i style="width:'+(l>=PASS_LV?100:into/PASS_XP*100)+'%"></i></span><span class="xp">'+(l>=PASS_LV?'MAX':into+' / '+PASS_XP+' XP')+'</span>'+(P.prem?'<span class="pm on">⭐ PREMIUM</span>':'<button type="button" class="buyp">⭐ PREMIUM · '+PASS_PRICE+' 💎</button><span class="gh">YOU HAVE '+(storeData().gems||0)+' 💎</span>')+'</div>'
    +'<div class="ps-rows"><div class="rl"><span>FREE</span><span></span><span>⭐ PREMIUM</span></div><div class="ps-tr">'+h+'</div></div></div>';if(keep){var t2=ov.querySelector('.ps-tr');if(t2)t2.scrollLeft=_sl}}
-function passClaim(row,i){var P=passData();if(i>passLv(P))return;if(row==='p'&&!P.prem){passBuy();return}var k=row==='f'?'f':'p';if(P[k][i])return;P[k][i]=1;jset(WT_TEST?'bs-pass-t':'bs-pass',P);var rw=(row==='f'?PASS_F:PASS_P)[i-1],got=wtGive(rw);vib([30,40,80]);passDraw(true);wtChips();wtRewardFx(wtRwHtml(rw),got,row==='p')}
+function passClaim(row,i){var P=passData();if(i>passLv(P))return;if(row==='p'&&!P.prem){passBuy();return}var k=row==='f'?'f':'p';if(P[k][i])return;P[k][i]=1;jset(WT_TEST?'bs-pass-t':'bs-pass',P);var rw=(row==='f'?PASS_F:PASS_P)[i-1],got=wtGive(rw);vib([30,40,80]);passDraw(true);wtChips();var art=typeof psIcon==='function'?'<span class="psfx">'+psIcon(rw,true,row)+'</span>':wtRwHtml(rw);if(rw.icon&&/ icon$/.test(got)&&window.WT_LASTIC&&typeof osIconHtml==='function')art='<span class="psfx">'+osIconHtml(window.WT_LASTIC,170)+'</span>';wtRewardFx(art,got,row==='p')}
 function passBuy(){var P=passData();if(P.prem)return;var d=storeData();if((d.gems||0)<PASS_PRICE){toast('You need '+(PASS_PRICE-(d.gems||0))+' more 💎 gems. Get them in the shop.');vib(30);var ov=$('wtPass');if(ov)ov.classList.remove('on');try{osGo('gems')}catch(e){}return}d.gems-=PASS_PRICE;jset('bs-store',d);try{gemChip()}catch(e){}P=passData();P.prem=1;jset(WT_TEST?'bs-pass-t':'bs-pass',P);vib([40,40,120]);toast('⭐ PREMIUM PASS UNLOCKED!');passDraw();wtChips()}
 /* XP from races and story jobs */
 (function(){var be=window.BSEarn;if(be)window.BSEarn=function(place,online,mode,laps,real){var r=be.apply(this,arguments);try{passXP(mode==='race'?(10+([0,15,10,6,3,2,1][place]||0))*Math.min(3,1+(Math.max(1,+laps||1)-1)*.5)*(online?1.5:1):(online?12:8))}catch(e){}return r};
@@ -11697,6 +11698,9 @@ setInterval(function(){var pl=document.querySelector('#bsl .bsl-plate');if(!pl)r
  +'@media (orientation:portrait) and (pointer:coarse){#bsRotAll{display:grid}}'
  +'main#top>section,body>footer,body>header{display:none!important}html,body{overflow:hidden!important;overscroll-behavior:none;height:100%}';
  document.head.appendChild(st)})();
+
+/* reward pop-up shows the same art as the card you tapped */
+(function(){var st=document.createElement('style');st.textContent='.wt-rfx .psfx{display:flex;flex-direction:column;align-items:center;gap:6px}.wt-rfx .psfx .psa,.wt-rfx .psfx .bxi,.wt-rfx .psfx .ico{width:clamp(120px,36vh,200px)!important;height:auto!important;max-height:40vh;object-fit:contain;filter:drop-shadow(0 8px 0 rgba(0,0,0,.3))}.wt-rfx .psfx .pbox{width:auto!important}.wt-rfx .psfx b,.wt-rfx .psfx .rar{display:none}';document.head.appendChild(st)})();
 
 // ================= 🛠 MAP MAKER: draw your own track, pick a look, test drive it, save it on this device =================
 var MM_THEMES=[{id:'ring',n:'NIGHT STADIUM',c:'#2a7bff'},{id:'sunset',n:'SUNSET',c:'#ff8a3d'},{id:'frost',n:'SNOW',c:'#9fd8ff'}];
