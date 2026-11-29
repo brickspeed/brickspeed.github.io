@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795970188">
+<meta name="bs-build" content="1795978710">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -5164,7 +5164,7 @@ var wheel=new T.Group();
 var wheelHolder=new T.Group();wheelHolder.position.set(0,-.33,-.62);wheelHolder.rotation.x=-.32;wheelHolder.add(wheel);cam.add(wheelHolder);
 var view='cockpit';
 var VIEWS=['cockpit','chase','back'];
-function activeCam(){if(!race.on&&LOBC.on)return lobCamGet();if(race.on&&(race.phase==='intro'||(race.m2&&race.m2.cut)))return introCam;return view==='chase'?chase:view==='back'?back:cam}
+window.__bsR=function(){return renderer};window.__bsAC=function(){return activeCam()};function activeCam(){if(window.BSFC&&window.BSFC.on&&window.BSFC.cam)return window.BSFC.cam;if(!race.on&&LOBC.on)return lobCamGet();if(race.on&&(race.phase==='intro'||(race.m2&&race.m2.cut)))return introCam;return view==='chase'?chase:view==='back'?back:cam}
 function placeWheel(){ /* cockpit: big wheel in front of you. other views: small wheel in the bottom-left corner that turns with you */
   var c=view==='chase'?chase:view==='back'?back:cam;c.add(wheelHolder);
   if(view==='cockpit'){var p=hero.clientWidth<hero.clientHeight;wheelHolder.position.set(0,p?-.36:-.33,p?-.7:-.62);wheelHolder.rotation.x=-.32;wheelHolder.scale.setScalar(1);return}
@@ -6807,6 +6807,18 @@ var SPECUI=null;function specTick(){var on=false;try{on=race.on&&me.out}catch(e)
      +'.bsSpec .hero .pads,.bsSpec .hero .drb,.bsSpec .hero #abil,.bsSpec .hero .abar,.bsSpec .hero #stkW,.bsSpec .hero #stkM,.bsSpec .hero #gearbox,.bsSpec .hero .tiltb,.bsSpec .hero #lyB,.bsSpec #stHud{display:none!important}';document.head.appendChild(st)}
   if(on){var p=window.__specP,b=SPECUI.querySelector('b');var n=p?((p.d&&p.d.name)||p.name||'PLAYER'):'';if(b.textContent!==n)b.textContent=n}}
 
+/* 🎬 trailer camera: freeze the game loop and render chosen shots frame by frame */
+window.BSCine=(function(){var cam=null;function C(){if(!cam){cam=new T.PerspectiveCamera(62,1,.1,2000)}cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();return cam}
+  function pt(k){k=((k%N)+N)%N;var i=Math.floor(k),j=(i+1)%N,f=k-i;return {x:P[i].x+(P[j].x-P[i].x)*f,z:P[i].z+(P[j].z-P[i].z)*f,y:(H[i]||0),tx:TX[i],tz:TZ[i],nx:NX[i],nz:NZ[i]}}
+  return {on:function(v){window.BSCINE=!!v;try{document.body.classList.toggle('bsCine',!!v)}catch(e){}},
+   N:function(){return N},
+   step:function(dt){try{step(dt)}catch(e){}try{afxTick(dt);propsTick(dt);toonTick(dt);toonPropsTick(dt);padsTick(dt);skiTick(dt);xmasTick(dt);snowTick(dt)}catch(e){}},
+   road:function(k,h,back,side,ahead){var c=C(),a=pt(k-(back||0)),b=pt(k+(ahead||14));c.position.set(a.x+a.nx*(side||0),a.y+(h||3),a.z+a.nz*(side||0));c.lookAt(b.x,b.y+1,b.z);renderer.render(scene,c)},
+   car:function(dist,h){var c=C(),m=cars.filter(function(q){return q.me})[0];var fx=Math.sin(m.a),fz=Math.cos(m.a);c.position.set(m.x+fx*dist,(m.y||0)+(h||1.2),m.z+fz*dist);c.lookAt(m.x,(m.y||0)+.9,m.z);renderer.render(scene,c);return [m.x,m.z,m.v]},
+   me:function(){var m=cars.filter(function(q){return q.me})[0];return m},
+   place:function(k){var m=cars.filter(function(q){return q.me})[0],p=pt(k);m.x=p.x;m.z=p.z;m.a=Math.atan2(p.tx,p.tz);m.prog=Math.floor(k);return true}}})();
+(function(){var st=document.createElement('style');st.textContent='.bsCine .hero .hud,.bsCine .hero .pads,.bsCine .hero #raceui,.bsCine .hero .abar,.bsCine .hero .drb,.bsCine #stHud,.bsCine .hero #rexit,.bsCine .hero .left-g,.bsCine .hero .lapbox,.bsCine #bsSpecUI,.bsCine .hero #stkW,.bsCine .hero #stkM,.bsCine .tbadge,.bsCine #bsAir{display:none!important}';document.head.appendChild(st)})();
+
 /* ================= ABILITY VISUAL EFFECTS: comic word, flash, shockwaves, beams, puffs, flames ================= */
 function hexOf(col){return new T.Color(col).getHex()}
 function beam(a,b,colr,dur){var g=new T.BufferGeometry().setFromPoints([new T.Vector3(a.x,(a.y||0)+1.2,a.z),new T.Vector3(b.x,(b.y||0)+1.2,b.z)]),ln=new T.Line(g,new T.LineBasicMaterial({color:colr,transparent:true}));ln.frustumCulled=false;scene.add(ln);
@@ -7567,6 +7579,7 @@ function addBomb(x,z,owner,col){
 var last=performance.now(),running=true;
 function frame(now){
   if(!running)return;
+  if(window.BSCINE){last=now;requestAnimationFrame(frame);return}
   var raw=Math.min(.35,Math.max(0,(now-last)/1000)),sub=Math.max(1,Math.ceil(raw/.05-1e-6)),dt=raw/sub*(window.BSTimeK||1);last=now;   /* long frame = several small steps, so the clock never falls behind */
   var reps=race.on&&race.dz&&race.phase==='go'&&!cars.some(function(c){return alive(c)&&(c.me||c.human)})?4:1;   /* every human is out: fast forward to the end */
   requestAnimationFrame(frame);   /* first, so one bad frame can never stop the game */
@@ -12544,6 +12557,118 @@ setInterval(function(){var B=document.body.classList;if(B.contains('racing'))tut
   try{localStorage.setItem('bsStoryP3test',JSON.stringify({escaped:true,part1:true,part2:true,p2i:true,p3i:false,done:all,clock:21.5,coins:500}))}catch(e){}
   try{Object.assign(window.BSRaceOpts,{mode:'story'})}catch(e){}var p=document.getElementById('bslPlay');if(p)p.click();
   var seen=false,iv=setInterval(function(){if(window.BSRacing)seen=true;else if(seen){window.BSStoryKey=null;clearInterval(iv)}},1000)}})();
+</script>
+<script>
+/* TESTER ONLY: 3D free camera (like Minecraft spectator) + clean recorder of the 3D view */
+(function(){
+var FC=window.BSFC={on:false,cam:null},rec=null,chunks=[],recT0=0,spd=1,SPEEDS=[4,12,30],
+ vel={x:0,y:0,z:0},yaw=0,pitch=0,tYaw=0,tPitch=0,keys={},joy={x:0,y:0},updn=0,last=0;
+function el(t,css,txt){var e=document.createElement(t);if(css)e.style.cssText=css;if(txt)e.textContent=txt;return e}
+var st=el('style');st.textContent=
+ "body.bsFC *{visibility:hidden!important}body.bsFC .fcKeep,body.bsFC #bsFC,body.bsFC #bsFC *{visibility:visible!important}"+
+ "#bsFCb{position:fixed;left:max(8px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:100000;padding:8px 11px;border-radius:12px;border:2px solid #ffd23c;background:#241446;color:#ffd23c;font:900 12px system-ui;letter-spacing:.05em;box-shadow:0 6px 18px rgba(0,0,0,.5)}"+
+ "#bsFCb.lob{top:auto;bottom:max(10px,env(safe-area-inset-bottom));transform:none}"+
+ "#bsFC{position:fixed;inset:0;z-index:99999;display:none;touch-action:none;user-select:none;-webkit-user-select:none}"+
+ "#bsFC .fb{position:absolute;border:2px solid rgba(255,255,255,.7);background:rgba(20,14,50,.55);color:#fff;font:900 13px system-ui;border-radius:14px;padding:9px 13px}"+
+ "#bsFC .rec{right:max(12px,env(safe-area-inset-right));top:12px;background:#d8203a;border-color:#fff}"+
+ "#bsFC .rec.on{animation:fcb 1s infinite}@keyframes fcb{50%{opacity:.55}}"+
+ "#bsFC .x{left:max(12px,env(safe-area-inset-left));top:12px}"+
+ "#bsFC .sp{right:max(12px,env(safe-area-inset-right));top:62px}"+
+ "#bsFC .hl{left:50%;top:12px;transform:translateX(-50%);font:700 11px system-ui;background:rgba(0,0,0,.45);border:0}"+
+ "#bsFC .joy{left:max(24px,env(safe-area-inset-left));bottom:24px;width:130px;height:130px;border-radius:50%;padding:0;background:rgba(255,255,255,.12)}"+
+ "#bsFC .joy i{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.6)}"+
+ "#bsFC .up{right:max(24px,env(safe-area-inset-right));bottom:94px;width:56px}#bsFC .dn{right:max(24px,env(safe-area-inset-right));bottom:24px;width:56px}"+
+ "#bsFC.recording .fb:not(.rec){opacity:.35}#bsFC.recording .hl{display:none}"+
+ "@media (pointer:fine){#bsFC .joy,#bsFC .up,#bsFC .dn{display:none}}";
+document.head.appendChild(st);
+var tb=el('button',null,'🎥 3D');tb.id='bsFCb';tb.type='button';
+var ui=el('div');ui.id='bsFC';
+var bx=el('button',null,'✕ EXIT');bx.className='fb x';
+var br=el('button',null,'⏺ REC');br.className='fb rec';
+var bs=el('button',null,'SPEED: MED');bs.className='fb sp';
+var hl=el('div',null,'');hl.className='fb hl';
+var jy=el('div');jy.className='fb joy';var jk=el('i');jy.appendChild(jk);
+var bu=el('button',null,'▲');bu.className='fb up';var bd=el('button',null,'▼');bd.className='fb dn';
+[bx,br,bs,hl,jy,bu,bd].forEach(function(b){ui.appendChild(b)});
+setInterval(function(){tb.classList.toggle('lob',document.body.classList.contains('bsl-on')&&!window.BSRacing)},500);
+function mount(){if(!document.body)return setTimeout(mount,200);document.body.appendChild(tb);document.body.appendChild(ui);document.body.appendChild(st)}mount();
+var fine=matchMedia('(pointer:fine)').matches;
+hl.textContent=fine?'WASD move · SPACE up · SHIFT down · drag mouse to look · wheel = speed':'Left stick move · drag screen to look · ▲▼ up/down';
+
+function canvas(){try{return window.__bsR().domElement}catch(e){return null}}
+function start(){
+ var src;try{src=window.__bsAC()}catch(e){}
+ if(!FC.cam){FC.cam=new THREE.PerspectiveCamera(62,1,.1,4000);FC.cam.rotation.order='YXZ'}
+ if(src){src.updateMatrixWorld();FC.cam.position.copy(src.getWorldPosition(new THREE.Vector3()));
+  var e=new THREE.Euler().setFromQuaternion(src.getWorldQuaternion(new THREE.Quaternion()),'YXZ');yaw=tYaw=e.y;pitch=tPitch=e.x}
+ else{FC.cam.position.set(0,30,60);yaw=tYaw=0;pitch=tPitch=-.3}
+ vel={x:0,y:0,z:0};
+ var c=canvas(),n=c;while(n&&n!==document.body){n.classList.add('fcKeep');n=n.parentElement}
+ FC.on=true;document.body.classList.add('bsFC');ui.style.display='block';tb.style.display='none';
+ last=performance.now();requestAnimationFrame(tick)}
+function stop(){if(rec)stopRec();FC.on=false;document.body.classList.remove('bsFC');ui.style.display='none';tb.style.display='';keys={};joy={x:0,y:0};updn=0}
+tb.onclick=start;bx.onclick=stop;
+bs.onclick=function(){spd=(spd+1)%3;bs.textContent='SPEED: '+['SLOW','MED','FAST'][spd]};
+
+function tick(now){if(!FC.on)return;var dt=Math.min(.05,(now-last)/1000);last=now;
+ var c=canvas();if(c){FC.cam.aspect=c.clientWidth/Math.max(1,c.clientHeight);FC.cam.updateProjectionMatrix()}
+ // smooth look
+ var k=1-Math.exp(-dt*12);yaw+=(tYaw-yaw)*k;pitch+=(tPitch-pitch)*k;FC.cam.rotation.set(pitch,yaw,0);
+ // wished direction
+ var f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,
+     s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x,
+     u=(keys.Space?1:0)-(keys.ShiftLeft||keys.ShiftRight||keys.KeyC?1:0)+updn;
+ var sp=SPEEDS[spd],fx=-Math.sin(yaw)*Math.cos(pitch),fy=Math.sin(pitch),fz=-Math.cos(yaw)*Math.cos(pitch),rx=Math.cos(yaw),rz=-Math.sin(yaw);
+ var tx=(fx*f+rx*s)*sp,ty=(fy*f+u)*sp,tz=(fz*f+rz*s)*sp,a=1-Math.exp(-dt*4); // smooth accel = cinematic
+ vel.x+=(tx-vel.x)*a;vel.y+=(ty-vel.y)*a;vel.z+=(tz-vel.z)*a;
+ FC.cam.position.x+=vel.x*dt;FC.cam.position.y=Math.max(.3,FC.cam.position.y+vel.y*dt);FC.cam.position.z+=vel.z*dt;
+ if(rec)br.textContent='⏹ '+fmt((now-recT0)/1000);
+ requestAnimationFrame(tick)}
+function fmt(t){t=Math.floor(t);return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+
+// keyboard (swallow so the car doesn't drive)
+var KS={KeyW:1,KeyA:1,KeyS:1,KeyD:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Space:1,ShiftLeft:1,ShiftRight:1,KeyC:1};
+window.addEventListener('keydown',function(e){if(!FC.on)return;if(e.code==='Escape'){stop();return}if(e.code==='KeyR'){br.click();return}
+ if(KS[e.code]){keys[e.code]=1;e.preventDefault()}e.stopImmediatePropagation()},true);
+window.addEventListener('keyup',function(e){if(!FC.on)return;keys[e.code]=0;e.stopImmediatePropagation()},true);
+ui.addEventListener('wheel',function(e){e.preventDefault();spd=Math.max(0,Math.min(2,spd+(e.deltaY<0?1:-1)));bs.textContent='SPEED: '+['SLOW','MED','FAST'][spd]},{passive:false});
+
+// look by dragging anywhere that is not a button / stick
+var look=null,jid=null;
+ui.addEventListener('pointerdown',function(e){e.stopPropagation();
+ if(e.target===jy||e.target===jk){jid=e.pointerId;jy.setPointerCapture(e.pointerId);moveJoy(e);return}
+ if(e.target.closest('button'))return;
+ look={id:e.pointerId,x:e.clientX,y:e.clientY};ui.setPointerCapture(e.pointerId)});
+ui.addEventListener('pointermove',function(e){e.stopPropagation();
+ if(e.pointerId===jid){moveJoy(e);return}
+ if(look&&e.pointerId===look.id){var s=fine?.004:.006;tYaw-=(e.clientX-look.x)*s;tPitch=Math.max(-1.5,Math.min(1.5,tPitch-(e.clientY-look.y)*s));look.x=e.clientX;look.y=e.clientY}});
+function endP(e){if(e.pointerId===jid){jid=null;joy={x:0,y:0};jk.style.transform=''}if(look&&e.pointerId===look.id)look=null}
+ui.addEventListener('pointerup',endP);ui.addEventListener('pointercancel',endP);
+jy.addEventListener('pointermove',function(e){if(e.pointerId===jid)moveJoy(e)});
+jy.addEventListener('pointerup',endP);jy.addEventListener('pointercancel',endP);
+function moveJoy(e){var r=jy.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2),l=Math.hypot(x,y);if(l>1){x/=l;y/=l}
+ joy={x:x,y:y};jk.style.transform='translate('+x*40+'px,'+y*40+'px)'}
+function hold(b,v){b.addEventListener('pointerdown',function(e){e.stopPropagation();updn=v});['pointerup','pointercancel','pointerleave'].forEach(function(t){b.addEventListener(t,function(){updn=0})})}
+hold(bu,1);hold(bd,-1);
+['touchstart','touchmove','touchend','mousedown','mousemove','mouseup','click'].forEach(function(t){ui.addEventListener(t,function(e){e.stopPropagation()})});
+
+// recorder: records ONLY the 3D canvas, so no buttons ever appear in the video
+br.onclick=function(){rec?stopRec():startRec()};
+function pickType(){var t=['video/mp4;codecs=avc1.640028','video/mp4','video/webm;codecs=vp9','video/webm'];for(var i=0;i<t.length;i++)if(window.MediaRecorder&&MediaRecorder.isTypeSupported(t[i]))return t[i];return ''}
+function startRec(){var c=canvas();if(!c||!c.captureStream||!window.MediaRecorder){alertMsg('Recording is not supported in this browser');return}
+ var type=pickType(),stream=c.captureStream(60);chunks=[];
+ try{rec=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:16e6}:{videoBitsPerSecond:16e6})}catch(e){rec=new MediaRecorder(stream)}
+ rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+ rec.onstop=save;rec.start(500);recT0=performance.now();br.classList.add('on');ui.classList.add('recording')}
+function stopRec(){var r=rec;rec=null;br.classList.remove('on');ui.classList.remove('recording');br.textContent='⏺ REC';try{r.stop()}catch(e){}}
+function save(){var type=(chunks[0]&&chunks[0].type)||'video/webm',ext=/mp4/.test(type)?'mp4':'webm',
+ blob=new Blob(chunks,{type:type}),name='brickspeed-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.'+ext,file;
+ try{file=new File([blob],name,{type:type})}catch(e){}
+ if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(function(){dl(blob,name)})}else dl(blob,name)}
+function dl(blob,name){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},4000);alertMsg('Saved '+name)}
+function alertMsg(t){var m=el('div','position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:100001;background:#241446;color:#fff;border:2px solid #ffd23c;border-radius:12px;padding:10px 16px;font:800 13px system-ui;visibility:visible!important',t);document.body.appendChild(m);setTimeout(function(){m.remove()},2600)}
+})();
+
 </script>
 </body>
 </html>
