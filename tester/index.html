@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795960005">
+<meta name="bs-build" content="1795960486">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -11395,7 +11395,7 @@ function trShowDelta(g){var rt=document.getElementById('rtime');if(!rt)return;va
 /* lobby chip */
 function trChip(){var top=document.querySelector('#bsl .bsl-top');if(!top)return;var c=document.getElementById('bslTroph');if(!c){c=document.createElement('button');c.type='button';c.id='bslTroph';c.className='bsl-cur';c.onclick=function(){try{vib(10)}catch(e){}trOpen()};var co=document.getElementById('bslCoins');top.insertBefore(c,co||null)}
   var d=trData(),n=trClaimable(d);c.innerHTML='<span class="ti">🏆</span><b>'+d.n.toLocaleString()+'</b>'+(n?'<i class="dot">'+n+'</i>':'')}
-setInterval(trChip,3000);setTimeout(trChip,900);
+setInterval(function(){trChip()},3000);setTimeout(function(){trChip()},900);
 /* trophy road */
 function trOpen(){var ov=document.getElementById('trRoad');if(!ov){ov=document.createElement('div');ov.id='trRoad';document.body.appendChild(ov);ov.addEventListener('click',function(e){if(e.target.closest('.x')){ov.classList.remove('on');return}var b=e.target.closest('[data-at]');if(b)trClaim(+b.dataset.at)})}
   trDraw();ov.classList.add('on');}
@@ -11433,7 +11433,7 @@ function flyRes(kind,n){var tg={c:'bslCoins',gems:'bslGems',tr:'bslTroph',pp:'bs
   var oa=document.querySelectorAll('.wt-rfx'),o=oa[oa.length-1];if(!o)return;var done=false,go=function(){if(done)return;done=true;setTimeout(function(){flyRes(kind,+m[1])},150)};o.addEventListener('click',go);setTimeout(go,2650)}})();
 /* trophies won in a race fly into the trophy counter when you are back in the lobby */
 var TR_PEND=0;(function(){var a=trAdd;trAdd=function(p,o){var g=a(p,o);if(g>0)TR_PEND+=g;return g}})();
-setInterval(function(){if(!TR_PEND)return;var b=document.getElementById('bsl');if(!b||!b.classList.contains('bsl-on'))return;var el=document.getElementById('bslTroph');if(!el||!el.offsetParent)return;var n=TR_PEND;TR_PEND=0;setTimeout(function(){flyRes('tr',n)},500)},700);
+setInterval(function(){if(!TR_PEND)return;var b=document.body;if(!b.classList.contains('bsl-on')||b.classList.contains('racing'))return;var el=document.getElementById('bslTroph');if(!el||!el.offsetParent)return;var n=TR_PEND;TR_PEND=0;setTimeout(function(){flyRes('tr',n)},500)},700);
 (function(){var st=document.createElement('style');st.textContent='.fr-fly{position:fixed;z-index:9990;pointer-events:none;transform:translate(-50%,-50%);font-size:30px;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}.fr-coin{display:block;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffc400 45%,#b78700);border:2px solid #8a5a00}'
  +'.fr-bump{animation:frb .3s ease-out}@keyframes frb{40%{transform:scale(1.18)}}';document.head.appendChild(st)})();
 
@@ -11515,6 +11515,24 @@ var _trChip=trChip;trChip=function(){_trChip();var c=document.getElementById('bs
 +'#bslTroph .tc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1}#bslTroph .tb{position:relative;width:74px;height:11px;border-radius:6px;background:#0b1030;overflow:hidden}#bslTroph .tb i{position:absolute!important;left:0!important;top:0!important;bottom:0!important;height:100%!important;min-width:0!important;margin:0!important;border:0!important;border-radius:6px!important;box-shadow:none!important;background:linear-gradient(180deg,#ffe066,#ffb21a)!important}#bslTroph .tb u{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;font:400 8px "Lilita One",sans-serif;color:#fff;text-shadow:0 1px 0 #000}';
  document.head.appendChild(st)})();
 setInterval(function(){try{trChip()}catch(e){}},1500);setTimeout(function(){try{trChip()}catch(e){}},1000);
+
+/* ✨ cleaner flying: icons pop out of where you are, glide along a smooth curve, land one after another, the counter counts up */
+flyRes=function(kind,n,src){var tg={c:'bslCoins',gems:'bslGems',tr:'bslTroph',pp:'bslTStore',pass:'bslPassT'}[kind],el=tg&&document.getElementById(tg);if(!el||!el.offsetParent)return;
+  var r=el.getBoundingClientRect(),ex=r.left+Math.min(28,r.width*.25),ey=r.top+r.height/2,sr=src&&src.getBoundingClientRect&&src.offsetParent?src.getBoundingClientRect():null,sx0=sr?sr.left+sr.width/2:innerWidth/2,sy0=sr?sr.top+sr.height/2:innerHeight/2,
+    ic={c:'<i class="fr-coin"></i>',gems:'💎',tr:'🏆',pp:'⚡',pass:'🎟'}[kind],k=Math.max(5,Math.min(12,Math.round(Math.sqrt(Math.abs(n||10))*1.6))),landed=0;
+  FR_BUSY=Date.now()+1900;var cnt=kind==='tr'?el.querySelector('b'):null,to=kind==='tr'?trData().n:0,from=to-(n||0);if(cnt)cnt.textContent=Math.max(0,from).toLocaleString();
+  for(var i=0;i<k;i++)(function(i){var d=document.createElement('div');d.className='fr-fly';d.innerHTML=ic;document.body.appendChild(d);
+    var a=(i/k)*Math.PI*2+Math.random()*.4,sp=36+Math.random()*26,sx=sx0+Math.cos(a)*sp,sy=sy0+Math.sin(a)*sp*.7,cx=(sx+ex)/2+(Math.random()-.5)*120,cy=Math.min(sy,ey)-90-Math.random()*60,F=[];
+    F.push({transform:'translate('+sx0+'px,'+sy0+'px) translate(-50%,-50%) scale(.2)',opacity:0,offset:0});F.push({transform:'translate('+sx+'px,'+sy+'px) translate(-50%,-50%) scale(1.15)',opacity:1,offset:.22});
+    for(var q=1;q<=8;q++){var u=q/8,x=(1-u)*(1-u)*sx+2*(1-u)*u*cx+u*u*ex,y=(1-u)*(1-u)*sy+2*(1-u)*u*cy+u*u*ey;F.push({transform:'translate('+x+'px,'+y+'px) translate(-50%,-50%) scale('+(1.15-.6*u)+')',opacity:1,offset:.32+.68*u})}
+    var an=d.animate(F,{duration:1050,delay:i*70,easing:'linear',fill:'both'});an.onfinish=function(){d.remove();landed++;el.classList.remove('fr-bump');void el.offsetWidth;el.classList.add('fr-bump');
+      if(cnt)cnt.textContent=Math.round(from+(to-from)*landed/k).toLocaleString();try{vib(5)}catch(e){}if(landed===k){var g=document.createElement('i');g.className='fr-glow';el.appendChild(g);setTimeout(function(){g.remove()},600)}}})(i)};
+(function(){var st=document.createElement('style');st.textContent='.fr-fly{left:0!important;top:0!important;transition:none!important;will-change:transform}.fr-glow{position:absolute;inset:-6px;border-radius:18px;box-shadow:0 0 0 3px #ffd23c,0 0 24px #ffd23c;animation:frg .6s ease-out forwards;pointer-events:none}@keyframes frg{to{opacity:0;transform:scale(1.15)}}#bslTroph,#bslCoins,#bslGems{position:relative}';document.head.appendChild(st)})();
+/* trophies from the race fly out of the PLAY button */
+setInterval(function(){if(!TR_PEND2)return;var b=document.body;if(!b.classList.contains('bsl-on')||b.classList.contains('racing'))return;var n=TR_PEND2;TR_PEND2=0;setTimeout(function(){try{trChip()}catch(e){}flyRes('tr',n,document.getElementById('bslPlay'))},600)},500);
+var TR_PEND2=0;(function(){var a=trAdd;trAdd=function(p,o){var g=a(p,o);if(g>0){TR_PEND2+=g;TR_PEND=0}return g}})();
+
+var FR_BUSY=0;(function(){var c=trChip;trChip=function(){if(Date.now()<FR_BUSY)return;c()}})();
 
 // ================= 🛠 MAP MAKER: draw your own track, pick a look, test drive it, save it on this device =================
 var MM_THEMES=[{id:'ring',n:'NIGHT STADIUM',c:'#2a7bff'},{id:'sunset',n:'SUNSET',c:'#ff8a3d'},{id:'frost',n:'SNOW',c:'#9fd8ff'}];
