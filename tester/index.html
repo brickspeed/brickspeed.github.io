@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795962332">
+<meta name="bs-build" content="1795963019">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -9272,7 +9272,7 @@ body.bsl-on #bsl{display:block}
 #bsl [hidden]{display:none!important}
 body.bsl-on{overflow:hidden}
 body.bsl-on.racing #bsl{display:none}
-html:has(body.bsl-on),body.bsl-on{overflow:hidden;overscroll-behavior:none}body.bsl-on .hero{position:fixed!important;inset:0!important;height:100%!important;width:100%!important;max-height:none!important;z-index:65}
+html:has(body.bsl-on),body.bsl-on{overflow:hidden;overscroll-behavior:none}body.bsl-on main#top>section,body.racing main#top>section,body.bsl-on>footer,body.racing>footer{display:none!important}html:has(body.racing),body.racing{overflow:hidden;overscroll-behavior:none}body.bsl-on .hero{position:fixed!important;inset:0!important;height:100%!important;width:100%!important;max-height:none!important;z-index:65}
 #bsOp{position:fixed;inset:0;z-index:96;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,rgba(60,30,120,.55),rgba(3,6,16,.88));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:system-ui,Arial,sans-serif;color:#fff;padding:10px;animation:opIn .22s ease-out}
 @keyframes opIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 #bsOp .bx{position:relative;width:min(760px,97vw);max-height:94dvh;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:linear-gradient(170deg,#1c1446 0%,#0d1435 55%,#0a0f26 100%);border:1px solid rgba(255,210,58,.55);box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08)}
@@ -11562,7 +11562,7 @@ passDraw=function(keep){var ov=$('wtPass');if(!ov)return;var o0=ov.querySelector
     fr+='<div class="c fr'+(P.f[i]?' done':got?' ready':'')+'"'+(got&&!P.f[i]?' data-cl="f" data-l="'+i+'"':'')+'>'+psIcon(f,false,'f')+(P.f[i]?'<em class="ck">✔</em>':got?'<em class="cl">CLAIM!</em>':'')+'</div>'}
   var w=storeData(),hero='blaze';try{hero=cur().id}catch(e){}
   ov.innerHTML='<div class="ps2"><div class="ps2-hd"><button type="button" class="x bk" aria-label="Back">‹</button><span class="tk">'+PA('ticket','tkimg')+'</span>'
-   +'<div class="tt">'+PA('title','ttl')+'<small><span class="clk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#b06bff" stroke="#fff" stroke-width="2.5"/><path d="M12 6v6l4 2" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span> WINTER SEASON · <em>ENDS IN '+days+' DAYS</em><br>WIN RACES TO EARN XP!</small></div>'
+   +'<div class="tt">'+PA('title','ttl')+'<small><span class="clk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#b06bff" stroke="#fff" stroke-width="2.5"/><path d="M12 6v6l4 2" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span> WINTER SEASON · <em>ENDS IN '+days+' DAYS</em><br><span class="sep"> · </span>WIN RACES TO EARN XP!</small></div>'
    +'<span class="pshero">'+PA('hero')+'<i class="spd"></i></span>'
    +(P.prem?'<span class="pm on">'+PA('crown','pmc')+'<span>PREMIUM<small>ACTIVE</small></span></span>':'<button type="button" class="pm buyp">'+PA('crown','pmc')+'<span>PREMIUM ›<small>'+PASS_PRICE+' '+IC('gem',14)+' · GET MORE REWARDS!</small></span></button>')+'</div>'
    +'<div class="ps2-lv"><span class="lvl">LV <b>'+l+'</b>/'+PASS_LV+'</span><span class="bar"><i data-w="'+(l>=PASS_LV?100:into/PASS_XP*100)+'" style="width:'+(keep?(l>=PASS_LV?100:into/PASS_XP*100):0)+'%"></i></span><span class="xp">'+(l>=PASS_LV?'MAX':into+' / '+PASS_XP+' XP')+'</span></div>'
@@ -11629,13 +11629,32 @@ function psBox(r){var C=[['#3dff8a','#18a85a','#0c6a36'],['#3dff8a','#18a85a','#
   return '<svg viewBox="0 0 120 100"><ellipse cx="60" cy="92" rx="44" ry="6" fill="#000" opacity=".35"/>'
   +'<path d="M16 44 L104 44 L100 86 Q100 90 96 90 L24 90 Q20 90 20 86 Z" fill="'+C[1]+'" stroke="#0b1030" stroke-width="5" stroke-linejoin="round"/>'
   +'<path d="M22 50 L98 50 L97 60 L23 60Z" fill="'+C[0]+'" opacity=".55"/>'
-  +'<path d="M50 44 L70 44 L70 90 L50 90 Z" fill="'+C[2]+'" stroke="#0b1030" stroke-width="4"/>'
+  
   +'<path d="M10 30 Q10 22 18 22 L102 22 Q110 22 110 30 L110 44 L10 44 Z" fill="'+C[0]+'" stroke="#0b1030" stroke-width="5" stroke-linejoin="round"/>'
   +'<path d="M16 27 L104 27" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>'
   +'<path d="M48 22 L72 22 L72 44 L48 44 Z" fill="'+C[2]+'" stroke="#0b1030" stroke-width="4"/>'
-  +'<rect x="51" y="34" width="18" height="16" rx="4" fill="#ffd23c" stroke="#0b1030" stroke-width="3.5"/><circle cx="60" cy="42" r="2.6" fill="#0b1030"/>'
+  +'<rect x="30" y="56" width="60" height="26" rx="5" fill="#0b1030" opacity=".85"/><path d="M50 61l20 16M70 61L50 77" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="52" y="34" width="16" height="14" rx="4" fill="#ffd23c" stroke="#0b1030" stroke-width="3.5"/>'
   +'<g fill="#fff" opacity=".9"><path d="M88 10l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g></svg>'}
 (function(){var st=document.createElement('style');st.textContent='#wtPass .pbox{width:74%!important}#wtPass .pbox svg{width:100%;height:auto}#wtPass .pm>span{display:flex;flex-direction:column;line-height:1.05}#wtPass .pm small{display:block}';document.head.appendChild(st)})();
+
+/* the pass uses the shop's real 3D boxes: copy the shop's box styles for the pass screen */
+function psBoxCss(){if(psBoxCss.done)return;try{osCss()}catch(e){}var out=[];[].forEach.call(document.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}if(!rs)return;[].forEach.call(rs,function(r){var t=r.cssText||'';
+  if(r.type===1&&/#oshop/.test(r.selectorText)&&/\.(scene|rig|part|hinge|cemb|clatch|cplate|cshine|cslit)\b/.test(r.selectorText)&&!/\.bx\b|\.ostage|\.prize/.test(r.selectorText))out.push(t.replace(/#oshop/g,'#wtPass'));
+  else if(r.type===7&&/^os_/.test(r.name||''))out.push(t)})});if(!out.length)return;psBoxCss.done=1;var st=document.createElement('style');st.textContent=out.join('\n')+'#wtPass .pbox.real{position:relative;width:100%!important;height:72%;display:block}#wtPass .pbox.real .scene.mini{position:absolute!important;left:50%;top:50%;width:130px!important;height:130px!important;max-width:none!important;margin:-65px 0 0 -65px;transform:scale(.48);transform-origin:50% 50%}#wtPass .c.big .pbox.real .scene.mini{transform:scale(.56)}#wtPass .pbox.real .rig{animation:none!important}';document.head.appendChild(st)}
+(function(){var d=passDraw;passDraw=function(k){psBoxCss();d(k)}})();
+/* tidy: green check icon, cards never spill under the footer, subtitle separator, bigger hero car */
+(function(){var st=document.createElement('style');st.textContent=
+ '#wtPass .c .ck{font-size:0!important;width:30px;height:30px;top:-10px!important;right:-8px!important;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3E%3Cpath d=%27M5 16l7 7L26 7%27 fill=%27none%27 stroke=%27%230b1030%27 stroke-width=%2710%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M5 16l7 7L26 7%27 fill=%27none%27 stroke=%27%233dff5a%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/contain no-repeat;text-shadow:none!important}'
++'#wtPass .c{min-height:0!important;overflow:visible}#wtPass .ps2-tr{grid-template-rows:minmax(0,1fr) 30px minmax(0,1fr)!important;padding-bottom:4px}#wtPass .lbl{grid-template-rows:minmax(0,1fr) 30px minmax(0,1fr)!important;padding-top:12px}#wtPass .lp,#wtPass .lf{min-height:0;overflow:hidden}'
++'#wtPass .ps2-ft{max-height:clamp(48px,15vh,80px);min-height:0}#wtPass .promo,#wtPass .goal{min-height:0;max-height:100%}#wtPass .goal .myst{max-height:clamp(40px,13vh,58px)}'
++'#wtPass .tt small br{display:inline!important}#wtPass .tt small br::after{content:" · "}'
++'#wtPass .pshero{min-width:150px!important}#wtPass .pshero .psa{width:100%!important;height:100%!important;max-height:26vh;object-fit:contain}';
+ document.head.appendChild(st)})();
+/* centre each 3D box inside its card (measure the drawn box and shift it) */
+function psBoxFit(){var ov=$('wtPass');if(!ov)return;[].forEach.call(ov.querySelectorAll('.pbox.real'),function(pb){var sc=pb.querySelector('.scene');if(!sc)return;sc.style.translate='0px 0px';
+  var L=1e9,T=1e9,R=-1e9,B=-1e9;[].forEach.call(sc.querySelectorAll('.part'),function(p){var r=p.getBoundingClientRect();if(!r.width)return;L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom)});if(L>1e8)return;
+  var pr=pb.getBoundingClientRect();sc.style.translate=Math.round(pr.left+pr.width/2-(L+R)/2)+'px '+Math.round(pr.top+pr.height/2-(T+B)/2)+'px'})}
+(function(){var d=passDraw;passDraw=function(k){d(k);setTimeout(psBoxFit,60);setTimeout(psBoxFit,400)}})();
 
 // ================= 🛠 MAP MAKER: draw your own track, pick a look, test drive it, save it on this device =================
 var MM_THEMES=[{id:'ring',n:'NIGHT STADIUM',c:'#2a7bff'},{id:'sunset',n:'SUNSET',c:'#ff8a3d'},{id:'frost',n:'SNOW',c:'#9fd8ff'}];
