@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795937555">
+<meta name="bs-build" content="1795938311">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -2331,6 +2331,7 @@ function sceneryAdd(){var _m=MAPS[curMap];if(_m&&_m.look&&MAPS[_m.look]&&!scener
     scBackdrop(G,function(c,W,H){c.clearRect(0,0,W,H);for(var x=0;x<W;){var w=30+Math.random()*70,h=40+Math.random()*150;c.fillStyle='#0b1430';c.fillRect(x,H-h,w,h);
       for(var wy=H-h+8;wy<H-6;wy+=10)for(var wx=x+5;wx<x+w-6;wx+=9)if(Math.random()<.35){c.fillStyle=Math.random()<.5?'rgba(255,214,120,.9)':'rgba(140,190,255,.8)';c.fillRect(wx,wy,4,5)}x+=w+2+Math.random()*10}},62);
     try{ringPlus(G,R,spots,place,cx,cz)}catch(e){console.warn('ringPlus',e)}scParticles(G,160,1.4,0xbfd2ff,420,140,0,0,true)}
+  else if(curMap==='sunset'&&MAPS.sunset.toonDay&&toonOn()){try{toonDesert(G,R,spots,place,cx,cz)}catch(e){console.warn('desert',e)}}
   else if(curMap==='sunset'){ /* desert: red rock buttes, cacti, palms, a huge sun */
     place(scButte(R),spots(12,24,75,34),.8,1.4,0,true);place(scCactus(),spots(55,5,40,5),.8,1.3);place(scPalm(),spots(16,6,22,10),.9,1.2,0,true);
     place(scMerge([[new T.DodecahedronGeometry(1.2,0),0xb85a32,scM(0,.6,0,0,0,0,1,.7,1)]]),spots(60,4,60,3),.6,1.8);
@@ -6375,9 +6376,11 @@ function toonOn(){if(toonOn.v==null){try{toonOn.v=localStorage.getItem('bs-toon'
 var TOON=toonOn();
 window.BSToon=TOON;
 /* Brick Ring at night in cartoon colours */
-function toonize(id){var m=MAPS[id];if(!toonOn()||!m||m._t)return;m._t=1;var isRing=id==='ring'||m.look==='ring';if(!isRing)return;
+function toonize(id){var m=MAPS[id];if(!toonOn()||!m||m._t)return;m._t=1;var look=m.look||id;if(look==='sunset'){toonDayize(m);return}var isRing=look==='ring';if(!isRing)return;
   m.sky=0x2a1d78;m.fog=[60,260];if(m.snowy){m.plate='#b9aee8';m.stud='#d6cdf5';m.hi='rgba(255,255,255,.4)'}else{m.plate='#33287a';m.stud='#43369a';m.hi='rgba(190,170,255,.22)'}m.curb=[0xe8262f,0xffffff];
-  m.walls=[0xe3322a,0x1d4fd8,0x8b3ff0,0xff8a1f,0xffd23c,0x1fae4a];m.hemi=[0xcfc4ff,0x2a1d5a,.62];m.moon=[0xfff0e0,1.15];m.exposure=1.0;m.toonRing=1}
+  m.walls=[0xe3322a,0x1d4fd8,0x8b3ff0,0xff8a1f,0xffd23c,0x1fae4a];m.hemi=[0xcfc4ff,0x2a1d5a,.62];m.moon=[0xfff0e0,1.15];m.exposure=1.0;m.toonRing=1;m.toonOn=1}
+function toonDayize(m){m.toonOn=1;m.toonDay=1;m.sky=0x8fd0ff;m.fog=[150,420];m.plate='#eb9a5c';m.stud='#f6b277';m.hi='rgba(255,230,190,.25)';m.curb=[0xe8262f,0xffffff];
+  m.walls=[0xe3322a,0x1d4fd8,0xffd23c,0xe3322a,0x1d4fd8,0xffd23c];m.hemi=[0xdff0ff,0xb0603a,.55];m.moon=[0xfff2dc,1.05];m.exposure=.92}
 /* every material becomes flat cartoon shading (2 tones + shadow) */
 var TOONG=null,TOONC=new Map();
 function toonGrad(){if(TOONG)return TOONG;var d=new Uint8Array([70,70,70,255,160,160,160,255,255,255,255,255]);TOONG=new T.DataTexture(d,3,1,T.RGBAFormat);TOONG.minFilter=TOONG.magFilter=T.NearestFilter;TOONG.generateMipmaps=false;TOONG.needsUpdate=true;return TOONG}
@@ -6390,11 +6393,11 @@ function toonPass(root){if(!toonOn()||!root||!TOONC)return;root.traverse(functio
 var TOONO={};
 function toonOutMat(px){var k=Math.round(px*1000);if(TOONO[k])return TOONO[k];var m=new T.MeshBasicMaterial({color:0x14102a,side:T.BackSide});
   m.onBeforeCompile=function(s){s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed += normalize(objectNormal) * '+px.toFixed(4)+';')};m.customProgramCacheKey=function(){return 'tout'+k};TOONO[k]=m;return m}
-function toonOutline(model){if(!toonOn()||!model)return;var list=[];model.traverse(function(o){if(o.isMesh&&!o.isInstancedMesh&&!o.userData.isOut&&!o.userData.hasOut&&o.geometry&&o.geometry.attributes&&o.geometry.attributes.normal){var mm=Array.isArray(o.material)?o.material[0]:o.material;if(mm&&!mm.transparent&&!mm.isMeshBasicMaterial&&!mm.isSpriteMaterial)list.push(o)}});if(list.length>400)return;
+function toonOutline(model){if(!toonOn()||!model)return;var list=[];model.traverse(function(o){if(o.isMesh&&!o.isInstancedMesh&&!o.userData.isOut&&!o.userData.hasOut&&o.geometry&&o.geometry.attributes&&o.geometry.attributes.normal){var mm=Array.isArray(o.material)?o.material[0]:o.material;if(mm&&!mm.transparent&&mm.side===0&&!mm.isMeshBasicMaterial&&!mm.isSpriteMaterial)list.push(o)}});if(list.length>400)return;
   var ws=new T.Vector3();list.forEach(function(o){o.userData.hasOut=1;o.getWorldScale(ws);var s=Math.max(1e-4,(Math.abs(ws.x)+Math.abs(ws.y)+Math.abs(ws.z))/3),h=new T.Mesh(o.geometry,toonOutMat(.05/s));h.userData.isOut=1;h.userData.noToon=1;h.castShadow=false;h.receiveShadow=false;o.add(h)})}
 /* keep everything cartoon: new cars, new scenery, loaded 3D models */
 var TOONT=0,TOONON=null;
-function toonTick(dt){if(!toonOn())return;var mc=MAPS[curMap];if(mc&&!mc._t){toonize(curMap);if(mc.toonRing&&!mc.arena){try{buildTrack(curMap)}catch(e){}}}if(mc&&mc.toonRing&&!mc.arena&&trackGroup&&!trackGroup.getObjectByName('toonProps')){try{toonProps()}catch(e){console.warn('toon',e)}}var on=!!(mc&&mc.toonRing);if(on!==TOONON){TOONON=on;try{document.body.classList.toggle('bsToonOn',on)}catch(e){}}if(!on)return;TOONT+=dt;if(TOONT<.8)return;TOONT=0;try{toonPass(scene)}catch(e){}try{cars.forEach(function(c){if(c.model)toonOutline(c.model)})}catch(e){}}
+function toonTick(dt){if(!toonOn())return;var mc=MAPS[curMap];if(mc&&!mc._t){toonize(curMap);if(mc.toonOn&&!mc.arena){try{buildTrack(curMap)}catch(e){}}}if(mc&&mc.toonOn&&!mc.arena&&trackGroup&&!trackGroup.getObjectByName('toonProps')){try{toonProps()}catch(e){console.warn('toon',e)}}var on=!!(mc&&mc.toonOn);if(on!==TOONON){TOONON=on;try{document.body.classList.toggle('bsToonOn',on)}catch(e){}try{var tm=on?T.LinearToneMapping:T.ACESFilmicToneMapping;if(renderer.toneMapping!==tm){renderer.toneMapping=tm;scene.traverse(function(o){var M=o.material;if(!M)return;(Array.isArray(M)?M:[M]).forEach(function(x){x.needsUpdate=true})})}}catch(e){}}if(!on)return;TOONT+=dt;if(TOONT<.8)return;TOONT=0;try{toonPass(scene)}catch(e){}try{cars.forEach(function(c){if(c.model)toonOutline(c.model)})}catch(e){}}
 /* ---------- Brick Ring cartoon props: start arch, banners, chevrons, crates, cacti, bushes, moon, blimp ---------- */
 var TOONP={blimp:null,moon:null};
 function toonTex(w,h,f){var c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t}
@@ -6405,7 +6408,7 @@ function toonFlagTex(col){return toonTex(128,256,function(g,w,h){g.fillStyle=col
   g.font='900 italic 96px system-ui';g.textAlign='center';g.textBaseline='middle';g.lineWidth=10;g.strokeStyle='#1a1030';g.strokeText('B',w/2,h/2-20);g.fillStyle='#fff';g.fillText('B',w/2,h/2-20)})}
 function toonChevTex(){if(TOONP.chev)return TOONP.chev;TOONP.chev=toonTex(256,96,function(g,w,h){g.fillStyle='#ffd23c';g.fillRect(0,0,w,h);g.fillStyle='#1a1030';for(var i=0;i<3;i++){var x=40+i*70;g.beginPath();g.moveTo(x,10);g.lineTo(x+40,h/2);g.lineTo(x,h-10);g.lineTo(x+22,h-10);g.lineTo(x+62,h/2);g.lineTo(x+22,10);g.closePath();g.fill()}g.lineWidth=8;g.strokeRect(4,4,w-8,h-8)});return TOONP.chev}
 function toonCrateTex(){if(TOONP.crate)return TOONP.crate;TOONP.crate=toonTex(128,128,function(g,w,h){g.fillStyle='#e0a24a';g.fillRect(0,0,w,h);g.strokeStyle='#8a5a22';g.lineWidth=12;g.strokeRect(6,6,w-12,h-12);g.beginPath();g.moveTo(10,10);g.lineTo(w-10,h-10);g.moveTo(w-10,10);g.lineTo(10,h-10);g.stroke();g.fillStyle='rgba(255,255,255,.18)';g.fillRect(10,10,w-20,14)});return TOONP.crate}
-function toonProps(){if(!toonOn()||!trackGroup||!TOONP||!TOONC)return;var m=MAPS[curMap];if(!m||!m.toonRing||m.arena)return;var G=new T.Group();G.name='toonProps';trackGroup.add(G);
+function toonProps(){if(!toonOn()||!trackGroup||!TOONP||!TOONC)return;var m=MAPS[curMap];if(!m||!m.toonOn||m.arena)return;var G=new T.Group();G.name='toonProps';trackGroup.add(G);
   var mat=function(c,e){return new T.MeshToonMaterial({color:c,gradientMap:toonGrad(),emissive:e||0x000000})},side=function(k,lat,y){var kk=((k%N)+N)%N;return new T.Vector3(P[kk].x+NX[kk]*lat,(H[kk]||0)+(y||0),P[kk].z+NZ[kk]*lat)},R=scRand(curMap+'toon');
   /* start / finish arch with the big B badge */
   var k0=0,w0=(E[0]||5.5)+3.2,pil=new T.BoxGeometry(2.4,11,2.4),red=mat(0xd8262f),pur=mat(0x7a3fe0),gold=mat(0xffb21f,0x3a2400);
@@ -6425,22 +6428,53 @@ function toonProps(){if(!toonOn()||!trackGroup||!TOONP||!TOONC)return;var m=MAPS
     for(var tries=0;tries<2;tries++)if(R()<.7){var vk=side(k,(ww+8+R()*18)*(R()<.5?-1:1),0);if(!free(vk,2.5)){}else if(R()<.55){var hh=2.6+R()*2.4,tr=new T.Mesh(new T.BoxGeometry(1.3,hh,1.3),cacM);tr.position.set(vk.x,vk.y+hh/2,vk.z);tr.castShadow=true;G.add(tr);[-1,1].forEach(function(sd){if(R()<.8){var ah=1+R()*1.2,arm=new T.Mesh(new T.BoxGeometry(.9,ah,.9),cacD),el=new T.Mesh(new T.BoxGeometry(1.1,.8,.9),cacD);el.position.set(vk.x+sd*1.05,vk.y+hh*.45,vk.z);arm.position.set(vk.x+sd*1.5,vk.y+hh*.45+ah/2,vk.z);G.add(el,arm)}});var fw=new T.Mesh(new T.BoxGeometry(.5,.35,.5),flower);fw.position.set(vk.x,vk.y+hh+.15,vk.z);G.add(fw)}
       else{for(var bq=0;bq<4;bq++){var bs=new T.Mesh(new T.BoxGeometry(1.4+R(),1+R()*.8,1.4+R()),bushM);bs.position.set(vk.x+(R()-.5)*2.4,vk.y+.6,vk.z+(R()-.5)*2.4);G.add(bs)}}}}
   /* purple cartoon sky dome */
-  var sky=new T.Mesh(new T.SphereGeometry(235,24,16),new T.MeshBasicMaterial({map:toonTex(8,256,function(g,w,h){var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1a1250');gr.addColorStop(.32,'#3b2a9a');gr.addColorStop(.47,'#8a4fd8');gr.addColorStop(.5,'#ff8ac8');gr.addColorStop(.56,'#2a1d78');gr.addColorStop(1,'#120c30');g.fillStyle=gr;g.fillRect(0,0,w,h);for(var i=0;i<60;i++){g.fillStyle='rgba(255,255,255,'+(.4+Math.random()*.6)+')';g.fillRect(Math.random()*w,Math.random()*h*.4,1,1)}}),side:T.BackSide,fog:false,depthWrite:false}));
+  var sky=new T.Mesh(new T.SphereGeometry(235,24,16),new T.MeshBasicMaterial({map:m.toonDay?toonDayTex():toonTex(8,256,function(g,w,h){var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1a1250');gr.addColorStop(.32,'#3b2a9a');gr.addColorStop(.47,'#8a4fd8');gr.addColorStop(.5,'#ff8ac8');gr.addColorStop(.56,'#2a1d78');gr.addColorStop(1,'#120c30');g.fillStyle=gr;g.fillRect(0,0,w,h);for(var i=0;i<60;i++){g.fillStyle='rgba(255,255,255,'+(.4+Math.random()*.6)+')';g.fillRect(Math.random()*w,Math.random()*h*.4,1,1)}}),side:T.BackSide,fog:false,depthWrite:false}));
   sky.userData.noToon=1;sky.renderOrder=-20;sky.position.set(0,0,0);G.add(sky);TOONP.sky=sky;
   /* a big glowing moon */
-  if(!TOONP.moonSp){TOONP.moonSp=new T.Sprite(new T.SpriteMaterial({map:toonTex(256,256,function(g){var gr=g.createRadialGradient(128,128,40,128,128,128);gr.addColorStop(0,'rgba(220,200,255,.55)');gr.addColorStop(1,'rgba(220,200,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);g.fillStyle='#efe6ff';g.beginPath();g.arc(128,128,62,0,7);g.fill();g.fillStyle='#d6c6f5';[[108,110,14],[150,140,10],[130,160,8],[150,100,6]].forEach(function(c){g.beginPath();g.arc(c[0],c[1],c[2],0,7);g.fill()})}),fog:false,depthWrite:false}));TOONP.moonSp.scale.set(70,70,1)}
-  TOONP.moonSp.position.set(-220,170,-420);G.add(TOONP.moonSp);
+  if(!m.toonDay){if(!TOONP.moonSp){TOONP.moonSp=new T.Sprite(new T.SpriteMaterial({map:toonTex(256,256,function(g){var gr=g.createRadialGradient(128,128,40,128,128,128);gr.addColorStop(0,'rgba(220,200,255,.55)');gr.addColorStop(1,'rgba(220,200,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);g.fillStyle='#efe6ff';g.beginPath();g.arc(128,128,62,0,7);g.fill();g.fillStyle='#d6c6f5';[[108,110,14],[150,140,10],[130,160,8],[150,100,6]].forEach(function(c){g.beginPath();g.arc(c[0],c[1],c[2],0,7);g.fill()})}),fog:false,depthWrite:false}));TOONP.moonSp.scale.set(70,70,1)}
+  TOONP.moonSp.position.set(-220,170,-420);G.add(TOONP.moonSp)}
   /* the blimp */
   var bl=new T.Group(),env=new T.Mesh(new T.SphereGeometry(6,20,14),mat(0xd8262f));env.scale.set(2.1,1,1);bl.add(env);var band=new T.Mesh(new T.CylinderGeometry(6.1,6.1,3,20,1,true),mat(0x7a3fe0));band.rotation.z=Math.PI/2;band.scale.set(1,1,1);bl.add(band);
   var gon=new T.Mesh(new T.BoxGeometry(4,1.6,2),mat(0x2a2440));gon.position.y=-6.6;bl.add(gon);[[ -12,0,0],[-12,0,0]].forEach(function(){});var fin=new T.Mesh(new T.BoxGeometry(3,4,.4),mat(0x7a3fe0));fin.position.set(-12,1.5,0);bl.add(fin);var fin2=fin.clone();fin2.rotation.x=Math.PI/2;bl.add(fin2);
   var lg2=new T.Mesh(new T.CircleGeometry(3.2,24),new T.MeshBasicMaterial({map:toonBadge(),transparent:true}));lg2.position.set(0,0,6.15);bl.add(lg2);var lg3=lg2.clone();lg3.position.z=-6.15;lg3.rotation.y=Math.PI;bl.add(lg3);
   bl.position.set(0,55,0);G.add(bl);TOONP.blimp=bl;TOONP.cx=0;TOONP.cz=0;for(var ii=0;ii<N;ii+=20){TOONP.cx+=P[ii].x;TOONP.cz+=P[ii].z}TOONP.cx/=Math.ceil(N/20);TOONP.cz/=Math.ceil(N/20);
   toonPass(G)}
-function toonPropsTick(dt){if(TOONP.sky&&TOONP.sky.parent){try{var cc=activeCam(),cp=new T.Vector3();cc.getWorldPosition(cp);TOONP.sky.position.set(cp.x,cp.y,cp.z);TOONP.moonSp&&TOONP.moonSp.position.set(cp.x-110,cp.y+95,cp.z-170)}catch(e){}}var b=TOONP.blimp;if(!b||!b.parent)return;var a=performance.now()/1000*.05;b.position.set(TOONP.cx+Math.cos(a)*110,55+Math.sin(a*3)*2,TOONP.cz+Math.sin(a)*110);b.rotation.y=-a}
+function toonPropsTick(dt){if(TOONP.sky&&TOONP.sky.parent){try{var cc=activeCam(),cp=new T.Vector3();cc.getWorldPosition(cp);TOONP.sky.position.set(cp.x,cp.y,cp.z);TOONP.moonSp&&TOONP.moonSp.parent&&TOONP.moonSp.position.set(cp.x-110,cp.y+95,cp.z-170)}catch(e){}}var b=TOONP.blimp;if(!b||!b.parent)return;var a=performance.now()/1000*.05;b.position.set(TOONP.cx+Math.cos(a)*110,55+Math.sin(a*3)*2,TOONP.cz+Math.sin(a)*110);b.rotation.y=-a}
 /* brighter, punchier colours on screen */
 (function(){if(!toonOn())return;var st=document.createElement('style');st.textContent='body.bsToonOn canvas#game{filter:saturate(1.4) contrast(1.06)}';document.head.appendChild(st)})();
 
-window.BSToonCars=function(){return cars};window.BSToonDbg=function(){var m=MAPS.ring;return {t:m._t,tr:m.toonRing,w:m._w,cur:curMap,props:(scene.getObjectByName("toonProps")||{children:[]}).children.length,sky:!!(TOONP.sky&&TOONP.sky.parent),T:TOON,err:window.__toonErr}};
+window.BSToonCars=function(){return cars};window.BSToonDbg=function(){var m=MAPS.ring;return {t:m._t,tr:m.toonRing,w:m._w,cur:curMap,props:(scene.getObjectByName("toonProps")||{children:[]}).children.length,sky:!!(TOONP.sky&&TOONP.sky.parent),T:TOON,err:window.__toonErr,sk:TOONP.sky&&[TOONP.sky.visible,TOONP.sky.parent&&TOONP.sky.parent.name,TOONP.sky.position.toArray().map(Math.round),TOONP.sky.material.map&&TOONP.sky.material.map.image.width,scene.fog&&scene.fog.color.getHexString(),scene.background.getHexString()]}};window.BSToonRed=function(){TOONP.sky.material.map=null;TOONP.sky.material.color.set(0xff0000);TOONP.sky.material.needsUpdate=true};
+
+/* ---------- ☀️ cartoon desert (Sunset Speedway): blue sky, red rock canyon, sand, lego bricks, crates, cacti ---------- */
+function toonDayTex(){if(TOONP&&TOONP.dayTex)return TOONP.dayTex;var t=toonTex(1024,512,function(g,w,h){var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0f5fc8');gr.addColorStop(.25,'#1f86ec');gr.addColorStop(.42,'#3aa4ff');gr.addColorStop(.49,'#7cc8ff');gr.addColorStop(.5,'#9ad8ff');gr.addColorStop(.52,'#e9a070');gr.addColorStop(1,'#c86a40');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  var cloud=function(x,y,sc){var bl=[[0,0,26],[24,-10,30],[52,-2,24],[74,6,18],[-22,6,18],[36,10,22]];g.fillStyle='#bcd8f0';bl.forEach(function(b){g.beginPath();g.arc(x+b[0]*sc,y+b[1]*sc+6*sc,b[2]*sc,0,7);g.fill()});g.fillStyle='#ffffff';bl.forEach(function(b){g.beginPath();g.arc(x+b[0]*sc,y+b[1]*sc,b[2]*sc,0,7);g.fill()});g.fillStyle='rgba(255,255,255,.9)';g.fillRect(x-30*sc,y+6*sc,110*sc,14*sc)};
+  for(var i=0;i<7;i++){var x=(i/7)*w+Math.random()*60,y=178+Math.random()*34,sc=.55+Math.random()*.45;cloud(x,y,sc);if(x>w-120*sc)cloud(x-w,y,sc)}});if(TOONP)TOONP.dayTex=t;return t}
+function toonBrickGeo(col,n){var p=[];for(var i=0;i<n;i++){var y=(i%2)*1.2,x=(i>>1)*2.1-(i%2)*1.05;p.push([new T.BoxGeometry(2,1.2,1),col,scM(x,y+.6,0)]);for(var s=0;s<2;s++)p.push([new T.CylinderGeometry(.28,.28,.25,10),col,scM(x-.5+s,y+1.32,0)])}return scMerge(p)}
+function toonMesaGeo(R,v){var p=[],cols=[[0xd8483c,0xe8665c,0xc23a36,0xf07a70],[0xe0584a,0xc44038,0xf08a7a,0xd44c46]][v%2],y=0,w=16+R()*10,d=12+R()*8;
+  for(var i=0;i<4;i++){var h=2.4+R()*2.2;p.push([new T.BoxGeometry(w,h,d),cols[i%4],scM((R()-.5)*2,y+h/2,(R()-.5)*2,0,(R()-.5)*.2)]);
+    for(var b=0;b<3;b++){var bw=2+R()*3,bh=1+R()*1.4;p.push([new T.BoxGeometry(bw,bh,bw),cols[(i+b+1)%4],scM((R()-.5)*w*.9,y+h+bh/2-.3,(R()<.5?-1:1)*(d/2-bw/2))])}
+    y+=h;w*=.78+R()*.1;d*=.78+R()*.1}
+  p.push([new T.BoxGeometry(w*.9,.5,d*.9),0x58c24a,scM(0,y+.25,0)]);for(var c=0;c<3;c++)p.push([new T.BoxGeometry(.9,2.6,.9),0x1f9a3a,scM((R()-.5)*w*.6,y+1.5,(R()-.5)*d*.6)]);return scMerge(p)}
+function toonCactusGeo(){var C=0x1f9e3a,D=0x16802e;return scMerge([[new T.BoxGeometry(1.2,4.4,1.2),C,scM(0,2.2,0)],[new T.BoxGeometry(1.1,.9,.9),D,scM(.95,1.9,0)],[new T.BoxGeometry(.85,1.8,.85),C,scM(1.45,2.9,0)],[new T.BoxGeometry(1,.8,.85),D,scM(-.9,2.6,0)],[new T.BoxGeometry(.8,1.4,.8),C,scM(-1.35,3.4,0)],[new T.BoxGeometry(.5,.35,.5),0xff5aa8,scM(0,4.6,0)]])}
+function toonBushGeo(){var p=[];for(var i=0;i<6;i++){var a=i/6*Math.PI*2,r=i?1.1:0,h=1.2+(i%3)*.35;p.push([new T.BoxGeometry(1.2,h,1.2),i%2?0x3fc84a:0x2fae3e,scM(Math.cos(a)*r,h/2,Math.sin(a)*r,0,a)])}return scMerge(p)}
+function toonBarrelGeo(){return scMerge([[new T.CylinderGeometry(.75,.75,1.7,12),0x8a5a2e,scM(0,.85,0)],[new T.CylinderGeometry(.78,.78,.15,12),0x4a2e16,scM(0,.4,0)],[new T.CylinderGeometry(.78,.78,.15,12),0x4a2e16,scM(0,1.3,0)]])}
+function toonLighthouse(){var g=new T.Group(),mt=function(c,e){return new T.MeshToonMaterial({color:c,gradientMap:toonGrad(),emissive:e||0})};
+  for(var i=0;i<6;i++){var r0=3.2-i*.32,r1=3.2-(i+1)*.32,b=new T.Mesh(new T.CylinderGeometry(r1,r0,2.6,16),mt(i%2?0xffffff:0xe3322a));b.position.y=1.3+i*2.6;g.add(b)}
+  var dk=new T.Mesh(new T.CylinderGeometry(2.6,2.6,.5,16),mt(0x2a2440));dk.position.y=15.85;g.add(dk);var lm=new T.Mesh(new T.CylinderGeometry(1.4,1.4,2,12),mt(0xfff3b0,0xffc040));lm.position.y=17.1;g.add(lm);var rf=new T.Mesh(new T.ConeGeometry(1.9,2.2,12),mt(0xe3322a));rf.position.y=19.2;g.add(rf);return g}
+function toonDesert(G,R,spots,place,cx,cz){var V=scVMat(),inst=function(geo,mat,list,s0,s1,y){return scInst(G,geo,mat,list.map(function(q){return [q[0],y||0,q[1],q[2],s0+R()*(s1-s0)]}),true)};
+  /* red rock canyon all around, big mesas further out */
+  [toonMesaGeo(R,0),toonMesaGeo(R,1),toonMesaGeo(R,2)].forEach(function(geo,i){inst(geo,V,spots(6,26,70,30),.8,1.5);inst(geo,V,spots(7,70,140,45),1.4,2.4)});
+  scBackdrop(G,function(c,W,H){c.clearRect(0,0,W,H);scRidge(c,W,H,120,50,30,'#e07a5c',11);scRidge(c,W,H,165,40,22,'#c9533f',12);scRidge(c,W,H,215,20,12,'#a8402f',13)},70);
+  /* cacti, bushes, barrels */
+  place(toonCactusGeo(),spots(60,4,45,5),.8,1.4);place(toonBushGeo(),spots(70,3,35,3.5),.8,1.5);place(toonBarrelGeo(),spots(20,3,14,4),.9,1.1);
+  /* lego brick barriers: blue, red and yellow walls of bricks */
+  [0x1d4fd8,0xe3322a,0xffd23c].forEach(function(c,i){place(toonBrickGeo(c,6+i*2),spots(14,2.6,10,7),.9,1.1)});
+  /* wooden crates */
+  var crM=new T.MeshToonMaterial({map:toonCrateTex(),gradientMap:toonGrad()});crM.userData={};inst(new T.BoxGeometry(1.8,1.8,1.8),crM,spots(40,2.8,14,3),.9,1.2,.9);
+  /* a lighthouse and a grandstand full of fans with purple B banners */
+  try{var lh=toonLighthouse(),sp=spots(1,14,24,0)[0];if(sp){lh.position.set(sp[0],0,sp[1]);G.add(lh)}}catch(e){}
+  try{var ct=scCrowd(),st=scStraights(36);if(st.length){var k=st[0];scBeside(G,scStand(28,ct),k,1,9);var fl=toonFlagTex('#8b3ff0');[-12,12].forEach(function(o){var kk=(k+Math.round(o/DS)+N)%N,x=P[kk].x+NX[kk]*(E[kk]+5),z=P[kk].z+NZ[kk]*(E[kk]+5),po=new T.Mesh(new T.CylinderGeometry(.18,.22,9,6),new T.MeshToonMaterial({color:0x2a2440,gradientMap:toonGrad()}));po.position.set(x,4.5,z);G.add(po);var bn=new T.Mesh(new T.PlaneGeometry(2.6,4.8),new T.MeshToonMaterial({map:fl,transparent:true,side:T.DoubleSide,gradientMap:toonGrad()}));bn.position.set(x,6.4,z);bn.rotation.y=ANG[kk]+Math.PI/2;G.add(bn)})}}catch(e){}
+}
 
 /* ================= ABILITY VISUAL EFFECTS: comic word, flash, shockwaves, beams, puffs, flames ================= */
 function hexOf(col){return new T.Color(col).getHex()}
