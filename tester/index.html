@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795944317">
+<meta name="bs-build" content="1795944758">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -6404,7 +6404,7 @@ function toonOutline(model){if(!toonOn()||!model)return;var list=[];model.traver
   var ws=new T.Vector3();list.forEach(function(o){o.userData.hasOut=1;o.getWorldScale(ws);var s=Math.max(1e-4,(Math.abs(ws.x)+Math.abs(ws.y)+Math.abs(ws.z))/3),h=new T.Mesh(o.geometry,toonOutMat(.05/s));h.userData.isOut=1;h.userData.noToon=1;h.castShadow=false;h.receiveShadow=false;o.add(h)})}
 /* keep everything cartoon: new cars, new scenery, loaded 3D models */
 var TOONT=0,TOONON=null,TOONROAD=null;
-function toonTick(dt){if(!toonOn())return;var mc=MAPS[curMap];if(mc&&!mc._t){toonize(curMap);if(mc.toonOn&&!mc.arena){try{buildTrack(curMap)}catch(e){}}}if(mc&&mc.toonOn&&!mc.arena&&trackGroup&&!trackGroup.getObjectByName('toonProps')){try{toonProps()}catch(e){console.warn('toon',e)}}var on=!!(mc&&mc.toonOn);if(on!==TOONON||(on&&TOONROAD!==curMap)){TOONROAD=on?curMap:null;try{var rc=on?(mc.toonDay?0xc4bccf:0x9488c4):0xffffff;M.road.color.setHex(rc);var tr=TOONC.get(M.road);if(tr)tr.color.setHex(rc)}catch(e){}}if(on!==TOONON){TOONON=on;try{document.body.classList.toggle('bsToonOn',on)}catch(e){}try{var tm=on?T.LinearToneMapping:T.ACESFilmicToneMapping;if(renderer.toneMapping!==tm){renderer.toneMapping=tm;scene.traverse(function(o){var M=o.material;if(!M)return;(Array.isArray(M)?M:[M]).forEach(function(x){x.needsUpdate=true})})}}catch(e){}}if(!on)return;TOONT+=dt;if(TOONT<.8)return;TOONT=0;try{toonPass(scene)}catch(e){}try{cars.forEach(function(c){if(c.model)toonOutline(c.model)})}catch(e){}}
+function toonTick(dt){if(!toonOn())return;var mc=MAPS[curMap];if(mc&&!mc._t){toonize(curMap);if(mc.toonOn&&!mc.arena){try{buildTrack(curMap)}catch(e){}}}if(mc&&mc.toonOn&&!mc.arena&&trackGroup&&!trackGroup.getObjectByName('toonProps')){try{toonProps()}catch(e){console.warn('toon',e)}}var on=!!(mc&&mc.toonOn);if(on!==TOONON||(on&&TOONROAD!==curMap)){TOONROAD=on?curMap:null;try{var em=on?(mc.toonDay?0x55565e:0x3c3850):0;[M.road,TOONC.get(M.road)].forEach(function(x){if(!x)return;x.color.setRGB(1,1,1);if(x.emissive)x.emissive.setHex(em)})}catch(e){}}if(on!==TOONON){TOONON=on;try{document.body.classList.toggle('bsToonOn',on)}catch(e){}try{var tm=on?T.LinearToneMapping:T.ACESFilmicToneMapping;if(renderer.toneMapping!==tm){renderer.toneMapping=tm;scene.traverse(function(o){var M=o.material;if(!M)return;(Array.isArray(M)?M:[M]).forEach(function(x){x.needsUpdate=true})})}}catch(e){}}if(!on)return;TOONT+=dt;if(TOONT<.8)return;TOONT=0;try{toonPass(scene)}catch(e){}try{cars.forEach(function(c){if(c.model)toonOutline(c.model)})}catch(e){}}
 /* ---------- Brick Ring cartoon props: start arch, banners, chevrons, crates, cacti, bushes, moon, blimp ---------- */
 var TOONP={blimp:null,moon:null};
 function toonTex(w,h,f){var c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t}
@@ -6631,8 +6631,10 @@ function toonWallBricks(G,R,cols){var gm=function(c){return new T.MeshToonMateri
   var L=[[],[],[],[]],ST=[[],[],[],[]],SD=[],step=Math.max(1,Math.round(2.35/DS)),run=0,rc=0,F1=null;try{F1=curMap==='ring'?f1Zone():null}catch(e){}
   var skip=function(k,sd){try{if(typeof BEAM!=='undefined'&&BEAM[k]>.05)return true;if(F1&&sd>0&&Math.abs(f1D(k,F1))<=F1.h+Math.round(3/DS))return true;if(typeof RAISE!=='undefined'&&RAISE[k]>.2)return true;
     if(typeof OBSK!=='undefined'&&OBSK.some(function(o){return (o.type==='door'&&cyc(k,o.k)<6)||(o.type==='taxi'&&cyc(k,o.k)<Math.round(5/DS))}))return true}catch(e){}return false};
+  /* a brick never lands on another part of the road (tight bends, parallel stretches) */
+  var onOther=function(x,z){for(var j=0;j<N;j+=2){var dx=P[j].x-x,dz=P[j].z-z,lim=(E[j]||5.5)+4.6;if(dx*dx+dz*dz<lim*lim)return true}return false};
   [-1,1].forEach(function(sd){run=0;for(var k=0;k<N;k+=step){if(run<=0){run=4+(R()*8|0);rc=R()*4|0}run--;if(skip(k,sd))continue;
-    var off=(E[k]||5.5)+5.45,x=P[k].x+NX[k]*off*sd,z=P[k].z+NZ[k]*off*sd,y=(H[k]||0)+sd*off*((typeof SL!=='undefined'&&SL[k])||0),a=ANG[k]+Math.PI/2;if(y<0)y=0;
+    var off=(E[k]||5.5)+5.45,x=P[k].x+NX[k]*off*sd,z=P[k].z+NZ[k]*off*sd;if(onOther(x,z))continue;var y=(H[k]||0)+sd*off*((typeof SL!=='undefined'&&SL[k])||0),a=ANG[k]+Math.PI/2;if(y<0)y=0;
     var two=R()<.4,top=two?1.5:0,c2=rc;L[rc].push([x,y,z,a,1]);if(two){c2=(rc+1+(R()*3|0))%4;L[c2].push([x,y+1.5,z,a+(R()-.5)*.06,1])}
     ST[c2].push([x-Math.sin(a)*.55,y+1.6+top,z-Math.cos(a)*.55,a,1],[x+Math.sin(a)*.55,y+1.6+top,z+Math.cos(a)*.55,a,1]);
     if((k/step|0)%3===0)SD.push({x:x-NX[k]*sd*.68,y:y+.78,z:z-NZ[k]*sd*.68,ry:Math.atan2(-NX[k]*sd,-NZ[k]*sd)})}});
@@ -9651,6 +9653,24 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
 @keyframes bfinvBar{to{transform:scaleX(0)}}
 
 #bslOnC{display:none!important}
+
+/* compact, solid lobby buttons: just the name */
+.bsl-main{grid-template-columns:minmax(132px,20%) minmax(0,1fr) minmax(132px,20%)!important}
+.bsl-col{gap:clamp(5px,1.4vh,9px)!important}
+.bsl-tile,#bslTMode{height:clamp(38px,11vh,58px)!important;border-radius:14px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:1!important;column-gap:8px!important;padding-top:0!important;padding-bottom:0!important}
+.bsl-tile span.v{display:none!important}
+.bsl-tile b{font-size:clamp(14px,3.4vh,19px)!important}
+.bsl-tile i.chev{font-size:20px!important}
+.bsl-ic{width:clamp(22px,6vh,32px)!important;height:clamp(22px,6vh,32px)!important}
+#bslTMode{background:linear-gradient(180deg,#3f7bff,#2457e6 50%,#1a3fb8)!important}
+#bslTPaint{background:linear-gradient(180deg,#9a5cff,#7436e8 50%,#5424c0)!important}
+#bslTStore{background:linear-gradient(180deg,#2fc866,#1ea24c 50%,#137a38)!important}
+#bslTFr{background:linear-gradient(180deg,#3a78ff,#2456e0 50%,#163fae)!important}
+#bslTTop{background:linear-gradient(180deg,#f0b419,#c98f00 50%,#8f6400)!important}
+#bslTSync{background:linear-gradient(180deg,#8a4cff,#6430e6 50%,#4a1fb0)!important}
+#bslTMode .mpic{opacity:.35!important}#bslTMode .mpic::after{background:none!important}
+.bsl-play{height:clamp(56px,18vh,96px)!important}
+.bsl-play b{font-size:clamp(26px,8vh,46px)!important}
 </style>
 <div id="bsBoot" aria-label="Loading BrickSpeed"><div class="bg"></div><div class="sh"></div>
  <div class="in"><div class="lg" id="bsBootLg"><span class="b">B</span><span class="t">BRICK<em>SPEED</em></span></div>
