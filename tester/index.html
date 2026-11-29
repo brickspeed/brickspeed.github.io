@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795943971">
+<meta name="bs-build" content="1795944317">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -1204,10 +1204,10 @@ function buildTrack(id){
     });
     var bg=new T.BoxGeometry(.8,.5,1.58),bm=new T.InstancedMesh(bg,M.white,bricks.length);
     bricks.forEach(function(b,i){qq.setFromEuler(new T.Euler(-Math.atan(b[5]),b[3],Math.atan(b[6]),'YXZ'));mm.compose(vv.set(b[0],b[1],b[2]),qq,one);bm.setMatrixAt(i,mm);bm.setColorAt(i,col.set(b[4]))});
-    bm.castShadow=bm.receiveShadow=true;bm.frustumCulled=false;G.add(bm);
+    bm.castShadow=bm.receiveShadow=true;bm.frustumCulled=false;G.add(bm);if(m.toonOn&&!m.toonGlb)bm.visible=false;
     var all=[];
     list.forEach(function(e){var c2=e[3]?m.curb[0]:m.curb[1];all.push([e[0]+Math.cos(e[2])*.2,.25+e[4],e[1]-Math.sin(e[2])*.2,c2],[e[0]-Math.cos(e[2])*.2,.25+e[4],e[1]+Math.sin(e[2])*.2,c2])});
-    all=all.concat(wallStuds);
+    if(!(m.toonOn&&!m.toonGlb))all=all.concat(wallStuds);
     var sm=new T.InstancedMesh(studGeo,M.white,all.length);
     all.forEach(function(s,i){mm.makeTranslation(s[0],s[1],s[2]);sm.setMatrixAt(i,mm);sm.setColorAt(i,col.set(s[3]))});
     sm.castShadow=true;sm.frustumCulled=false;G.add(sm);
@@ -6482,12 +6482,7 @@ function toonDesert(G,R,spots,place,cx,cz){var V=scVMat(),inst=function(geo,mat,
   /* wooden crates */
   var crM=new T.MeshToonMaterial({map:toonCrateTex(),gradientMap:toonGrad()});crM.userData={};var crS=spots(40,2.8,14,3),crI=inst(new T.BoxGeometry(1.8,1.8,1.8),crM,crS,.9,1.2,.9);tgInst(G,'crate',crS,1.9,crI,R);
   /* MORE DETAIL: lego brick rows hugging the track behind the curbs, stacked crates, grass tufts, rocks, flags */
-  var BR=[[],[],[],[]],BC=[0x1d4fd8,0xe3322a,0xffd23c,0x8b3ff0],step=Math.max(1,Math.round(2.3/DS)),run=-1,runC=0,runSide=1;
-  for(var k=0;k<N;k+=step){if(run<=0){run=4+(R()*10|0);runC=R()*4|0;runSide=R()<.5?-1:1;if(R()<.35){run=-(3+(R()*6|0))}}
-    if(run<0){run++;continue}run--;var off=(E[k]||5.5)+3.1,x=P[k].x+NX[k]*off*runSide,z=P[k].z+NZ[k]*off*runSide;if(!scFree(x,z,2.4))continue;
-    BR[runC].push([x,(H[k]||0),z,ANG[k]+Math.PI/2,1]);if(R()<.3)BR[(runC+1)%4].push([x,(H[k]||0)+1.2,z,ANG[k]+Math.PI/2,1])}
-  var oneB=function(c){var p=[[new T.BoxGeometry(2.1,1.2,1.05),c,scM(0,.6,0)]];for(var s2=0;s2<2;s2++)p.push([new T.CylinderGeometry(.3,.3,.26,10),c,scM(-.5+s2,1.32,0)]);return scMerge(p)};
-  BR.forEach(function(L,i){if(L.length)scInst(G,oneB(BC[i]),V,L,true)});
+  try{toonWallBricks(G,R,[0xd8262f,0x1f4fd8,0xf2b81c,0x7a3fe0])}catch(e){console.warn('wallbricks',e)}
   var crG=new T.BoxGeometry(1.8,1.8,1.8),stk=[];spots(26,3,16,5).forEach(function(q){var n=2+(R()*4|0);for(var j=0;j<n;j++){stk.push([q[0]+(j%3)*1.85-1.8,(j>=3?1.8:0)+.9,q[1]+(R()-.5)*.4,q[2],1])}});var stI=scInst(G,crG,crM,stk,true);tgInst(G,'crate',stk,1.8,stI,R,true);
   place(scMerge([[new T.ConeGeometry(.35,1.1,4),0x3fc84a,scM(0,.55,0)],[new T.ConeGeometry(.3,.9,4),0x2fae3e,scM(.45,.45,.2,0,0,.3)],[new T.ConeGeometry(.3,.8,4),0x52d65a,scM(-.4,.4,-.15,0,0,-.3)]]),spots(160,2.5,60,1.6),.8,1.5);
   place(scMerge([[new T.DodecahedronGeometry(.9,0),0xc8573e,scM(0,.4,0,0,0,0,1,.6,1)],[new T.DodecahedronGeometry(.6,0),0xe0785a,scM(.9,.3,.3,0,0,0,1,.6,1)]]),spots(50,4,70,4),.7,1.6);
@@ -6555,8 +6550,10 @@ function canyonScene(G){var mesh=new T.Mesh(canyonGeo(),new T.MeshStandardMateri
 /* ================= 🌟 Brick Ring like the reference: brick arch, sticker bricks, billboards, glowing lamps ================= */
 function toonStickerTex(){if(TOONP.stk)return TOONP.stk;TOONP.stk=toonTex(128,128,function(g){g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.arc(64,64,58,0,7);g.fill();g.translate(64,64);g.scale(.44,.44);g.fillStyle='#1a1030';g.beginPath();for(var i=0;i<16;i++){var r=i%2?92:122,a=i*Math.PI/8-Math.PI/2;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.fill();g.fillStyle='#ffb21f';g.beginPath();for(var j=0;j<16;j++){var r2=j%2?80:108,a2=j*Math.PI/8-Math.PI/2;g.lineTo(Math.cos(a2)*r2,Math.sin(a2)*r2)}g.fill();g.font='900 italic 120px system-ui';g.textAlign='center';g.textBaseline='middle';g.lineWidth=14;g.strokeStyle='#1a1030';g.strokeText('B',4,8);g.fillStyle='#fff';g.fillText('B',4,8)});return TOONP.stk}
 function toonRingPlus(G,R){try{if(SCN.back&&SCN.back.material){SCN.back.material.color.setHex(0xd49cff)}}catch(e){}var gm=function(c,e){return new T.MeshToonMaterial({color:c,gradientMap:toonGrad(),emissive:e||0})};
-  /* 1. sticker bricks lining the track: red, blue and purple 2x4 bricks, every third with a B star sticker */
-  var cols=[0xc81e28,0x1f3fc8,0x6a2fd0,0xe8781e],L=[[],[],[],[]],ST=[[],[],[],[]],SD=[],step=Math.max(1,Math.round(2.4/DS)),run=0,rc=0;
+  toonWallBricks(G,R,[0xc81e28,0x1f3fc8,0x6a2fd0,0xe8781e]);
+  /* 2. the big brick arch */
+  var k=Math.round(42/DS)%N,ar=new T.Group(),r=(E[k]||5.5)+3.4,h=5.5;if(0){
+  var cols=0,L=[[],[],[],[]],ST=[[],[],[],[]],SD=[],step=Math.max(1,Math.round(2.4/DS)),run=0,rc=0;
   [-1,1].forEach(function(sd){run=0;for(var k=0;k<N;k+=step){if(run<=0){run=5+(R()*9|0);rc=R()*4|0}run--;var off=(E[k]||5.5)+2.3,x=P[k].x+NX[k]*off*sd,z=P[k].z+NZ[k]*off*sd;if(!scFree(x,z,1.7))continue;var y=(H[k]||0),a=ANG[k]+Math.PI/2;
     var two=R()<.45,top=two?1.5:0;L[rc].push([x,y,z,a,1]);if(two){var c2=(rc+1+(R()*3|0))%4;L[c2].push([x,y+1.5,z,a+(R()-.5)*.08,1]);rc=rc}var sc2=two?(rc+1)%4:rc;ST[two?c2:rc].push([x-Math.sin(a)*.5,y+1.6+top,z-Math.cos(a)*.5,a,1],[x+Math.sin(a)*.5,y+1.6+top,z+Math.cos(a)*.5,a,1]);
     if((k/step|0)%3===0)SD.push({x:x-NX[k]*sd*.68,y:y+.78,z:z-NZ[k]*sd*.68,ry:Math.atan2(-NX[k]*sd,-NZ[k]*sd)})}});
@@ -6564,8 +6561,8 @@ function toonRingPlus(G,R){try{if(SCN.back&&SCN.back.material){SCN.back.material
   var stu=new T.CylinderGeometry(.3,.3,.2,10);ST.forEach(function(l,i){if(l.length)scInst(G,stu,gm(cols[i]),l,false)});
   if(SD.length){var im=new T.InstancedMesh(new T.PlaneGeometry(1.05,1.05),new T.MeshBasicMaterial({map:toonStickerTex(),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),SD.length),o3=new T.Object3D();
     SD.forEach(function(d,i){o3.position.set(d.x,d.y,d.z);o3.rotation.set(0,d.ry,0);o3.updateMatrix();im.setMatrixAt(i,o3.matrix)});im.userData.noToon=1;G.add(im)}
-  /* 2. the big brick arch over the track with the B star on top */
-  var k=Math.round(42/DS)%N,ar=new T.Group(),r=(E[k]||5.5)+3.4,h=5.5;ar.position.set(P[k].x,H[k]||0,P[k].z);ar.rotation.y=Math.atan2(-NZ[k],NX[k]);
+  }
+  r=(E[k]||5.5)+6.2;ar.position.set(P[k].x,H[k]||0,P[k].z);ar.rotation.y=Math.atan2(-NZ[k],NX[k]);
   var red=gm(0xd8262f),red2=gm(0xb01c26),pur=gm(0x7a3fe0),pur2=gm(0x5d2bbf);
   [-1,1].forEach(function(sd){for(var y=0;y<h;y+=1.25){var bl=new T.Mesh(new T.BoxGeometry(2.6,1.2,2.6),((y/1.25|0)%2?red2:red));bl.position.set(sd*r,y+.6,0);bl.castShadow=true;ar.add(bl)}
     var cap=new T.Mesh(new T.BoxGeometry(3.2,.6,3.2),pur);cap.position.set(sd*r,h+.3,0);ar.add(cap);
@@ -6628,6 +6625,23 @@ function tgExtras(G,R){if(!toonOn())return;TGFANS=TGFANS.filter(function(f){retu
   if(fan.length)tgGet('fan',function(tp){if(!G.parent)return;var half=Math.ceil(fan.length/2);[fan.slice(0,half),fan.slice(half)].forEach(function(L,gi){if(!L.length)return;var holder=new T.Group();G.add(holder);var im=new T.InstancedMesh(tp.geo,tp.mat,L.length),o=new T.Object3D(),s=2/tp.h;
     L.forEach(function(q,i){o.position.set(q[0],0,q[2]);o.rotation.set(0,q[3],0);o.scale.setScalar(s);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.castShadow=true;im.userData.noToon=1;holder.add(im);holder.userData.ph=gi*1.7;TGFANS.push(holder)})})}
 function tgFanTick(){if(!TGFANS.length)return;var tt=performance.now()/1000;TGFANS.forEach(function(h){h.position.y=Math.max(0,Math.sin(tt*8+h.userData.ph))*.35})}
+
+/* the track walls themselves: chunky 2x4 bricks ON the wall line (where the cars bump), stacked, studs, B stickers facing the road */
+function toonWallBricks(G,R,cols){var gm=function(c){return new T.MeshToonMaterial({color:c,gradientMap:toonGrad()})};
+  var L=[[],[],[],[]],ST=[[],[],[],[]],SD=[],step=Math.max(1,Math.round(2.35/DS)),run=0,rc=0,F1=null;try{F1=curMap==='ring'?f1Zone():null}catch(e){}
+  var skip=function(k,sd){try{if(typeof BEAM!=='undefined'&&BEAM[k]>.05)return true;if(F1&&sd>0&&Math.abs(f1D(k,F1))<=F1.h+Math.round(3/DS))return true;if(typeof RAISE!=='undefined'&&RAISE[k]>.2)return true;
+    if(typeof OBSK!=='undefined'&&OBSK.some(function(o){return (o.type==='door'&&cyc(k,o.k)<6)||(o.type==='taxi'&&cyc(k,o.k)<Math.round(5/DS))}))return true}catch(e){}return false};
+  [-1,1].forEach(function(sd){run=0;for(var k=0;k<N;k+=step){if(run<=0){run=4+(R()*8|0);rc=R()*4|0}run--;if(skip(k,sd))continue;
+    var off=(E[k]||5.5)+5.45,x=P[k].x+NX[k]*off*sd,z=P[k].z+NZ[k]*off*sd,y=(H[k]||0)+sd*off*((typeof SL!=='undefined'&&SL[k])||0),a=ANG[k]+Math.PI/2;if(y<0)y=0;
+    var two=R()<.4,top=two?1.5:0,c2=rc;L[rc].push([x,y,z,a,1]);if(two){c2=(rc+1+(R()*3|0))%4;L[c2].push([x,y+1.5,z,a+(R()-.5)*.06,1])}
+    ST[c2].push([x-Math.sin(a)*.55,y+1.6+top,z-Math.cos(a)*.55,a,1],[x+Math.sin(a)*.55,y+1.6+top,z+Math.cos(a)*.55,a,1]);
+    if((k/step|0)%3===0)SD.push({x:x-NX[k]*sd*.68,y:y+.78,z:z-NZ[k]*sd*.68,ry:Math.atan2(-NX[k]*sd,-NZ[k]*sd)})}});
+  /* rounded-edge brick: a body plus a slightly darker base strip, so each brick reads as its own piece */
+  var bg=new T.BoxGeometry(2.25,1.42,1.3);bg.translate(0,.75,0);var bs=new T.BoxGeometry(2.33,.1,1.36);bs.translate(0,.05,0);
+  L.forEach(function(l,i){if(!l.length)return;scInst(G,bg,gm(cols[i]),l,true);var dk=new T.Color(cols[i]).multiplyScalar(.55);scInst(G,bs,gm(dk.getHex()),l,false)});
+  var stu=new T.CylinderGeometry(.32,.32,.22,12);ST.forEach(function(l,i){if(l.length)scInst(G,stu,gm(cols[i]),l,false)});
+  if(SD.length){var im=new T.InstancedMesh(new T.PlaneGeometry(1.05,1.05),new T.MeshBasicMaterial({map:toonStickerTex(),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),SD.length),o3=new T.Object3D();
+    SD.forEach(function(d,i){o3.position.set(d.x,d.y,d.z);o3.rotation.set(0,d.ry,0);o3.updateMatrix();im.setMatrixAt(i,o3.matrix)});im.userData.noToon=1;G.add(im)}}
 
 /* ================= ABILITY VISUAL EFFECTS: comic word, flash, shockwaves, beams, puffs, flames ================= */
 function hexOf(col){return new T.Color(col).getHex()}
