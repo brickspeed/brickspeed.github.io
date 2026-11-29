@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795967393">
+<meta name="bs-build" content="1795967726">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -11306,6 +11306,7 @@ function PA(k,c){return '<img class="psa '+(c||'')+'" src="'+PSA[k]+'" alt="">'}
 /* ================= ❄️ WINTER UPDATE (December 1st): advent calendar + BrickSpeed Pass (online) ================= */
 var WT_TEST=/\/tester\//.test(location.pathname)||/gtest/.test(location.pathname);
 function wtNow(){return new Date()}
+function passOn(){var d=wtNow();return wtOn()||d>=new Date(2026,10,29)}
 function wtOn(){var d=wtNow(),m=d.getMonth(),y=d.getFullYear();return WT_TEST||(m===11&&y>=2026)||(m===0&&y>=2027)}
 function wtAdvDay(){var d=wtNow();if(d.getMonth()===11)return d.getDate();return WT_TEST?((d.getDate()-1)%24)+1:0}   /* tester: today's date stands in for December */
 /* ---- give rewards ---- */
@@ -11333,7 +11334,7 @@ var PASS_LV=30,PASS_XP=60,PASS_PRICE=120,PASS_SEASON='W26',PASS_END=new Date(202
 var PASS_F=[],PASS_P=[];(function(){for(var l=1;l<=PASS_LV;l++){PASS_F.push(l%5===0?{box:l>=25?3:l>=15?2:1}:l%3===0?{pp:25}:{c:40+l*4});PASS_P.push(l===30?{box:4,c:500}:l%5===0?{box:l>=15?3:2}:l%4===1?(l%8===1?{glow:1}:{trail:1}):l%3===0?{icon:1}:{c:80+l*6})}})();
 function passData(){var P=jget(WT_TEST?'bs-pass-t':'bs-pass');if(!P||P.s!==PASS_SEASON)P={s:PASS_SEASON,xp:0,prem:0,f:{},p:{}};return P}
 function passLv(P){return Math.min(PASS_LV,Math.floor(P.xp/PASS_XP))}
-function passXP(n){if(!wtOn()||n<=0)return;var P=passData(),l0=passLv(P);P.xp+=Math.round(n);jset(WT_TEST?'bs-pass-t':'bs-pass',P);var l1=passLv(P);if(l1>l0)setTimeout(function(){toast('🎟 PASS LEVEL '+l1+'! Claim your reward');vib([30,30,60])},1200);wtChips()}
+function passXP(n){if(!passOn()||n<=0)return;var P=passData(),l0=passLv(P);P.xp+=Math.round(n);jset(WT_TEST?'bs-pass-t':'bs-pass',P);var l1=passLv(P);if(l1>l0)setTimeout(function(){toast('🎟 PASS LEVEL '+l1+'! Claim your reward');vib([30,30,60])},1200);wtChips()}
 function passClaimable(P){P=P||passData();var l=passLv(P),n=0;for(var i=1;i<=l;i++){if(!P.f[i])n++;if(P.prem&&!P.p[i])n++}return n}
 function passOpen(){var ov=$('wtPass');if(!ov){ov=document.createElement('div');ov.id='wtPass';ov.className='wt-ov';document.body.appendChild(ov);ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.x')){ov.classList.remove('on');return}
     var c=e.target.closest('[data-cl]');if(c){passClaim(c.dataset.cl,+c.dataset.l);return}if(e.target.closest('.buyp'))passBuy()})}
@@ -11356,7 +11357,7 @@ function wtChips(){var top=document.querySelector('#bsl .bsl-top');if(!top)retur
     p=document.createElement('button');p.type='button';p.id='bslPassB';p.className='bsl-chip wt-chip ps';p.onclick=function(){vib(10);passOpen()};top.insertBefore(p,a.nextSibling)}
   var on=wtOn();a.hidden=!on||wtNow().getMonth()===0&&!WT_TEST;p.hidden=!on;var P=passData(),n=passClaimable(P);
   p.hidden=true;var pt=$('bslPassT');if(!pt){var col=document.querySelector('#bsl .bsl-col');if(col){pt=document.createElement('button');pt.type='button';pt.id='bslPassT';pt.onclick=function(){vib(10);passOpen()};col.appendChild(pt)}}
-  if(pt){pt.hidden=!on;var lv=passLv(P),into=lv>=PASS_LV?PASS_XP:P.xp-lv*PASS_XP;pt.innerHTML='<span class="tk">'+passTicket()+'</span><span class="tx"><b>BRICKSPEED PASS</b><span class="pr"><em>LV '+lv+'</em><span class="bar"><i style="width:'+(into/PASS_XP*100)+'%"></i><u>'+into+' / '+PASS_XP+'</u></span></span></span><i class="chev">›</i>'+(n?'<i class="dot">'+n+'</i>':'')}
+  if(pt){pt.hidden=!passOn();var lv=passLv(P),into=lv>=PASS_LV?PASS_XP:P.xp-lv*PASS_XP;pt.innerHTML='<span class="tk">'+passTicket()+'</span><span class="tx"><b>BRICKSPEED PASS</b><span class="pr"><em>LV '+lv+'</em><span class="bar"><i style="width:'+(into/PASS_XP*100)+'%"></i><u>'+into+' / '+PASS_XP+'</u></span></span></span><i class="chev">›</i>'+(n?'<i class="dot">'+n+'</i>':'')}
   a.innerHTML='🎄<span>CALENDAR</span>'+(advDue()?'<i class="dot"></i>':'');p.innerHTML='🎟<span>PASS <b>'+passLv(P)+'</b></span>'+(n?'<i class="dot">'+n+'</i>':'')}
 setInterval(wtChips,3000);setTimeout(wtChips,800);
 /* first visit of the day in December: show the calendar */
