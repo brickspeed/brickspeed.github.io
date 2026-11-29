@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795969196">
+<meta name="bs-build" content="1795969799">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -11713,6 +11713,22 @@ setInterval(function(){var pl=document.querySelector('#bsl .bsl-plate');if(!pl)r
 /* reward pop-up shows the same art as the card you tapped */
 (function(){var st=document.createElement('style');st.textContent='.wt-rfx .psfx{display:flex;flex-direction:column;align-items:center;gap:6px}.wt-rfx .psfx .psa,.wt-rfx .psfx .bxi,.wt-rfx .psfx .ico{width:clamp(120px,36vh,200px)!important;height:auto!important;max-height:40vh;object-fit:contain;filter:drop-shadow(0 8px 0 rgba(0,0,0,.3))}.wt-rfx .psfx .pbox{width:auto!important}.wt-rfx .psfx b,.wt-rfx .psfx .rar{display:none}';document.head.appendChild(st)})();
 
+/* pass on phones: no bottom bar (premium is bought from the crown / premium button), more room for the rewards */
+(function(){var st=document.createElement('style');st.textContent=
+ '#wtPass .ps2-ft{display:none!important}#wtPass>.ps2{grid-template-rows:auto auto minmax(0,1fr)!important}'
++'#wtPass .tt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}#wtPass .tt small br{display:none!important}#wtPass .tt small .sep{display:inline!important}'
++'#wtPass .lp{cursor:pointer;position:relative}#wtPass .lp.buy::after{content:"GET";position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#3dff8a,#18b85a);color:#0b1030;font:400 12px "Lilita One",system-ui;padding:1px 10px;border-radius:9px;border:2px solid #0b1030;animation:pstrp 1.1s ease-in-out infinite}'
++'#wtPass .c{width:var(--cw)!important}#wtPass .ps2-tr{--cw:clamp(84px,24vh,124px)}#wtPass .pm{max-width:34vw}#wtPass .pm small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
+ document.head.appendChild(st)})();
+(function(){var d=passDraw;passDraw=function(k){d(k);var ov=$('wtPass'),lp=ov&&ov.querySelector('.lp'),P=passData();if(lp&&!P.prem){lp.classList.add('buy','buyp')}}})();
+
+/* 🚗 load every car / skin model in the background right after start (two at a time), so picking one is instant */
+(function(){var started=false;function go(){if(started)return;var G=window.BSGLB;if(!G||!G.ids||!window.THREE||!THREE.GLTFLoader){setTimeout(go,800);return}started=true;
+  var first=[];try{first=[cur().id]}catch(e){}var list=first.concat(G.ids.filter(function(i){return first.indexOf(i)<0})),n=0,run=0;
+  function next(){while(run<2&&n<list.length){var id=list[n++];run++;(function(id){var done=false,fin=function(){if(done)return;done=true;run--;setTimeout(next,60)};try{G.get(id,fin)}catch(e){fin()}setTimeout(fin,15000)})(id)}}
+  next()}
+ if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',function(){setTimeout(go,1200)})})();
+
 // ================= 🛠 MAP MAKER: draw your own track, pick a look, test drive it, save it on this device =================
 var MM_THEMES=[{id:'ring',n:'NIGHT STADIUM',c:'#2a7bff'},{id:'sunset',n:'SUNSET',c:'#ff8a3d'},{id:'frost',n:'SNOW',c:'#9fd8ff'}];
 var MM_KEYS=['sky','fog','plate','stud','hi','curb','walls','hemi','moon','exposure'];
@@ -12405,7 +12421,7 @@ document.head.appendChild(st)})();
 var GEM_TOK=[50,200,500],GEM_GET=[5,22,60];
 function gemsOnl(){return storeData().gems||0}
 function osGemsDraw(){var el=$('osGem');if(!el)return;var w=wallet(),coin='<span class="coin" aria-hidden="true"></span>',h='';
-  for(var k=0;k<3;k++)h+='<button class="skc gpk'+(w<GEM_TOK[k]?' poor':'')+'" data-gk="'+k+'" style="--fr:#c45bff">'+(k===2?'<span class="gbest">BEST VALUE</span>':'')+'<span class="ic">'+'💎'.repeat(k+1)+'</span><b>'+GEM_GET[k]+' GEMS</b><small>YOU HAVE '+gemsOnl()+' 💎</small><span class="pb2">'+coin+' '+GEM_TOK[k]+'</span></button>';
+  for(var k=0;k<3;k++)h+='<button class="skc gpk'+(w<GEM_TOK[k]?' poor':'')+'" data-gk="'+k+'" style="--fr:#c45bff">'+(k===2?'<span class="gbest">BEST VALUE</span>':'')+'<span class="ic gic">'+(typeof IC==='function'?(k===2&&typeof PA==='function'?PA('p_gems'):IC('gem',k?62:52)):'💎')+'</span><b>'+GEM_GET[k]+' GEMS</b><small>YOU HAVE '+gemsOnl()+'</small><span class="pb2">'+coin+' '+GEM_TOK[k]+'</span></button>';
   el.innerHTML=h;[].forEach.call(el.children,function(b){b.onclick=function(){var k=+b.dataset.gk;if(!spend(GEM_TOK[k])){toast('You need '+(GEM_TOK[k]-wallet())+' more online coins');vib(30);return}var d=storeData();d.gems=(d.gems||0)+GEM_GET[k];jset('bs-store',d);vib([20,30,60]);toast('+'+GEM_GET[k]+' 💎 GEMS');try{osConf(['#c45bff','#f1c9ff','#fff'],90)}catch(e){}osDraw();try{gemChip()}catch(e){}}})}
 function gemChip(){var n=$('bslGemN');if(n)n.textContent=gemsOnl()}
 setInterval(gemChip,1500);
@@ -12426,6 +12442,15 @@ setInterval(gemChip,1500);
 (function(){var st=document.createElement('style');st.textContent='#oshop .ov2{background:radial-gradient(circle at 50% 50%,#3a9bff 0%,#1f6fe8 45%,#0d3fae 100%)!important}#oshop .ov2::before{content:"";position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 9deg,transparent 9deg 18deg);animation:rfxSpin 8s linear infinite;pointer-events:none}@keyframes rfxSpin{to{transform:rotate(360deg)}}';document.head.appendChild(st)})();
 
 (function(){var st=document.createElement('style');st.textContent='#oshop .prize{background:linear-gradient(180deg,#ffffff 0%,#e4ecff 60%,#c9d7ff 100%)!important;border:4px solid #fff!important;box-shadow:0 0 0 4px #0b1030,0 10px 0 rgba(0,0,0,.35),0 0 50px var(--pc,rgba(255,196,0,.7))!important}#oshop .prize .ppb{color:#1f6fe8!important;text-shadow:0 3px 0 #0b1030!important}#oshop .prize>span,#oshop .prize>b{color:#0b1030}';document.head.appendChild(st)})();
+
+/* shop fixes: one row per section (cards tall enough on phones), price always at the bottom, headers not cut, gems in order */
+(function(){var st=document.createElement('style');st.textContent=
+ '#oshop #osRow .shsec>:last-child,#oshop #osRow .shsec>.ptgrid{grid-template-rows:minmax(0,min(100%,250px))!important;align-content:center!important}#oshop #osRow .skc{justify-content:center!important}#oshop #osRow .skc>.pb2{margin-top:auto!important}'
++'#oshop #osRow .shsec>.shh{position:static!important;overflow:hidden;text-overflow:ellipsis;max-width:92vw}'
++'#oshop #osRow .skc{display:flex!important;flex-direction:column!important;align-items:center;justify-content:flex-start;overflow:hidden;gap:4px;padding-bottom:8px!important}#oshop #osRow .skc>.pb2,#oshop #osRow .skc>.pb,#oshop #osRow .skc>.buy,#oshop #osRow .skc>button:last-child{margin-top:auto!important;flex:none}'
++'#oshop #osRow .skc>b{flex:none}#oshop #osRow .skc>small,#oshop #osRow .skc>p{flex:0 1 auto;min-height:0;overflow:hidden}'
++'#oshop #osRow .gpk .gic{position:static!important;display:grid!important;place-items:center;height:76px!important;width:auto!important;font-size:0!important;transform:none!important;margin:0!important}#oshop #osRow .gpk .gic .ico,#oshop #osRow .gpk .gic .psa{position:static!important;width:auto!important;height:64px!important;max-width:100%}#oshop .gpk .gbest{position:absolute;top:6px;right:6px;left:auto;z-index:2}#oshop .gpk{position:relative}#oshop .gpk.poor .pb2{color:#ffd23c!important;opacity:.85}';
+ document.head.appendChild(st)})();
 /* ===== Tutorial: dims the screen, lights up one thing, you tap it.
    Part 1 (first visit): driver -> Race -> first track -> laps -> DONE -> PLAY.
    Part 2 (after that first race): what the pad is and how coins get to it. ===== */
