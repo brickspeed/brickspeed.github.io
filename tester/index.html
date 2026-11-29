@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795945580">
+<meta name="bs-build" content="1795948314">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -5420,7 +5420,20 @@ function sparks(dt,lvl){ /* sparks from the rear wheels while drifting, colour s
   spGeo.attributes.position.needsUpdate=true;
 }
 var iq0=new T.Quaternion(),iq1=new T.Quaternion(),ip1=new T.Vector3(),ipos=new T.Vector3(),ilook=new T.Vector3();
-function introFly(){ /* circle high over the whole track, then swoop down into your car */
+function introFly(){if(!ARENA&&P&&N&&!race.m2){try{introRoad();return}catch(e){}}introFlyOld()}
+var IR=null;
+function introRoad(){var u=race.t,tc=view==='chase'?chase:view==='back'?back:cam;tc.updateMatrixWorld(true);tc.getWorldPosition(ip1);tc.getWorldQuaternion(iq1);
+  if(!IR||IR.r!==race){var b=1e9,k0=0;for(var j=0;j<N;j++){var dx=P[j].x-me.x,dz=P[j].z-me.z,d=dx*dx+dz*dz;if(d<b){b=d;k0=j}}IR={r:race,k0:k0}}
+  var fm=MAPS[curMap].fog;scene.fog.near=fm[0];scene.fog.far=fm[1];
+  var a0=.45,a1=INTRO-1.05,ahead=Math.round(12/DS);
+  function at(e){var kf=IR.k0+e*N,k=Math.floor(kf)%N,k2=(k+1)%N,f=kf-Math.floor(kf),x=P[k].x+(P[k2].x-P[k].x)*f,z=P[k].z+(P[k2].z-P[k].z)*f,y=(H[k]||0),la=(k+ahead)%N;
+    ipos.set(x-TX[k]*7,y+5.2,z-TZ[k]*7);ilook.set(P[la].x,(H[la]||0)+1,P[la].z)}
+  if(u<a0){var e0=u/a0;e0=e0*e0;at(0);introCam.position.copy(ip1).lerp(ipos,e0);introCam.lookAt(ilook);introCam.quaternion.slerp(iq1,1-e0);introCam.fov=tc.fov+(66-tc.fov)*e0}
+  else if(u<a1){var e=(u-a0)/(a1-a0);e=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;at(e);introCam.position.copy(ipos);introCam.lookAt(ilook);introCam.fov=66;introFrom=null}
+  else{if(!introFrom){at(1);introCam.position.copy(ipos);introCam.lookAt(ilook);introFrom={p:introCam.position.clone(),q:introCam.quaternion.clone(),f:66}}
+    var e2=Math.min(1,(u-a1)/(INTRO-a1-.12));e2=e2*e2*(3-2*e2);introCam.position.lerpVectors(introFrom.p,ip1,e2);introCam.quaternion.copy(introFrom.q).slerp(iq1,e2);introCam.fov=introFrom.f+(tc.fov-introFrom.f)*e2}
+  introCam.updateProjectionMatrix()}
+function introFlyOld(){ /* circle high over the whole track, then swoop down into your car */
   var u=race.t,orbitEnd=INTRO-1.7,th=Math.atan2(P[0].z-TB.z,P[0].x-TB.x)+Math.PI*.15;
   function orbit(tt){var a=th-1.0+tt/orbitEnd*1.0,R=TB.r*.95,hgt=TB.r*1.05+20;ipos.set(TB.x+Math.cos(a)*R,hgt,TB.z+Math.sin(a)*R);introCam.position.copy(ipos);introCam.lookAt(ilook.set(TB.x,0,TB.z));introCam.fov=52}
   if(u<orbitEnd){orbit(u)}
@@ -6386,7 +6399,7 @@ window.BSToon=TOON;
 function toonize(id){var m=MAPS[id];if(!toonOn()||!m||m._t)return;m._t=1;var look=m.look||id;if(look==='sunset'||look==='canyon'){toonDayize(m);return}var isRing=look==='ring';if(!isRing)return;
   m.sky=0x2a1d78;m.fog=[60,260];if(m.snowy){m.plate='#7d6fc0';m.stud='#9486d6';m.hi='rgba(255,255,255,.4)'}else{m.plate='#33287a';m.stud='#43369a';m.hi='rgba(190,170,255,.22)'}m.curb=[0xe8262f,0xffffff];
   m.walls=[0xe3322a,0x1d4fd8,0x8b3ff0,0xff8a1f,0xffd23c,0x1fae4a];m.hemi=[0xb8a8ff,0x2a1d5a,.46];m.moon=[0xffe6d0,1.0];m.exposure=1.0;m.toonRing=1;m.toonOn=1}
-function toonDayize(m){m.toonOn=1;m.toonDay=1;m.sky=0x8fd0ff;m.fog=[150,420];m.plate='#eb9a5c';m.stud='#f6b277';m.hi='rgba(255,230,190,.25)';m.curb=[0xe8262f,0xffffff];
+function toonDayize(m){m.toonOn=1;m.toonDay=1;m.sky=0x8fd0ff;m.fog=[95,330];m.plate='#eb9a5c';m.stud='#f6b277';m.hi='rgba(255,230,190,.25)';m.curb=[0xe8262f,0xffffff];
   m.walls=[0xe3322a,0x1d4fd8,0xffd23c,0xe3322a,0x1d4fd8,0xffd23c];m.hemi=[0xdff0ff,0xb0603a,.55];m.moon=[0xfff2dc,1.05];m.exposure=.92}
 /* every material becomes flat cartoon shading (2 tones + shadow) */
 var TOONG=null,TOONC=new Map();
@@ -6476,7 +6489,7 @@ function toonLighthouse(){var g=new T.Group(),mt=function(c,e){return new T.Mesh
   var dk=new T.Mesh(new T.CylinderGeometry(2.6,2.6,.5,16),mt(0x2a2440));dk.position.y=15.85;g.add(dk);var lm=new T.Mesh(new T.CylinderGeometry(1.4,1.4,2,12),mt(0xfff3b0,0xffc040));lm.position.y=17.1;g.add(lm);var rf=new T.Mesh(new T.ConeGeometry(1.9,2.2,12),mt(0xe3322a));rf.position.y=19.2;g.add(rf);return g}
 function toonDesert(G,R,spots,place,cx,cz){var V=scVMat(),inst=function(geo,mat,list,s0,s1,y){return scInst(G,geo,mat,list.map(function(q){return [q[0],y||0,q[1],q[2],s0+R()*(s1-s0)]}),true)};
   /* red rock canyon all around, big mesas further out */
-  [toonMesaGeo(R,0),toonMesaGeo(R,1),toonMesaGeo(R,2)].forEach(function(geo,i){inst(geo,V,spots(4,18,32,22),.6,.9);inst(geo,V,spots(7,30,75,28),.9,1.6);inst(geo,V,spots(9,75,150,40),1.5,2.6)});
+  [toonMesaGeo(R,0),toonMesaGeo(R,1),toonMesaGeo(R,2)].forEach(function(geo,i){inst(geo,V,spots(4,18,32,22),.6,.9);inst(geo,V,spots(16,20,42,16),1.0,1.7);inst(geo,V,spots(7,30,75,28),.9,1.6);inst(geo,V,spots(9,75,150,40),1.5,2.6)});
   scBackdrop(G,function(c,W,H){c.clearRect(0,0,W,H);scRidge(c,W,H,120,50,30,'#e07a5c',11);scRidge(c,W,H,165,40,22,'#c9533f',12);scRidge(c,W,H,215,20,12,'#a8402f',13)},70);
   /* cacti, bushes, barrels */
   var cS=spots(50,7.5,14,4).concat(spots(70,14,50,6)),cI=place(toonCactusGeo(),cS,.8,1.4);tgInst(G,'cactus',cS,4.6,cI,R);var cF=spots(40,50,120,10);place(toonCactusGeo(),cF,1.6,2.4);place(toonBushGeo(),spots(110,7,16,2.6).concat(spots(80,16,60,5)),.8,1.6);var bS=spots(30,7.5,16,3),bI=place(toonBarrelGeo(),bS,.9,1.1);tgInst(G,'barrel',bS,1.8,bI,R);
@@ -6552,7 +6565,7 @@ function canyonScene(G){var mesh=new T.Mesh(canyonGeo(),new T.MeshStandardMateri
 
 /* ================= 🌟 Brick Ring like the reference: brick arch, sticker bricks, billboards, glowing lamps ================= */
 function toonStickerTex(){if(TOONP.stk)return TOONP.stk;TOONP.stk=toonTex(128,128,function(g){g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.arc(64,64,58,0,7);g.fill();g.translate(64,64);g.scale(.44,.44);g.fillStyle='#1a1030';g.beginPath();for(var i=0;i<16;i++){var r=i%2?92:122,a=i*Math.PI/8-Math.PI/2;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.fill();g.fillStyle='#ffb21f';g.beginPath();for(var j=0;j<16;j++){var r2=j%2?80:108,a2=j*Math.PI/8-Math.PI/2;g.lineTo(Math.cos(a2)*r2,Math.sin(a2)*r2)}g.fill();g.font='900 italic 120px system-ui';g.textAlign='center';g.textBaseline='middle';g.lineWidth=14;g.strokeStyle='#1a1030';g.strokeText('B',4,8);g.fillStyle='#fff';g.fillText('B',4,8)});return TOONP.stk}
-function toonRingPlus(G,R){try{if(SCN.back&&SCN.back.material){SCN.back.material.color.setHex(0xd49cff)}}catch(e){}var gm=function(c,e){return new T.MeshToonMaterial({color:c,gradientMap:toonGrad(),emissive:e||0})};
+function toonRingPlus(G,R){try{toonRingTowers(G,R)}catch(e){console.warn('towers',e)}try{if(SCN.back&&SCN.back.material){SCN.back.material.color.setHex(0xd49cff)}}catch(e){}var gm=function(c,e){return new T.MeshToonMaterial({color:c,gradientMap:toonGrad(),emissive:e||0})};
   toonWallBricks(G,R,[0xc81e28,0x1f3fc8,0x6a2fd0,0xe8781e]);
   /* 2. the big brick arch */
   var k=Math.round(42/DS)%N,ar=new T.Group(),r=(E[k]||5.5)+3.4,h=5.5;if(0){
@@ -6647,6 +6660,20 @@ function toonWallBricks(G,R,cols){var gm=function(c){return new T.MeshToonMateri
   var stu=new T.CylinderGeometry(.32,.32,.22,12);ST.forEach(function(l,i){if(l.length)scInst(G,stu,gm(cols[i]),l,false)});
   if(SD.length){var im=new T.InstancedMesh(new T.PlaneGeometry(1.05,1.05),new T.MeshBasicMaterial({map:toonStickerTex(),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),SD.length),o3=new T.Object3D();
     SD.forEach(function(d,i){o3.position.set(d.x,d.y,d.z);o3.rotation.set(0,d.ry,0);o3.updateMatrix();im.setMatrixAt(i,o3.matrix)});im.userData.noToon=1;G.add(im)}}
+
+/* big brick towers left and right of the road so the edge of the ground is never seen */
+function toonRingTowers(G,R){var cx=0,cz=0,n=0;for(var i=0;i<N;i+=10){cx+=P[i].x;cz+=P[i].z;n++}cx/=n;cz/=n;
+  var cols=[0x5a2fb8,0x7a3fe0,0xb02a4a,0x3a2a9a,0x2a4fc8],L=cols.map(function(){return []}),TOP=cols.map(function(){return []}),W=[];
+  scSpots(R,46,20,48,cx,cz,268,13).forEach(function(q){var hgt=1+(R()*5|0),ci=R()*cols.length|0,w=5+R()*5,d=5+R()*5;for(var j=0;j<hgt;j++){var c2=(ci+(j%2))%cols.length;L[c2].push([q[0],j*3.2,q[1],q[2],1,w,d])}
+    TOP[(ci+hgt)%cols.length].push([q[0],hgt*3.2,q[1],q[2],1,w,d]);if(R()<.7)W.push([q[0],hgt*1.6,q[1],q[2],w,d,hgt*3.2])});
+  var gm=function(c,e){return new T.MeshToonMaterial({color:c,gradientMap:toonGrad(),emissive:e||0})},bg=new T.BoxGeometry(1,3.2,1);bg.translate(0,1.6,0);
+  var put=function(geo,mat,list,sy){if(!list.length)return;var im=new T.InstancedMesh(geo,mat,list.length),o=new T.Object3D();list.forEach(function(q,i){o.position.set(q[0],q[1],q[2]);o.rotation.set(0,q[3],0);o.scale.set(q[5],sy||1,q[6]);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.castShadow=true;im.receiveShadow=true;G.add(im)};
+  L.forEach(function(l,i){put(bg,gm(cols[i]),l)});
+  var sg=new T.CylinderGeometry(.14,.14,.12,8);sg.translate(0,.06,0);var studs=cols.map(function(){return []});TOP.forEach(function(l,i){l.forEach(function(q){for(var a=-1;a<=1;a+=2)for(var b=-1;b<=1;b+=2)studs[i].push([q[0]+Math.cos(q[3])*a*q[5]*.25+Math.sin(q[3])*b*q[6]*.25,q[1],q[2]-Math.sin(q[3])*a*q[5]*.25+Math.cos(q[3])*b*q[6]*.25,q[3],1,q[5]*1.4,q[6]*1.4])})});
+  studs.forEach(function(l,i){put(sg,gm(cols[i]),l,6)});
+  /* glowing windows on the towers */
+  var wt=toonTex(64,64,function(g,w,h){g.fillStyle='rgba(0,0,0,0)';g.clearRect(0,0,w,h);for(var y=4;y<h;y+=14)for(var x=4;x<w;x+=14)if(Math.random()<.6){g.fillStyle=Math.random()<.5?'#ffd77a':'#9fd0ff';g.fillRect(x,y,7,8)}});wt.wrapS=wt.wrapT=T.RepeatWrapping;
+  W.forEach(function(q){var pl=new T.Mesh(new T.BoxGeometry(q[4]+.05,q[6]*.8,q[5]+.05),new T.MeshBasicMaterial({map:wt,transparent:true,depthWrite:false}));pl.position.set(q[0],q[6]*.5,q[2]);pl.rotation.y=q[3];pl.userData.noToon=1;G.add(pl)})}
 
 /* ================= ABILITY VISUAL EFFECTS: comic word, flash, shockwaves, beams, puffs, flames ================= */
 function hexOf(col){return new T.Color(col).getHex()}
