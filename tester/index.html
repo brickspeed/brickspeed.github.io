@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795941425">
+<meta name="bs-build" content="1795941671">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -857,6 +857,7 @@ asphalt.wrapS=asphalt.wrapT=T.RepeatWrapping;
 var TH={plate:'#0d1a36',stud:'#173163',hi:'rgba(120,160,255,.18)'};
 var plate=canvasTex(256,256,function(g,w,h){
   g.fillStyle=TH.plate;g.fillRect(0,0,w,h);
+  if(TH.flat){for(var q=0;q<140;q++){var px=(q*97%256),py=(q*57%256)+(q%7)*3;g.fillStyle=q%3?'rgba(255,255,255,.07)':'rgba(0,0,0,.07)';g.beginPath();g.ellipse(px,py,3+q%5,2+q%3,q,0,7);g.fill()}return}
   var s=w/8;
   for(var y=0;y<8;y++)for(var x=0;x<8;x++){
     var cx=x*s+s/2,cy=y*s+s/2;
@@ -1040,7 +1041,7 @@ function nearOther(x,z,k,r){ /* is (x,z) within r of a part of the track far fro
   for(var j=0;j<N;j+=2){if(cyc(j,k)<N/8)continue;var dx=P[j].x-x,dz=P[j].z-z;if(dx*dx+dz*dz<r*r)return true}return false;
 }
 function applyTheme(m){
-  TH.plate=m.plate;TH.stud=m.stud;TH.hi=m.hi;plate.redraw();
+  TH.plate=m.plate;TH.stud=m.stud;TH.hi=m.hi;TH.flat=!!(m.toonOn||m.toonGlb);plate.redraw();
   scene.background.setHex(m.sky);scene.fog.color.setHex(m.sky);scene.fog.near=m.fog[0];scene.fog.far=m.fog[1];
   if(typeof hemi!=='undefined'){hemi.color.setHex(m.hemi[0]);hemi.groundColor.setHex(m.hemi[1]);hemi.intensity=m.hemi[2]}
   if(typeof moon!=='undefined'){moon.color.setHex(m.moon[0]);moon.intensity=m.moon[1]}
@@ -6445,7 +6446,7 @@ function toonProps(){if(!toonOn()||!trackGroup||!TOONP||!TOONC)return;var m=MAPS
   var lg2=new T.Mesh(new T.CircleGeometry(3.2,24),new T.MeshBasicMaterial({map:toonBadge(),transparent:true}));lg2.position.set(0,0,6.15);bl.add(lg2);var lg3=lg2.clone();lg3.position.z=-6.15;lg3.rotation.y=Math.PI;bl.add(lg3);
   bl.position.set(0,55,0);G.add(bl);TOONP.blimp=bl;TOONP.cx=0;TOONP.cz=0;for(var ii=0;ii<N;ii+=20){TOONP.cx+=P[ii].x;TOONP.cz+=P[ii].z}TOONP.cx/=Math.ceil(N/20);TOONP.cz/=Math.ceil(N/20);
   if(m.toonRing){try{toonRingPlus(G,R)}catch(e){console.warn('ringplus',e)}}
-  toonPass(G);try{toonGlow(trackGroup)}catch(e){}}
+  toonPass(G);G.traverse(function(o){if(o.isMesh&&!o.userData.noToon&&!(o.material&&o.material.transparent)){o.castShadow=true;o.receiveShadow=true}});try{toonGlow(trackGroup)}catch(e){}}
 function toonPropsTick(dt){if(TOONP.sky&&TOONP.sky.parent){try{var cc=activeCam(),cp=new T.Vector3();cc.getWorldPosition(cp);TOONP.sky.position.set(cp.x,cp.y,cp.z);TOONP.moonSp&&TOONP.moonSp.parent&&TOONP.moonSp.position.set(cp.x-110,cp.y+95,cp.z-170)}catch(e){}}var b=TOONP.blimp;if(!b||!b.parent)return;var a=performance.now()/1000*.05;b.position.set(TOONP.cx+Math.cos(a)*110,55+Math.sin(a*3)*2,TOONP.cz+Math.sin(a)*110);b.rotation.y=-a}
 /* brighter, punchier colours on screen */
 (function(){if(!toonOn())return;var st=document.createElement('style');st.textContent='body.bsToonOn canvas#game{filter:saturate(1.12) contrast(1.08)}';document.head.appendChild(st)})();
@@ -6534,7 +6535,7 @@ function toonDesert(G,R,spots,place,cx,cz){var V=scVMat(),inst=function(geo,mat,
  var st=document.createElement('style');st.textContent=c;(document.head||document.documentElement).appendChild(st)})();
 
 /* ---------- 🏜 BRICK CANYON: the desert map from the user's 3D file (canyon_data.js) ---------- */
-MAPS.canyon={name:'Brick Canyon',ctrl:CANYON_CTRL,toonGlb:1,sky:0x8fd0ff,fog:[150,420],plate:'#e8945a',stud:'#f2a86a',hi:'rgba(255,230,190,.25)',curb:[0xe8262f,0xffffff],
+MAPS.canyon={name:'Brick Canyon',ctrl:CANYON_CTRL,toonGlb:1,toonOn:1,sky:0x8fd0ff,fog:[150,420],plate:'#e8945a',stud:'#f2a86a',hi:'rgba(255,230,190,.25)',curb:[0xe8262f,0xffffff],
   walls:[0xe3322a,0x1d4fd8,0xffd23c,0xe3322a,0x1d4fd8,0xffd23c],hemi:[0xdff0ff,0xb0603a,.7],moon:[0xfff2dc,1.15],exposure:1.0};
 var CANYON_GEO=null;
 function canyonGeo(){if(CANYON_GEO)return CANYON_GEO;var bin=atob(CANYON_B64),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
