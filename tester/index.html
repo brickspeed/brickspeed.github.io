@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795949854">
+<meta name="bs-build" content="1795950438">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -926,12 +926,12 @@ var MAPS={
   sunset:{name:'Sunset Speedway',ctrl:[[0,90],[0,-90],[15,-128],[60,-145],[115,-135],[148,-95],[155,-20],[150,50],[132,95],[90,120],[40,122],[10,112]],
     sky:0x3a1830,fog:[40,220],plate:'#5a3418',stud:'#7a4a22',hi:'rgba(255,200,140,.18)',curb:[0xff7a1a,0xfff1dc],walls:[0xff9a3d,0x6b2a14,0xffd23c,0x6b2a14,0xfff1dc,0x6b2a14],
     hemi:[0xffa36b,0x2a0f1a,.75],moon:[0xffb070,1.15],exposure:1.12},
-  frost:{name:'Frost Canyon',ctrl:[[0,40],[0,-45],[14,-75],[46,-82],[66,-60],[58,-28],[78,-6],[110,-14],[132,8],[126,46],[96,58],[70,80],[38,96],[12,80]],
-    sky:0x9fbad8,fog:[30,170],plate:'#cfdcea',stud:'#eef4fb',hi:'rgba(255,255,255,.5)',curb:[0x2a7bff,0xffffff],walls:[0xbfe6ff,0xffffff,0x7fb5e6,0xffffff,0xe0f1ff,0x7fb5e6],
+  frost:{name:'Frost Canyon',ctrl:[[0,40],[0,-45],[14,-75],[46,-82],[66,-60],[58,-28],[78,-6],[110,-14],[132,8],[126,46],[96,58],[70,80],[38,96],[12,80]],tunnel:{from:[131,22],to:[78,74]},
+    sky:0x9fbad8,fog:[70,330],plate:'#cfdcea',stud:'#eef4fb',hi:'rgba(255,255,255,.5)',curb:[0x2a7bff,0xffffff],walls:[0xbfe6ff,0xffffff,0x7fb5e6,0xffffff,0xe0f1ff,0x7fb5e6],
     hemi:[0xdfeaff,0x6b85a6,.95],moon:[0xffffff,1.0],exposure:1.0},
   /* figure 8: the second pass climbs a ramp and crosses OVER the first one; the far end splits in two around an island */
   bridge:{name:'Sky Bridge',ctrl:(function(){var a=[];for(var i=0;i<18;i++){var u=-.55+i/18*Math.PI*2;a.push([125*Math.sin(u),85*Math.sin(2*u)])}return a})(),
-    bridge:{at:[0,0],h:6.2,flat:22,ramp:46},fork:{at:[125,0],len:46,w:5},
+    bridge:{at:[0,0],h:9,flat:22,ramp:52},fork:{at:[125,0],len:46,w:5},
     sky:0x0f0620,fog:[30,200],plate:'#24103d',stud:'#3a1a5e',hi:'rgba(255,120,255,.16)',curb:[0xff2fb4,0xf3e9ff],walls:[0xff2fb4,0x1a0b2e,0x29e0ff,0x1a0b2e,0xf3e9ff,0x1a0b2e],
     hemi:[0x8a5ad8,0x0a0414,.7],moon:[0xd9b8ff,1.0],exposure:1.1},
   /* roller coaster: hills, banked corners, a kicker jump, a dark tunnel through the S-bends, boost pads, ice + oil,
@@ -6701,6 +6701,7 @@ function edgeFill(){var m=MAPS[curMap];if(!m||m.arena||!trackGroup||!P||!N)retur
   if(trackGroup.getObjectByName('edgeFill'))return;var G=new T.Group();G.name='edgeFill';trackGroup.add(G);var R=scRand(curMap+'edge'),th=EDGE_THEME[look]||{c:m.walls.slice(0,5),win:1};
   try{toonRingTowers(G,R,th.c,!th.win,60)}catch(e){console.warn('edge towers',e)}
   try{nearPiles(G,R,th.c.slice(0,4))}catch(e){console.warn('piles',e)}
+  if(look==='frost'){try{frostPlus(G,R)}catch(e){console.warn('frost+',e)}}
   /* grandstands full of fans on the long straights */
   try{var ct=scCrowd(),st=scStraights(32);st.slice(0,3).forEach(function(k,i){var sd=i%2?1:-1,x=P[k].x+NX[k]*(E[k]+11)*sd,z=P[k].z+NZ[k]*(E[k]+11)*sd;if(!scFree(x,z,6))return;scBeside(G,scStand(26,ct),k,sd,10)})}catch(e){console.warn('edge stands',e)}
   /* crate stacks and barrels behind the walls */
@@ -6723,6 +6724,37 @@ function nearPiles(G,R,cols){var cx=0,cz=0,n=0;for(var i=0;i<N;i+=10){cx+=P[i].x
   scSpots(R,70,9,20,cx,cz,268,4).forEach(function(q){var h=1+(R()*3|0);for(var j=0;j<h;j++)L[(R()*cols.length)|0].push([q[0]+(R()-.5)*.4,j*1.2,q[1]+(R()-.5)*.4,q[2]+(R()-.5)*.3,1])});
   var bg=new T.BoxGeometry(2.1,1.2,1.05);bg.translate(0,.6,0);var sg=new T.CylinderGeometry(.3,.3,.24,10);
   L.forEach(function(l,i){if(!l.length)return;var mt=new T.MeshToonMaterial({color:cols[i],gradientMap:toonGrad()});scInst(G,bg,mt,l,true);var st=[];l.forEach(function(b){for(var a=-1;a<=1;a+=2)st.push([b[0]+Math.cos(b[3])*a*.5,b[1]+1.32,b[2]-Math.sin(b[3])*a*.5,b[3],1])});scInst(G,sg,mt,st,false)})}
+
+/* ================= 🏔 FROST CANYON: snowy mountains, a mountain tunnel over the road, ski lifts with moving chairs ================= */
+var SKI=[];
+function frostPlus(G,R){var V=scVMat(),cx=0,cz=0,n=0;for(var i=0;i<N;i+=10){cx+=P[i].x;cz+=P[i].z;n++}cx/=n;cz/=n;
+  var rock=[0x6f86a8,0x5d7396,0x8aa0c0],snow=0xffffff;
+  /* 1. the mountain the road tunnels through: rocks on both sides and over the top of the tunnel */
+  var tun=[];for(var k=0;k<N;k++)if(typeof TUN!=='undefined'&&TUN[k]>0)tun.push(k);
+  var rk=scMerge([[new T.DodecahedronGeometry(1,0),rock[0],scM(0,0,0)]]),sc=scMerge([[new T.DodecahedronGeometry(1,0),snow,scM(0,0,0)]]),RL=[],SL2=[];
+  for(var j=0;j<tun.length;j+=Math.max(1,Math.round(5/DS))){var k2=tun[j],e=(E[k2]||5.5);
+    [-1,1].forEach(function(sd){for(var l=0;l<3;l++){var off=e+5+l*6+R()*3,x=P[k2].x+NX[k2]*off*sd,z=P[k2].z+NZ[k2]*off*sd,sz=6+l*2.5+R()*3;RL.push([x,sz*.45+l*1.5,z,R()*6,sz]);SL2.push([x,sz*.45+l*1.5+sz*.55,z,R()*6,sz*.6])}});
+    var ts=e+5,ty=7.4+ts*.85;RL.push([P[k2].x,ty,P[k2].z,R()*6,ts]);SL2.push([P[k2].x,ty+ts*.55,P[k2].z,R()*6,ts*.75])}
+  var put=function(geo,list,yS){if(!list.length)return;var im=new T.InstancedMesh(geo,V,list.length),o=new T.Object3D();list.forEach(function(q,i){o.position.set(q[0],q[1],q[2]);o.rotation.set(R()*.3,q[3],R()*.3);o.scale.set(q[4],q[4]*(yS||.8),q[4]);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.castShadow=true;im.receiveShadow=true;G.add(im)};
+  put(rk,RL,.85);put(sc,SL2,.45);
+  /* 2. big snowy mountains all around */
+  var mt=[];scSpots(R,18,55,140,cx,cz,268,40).forEach(function(q){mt.push({x:q[0],z:q[1],r:22+R()*26,h:45+R()*55})});
+  var mG=scMerge([[new T.ConeGeometry(1,1,7),rock[1],scM(0,.5,0)]]),cG=scMerge([[new T.ConeGeometry(1,1,7),snow,scM(0,.5,0)]]),ML=[],CL=[];
+  mt.forEach(function(m2){var a=R()*6;ML.push([m2.x,0,m2.z,a,m2.r,m2.h]);CL.push([m2.x,m2.h*.6,m2.z,a,m2.r*.42,m2.h*.41]);/* a second smaller peak */var ox=m2.x+(R()-.5)*m2.r,oz=m2.z+(R()-.5)*m2.r;ML.push([ox,0,oz,a,m2.r*.6,m2.h*.6]);CL.push([ox,m2.h*.36,oz,a,m2.r*.26,m2.h*.25])});
+  var put2=function(geo,list){var im=new T.InstancedMesh(geo,V,list.length),o=new T.Object3D();list.forEach(function(q,i){o.position.set(q[0],q[1],q[2]);o.rotation.set(0,q[3],0);o.scale.set(q[4],q[5],q[4]);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.receiveShadow=true;G.add(im)};
+  put2(mG,ML);put2(cG,CL);
+  /* 3. ski lifts: pylons from the foot of two mountains to their peaks, a cable, chairs going up and down */
+  SKI=[];mt.slice().sort(function(a,b){return Math.hypot(a.x-cx,a.z-cz)-Math.hypot(b.x-cx,b.z-cz)}).slice(0,3).forEach(function(m2,mi){
+    var dx=cx-m2.x,dz=cz-m2.z,dl=Math.hypot(dx,dz)||1;dx/=dl;dz/=dl;var foot=new T.Vector3(m2.x+dx*(m2.r+14),0,m2.z+dz*(m2.r+14)),peak=new T.Vector3(m2.x+dx*3,m2.h*.86,m2.z+dz*3);
+    if(!scFree(foot.x,foot.z,6))return;var pm=new T.MeshToonMaterial({color:0x3a3f52,gradientMap:toonGrad()}),side=new T.Vector3(-dz,0,dx);
+    for(var p=0;p<=6;p++){var u=p/6,b=foot.clone().lerp(peak,u),gh=u*u*m2.h*.0+ (u<.98?0:0),ground=Math.max(0,m2.h*(1-Math.hypot(b.x-m2.x,b.z-m2.z)/m2.r))*.95,h=b.y-ground+4;if(h<3)h=3;
+      var pl=new T.Mesh(new T.BoxGeometry(.5,h,.5),pm);pl.position.set(b.x,ground+h/2,b.z);G.add(pl);var arm=new T.Mesh(new T.BoxGeometry(4.6,.35,.35),pm);arm.position.set(b.x,ground+h,b.z);arm.rotation.y=Math.atan2(side.x,side.z)+Math.PI/2;G.add(arm)}
+    var lines=[],chairs=[];[-1,1].forEach(function(sd){var off=side.clone().multiplyScalar(2.1*sd),a2=foot.clone().add(off).setY(4),b2=peak.clone().add(off).setY(peak.y+4);
+      var cg=new T.BufferGeometry().setFromPoints([a2,b2]),ln=new T.Line(cg,new T.LineBasicMaterial({color:0x1a1d2a}));ln.userData.noToon=1;G.add(ln);
+      for(var c=0;c<7;c++){var ch=new T.Group(),col=[0xe3322a,0x1d4fd8,0xffd23c][(c+mi)%3],cm=new T.MeshToonMaterial({color:col,gradientMap:toonGrad()});var bar=new T.Mesh(new T.BoxGeometry(.12,1.6,.12),pm);bar.position.y=-.8;ch.add(bar);var seat=new T.Mesh(new T.BoxGeometry(1.8,.3,.9),cm);seat.position.y=-1.6;ch.add(seat);var back=new T.Mesh(new T.BoxGeometry(1.8,.9,.2),cm);back.position.set(0,-1.2,-.4);ch.add(back);ch.rotation.y=Math.atan2(dx,dz);G.add(ch);
+        SKI.push({o:ch,a:sd>0?a2:b2,b:sd>0?b2:a2,u:c/7})}})})}
+function skiTick(dt){if(!SKI.length)return;SKI=SKI.filter(function(c){return c.o.parent});SKI.forEach(function(c){c.u=(c.u+dt*.025)%1;c.o.position.lerpVectors(c.a,c.b,c.u)})}
+window.BSTp=function(fx,fz){var b=1e9,k=0;for(var j=0;j<N;j++){var d=(P[j].x-fx)*(P[j].x-fx)+(P[j].z-fz)*(P[j].z-fz);if(d<b){b=d;k=j}}var c=cars.filter(function(c){return c.me})[0];if(!c)return -1;c.x=P[k].x;c.z=P[k].z;c.a=ANG[k];return k};
 
 /* ================= ABILITY VISUAL EFFECTS: comic word, flash, shockwaves, beams, puffs, flames ================= */
 function hexOf(col){return new T.Color(col).getHex()}
@@ -7488,7 +7520,7 @@ function frame(now){
   var reps=race.on&&race.dz&&race.phase==='go'&&!cars.some(function(c){return alive(c)&&(c.me||c.human)})?4:1;   /* every human is out: fast forward to the end */
   requestAnimationFrame(frame);   /* first, so one bad frame can never stop the game */
   for(var sb=0;sb<sub;sb++){try{for(var rp=0;rp<reps;rp++)step(dt)}catch(e){if(!window.__bsErr){window.__bsErr=1;console.error(e)}}try{afxTick(dt*reps)}catch(e){}try{propsTick(dt*reps)}catch(e){}try{if(ARENA&&me&&(me.xr||me.xRk))xTick(me,dt*reps)}catch(e){}try{glideTick(dt*reps);glidePost(dt*reps)}catch(e){console.warn(e)}}
-  try{ctlTick();lobTick()}catch(e){}try{snowTick(raw)}catch(e){if(!window.__snowErr){window.__snowErr=1;console.warn('snow',e)}}try{xmasTick(raw)}catch(e){}try{toonTick(raw);toonPropsTick(raw)}catch(e){}try{padsTick(raw);crowdTick()}catch(e){}try{airTick()}catch(e){}renderer.render(scene,activeCam());
+  try{ctlTick();lobTick()}catch(e){}try{snowTick(raw)}catch(e){if(!window.__snowErr){window.__snowErr=1;console.warn('snow',e)}}try{xmasTick(raw)}catch(e){}try{toonTick(raw);toonPropsTick(raw)}catch(e){}try{padsTick(raw);crowdTick()}catch(e){}try{skiTick(raw)}catch(e){}try{airTick()}catch(e){}renderer.render(scene,activeCam());
 }
 /* low FPS: draw fewer pixels (sharpness comes back when the computer keeps up) */
 var AR={n:0,sum:0,base:0,pr:0};
@@ -11290,16 +11322,16 @@ setTimeout(function(){try{if(advDue()&&document.getElementById('bsl').classList.
  +'@media (max-height:520px){.wt-card{padding:8px 10px}.wt-h small{margin-bottom:4px}.adv-g{grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.adv-g .dr{aspect-ratio:.8}.ps-tr .col{grid-template-rows:68px 18px 68px;flex-basis:64px}}';document.head.appendChild(st)})();
 
 /* 🎁 reward pop-up: rays, the reward grows in, sparkles, then it flies away */
-function wtRewardFx(icon,txt,prem){var o=document.createElement('div');o.className='wt-rfx'+(prem?' prem':'');o.innerHTML='<div class="rays"></div><div class="glow"></div><div class="it">'+icon+'</div><b>'+String(txt||'').toUpperCase()+'</b><small>TAP TO CONTINUE</small>';
+function wtRewardFx(icon,txt,prem){var o=document.createElement('div');o.className='wt-rfx'+(prem?' prem':'');var T0=String(txt||'').toUpperCase(),mm=T0.match(/^(\d+)\s+(.+)$/),title=mm&&T0.indexOf('+')<0?mm[2]:(prem?'PREMIUM REWARD':'REWARD'),amt=mm&&T0.indexOf('+')<0?'x '+mm[1]:T0;var EM={COINS:'🪙',POWER:'⚡',GEMS:'💎'};if(mm&&EM[title])icon='<span class="big1">'+EM[title]+'</span>';o.innerHTML='<div class="rays"></div><div class="glow"></div><h2>'+title+'</h2><div class="it">'+icon+'</div><b>'+amt+'</b><small>TAP TO CONTINUE</small>';
   for(var i=0;i<18;i++){var sp=document.createElement('i');sp.className='sp';sp.style.setProperty('--a',(i*20)+'deg');sp.style.setProperty('--d',(90+Math.random()*90)+'px');sp.style.animationDelay=(.15+Math.random()*.2)+'s';o.appendChild(sp)}
   document.body.appendChild(o);var t0=Date.now(),close=function(){if(Date.now()-t0<450)return;o.classList.add('out');setTimeout(function(){o.remove()},380)};o.addEventListener('click',close);setTimeout(close,2600)}
 (function(){var st=document.createElement('style');st.textContent=
- '.wt-rfx{position:fixed;inset:0;z-index:9900;display:grid;place-items:center;align-content:center;gap:10px;background:radial-gradient(circle at 50% 45%,rgba(50,36,140,.96),rgba(6,8,30,.98));color:#fff;font-family:"Lilita One",system-ui;animation:rfxIn .25s ease-out}'
-+'.wt-rfx .rays{position:absolute;left:50%;top:45%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(rgba(255,220,120,.07) 0 10deg,transparent 10deg 20deg);animation:rfxSpin 6s linear infinite;pointer-events:none}'
-+'.wt-rfx.prem .rays{background:repeating-conic-gradient(rgba(255,170,60,.11) 0 10deg,transparent 10deg 20deg)}'
+ '.wt-rfx{position:fixed;inset:0;z-index:9900;display:grid;place-items:center;align-content:center;gap:10px;background:radial-gradient(circle at 50% 50%,#3a9bff 0%,#1f6fe8 45%,#0d3fae 100%);color:#fff;font-family:"Lilita One",system-ui;animation:rfxIn .25s ease-out}'
++'.wt-rfx .rays{position:absolute;left:50%;top:45%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 9deg,transparent 10deg 20deg);animation:rfxSpin 6s linear infinite;pointer-events:none}'
++'.wt-rfx.prem .rays{background:repeating-conic-gradient(rgba(255,230,120,.14) 0 9deg,transparent 10deg 20deg)}'
 +'.wt-rfx .glow{position:absolute;left:50%;top:45%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,140,.75),rgba(255,200,60,0) 70%);animation:rfxPulse 1.2s ease-in-out infinite}'
-+'.wt-rfx .it{position:relative;transform:scale(0) rotate(-20deg);animation:rfxPop .55s cubic-bezier(.2,1.6,.4,1) .1s forwards;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}.wt-rfx .it{font-size:clamp(48px,14vh,84px);line-height:1;text-align:center}.wt-rfx .it *{font-size:inherit!important;line-height:1!important}.wt-rfx .it .rw{display:flex;flex-direction:column;align-items:center;gap:4px}.wt-rfx .it .rw>*:not(:first-child){font-size:.4em!important}'
-+'.wt-rfx b{position:relative;margin-top:18px;font-size:clamp(22px,5vw,38px);letter-spacing:.03em;text-shadow:0 3px 0 #0a0e26,2px 0 0 #0a0e26,-2px 0 0 #0a0e26,0 -2px 0 #0a0e26;opacity:0;animation:rfxUp .4s ease-out .45s forwards}'
++'.wt-rfx .it{position:relative;transform:scale(0) rotate(-20deg);animation:rfxPop .55s cubic-bezier(.2,1.6,.4,1) .1s forwards;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}.wt-rfx .it .big1{font-size:1.7em}.wt-rfx .it{font-size:clamp(48px,14vh,84px);line-height:1;text-align:center}.wt-rfx .it *{font-size:inherit!important;line-height:1!important}.wt-rfx .it .rw{display:flex;flex-direction:column;align-items:center;gap:4px}.wt-rfx .it .rw>*:not(:first-child){font-size:.4em!important}'
++'.wt-rfx.prem{background:radial-gradient(circle at 50% 50%,#ffb83a 0%,#e8741a 45%,#9a3a0a 100%)}.wt-rfx h2{position:relative;margin:0 0 8px;font:400 clamp(28px,7vh,48px)/1 "Lilita One",system-ui;letter-spacing:.03em;text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 2px #000;animation:rfxUp .35s ease-out}.wt-rfx b{position:relative;margin-top:18px;font-size:clamp(22px,5vw,38px);letter-spacing:.03em;text-shadow:0 3px 0 #0a0e26,2px 0 0 #0a0e26,-2px 0 0 #0a0e26,0 -2px 0 #0a0e26;opacity:0;animation:rfxUp .4s ease-out .45s forwards}'
 +'.wt-rfx small{position:relative;font:800 11px system-ui;letter-spacing:.14em;opacity:.0;animation:rfxUp .4s ease-out 1s forwards}'
 +'.wt-rfx .sp{position:absolute;left:50%;top:45%;width:10px;height:10px;margin:-5px;border-radius:2px;background:#ffd23c;transform:rotate(var(--a)) translateY(0) scale(0);animation:rfxSp .8s ease-out forwards}.wt-rfx .sp:nth-child(3n){background:#fff}.wt-rfx .sp:nth-child(3n+1){background:#ff8a1f}'
 +'.wt-rfx.out{animation:rfxOut .35s ease-in forwards}'
@@ -12027,6 +12059,9 @@ setInterval(gemChip,1500);
 +'#oshop #osRow .shsec>:last-child>*{height:auto!important;min-height:0!important;max-height:100%!important}'
 +'#oshop #osRow .shsec>#osBx{grid-auto-columns:clamp(156px,40vh,210px)!important}#oshop #osRow .shsec>:last-child>*{width:auto!important;min-width:0!important;max-width:none!important;margin:0!important}'+'#oshop #osRow .shsec[data-s=bundles]>:last-child{grid-auto-columns:clamp(220px,52vh,320px)!important}';
  document.head.appendChild(st)})();
+
+/* 🎁 box rewards get a full Brawl-style screen: solid blue with rays (nothing see-through) */
+(function(){var st=document.createElement('style');st.textContent='#oshop .ov2{background:radial-gradient(circle at 50% 50%,#3a9bff 0%,#1f6fe8 45%,#0d3fae 100%)!important}#oshop .ov2::before{content:"";position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 9deg,transparent 9deg 18deg);animation:rfxSpin 8s linear infinite;pointer-events:none}@keyframes rfxSpin{to{transform:rotate(360deg)}}';document.head.appendChild(st)})();
 /* ===== Tutorial: dims the screen, lights up one thing, you tap it.
    Part 1 (first visit): driver -> Race -> first track -> laps -> DONE -> PLAY.
    Part 2 (after that first race): what the pad is and how coins get to it. ===== */
