@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795937341">
+<meta name="bs-build" content="1795937555">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -581,7 +581,7 @@ body.racing{overflow:hidden}
             <div class="lbrow"><input id="lbName" maxlength="12" autocomplete="nickname" placeholder="NAME"><button class="btn hatch" id="lbSend" type="button">Submit</button></div>
             <p class="lbmsg" id="lbMsg" role="status"></p>
           </div>
-          <div class="btns"><button class="btn hatch" id="again" type="button">Race again</button><button class="btn ghost" id="pickc" type="button">Pick a character</button></div>
+          <div class="btns"><button class="btn hatch" id="again" type="button">Race again</button><button class="btn ghost" id="pickc" type="button">🏠 Lobby</button></div>
         </div>
       </div>
     </div>
@@ -5063,7 +5063,7 @@ function showModeResult(){
   RUI.rsub.textContent=modeName()+' · '+MAPS[curMap].name.toUpperCase();RUI.rpos.textContent=head;RUI.rtime.textContent=my;
   RUI.rlist.innerHTML=rows.map(function(r,i){var c=r[0];return '<li class="'+(c.me?'me':'')+'"><span>'+(i+1)+'</span><i style="background:'+(race.teams?TEAMC[c.team]:(c.me?race.ch.col:c.d.hex))+'"></i><span>'+(c.me?'YOU · '+race.ch.name:c.d.name)+'</span><span>'+r[1]+'</span></li>'}).join('');
   RUI.result.classList.add('show');document.getElementById('lbBox').hidden=true;
-  var again=document.getElementById('again');again.textContent='PLAY AGAIN';again.disabled=false;document.getElementById('pickc').textContent=race.mp?'Back to room':'Pick a character';
+  var again=document.getElementById('again');again.textContent='PLAY AGAIN';again.disabled=false;document.getElementById('pickc').textContent=race.mp?'Back to room':(window.BSMMTest?'✏️ Back to editor':'🏠 Lobby');
 }
 function obsHit(c){
   if(c.sc||c.remote||c.left||c.out||!OBS.length)return;
@@ -6759,8 +6759,8 @@ function showResult(){
   RUI.result.classList.add('show');
   if(!race.lbInit){race.lbInit=true;var box=document.getElementById('lbBox'),inp=document.getElementById('lbName'),msg=document.getElementById('lbMsg'),sb=document.getElementById('lbSend');
     box.hidden=!me.finished||race.battle;msg.textContent='';msg.className='lbmsg';sb.disabled=false;sb.textContent='Submit';
-    if(!inp.value){try{inp.value=localStorage.getItem('bs-mp-name')||''}catch(e){}if(!inp.value&&NET&&NET.name)inp.value=NET.name}}
-  var again=document.getElementById('again');again.textContent='PLAY AGAIN';again.disabled=false;document.getElementById('pickc').textContent=race.mp?'Back to room':'Pick a character';
+    try{if(window.BSMyTagName){inp.value=window.BSMyTagName();inp.readOnly=true}}catch(e){}if(!inp.value){try{inp.value=localStorage.getItem('bs-mp-name')||''}catch(e){}if(!inp.value&&NET&&NET.name)inp.value=NET.name}}
+  var again=document.getElementById('again');again.textContent='PLAY AGAIN';again.disabled=false;document.getElementById('pickc').textContent=race.mp?'Back to room':(window.BSMMTest?'✏️ Back to editor':'🏠 Lobby');
 }
 function raceUpdate(dt){
   if(race.mp&&race.syncAt&&(race.phase==='intro'||race.phase==='count')){ /* online: the intro and 3-2-1 follow the shared clock, not this device's frames */
@@ -9143,6 +9143,9 @@ body.bsl-on.racing .hero .hud,body.bsl-on.racing .hero .pads{visibility:visible}
 .bsl-lb li{display:grid;grid-template-columns:30px 10px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 12px;border-radius:11px;background:#0e1730}
 .bsl-lb li .rk{font:800 italic 20px var(--display);color:#ffcf00}
 .bsl-lb li i{width:10px;height:22px;border-radius:3px}
+.bsl-lb li{grid-template-columns:30px 34px minmax(0,1fr) auto auto}
+.bsl-lb li i.lbic{width:34px;height:34px;border-radius:50%;overflow:hidden;display:block;background:#1a2550;box-shadow:0 0 0 2px #ffffff22}
+.bsl-lb li i.lbic svg{width:100%;height:100%;display:block}
 .bsl-lb li .nm{font:800 italic 18px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bsl-lb li .ch{font:700 10px var(--hud);color:var(--mute)}
 .bsl-lb li .tm{font:700 15px var(--hud);color:#ffcf3a}
@@ -9319,7 +9322,9 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
 .bsl-ic{width:clamp(28px,8vh,44px)!important;height:clamp(28px,8vh,44px)!important;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
 #bslTMode{--tc:#2a7bff!important}#bslTPaint{--tc:#9b4dff!important}#bslTStore{--tc:#22c55e!important}#bslTFr{--tc:#1e6bff!important}#bslTTop{--tc:#e0a400!important}#bslTSync{--tc:#7a3dff!important}
 .bsl-play{flex:0 0 auto!important;height:clamp(64px,22vh,118px);margin-top:4px;border-radius:22px!important;border:3px solid #fff3a0!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.6),0 6px 0 #6b4a00,0 0 30px rgba(255,200,40,.55)!important}
-.bsl-name{background:rgba(8,16,44,.72)!important;border:2px solid rgba(160,200,255,.3)!important;backdrop-filter:blur(6px)}
+.bsl-name{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.bsl-name b{text-shadow:0 2px 0 #0b1430,0 0 10px rgba(0,0,0,.65),2px 0 0 #0b1430,-2px 0 0 #0b1430,0 -2px 0 #0b1430}
+.bsl-name small{text-shadow:0 1px 3px #000c;color:#dfe8ff}
 .bsl-plate{background:rgba(8,16,44,.82)!important;border:2px solid rgba(255,170,60,.45)!important;box-shadow:0 0 18px rgba(255,140,30,.25)}
 .bsl-arrow{background:rgba(8,16,44,.75)!important;border:2px solid rgba(160,200,255,.35)!important;border-radius:14px!important}
 .bsl-chip,.bsl-ib,.bsl-cur{background:linear-gradient(180deg,rgba(30,60,140,.9),rgba(8,18,50,.92))!important;border:2px solid rgba(140,190,255,.35)!important}
@@ -10127,8 +10132,29 @@ function mapName(id){for(var i=0;i<MAPS.length;i++)if(MAPS[i].id===id)return MAP
 function modeOf(id){for(var i=0;i<MODES.length;i++)if(MODES[i].id===id)return MODES[i];return MODES[0]}
 function myTag(){var t=store('bs-tag');if(!/^[0-9]{4}$/.test(t||'')){t=String(1000+Math.floor(Math.random()*9000));store('bs-tag',t)}return t}
 function myBase(){return String(store('bs-mp-name')||(PROF&&PROF.nm)||'PLAYER').replace(/#.*$/,'').trim().slice(0,11)||'PLAYER'}
-function myName(){return myBase()+'#'+myTag()}
+function myName(){return myBase()}
+/* ---- unique names: names/{lowercase name} in Firestore holds a secret key of the owner (nobody can read it) ---- */
+var NM_DB='https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents/names';
+function nmKey(){var k=store('bs-nk');if(!k||k.length<20){k='';var a='abcdefghijklmnopqrstuvwxyz0123456789';for(var i=0;i<28;i++)k+=a.charAt(Math.floor(Math.random()*36));store('bs-nk',k)}return k}
+function nmId(n){return encodeURIComponent(String(n).trim().toLowerCase().replace(/\s+/g,' '))}
+function nmBody(free){return JSON.stringify({fields:{k:{stringValue:nmKey()},free:{booleanValue:!!free},t:{integerValue:String(Date.now())}}})}
+/* 'ok' = the name is yours, 'taken' = somebody else has it, 'unknown' = could not check (offline) */
+function nmClaim(n){var id=nmId(n);return fetch(NM_DB+'?documentId='+id,{method:'POST',headers:{'Content-Type':'application/json'},body:nmBody(false)}).then(function(r){
+   if(r.ok)return 'ok';if(r.status===409)return fetch(NM_DB+'/'+id+'?currentDocument.exists=true',{method:'PATCH',headers:{'Content-Type':'application/json'},body:nmBody(false)}).then(function(r2){return r2.ok?'ok':r2.status===403?'taken':'unknown'});return 'unknown'})
+  .catch(function(){return 'unknown'})}
+function nmRelease(n){if(!n)return;try{fetch(NM_DB+'/'+nmId(n)+'?currentDocument.exists=true',{method:'PATCH',headers:{'Content-Type':'application/json'},body:nmBody(true)}).catch(function(){})}catch(e){}}
+/* change your name: only if nobody else has it */
+function nmSet(v,done){v=cleanName(v).replace(/#.*$/,'').trim().slice(0,11);if(!v){toast('Type a name');return}var old=myBase();if(v===old&&store('bs-name-ok')===v){done&&done(v);return}
+  toast('Checking the name…');nmClaim(v).then(function(r){if(r==='taken'){toast(v+' is already taken. Try another name!');return}
+   if(r==='ok'){store('bs-name-ok',v);if(old!==v&&store('bs-name-ok-old')!==v)nmRelease(old)}store('bs-mp-name',v);var mn=$('mpName');if(mn)mn.value=v;var ln=$('lbName');if(ln)ln.value=v;toast('Name saved: '+v);try{draw()}catch(x){}done&&done(v)})}
+/* old players (and new ones): claim your name once; if it was already taken you get a free one with your number */
+setTimeout(function(){var b=myBase();if(store('bs-name-ok')===b)return;nmClaim(b).then(function(r){if(r==='ok'){store('bs-name-ok',b);return}if(r!=='taken')return;
+  var alt=(b.slice(0,7)+myTag()).slice(0,11);nmClaim(alt).then(function(r2){if(r2==='ok'){store('bs-name-ok',alt);store('bs-mp-name',alt);try{draw()}catch(x){}toast(b+' was taken, so you are '+alt+'. Change it in Settings!')}})})},2500);
 window.BSMyTagName=myName;
+function lbIcon(c,id){var L=(window.OSA&&window.OSA.CH)||null,nm=c?String(c.name).toUpperCase():String(id||'').toUpperCase(),ix=-1;
+  try{var CHL=window.OSA&&window.OSA.charNames;if(CHL)ix=CHL.indexOf(nm)}catch(e){}
+  if(ix>=0&&window.OSA&&window.OSA.charArt)return window.OSA.charArt(ix);
+  var col=c?c.col:'#8a93a6';return '<b style="display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:'+col+';color:#fff;font:900 13px system-ui;text-shadow:0 1px 0 #0006">'+esc(nm.charAt(0)||'?')+'</b>'}
 function toast(t){var e=$('toast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2400)}
 function vib(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
 function esc(s){return String(s).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
@@ -10263,8 +10289,8 @@ function topLoad(){var o=gameOpts();if(!topMap)topMap=MAPS.some(function(m){retu
  (window.BSLB&&window.BSLB.top?window.BSLB.top(topMap):Promise.reject(0)).then(function(top){top=(top||[]).slice(0,10);ol.innerHTML='';
   if(!top.length){ol.innerHTML='<li class="empty">No times yet on this track. Race a lap and be the first!</li>';return}
   top.forEach(function(r,i){var c=null;chars().forEach(function(x){if(x.id===r.char)c=x});var li=document.createElement('li');li.innerHTML='<span class="rk"></span><i></i><span class="nm"></span><span class="ch"></span><span class="tm"></span>';
-   li.querySelector('.rk').textContent=i+1;li.querySelector('i').style.background=c?c.col:'#fff';li.querySelector('.nm').textContent=r.name;li.querySelector('.ch').textContent=c?c.name:String(r.char||'').toUpperCase();
-   var s=+r.time,mm=Math.floor(s/60),ss=s-mm*60;li.querySelector('.tm').textContent=(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss.toFixed(2);if(r.name===myName())li.style.outline='2px solid #ffcf00';ol.appendChild(li)})})
+   li.querySelector('.rk').textContent=i+1;var ic=li.querySelector('i');ic.className='lbic';ic.innerHTML=lbIcon(c,r.char);li.querySelector('.nm').textContent=String(r.name||'').replace(/#\d*$/,'');li.querySelector('.ch').textContent=c?c.name:String(r.char||'').toUpperCase();
+   var s=+r.time,mm=Math.floor(s/60),ss=s-mm*60;li.querySelector('.tm').textContent=(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss.toFixed(2);if(String(r.name||'').replace(/#\d*$/,'')===myName())li.style.outline='2px solid #ffcf00';ol.appendChild(li)})})
  .catch(function(){ol.innerHTML='<li class="empty">Could not load the ranking. Try again in a moment.</li>'})}
 // my pad: send online coins back
 function sendRange(){var E=earn(),lock=0;E.sent.forEach(function(b){if(b.out)lock+=b.t});var P=pending();return {min:Math.min(lock,P.t),max:P.t}}
@@ -10363,7 +10389,7 @@ function shareRoom(){var n=NETo();if(!n||!n.on)return;var url=location.origin+lo
  if(navigator.share){navigator.share({title:'BrickSpeed race',text:'Race me on BrickSpeed! Room '+n.code,url:url}).catch(function(){});return}
  try{navigator.clipboard.writeText(txt).then(function(){toast('Invite link copied. Send it to your friends!')},function(){toast('Room code: '+n.code)})}catch(e){toast('Room code: '+n.code)}};
 // settings
-$('bslNameSave').onclick=function(){var v=cleanName($('bslNameIn').value).replace(/#.*$/,'').trim().slice(0,11);if(!v){toast('Type a name');return}setTimeout(function(){toast('You are '+myName()+' · the #number makes your name unique')},2500);$('bslNameIn').value=v;store('bs-mp-name',v);var mn=$('mpName');if(mn)mn.value=v;var ln=$('lbName');if(ln)ln.value=v;toast('Name saved: '+v);draw()};
+$('bslNameSave').onclick=function(){nmSet($('bslNameIn').value,function(v){$('bslNameIn').value=v})};
 $('bslFs').onclick=function(){var b=this;if(/iPhone|iPod/.test(navigator.userAgent)){toast('iPhone: tap Share → Add to Home Screen, then open BrickSpeed from the icon for full screen');return}try{if(document.fullscreenElement){document.exitFullscreen();b.setAttribute('aria-pressed','false')}else{document.documentElement.requestFullscreen().then(function(){b.setAttribute('aria-pressed','true');try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}}).catch(function(){toast('Full screen is not allowed here. Add the site to your home screen instead.')})}}catch(e){toast('Full screen is not supported here')}};
 (function(){var b=$('bslToon');if(!b)return;var on=true;try{on=localStorage.getItem('bs-toon')!=='0'}catch(e){}b.setAttribute('aria-pressed',on?'true':'false');b.onclick=function(){on=!on;try{localStorage.setItem('bs-toon',on?'1':'0')}catch(e){}this.setAttribute('aria-pressed',on?'true':'false');setTimeout(function(){location.reload()},250)}})();
 $('bslAuto').onclick=function(){auto=!auto;store('bsl-auto',auto?'1':'0');this.setAttribute('aria-pressed',auto?'true':'false')};
@@ -10376,7 +10402,7 @@ $('bslPlay').onclick=function(){vib(20);
  if(window.BSMaker&&window.BSMakerPlay){window.BSMakerPlay(window.BSMakerSel||'random');return}
  var c=cur();if(!owned(c.id)){ensureOwned();c=cur()}var oo=opts();if(oo.mode==='story'&&window.stLoadShow){window.stLoadShow();setTimeout(function(){try{window.BSRace.start(window.BSPaint(c),window.BSMakeCar,null,oo)}catch(e){window.stLoadDone&&window.stLoadDone();throw e}},80);return}window.BSRace.start(window.BSPaint(c),window.BSMakeCar,null,oo)};
 // after a race: "Pick a character" opens the driver panel here instead of scrolling the page
-var pcB=$('pickc');if(pcB)pcB.addEventListener('click',function(e){if(!B.classList.contains('bsl-on'))return;var n=NETo();if(n&&n.on)return;e.stopImmediatePropagation();e.preventDefault();if(window.BSRace)window.BSRace.end();if(window.BSMMTest){setTimeout(function(){try{mmOpen()}catch(x){}},60);return}setTimeout(function(){panel('bslPDrv')},50)},true);
+var pcB=$('pickc');if(pcB)pcB.addEventListener('click',function(e){if(!B.classList.contains('bsl-on'))return;var n=NETo();if(n&&n.on)return;e.stopImmediatePropagation();e.preventDefault();if(window.BSRace)window.BSRace.end();if(window.BSMMTest){setTimeout(function(){try{mmOpen()}catch(x){}},60);return}},true);
 
 // ---------- the car on the podium (3D, the game's own car models, with your paint) ----------
 var dvSel={},DV=null,DVC=null;
@@ -10708,14 +10734,14 @@ setInterval(function(){var r=document.getElementById('bslOpRow');if(r)r.hidden=!
 function profOpen(){var old=document.getElementById('bsProf');if(old)old.remove();var d=storeData(),cur=d.icon||'flag',el=document.createElement('div');el.id='bsProf';
   var CH=chars(),own=CH.filter(function(c){return owned(c.id)}).length,sp=null;try{sp=JSON.parse(localStorage.getItem('bsStory')||'{}')}catch(e){}var sd=sp&&sp.done?sp.done.length:0;
   var ics=typeof OS_ICONS!=='undefined'?OS_ICONS:[];
-  el.innerHTML='<div class="bx"><div class="hd"><div class="av">'+(window.BSIconHtml?window.BSIconHtml(cur,72):'★')+'</div><div class="nm"><b>'+esc(myBase())+'<i>#'+myTag()+'</i></b><span>'+esc(TITLES[PROF?PROF.ti:0]||'ROOKIE')+'</span></div><button type="button" class="x" aria-label="Close">✕</button></div>'+
-   '<div class="bd"><label>NAME</label><div class="row"><input class="ni" maxlength="11" value="'+esc(myBase())+'" autocomplete="off"><span class="tg">#'+myTag()+'</span><button type="button" class="sv">SAVE</button></div><p class="phn">The #number is yours and stays the same, so nobody can look exactly like you.</p>'+
+  el.innerHTML='<div class="bx"><div class="hd"><div class="av">'+(window.BSIconHtml?window.BSIconHtml(cur,72):'★')+'</div><div class="nm"><b>'+esc(myBase())+'</b><span>'+esc(TITLES[PROF?PROF.ti:0]||'ROOKIE')+'</span></div><button type="button" class="x" aria-label="Close">✕</button></div>'+
+   '<div class="bd"><label>NAME</label><div class="row"><input class="ni" maxlength="11" value="'+esc(myBase())+'" autocomplete="off"><button type="button" class="sv">SAVE</button></div><p class="phn">Every name is unique: if someone already has it, pick another one.</p>'+
    '<div class="st"><div><b>'+wallet().toLocaleString()+'</b><span>ONLINE COINS</span></div><div><b>'+((PROF?PROF.t:0)).toLocaleString()+'</b><span>PAD COINS</span></div><div><b>'+own+'/'+CH.length+'</b><span>DRIVERS</span></div><div><b>'+sd+'/'+ST_COUNT()+'</b><span>STORY JOBS</span></div></div>'+
    '<label>PLAYER CODE</label><div class="row"><code>'+myCode()+'</code><button type="button" class="cp">COPY</button></div><p class="phn">Friends add you with this code, and gifts are sent to it.</p>'+
    (typeof accHtml==='function'?accHtml():'')+'<label>ICON</label><div class="ics">'+ics.map(function(ic){var o=typeof osIconOwned==='function'?osIconOwned(ic,d):true;return '<button type="button" class="ic'+(o?'':' lk')+(ic.id===cur?' on':'')+'" data-ic="'+ic.id+'" title="'+esc(ic.n||'')+'">'+(typeof osIconHtml==='function'?osIconHtml(ic,46):'★')+(o?'':'<em>🔒</em>')+'</button>'}).join('')+'</div></div></div>';
   document.body.appendChild(el);try{accBind(el)}catch(x){}var q=function(x){return el.querySelector(x)};
   el.addEventListener('click',function(e){var b=e.target.closest('button');if(e.target===el||(b&&b.classList.contains('x'))){el.remove();return}if(!b)return;
-    if(b.classList.contains('sv')){var v=cleanName(q('.ni').value).replace(/#.*$/,'').trim().slice(0,11);if(!v){toast('Type a name');return}store('bs-mp-name',v);try{draw()}catch(x){}toast('You are '+myName());profOpen();return}
+    if(b.classList.contains('sv')){nmSet(q('.ni').value,function(){profOpen()});return}
     if(b.classList.contains('cp')){try{navigator.clipboard.writeText(myCode()).then(function(){toast('Code copied')},function(){})}catch(x){}return}
     if(b.dataset.ic){if(b.classList.contains('lk')){el.remove();osGo('icons');return}var dd=storeData();dd.icon=b.dataset.ic;jset('bs-store',dd);try{draw()}catch(x){}profOpen()}})}
 function ST_COUNT(){return 15}
@@ -10827,7 +10853,7 @@ function sh2Tick(now){SHL.raf=0;SHL.list=SHL.list.filter(function(x){return x.cv
 
 /* ===== BrickSpeed account: email sign-in + cloud save (Firebase Auth + Firestore REST, no SDK) ===== */
 var ACC_KEY='AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',ACC_DB='https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents';
-var ACC_SYNC=['bs-store','bs-earn','bsStory','bs-maps','bs-mp-name','bs-tag','bs-friends','bs-hangar','bsSteer','bsTut','bs-adv','bs-pass','bs-votes','bs-layout','bs-layout-v'];
+var ACC_SYNC=['bs-store','bs-earn','bsStory','bs-maps','bs-mp-name','bs-tag','bs-friends','bs-hangar','bsSteer','bsTut','bs-adv','bs-pass','bs-votes','bs-layout','bs-layout-v','bs-nk','bs-name-ok'];
 function accGet(){try{return JSON.parse(localStorage.getItem('bs-acc')||'null')}catch(e){return null}}
 function accSet(a){try{a?localStorage.setItem('bs-acc',JSON.stringify(a)):localStorage.removeItem('bs-acc')}catch(e){}}
 function accErr(m){m=String(m||'');var M={EMAIL_EXISTS:'That email already has an account. Log in instead.',EMAIL_NOT_FOUND:'No account with that email.',INVALID_PASSWORD:'Wrong password.',INVALID_LOGIN_CREDENTIALS:'Wrong email or password.',INVALID_EMAIL:'That email does not look right.',MISSING_PASSWORD:'Type a password.',USER_DISABLED:'This account is disabled.'};
@@ -11474,7 +11500,7 @@ function charArt(i){var c=CH[i][3],dk=shade(c,.62),lt=shade(c,1.3),x='';
 function carSvg(c){return '<svg viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="62" rx="50" ry="5" fill="#000" opacity=".45"/><path d="M10 46c0-8 6-12 14-13l14-13c4-4 9-5 15-5h18c6 0 10 2 14 6l11 12c8 1 14 5 14 13v4H10z" fill="'+c+'" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M42 31l9-9h18l10 9z" fill="#9fe3ff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 40h92" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><circle cx="32" cy="52" r="10" fill="#111" stroke="#000" stroke-width="2"/><circle cx="32" cy="52" r="4" fill="#9aa4b2"/><circle cx="90" cy="52" r="10" fill="#111" stroke="#000" stroke-width="2"/><circle cx="90" cy="52" r="4" fill="#9aa4b2"/></svg>'}
 function carSvg2(a,b){return carSvg(a).replace('<svg ','<svg class="skcar" ').replace('<path d="M14 40h92" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>','<path d="M14 40h92" stroke="'+b+'" stroke-width="5"/><path d="M58 22v18" stroke="'+b+'" stroke-width="4"/>')}
 
-window.OSA={CH:CH,RC:RC,box3d:box3d,miniBox:miniBox,charArt:charArt,carSvg2:carSvg2,carSvg:carSvg,CROWN:CROWN,BOLTI:BOLTI,shade:shade,css:OSHOP_CSS};
+window.OSA={CH:CH,RC:RC,box3d:box3d,miniBox:miniBox,charArt:charArt,charNames:CH.map(function(c){return c[0]}),carSvg2:carSvg2,carSvg:carSvg,CROWN:CROWN,BOLTI:BOLTI,shade:shade,css:OSHOP_CSS};
 })();
 // ================= ONLINE SHOP: looks and works like the pad shop (boxes you tap open, drivers, bundles, upgrades, glow & trail), online-only items =================
 var OS_COST=[0,150,350,800,1800],OS_TAPS=[0,4,6,8,10],OS_RN=['','RARE','SUPER RARE','EPIC','LEGENDARY'],OS_BXD=['','#1f8a45','#1d56c4','#6f2bbd','#c98f00'],OS_CHP=[300,400,600,900,1500];
