@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="bs-build" content="1795969799">
+<meta name="bs-build" content="1795970188">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -11728,6 +11728,28 @@ setInterval(function(){var pl=document.querySelector('#bsl .bsl-plate');if(!pl)r
   next()}
  if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',function(){setTimeout(go,1200)})})();
 
+/* 👑 buying premium: a pop-up first that shows the price and what you get */
+(function(){var real=passBuy;passBuy=function(){var P=passData();if(P.prem)return;psBuyPop(real)}})();
+function psBuyPop(buy){var old=document.getElementById('psBuy');if(old)old.remove();var d=storeData(),have=d.gems||0,P=passData(),l=passLv(P),can=have>=PASS_PRICE;
+  var coins=0,boxes=[0,0,0,0,0],glow=0,trail=0,icon=0,now=0;PASS_P.forEach(function(r,i){if(r.c)coins+=r.c;if(r.box)boxes[r.box]++;if(r.glow)glow++;if(r.trail)trail++;if(r.icon)icon++;if(i<l)now++});
+  var it=function(art,n,lab){return '<div class="pi2">'+art+'<b>'+n+'</b><small>'+lab+'</small></div>'};
+  var o=document.createElement('div');o.id='psBuy';o.innerHTML='<div class="pb"><button type="button" class="x" aria-label="Close">✕</button><div class="hd">'+PA('crown','cr')+'<div><b>PREMIUM PASS</b><small>WINTER SEASON · '+PASS_LV+' EXTRA REWARDS</small></div></div>'
+   +'<div class="gr">'+it(IC('coin',54),coins.toLocaleString(),'COINS')+(boxes[4]?it(BXI(4),boxes[4],'LEGENDARY'):'')+(boxes[3]?it(BXI(3),boxes[3],'EPIC BOXES'):'')+(boxes[2]?it(BXI(2),boxes[2],'SUPER RARE'):'')+(glow?it(PA('p_car'),glow,'GLOWS'):'')+(trail?it(PA('spray'),trail,'TRAILS'):'')+(icon?it(PA('helmet'),icon,'ICONS'):'')+'</div>'
+   +(now?'<p class="nw">You are level '+l+': <b>'+now+' premium rewards</b> unlock right away!</p>':'')
+   +'<div class="ft"><span class="hv">YOU HAVE '+IC('gem',22)+' <b>'+have+'</b></span><button type="button" class="by'+(can?'':' no')+'">'+(can?'BUY FOR '+IC('gem',24)+' '+PASS_PRICE:'GET MORE GEMS ('+IC('gem',20)+' '+PASS_PRICE+')')+'</button></div></div>';
+  document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add('on')});
+  o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.x')){o.remove();return}if(e.target.closest('.by')){o.remove();buy()}})}
+(function(){var F='"Lilita One","Saira Extra Condensed",system-ui',OL='0 3px 0 #0b1030,2px 0 0 #0b1030,-2px 0 0 #0b1030,0 -2px 0 #0b1030',st=document.createElement('style');st.textContent=
+ '#psBuy{position:fixed;inset:0;z-index:9950;display:grid;place-items:center;background:rgba(4,6,24,.75);opacity:0;transition:opacity .2s;font-family:'+F+';color:#fff;padding:8px}#psBuy.on{opacity:1}'
++'#psBuy .pb{position:relative;width:min(640px,94vw);max-height:94dvh;overflow:auto;border-radius:22px;border:4px solid #0b1030;background:linear-gradient(180deg,#ffcf3a 0%,#f0a419 18%,#3a1fa0 18.2%,#2a1d78 100%);box-shadow:0 0 0 3px #ffd23c,0 10px 0 rgba(0,0,0,.4),0 0 40px rgba(255,200,60,.5);padding:10px 14px 12px;transform:scale(.85);transition:transform .25s cubic-bezier(.2,1.5,.4,1)}#psBuy.on .pb{transform:none}'
++'#psBuy .x{position:absolute;right:8px;top:8px;width:38px;height:38px;border-radius:12px;border:3px solid #0b1030;background:#2a3566;color:#fff;font:900 16px system-ui;cursor:pointer}'
++'#psBuy .hd{display:flex;align-items:center;gap:10px;height:clamp(44px,13vh,64px)}#psBuy .cr{width:clamp(48px,14vh,72px);filter:drop-shadow(0 3px 0 #7a4a00)}#psBuy .hd b{display:block;font:400 clamp(22px,6vh,34px)/1 '+F+';color:#fff;text-shadow:'+OL+'}#psBuy .hd small{font:400 12px '+F+';color:#5a2a00}'
++'#psBuy .gr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}#psBuy .pi2{width:clamp(76px,19vh,96px);display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,#ffb53a,#d8701a);border:3px solid #5a2a00;border-radius:14px;padding:4px 2px 6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}'
++'#psBuy .pi2 .ico,#psBuy .pi2 .psa,#psBuy .pi2 .bxi{width:auto!important;height:clamp(34px,10vh,50px)!important;max-width:90%;object-fit:contain}#psBuy .pi2 b{font:400 18px '+F+';text-shadow:'+OL+'}#psBuy .pi2 small{font:400 10px '+F+';color:#3a1a00}'
++'#psBuy .nw{margin:10px 0 0;text-align:center;font:400 14px '+F+';color:#bfe6ff}#psBuy .nw b{color:#3dff8a;font-weight:400}'
++'#psBuy .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}#psBuy .hv{font:400 15px '+F+';color:#dfe6ff}#psBuy .hv .ico{vertical-align:-5px}#psBuy .by{flex:1;max-width:340px;height:52px;border-radius:16px;border:3px solid #0b1030;background:linear-gradient(180deg,#5dff9a,#18b85a);color:#0b1030;font:400 22px '+F+';box-shadow:0 5px 0 #0b5a2a;cursor:pointer}#psBuy .by .ico{vertical-align:-5px}#psBuy .by.no{background:linear-gradient(180deg,#c98bff,#8a3fe0);color:#fff;font-size:17px;box-shadow:0 5px 0 #4a1a8a}#psBuy .by:active{transform:translateY(3px);box-shadow:0 2px 0 #0b5a2a}';
+ document.head.appendChild(st)})();
+
 // ================= 🛠 MAP MAKER: draw your own track, pick a look, test drive it, save it on this device =================
 var MM_THEMES=[{id:'ring',n:'NIGHT STADIUM',c:'#2a7bff'},{id:'sunset',n:'SUNSET',c:'#ff8a3d'},{id:'frost',n:'SNOW',c:'#9fd8ff'}];
 var MM_KEYS=['sky','fog','plate','stud','hi','curb','walls','hemi','moon','exposure'];
@@ -12275,7 +12297,7 @@ function osBuild(){if($('oshop'))return;osCss();var A=window.OSA,d=document.crea
    '<div class="shsec" data-s="icons"><div class="shh">PLAYER ICONS <small>YOUR FRIENDS AND TEAM SEE IT</small></div><div class="ptgrid" id="osIc"></div></div>'+
    '<div class="shsec" data-s="upgrades"><div class="shh">CAR PARTS <small>STORY · TAG · LAB · PARTY (RACES STAY FAIR)</small></div><div class="ptgrid" id="osUp"></div></div>'+
    '<div class="shsec" data-s="base"><div class="shh">BASE UPGRADES <small>STORY MODE · YOUR HIDEOUT</small></div><div class="ptgrid" id="osBase"></div></div>'+
-   '<div class="shsec" data-s="gems"><div class="shh">💎 GEMS <small>LIKE ON THE PAD · FOR THE BRICKSPEED PASS</small></div><div class="ptgrid" id="osGem"></div></div>'+
+   '<div class="shsec" data-s="gems"><div class="shh">'+(typeof IC==='function'?IC('gem',30):'')+' GEMS <small>LIKE ON THE PAD · FOR THE BRICKSPEED PASS</small></div><div class="ptgrid" id="osGem"></div></div>'+
    '<div class="shsec" data-s="looks"><div class="shh">GLOW &amp; TRAIL <small>UNDER AND BEHIND YOUR CAR</small></div><div class="ptgrid" id="osLk"></div></div></div>'+
   '<div class="ov2" id="osOpen"><div class="ostage" id="osStage"><div class="beams" aria-hidden="true"></div><div class="rays" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div><div class="lightup" aria-hidden="true"></div>'+
    '<div class="scene big" aria-hidden="true"><div class="jmp" id="osJmp"><div class="rig" id="osRig"></div></div></div><div class="ring" aria-hidden="true"></div>'+
@@ -12420,7 +12442,7 @@ document.head.appendChild(st)})();
 var GEM_TOK=[50,200,500],GEM_GET=[5,22,60];
 function gemsOnl(){return storeData().gems||0}
 function osGemsDraw(){var el=$('osGem');if(!el)return;var w=wallet(),coin='<span class="coin" aria-hidden="true"></span>',h='';
-  for(var k=0;k<3;k++)h+='<button class="skc gpk'+(w<GEM_TOK[k]?' poor':'')+'" data-gk="'+k+'" style="--fr:#c45bff">'+(k===2?'<span class="gbest">BEST VALUE</span>':'')+'<span class="ic gic">'+(typeof IC==='function'?(k===2&&typeof PA==='function'?PA('p_gems'):IC('gem',k?62:52)):'💎')+'</span><b>'+GEM_GET[k]+' GEMS</b><small>YOU HAVE '+gemsOnl()+'</small><span class="pb2">'+coin+' '+GEM_TOK[k]+'</span></button>';
+  for(var k=0;k<3;k++)h+='<button class="skc gpk'+(w<GEM_TOK[k]?' poor':'')+'" data-gk="'+k+'" style="--fr:#c45bff">'+(k===2?'<span class="gbest">BEST VALUE</span>':'')+'<span class="ic gic">'+(typeof IC==='function'?'<span class="gst g'+k+'">'+IC('gem',56)+(k>0?IC('gem',56):'')+(k>1?IC('gem',56):'')+'</span>':'💎')+'</span><b>'+GEM_GET[k]+' GEMS</b><small>YOU HAVE '+gemsOnl()+'</small><span class="pb2">'+coin+' '+GEM_TOK[k]+'</span></button>';
   el.innerHTML=h;[].forEach.call(el.children,function(b){b.onclick=function(){var k=+b.dataset.gk;if(!spend(GEM_TOK[k])){toast('You need '+(GEM_TOK[k]-wallet())+' more online coins');vib(30);return}var d=storeData();d.gems=(d.gems||0)+GEM_GET[k];jset('bs-store',d);vib([20,30,60]);toast('+'+GEM_GET[k]+' 💎 GEMS');try{osConf(['#c45bff','#f1c9ff','#fff'],90)}catch(e){}osDraw();try{gemChip()}catch(e){}}})}
 function gemChip(){var n=$('bslGemN');if(n)n.textContent=gemsOnl()}
 setInterval(gemChip,1500);
@@ -12450,6 +12472,9 @@ setInterval(gemChip,1500);
 +'#oshop #osRow .skc>b{flex:none}#oshop #osRow .skc>small,#oshop #osRow .skc>p{flex:0 1 auto;min-height:0;overflow:hidden}'
 +'#oshop #osRow .gpk .gic{position:static!important;display:grid!important;place-items:center;height:76px!important;width:auto!important;font-size:0!important;transform:none!important;margin:0!important}#oshop #osRow .gpk .gic .ico,#oshop #osRow .gpk .gic .psa{position:static!important;width:auto!important;height:64px!important;max-width:100%}#oshop .gpk .gbest{position:absolute;top:6px;right:6px;left:auto;z-index:2}#oshop .gpk{position:relative}#oshop .gpk.poor .pb2{color:#ffd23c!important;opacity:.85}';
  document.head.appendChild(st)})();
+
+(function(){var st=document.createElement('style');st.textContent='#oshop #osRow .gpk .gst{position:relative!important;display:block;width:96px;height:70px}#oshop #osRow .gpk .gst .ico{position:absolute!important;width:56px!important;height:56px!important}#oshop #osRow .gst.g0 .ico{left:20px;top:7px}#oshop #osRow .gst.g1 .ico:nth-child(1){left:4px;top:12px}#oshop #osRow .gst.g1 .ico:nth-child(2){left:36px;top:2px}#oshop #osRow .gst.g2 .ico:nth-child(1){left:0;top:14px}#oshop #osRow .gst.g2 .ico:nth-child(2){left:40px;top:14px}#oshop #osRow .gst.g2 .ico:nth-child(3){left:20px;top:0}#oshop .shh .ico{width:30px!important;height:30px!important;vertical-align:-6px}';document.head.appendChild(st);
+ var t=setInterval(function(){var b=document.querySelector('#osTabs [data-s=gems]');if(b&&typeof IC==='function'&&b.innerHTML.indexOf('<img')<0){b.innerHTML=IC('gem',20)+' GEMS';b.querySelector('.ico').style.cssText='width:20px;height:20px;vertical-align:-4px'}},1000)})();
 /* ===== Tutorial: dims the screen, lights up one thing, you tap it.
    Part 1 (first visit): driver -> Race -> first track -> laps -> DONE -> PLAY.
    Part 2 (after that first race): what the pad is and how coins get to it. ===== */
