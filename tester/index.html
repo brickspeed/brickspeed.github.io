@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795890670">
+<meta name="bs-build" content="1795937341">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -1051,7 +1051,7 @@ function applyTheme(m){
 window.BSMaps=MAPS;function wtIs(){if(wtIs.v==null)wtIs.v=window.BSWinter=/\/tester\//.test(location.pathname)||(function(){var d=new Date(),mo=d.getMonth(),y=d.getFullYear();return (mo===11&&y>=2026)||(mo===0&&y>=2027)})();return wtIs.v}
 var NOSNOW={lava:1,sunset:1,neon:1,frost:1,lab:1};
 function winterize(id){var m=MAPS[id];if(!wtIs()||!m||m._w)return;m._w=1;if(NOSNOW[id]||m.look==='sunset'||m.look==='frost')return;m.snowy=1;
-  if(!m.arena){m.plate='#dbe5f0';m.stud='#f2f6fb';m.hi='rgba(255,255,255,.45)'}}
+  if(!m.arena){if(m.toonRing){m.plate='#b9aee8';m.stud='#d6cdf5';m.hi='rgba(255,255,255,.4)'}else{m.plate='#dbe5f0';m.stud='#f2f6fb';m.hi='rgba(255,255,255,.45)'}}}
 var SNOWF=null;
 function snowMake(){var n=1600,pos=new Float32Array(n*3),spd=new Float32Array(n);for(var i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*140;pos[i*3+1]=Math.random()*60;pos[i*3+2]=(Math.random()-.5)*140;spd[i]=2.5+Math.random()*3}
   var g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));var c=document.createElement('canvas');c.width=c.height=32;var x=c.getContext('2d'),gr=x.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.5,'rgba(255,255,255,.8)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,32,32);
@@ -1060,6 +1060,7 @@ function snowTick(dt){var m=MAPS[curMap];if(m&&!m._w&&wtIs()){winterize(curMap);
   var a=SNOWF.geometry.attributes.position,A=a.array,S=SNOWF.userData.spd,tt=performance.now()/1000;SNOWF.position.set(cp.x,cp.y-25,cp.z);
   for(var i=0;i<S.length;i++){A[i*3+1]-=S[i]*dt;A[i*3]+=Math.sin(tt*.7+i)*.4*dt;if(A[i*3+1]<0)A[i*3+1]+=60}a.needsUpdate=true}
 function buildTrack(id){
+  try{toonize(id)}catch(e){window.__toonErr=String(e)}
   try{winterize(id)}catch(e){}
   var m=MAPS[id]||MAPS.ring;curMap=MAPS[id]?id:'ring';
   if(trackGroup){scene.remove(trackGroup);trackGroup.traverse(function(o){if(o.geometry)o.geometry.dispose()})}
@@ -2378,7 +2379,7 @@ function scTreeFancy(k){if(SC_TREEF[k])return SC_TREEF[k];var p=[],R=scRand('tre
   return SC_TREEF[k]=scMerge(p)}
 function scTreeRound(){return scTreeFancy(0)}
 
-var _bTrack=buildTrack;buildTrack=function(id){sceneryReset();_bTrack(id);try{sceneryAdd()}catch(e){console.warn('scenery',e)}};
+var _bTrack=buildTrack;buildTrack=function(id){sceneryReset();_bTrack(id);try{sceneryAdd()}catch(e){console.warn('scenery',e)}try{toonProps()}catch(e){console.warn('toon',e)}try{if(MAPS[curMap]&&MAPS[curMap].toonRing)toonPass(scene)}catch(e){}};
 buildTrack('ring');
 
 /* ================= BRICK CARS (original designs) ================= */
@@ -6368,6 +6369,79 @@ function xmasTick(dt){if(!dt)return;for(var i=XM.fx.length-1;i>=0;i--){var f=XM.
   cars.forEach(function(c){if(c.sleighU&&t>c.sleighU){c.sleighU=0;try{var s=c.model&&c.model.getObjectByName('sleigh');if(s)c.model.remove(s)}catch(e){}}})}
 function xmasReset(){XM.fx=[];XM.balls.slice().forEach(function(c){if(c.ball){scene.remove(c.ball.g);c.ball=null}});XM.balls=[];try{cars.forEach(function(c){c.inBall=null;c.ball=null;c.sleighU=0;var s=c.model&&c.model.getObjectByName('sleigh');if(s)c.model.remove(s)})}catch(e){}}
 
+
+/* ================= 🎨 CARTOON LOOK (Settings → CARTOON / CLASSIC) ================= */
+function toonOn(){if(toonOn.v==null){try{toonOn.v=localStorage.getItem('bs-toon')!=='0'}catch(e){toonOn.v=true}}return toonOn.v}
+var TOON=toonOn();
+window.BSToon=TOON;
+/* Brick Ring at night in cartoon colours */
+function toonize(id){var m=MAPS[id];if(!toonOn()||!m||m._t)return;m._t=1;var isRing=id==='ring'||m.look==='ring';if(!isRing)return;
+  m.sky=0x2a1d78;m.fog=[60,260];if(m.snowy){m.plate='#b9aee8';m.stud='#d6cdf5';m.hi='rgba(255,255,255,.4)'}else{m.plate='#33287a';m.stud='#43369a';m.hi='rgba(190,170,255,.22)'}m.curb=[0xe8262f,0xffffff];
+  m.walls=[0xe3322a,0x1d4fd8,0x8b3ff0,0xff8a1f,0xffd23c,0x1fae4a];m.hemi=[0xcfc4ff,0x2a1d5a,.62];m.moon=[0xfff0e0,1.15];m.exposure=1.0;m.toonRing=1}
+/* every material becomes flat cartoon shading (2 tones + shadow) */
+var TOONG=null,TOONC=new Map();
+function toonGrad(){if(TOONG)return TOONG;var d=new Uint8Array([70,70,70,255,160,160,160,255,255,255,255,255]);TOONG=new T.DataTexture(d,3,1,T.RGBAFormat);TOONG.minFilter=TOONG.magFilter=T.NearestFilter;TOONG.generateMipmaps=false;TOONG.needsUpdate=true;return TOONG}
+function toonMat(m){if(!m||m.isMeshToonMaterial||!(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial))return m;var c=TOONC.get(m);if(c)return c;
+  c=new T.MeshToonMaterial({color:m.color?m.color.clone():0xffffff,map:m.map||null,emissive:m.emissive?m.emissive.clone():0x000000,emissiveMap:m.emissiveMap||null,emissiveIntensity:m.emissiveIntensity==null?1:m.emissiveIntensity,
+    transparent:m.transparent,opacity:m.opacity,side:m.side,alphaTest:m.alphaTest||0,vertexColors:m.vertexColors,depthWrite:m.depthWrite,gradientMap:toonGrad(),alphaMap:m.alphaMap||null,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits});
+  c.name=m.name;TOONC.set(m,c);return c}
+function toonPass(root){if(!toonOn()||!root||!TOONC)return;root.traverse(function(o){if(!o.isMesh||o.userData.noToon)return;if(Array.isArray(o.material))o.material=o.material.map(toonMat);else o.material=toonMat(o.material)})}
+/* thick dark outline around the cars (inverted hull) */
+var TOONO={};
+function toonOutMat(px){var k=Math.round(px*1000);if(TOONO[k])return TOONO[k];var m=new T.MeshBasicMaterial({color:0x14102a,side:T.BackSide});
+  m.onBeforeCompile=function(s){s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed += normalize(objectNormal) * '+px.toFixed(4)+';')};m.customProgramCacheKey=function(){return 'tout'+k};TOONO[k]=m;return m}
+function toonOutline(model){if(!toonOn()||!model)return;var list=[];model.traverse(function(o){if(o.isMesh&&!o.isInstancedMesh&&!o.userData.isOut&&!o.userData.hasOut&&o.geometry&&o.geometry.attributes&&o.geometry.attributes.normal){var mm=Array.isArray(o.material)?o.material[0]:o.material;if(mm&&!mm.transparent&&!mm.isMeshBasicMaterial&&!mm.isSpriteMaterial)list.push(o)}});if(list.length>400)return;
+  var ws=new T.Vector3();list.forEach(function(o){o.userData.hasOut=1;o.getWorldScale(ws);var s=Math.max(1e-4,(Math.abs(ws.x)+Math.abs(ws.y)+Math.abs(ws.z))/3),h=new T.Mesh(o.geometry,toonOutMat(.05/s));h.userData.isOut=1;h.userData.noToon=1;h.castShadow=false;h.receiveShadow=false;o.add(h)})}
+/* keep everything cartoon: new cars, new scenery, loaded 3D models */
+var TOONT=0,TOONON=null;
+function toonTick(dt){if(!toonOn())return;var mc=MAPS[curMap];if(mc&&!mc._t){toonize(curMap);if(mc.toonRing&&!mc.arena){try{buildTrack(curMap)}catch(e){}}}if(mc&&mc.toonRing&&!mc.arena&&trackGroup&&!trackGroup.getObjectByName('toonProps')){try{toonProps()}catch(e){console.warn('toon',e)}}var on=!!(mc&&mc.toonRing);if(on!==TOONON){TOONON=on;try{document.body.classList.toggle('bsToonOn',on)}catch(e){}}if(!on)return;TOONT+=dt;if(TOONT<.8)return;TOONT=0;try{toonPass(scene)}catch(e){}try{cars.forEach(function(c){if(c.model)toonOutline(c.model)})}catch(e){}}
+/* ---------- Brick Ring cartoon props: start arch, banners, chevrons, crates, cacti, bushes, moon, blimp ---------- */
+var TOONP={blimp:null,moon:null};
+function toonTex(w,h,f){var c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t}
+function toonBadge(){if(TOONP.badge)return TOONP.badge;TOONP.badge=toonTex(256,256,function(g){g.translate(128,128);g.fillStyle='#1a1030';g.beginPath();for(var i=0;i<16;i++){var r=i%2?92:122,a=i*Math.PI/8-Math.PI/2;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();
+  g.fillStyle='#ffb21f';g.beginPath();for(var j=0;j<16;j++){var r2=j%2?80:108,a2=j*Math.PI/8-Math.PI/2;g.lineTo(Math.cos(a2)*r2,Math.sin(a2)*r2)}g.closePath();g.fill();g.fillStyle='#ffd76a';g.beginPath();g.arc(-18,-24,40,0,7);g.fill();
+  g.font='900 italic 120px system-ui';g.textAlign='center';g.textBaseline='middle';g.lineWidth=14;g.strokeStyle='#1a1030';g.strokeText('B',4,8);g.fillStyle='#fff';g.fillText('B',4,8)});return TOONP.badge}
+function toonFlagTex(col){return toonTex(128,256,function(g,w,h){g.fillStyle=col;g.fillRect(0,0,w,h);g.beginPath();g.moveTo(0,h);g.lineTo(w/2,h-40);g.lineTo(w,h);g.fillStyle='rgba(0,0,0,0)';g.clearRect(0,h-40,w,40);g.fillStyle=col;g.beginPath();g.moveTo(0,h-40);g.lineTo(w/2,h-4);g.lineTo(w,h-40);g.fill();
+  g.font='900 italic 96px system-ui';g.textAlign='center';g.textBaseline='middle';g.lineWidth=10;g.strokeStyle='#1a1030';g.strokeText('B',w/2,h/2-20);g.fillStyle='#fff';g.fillText('B',w/2,h/2-20)})}
+function toonChevTex(){if(TOONP.chev)return TOONP.chev;TOONP.chev=toonTex(256,96,function(g,w,h){g.fillStyle='#ffd23c';g.fillRect(0,0,w,h);g.fillStyle='#1a1030';for(var i=0;i<3;i++){var x=40+i*70;g.beginPath();g.moveTo(x,10);g.lineTo(x+40,h/2);g.lineTo(x,h-10);g.lineTo(x+22,h-10);g.lineTo(x+62,h/2);g.lineTo(x+22,10);g.closePath();g.fill()}g.lineWidth=8;g.strokeRect(4,4,w-8,h-8)});return TOONP.chev}
+function toonCrateTex(){if(TOONP.crate)return TOONP.crate;TOONP.crate=toonTex(128,128,function(g,w,h){g.fillStyle='#e0a24a';g.fillRect(0,0,w,h);g.strokeStyle='#8a5a22';g.lineWidth=12;g.strokeRect(6,6,w-12,h-12);g.beginPath();g.moveTo(10,10);g.lineTo(w-10,h-10);g.moveTo(w-10,10);g.lineTo(10,h-10);g.stroke();g.fillStyle='rgba(255,255,255,.18)';g.fillRect(10,10,w-20,14)});return TOONP.crate}
+function toonProps(){if(!toonOn()||!trackGroup||!TOONP||!TOONC)return;var m=MAPS[curMap];if(!m||!m.toonRing||m.arena)return;var G=new T.Group();G.name='toonProps';trackGroup.add(G);
+  var mat=function(c,e){return new T.MeshToonMaterial({color:c,gradientMap:toonGrad(),emissive:e||0x000000})},side=function(k,lat,y){var kk=((k%N)+N)%N;return new T.Vector3(P[kk].x+NX[kk]*lat,(H[kk]||0)+(y||0),P[kk].z+NZ[kk]*lat)},R=scRand(curMap+'toon');
+  /* start / finish arch with the big B badge */
+  var k0=0,w0=(E[0]||5.5)+3.2,pil=new T.BoxGeometry(2.4,11,2.4),red=mat(0xd8262f),pur=mat(0x7a3fe0),gold=mat(0xffb21f,0x3a2400);
+  var a=side(k0,0,9.6);
+  var bd=new T.Mesh(new T.CircleGeometry(2.4,24),new T.MeshBasicMaterial({map:toonBadge(),transparent:true,side:T.DoubleSide}));bd.position.set(a.x,a.y+1.2,a.z);bd.rotation.y=ANG[0]+Math.PI;G.add(bd);var bd2=bd.clone();bd2.rotation.y=ANG[0];G.add(bd2);SCN.spin&&SCN.spin.push({o:bd,s:0});
+  /* banners on poles, chevrons at the corners, crates, cacti and bushes */
+  var bcol=['#8b3ff0','#e3322a','#1d4fd8','#ff8a1f'],flags=bcol.map(toonFlagTex),poleG=new T.CylinderGeometry(.18,.22,9,6),poleM=mat(0x2a2440);
+  var curv=function(k){var a1=ANG[((k-12)%N+N)%N],a2=ANG[(k+12)%N],d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
+  var lastC=-999,crG=new T.BoxGeometry(1.6,1.6,1.6),crM=new T.MeshToonMaterial({map:toonCrateTex(),gradientMap:toonGrad()}),chM=new T.MeshToonMaterial({map:toonChevTex(),gradientMap:toonGrad(),emissive:0x221a00}),chG=new T.BoxGeometry(5,1.8,.3);
+  var BX=[];try{var bb=new T.Box3(),sz=new T.Vector3();trackGroup.children.forEach(function(o){if(o===G||o.isPoints)return;var add=function(q){bb.setFromObject(q);if(bb.isEmpty())return;bb.getSize(sz);if(sz.x<70&&sz.z<70)BX.push(bb.clone().expandByScalar(1.5));else if(q.children&&q.children.length&&q.children.length<200)q.children.forEach(function(c){bb.setFromObject(c);if(!bb.isEmpty()){bb.getSize(sz);if(sz.x<70&&sz.z<70)BX.push(bb.clone().expandByScalar(1.5))}})};add(o)})}catch(e){}
+  var free=function(v,r){for(var i=0;i<BX.length;i++){var b=BX[i];if(v.x>b.min.x-r&&v.x<b.max.x+r&&v.z>b.min.z-r&&v.z<b.max.z+r)return false}var kk=0,bd=1e9;for(var j=0;j<N;j+=4){var dx=P[j].x-v.x,dz=P[j].z-v.z,d=dx*dx+dz*dz;if(d<bd){bd=d;kk=j}}return Math.sqrt(bd)>(E[kk]||5.5)+2+r};
+  var cacM=mat(0x0d8a2c),cacD=mat(0x06601c),bushM=mat(0x109a36),flower=mat(0xff5aa8);
+  for(var k=0;k<N;k+=Math.round(16/DS)){var cv=curv(k),out=cv>0?-1:1,ww=(E[k]||5.5);
+    if(k>Math.round(24/DS)&&k<N-Math.round(24/DS)&&(k/Math.round(16/DS))%4===1){var v=side(k,(ww+5.5)*(R()<.5?-1:1),0);if(!free(v,1.5))continue;var po=new T.Mesh(poleG,poleM);po.position.set(v.x,v.y+4.5,v.z);G.add(po);var bn=new T.Mesh(new T.PlaneGeometry(2.4,4.6),new T.MeshToonMaterial({map:flags[(k/16|0)%flags.length],transparent:true,side:T.DoubleSide,gradientMap:toonGrad()}));bn.position.set(v.x,v.y+6.4,v.z);bn.rotation.y=ANG[k]+Math.PI/2;G.add(bn);SCN.bob&&SCN.bob.push({o:bn,y:bn.position.y,a:.08,f:1.2+R()})}
+    if(Math.abs(cv)>.5&&k-lastC>Math.round(40/DS)){lastC=k;var kc=(k+Math.round(6/DS))%N,vc=side(kc,out*(ww+3.2),1.2),sg=new T.Mesh(chG,chM);sg.position.copy(vc);sg.rotation.y=ANG[kc]+Math.PI/2*(out>0?1:-1)+Math.PI/2;G.add(sg);for(var lg=-1;lg<=1;lg+=2){var leg=new T.Mesh(new T.BoxGeometry(.25,1.3,.25),poleM);leg.position.set(vc.x+Math.cos(ANG[kc])*lg*2,vc.y-1,vc.z-Math.sin(ANG[kc])*lg*2);G.add(leg)}}
+    if(R()<.45){var vr=side(k,(ww+4+R()*6)*(R()<.5?-1:1),.8),n=1+(R()*3|0);if(free(vr,3))for(var q=0;q<n;q++){var cr=new T.Mesh(crG,crM);cr.position.set(vr.x+q*1.7-1.6,vr.y+(q===2?1.6:0),vr.z+(q===2?0:(R()-.5)));cr.rotation.y=R()*.4;cr.castShadow=true;G.add(cr)}}
+    for(var tries=0;tries<2;tries++)if(R()<.7){var vk=side(k,(ww+8+R()*18)*(R()<.5?-1:1),0);if(!free(vk,2.5)){}else if(R()<.55){var hh=2.6+R()*2.4,tr=new T.Mesh(new T.BoxGeometry(1.3,hh,1.3),cacM);tr.position.set(vk.x,vk.y+hh/2,vk.z);tr.castShadow=true;G.add(tr);[-1,1].forEach(function(sd){if(R()<.8){var ah=1+R()*1.2,arm=new T.Mesh(new T.BoxGeometry(.9,ah,.9),cacD),el=new T.Mesh(new T.BoxGeometry(1.1,.8,.9),cacD);el.position.set(vk.x+sd*1.05,vk.y+hh*.45,vk.z);arm.position.set(vk.x+sd*1.5,vk.y+hh*.45+ah/2,vk.z);G.add(el,arm)}});var fw=new T.Mesh(new T.BoxGeometry(.5,.35,.5),flower);fw.position.set(vk.x,vk.y+hh+.15,vk.z);G.add(fw)}
+      else{for(var bq=0;bq<4;bq++){var bs=new T.Mesh(new T.BoxGeometry(1.4+R(),1+R()*.8,1.4+R()),bushM);bs.position.set(vk.x+(R()-.5)*2.4,vk.y+.6,vk.z+(R()-.5)*2.4);G.add(bs)}}}}
+  /* purple cartoon sky dome */
+  var sky=new T.Mesh(new T.SphereGeometry(235,24,16),new T.MeshBasicMaterial({map:toonTex(8,256,function(g,w,h){var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1a1250');gr.addColorStop(.32,'#3b2a9a');gr.addColorStop(.47,'#8a4fd8');gr.addColorStop(.5,'#ff8ac8');gr.addColorStop(.56,'#2a1d78');gr.addColorStop(1,'#120c30');g.fillStyle=gr;g.fillRect(0,0,w,h);for(var i=0;i<60;i++){g.fillStyle='rgba(255,255,255,'+(.4+Math.random()*.6)+')';g.fillRect(Math.random()*w,Math.random()*h*.4,1,1)}}),side:T.BackSide,fog:false,depthWrite:false}));
+  sky.userData.noToon=1;sky.renderOrder=-20;sky.position.set(0,0,0);G.add(sky);TOONP.sky=sky;
+  /* a big glowing moon */
+  if(!TOONP.moonSp){TOONP.moonSp=new T.Sprite(new T.SpriteMaterial({map:toonTex(256,256,function(g){var gr=g.createRadialGradient(128,128,40,128,128,128);gr.addColorStop(0,'rgba(220,200,255,.55)');gr.addColorStop(1,'rgba(220,200,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);g.fillStyle='#efe6ff';g.beginPath();g.arc(128,128,62,0,7);g.fill();g.fillStyle='#d6c6f5';[[108,110,14],[150,140,10],[130,160,8],[150,100,6]].forEach(function(c){g.beginPath();g.arc(c[0],c[1],c[2],0,7);g.fill()})}),fog:false,depthWrite:false}));TOONP.moonSp.scale.set(70,70,1)}
+  TOONP.moonSp.position.set(-220,170,-420);G.add(TOONP.moonSp);
+  /* the blimp */
+  var bl=new T.Group(),env=new T.Mesh(new T.SphereGeometry(6,20,14),mat(0xd8262f));env.scale.set(2.1,1,1);bl.add(env);var band=new T.Mesh(new T.CylinderGeometry(6.1,6.1,3,20,1,true),mat(0x7a3fe0));band.rotation.z=Math.PI/2;band.scale.set(1,1,1);bl.add(band);
+  var gon=new T.Mesh(new T.BoxGeometry(4,1.6,2),mat(0x2a2440));gon.position.y=-6.6;bl.add(gon);[[ -12,0,0],[-12,0,0]].forEach(function(){});var fin=new T.Mesh(new T.BoxGeometry(3,4,.4),mat(0x7a3fe0));fin.position.set(-12,1.5,0);bl.add(fin);var fin2=fin.clone();fin2.rotation.x=Math.PI/2;bl.add(fin2);
+  var lg2=new T.Mesh(new T.CircleGeometry(3.2,24),new T.MeshBasicMaterial({map:toonBadge(),transparent:true}));lg2.position.set(0,0,6.15);bl.add(lg2);var lg3=lg2.clone();lg3.position.z=-6.15;lg3.rotation.y=Math.PI;bl.add(lg3);
+  bl.position.set(0,55,0);G.add(bl);TOONP.blimp=bl;TOONP.cx=0;TOONP.cz=0;for(var ii=0;ii<N;ii+=20){TOONP.cx+=P[ii].x;TOONP.cz+=P[ii].z}TOONP.cx/=Math.ceil(N/20);TOONP.cz/=Math.ceil(N/20);
+  toonPass(G)}
+function toonPropsTick(dt){if(TOONP.sky&&TOONP.sky.parent){try{var cc=activeCam(),cp=new T.Vector3();cc.getWorldPosition(cp);TOONP.sky.position.set(cp.x,cp.y,cp.z);TOONP.moonSp&&TOONP.moonSp.position.set(cp.x-110,cp.y+95,cp.z-170)}catch(e){}}var b=TOONP.blimp;if(!b||!b.parent)return;var a=performance.now()/1000*.05;b.position.set(TOONP.cx+Math.cos(a)*110,55+Math.sin(a*3)*2,TOONP.cz+Math.sin(a)*110);b.rotation.y=-a}
+/* brighter, punchier colours on screen */
+(function(){if(!toonOn())return;var st=document.createElement('style');st.textContent='body.bsToonOn canvas#game{filter:saturate(1.4) contrast(1.06)}';document.head.appendChild(st)})();
+
+window.BSToonCars=function(){return cars};window.BSToonDbg=function(){var m=MAPS.ring;return {t:m._t,tr:m.toonRing,w:m._w,cur:curMap,props:(scene.getObjectByName("toonProps")||{children:[]}).children.length,sky:!!(TOONP.sky&&TOONP.sky.parent),T:TOON,err:window.__toonErr}};
+
 /* ================= ABILITY VISUAL EFFECTS: comic word, flash, shockwaves, beams, puffs, flames ================= */
 function hexOf(col){return new T.Color(col).getHex()}
 function beam(a,b,colr,dur){var g=new T.BufferGeometry().setFromPoints([new T.Vector3(a.x,(a.y||0)+1.2,a.z),new T.Vector3(b.x,(b.y||0)+1.2,b.z)]),ln=new T.Line(g,new T.LineBasicMaterial({color:colr,transparent:true}));ln.frustumCulled=false;scene.add(ln);
@@ -7132,7 +7206,7 @@ function frame(now){
   var reps=race.on&&race.dz&&race.phase==='go'&&!cars.some(function(c){return alive(c)&&(c.me||c.human)})?4:1;   /* every human is out: fast forward to the end */
   requestAnimationFrame(frame);   /* first, so one bad frame can never stop the game */
   for(var sb=0;sb<sub;sb++){try{for(var rp=0;rp<reps;rp++)step(dt)}catch(e){if(!window.__bsErr){window.__bsErr=1;console.error(e)}}try{afxTick(dt*reps)}catch(e){}try{propsTick(dt*reps)}catch(e){}try{if(ARENA&&me&&(me.xr||me.xRk))xTick(me,dt*reps)}catch(e){}try{glideTick(dt*reps);glidePost(dt*reps)}catch(e){console.warn(e)}}
-  try{ctlTick();lobTick()}catch(e){}try{snowTick(raw)}catch(e){if(!window.__snowErr){window.__snowErr=1;console.warn('snow',e)}}try{xmasTick(raw)}catch(e){}renderer.render(scene,activeCam());
+  try{ctlTick();lobTick()}catch(e){}try{snowTick(raw)}catch(e){if(!window.__snowErr){window.__snowErr=1;console.warn('snow',e)}}try{xmasTick(raw)}catch(e){}try{toonTick(raw);toonPropsTick(raw)}catch(e){}renderer.render(scene,activeCam());
 }
 /* low FPS: draw fewer pixels (sharpness comes back when the computer keeps up) */
 var AR={n:0,sum:0,base:0,pr:0};
@@ -9486,6 +9560,7 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
    <div class="bslp-b"><div class="bsl-set">
     <div class="r"><span>Driver name</span><input class="bsl-in" id="bslNameIn" maxlength="12" style="max-width:200px" aria-label="Driver name"><button class="bsl-btn" id="bslNameSave" type="button">SAVE</button></div>
     <div class="r"><span>Full screen</span><button class="bsl-tg" id="bslFs" type="button" aria-pressed="false" aria-label="Full screen"></button></div>
+    <div class="r"><span>🎨 Cartoon graphics (off = classic look, restarts the game)</span><button class="bsl-tg" id="bslToon" type="button" aria-pressed="true" aria-label="Cartoon graphics"></button></div>
     <div class="r"><span>Open this lobby when I turn my phone sideways</span><button class="bsl-tg" id="bslAuto" type="button" aria-pressed="true" aria-label="Open the lobby automatically"></button></div>
     <div class="r"><span>Story mode: start again from the prison</span><button class="bsl-btn dark" id="bslStoryReset" type="button">RESTART STORY</button></div>
     <div class="r" id="bslOpRow" hidden><span>⚙ Operator console</span><button class="bsl-btn dark" id="bslOpB" type="button">OPEN</button></div>
@@ -10290,6 +10365,7 @@ function shareRoom(){var n=NETo();if(!n||!n.on)return;var url=location.origin+lo
 // settings
 $('bslNameSave').onclick=function(){var v=cleanName($('bslNameIn').value).replace(/#.*$/,'').trim().slice(0,11);if(!v){toast('Type a name');return}setTimeout(function(){toast('You are '+myName()+' · the #number makes your name unique')},2500);$('bslNameIn').value=v;store('bs-mp-name',v);var mn=$('mpName');if(mn)mn.value=v;var ln=$('lbName');if(ln)ln.value=v;toast('Name saved: '+v);draw()};
 $('bslFs').onclick=function(){var b=this;if(/iPhone|iPod/.test(navigator.userAgent)){toast('iPhone: tap Share → Add to Home Screen, then open BrickSpeed from the icon for full screen');return}try{if(document.fullscreenElement){document.exitFullscreen();b.setAttribute('aria-pressed','false')}else{document.documentElement.requestFullscreen().then(function(){b.setAttribute('aria-pressed','true');try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}}).catch(function(){toast('Full screen is not allowed here. Add the site to your home screen instead.')})}}catch(e){toast('Full screen is not supported here')}};
+(function(){var b=$('bslToon');if(!b)return;var on=true;try{on=localStorage.getItem('bs-toon')!=='0'}catch(e){}b.setAttribute('aria-pressed',on?'true':'false');b.onclick=function(){on=!on;try{localStorage.setItem('bs-toon',on?'1':'0')}catch(e){}this.setAttribute('aria-pressed',on?'true':'false');setTimeout(function(){location.reload()},250)}})();
 $('bslAuto').onclick=function(){auto=!auto;store('bsl-auto',auto?'1':'0');this.setAttribute('aria-pressed',auto?'true':'false')};
 
 // PLAY
