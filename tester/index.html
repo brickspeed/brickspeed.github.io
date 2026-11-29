@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795954066">
+<meta name="bs-build" content="1795960005">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -11502,6 +11502,19 @@ var _trDraw=trDraw;trDraw=function(keep){_trDraw(keep);var ov=document.getElemen
   [].forEach.call(ov.querySelectorAll('[data-at],.ms'),function(){});TR_ROAD.forEach(function(m,i){if(m.rw.drv){var el=ov.querySelectorAll('.ms')[i];if(el)el.classList.add('big')}});
   [].forEach.call(ov.querySelectorAll('.tri.shot'),function(el){try{sh2Img(el,el.dataset.shot)}catch(e){}})};
 (function(){var st=document.createElement('style');st.textContent='#trRoad .tri.shot{display:block;width:170px;height:110px;margin-top:-54px;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background-color:transparent!important;background:center/contain no-repeat;filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}#trRoad .tri.shot:not(.ok){background:radial-gradient(circle,rgba(255,255,255,.35),transparent 60%)}#trRoad .ms.big .card b{font-size:13px!important}';document.head.appendChild(st)})();
+
+/* car look rewards are a mystery: a dark car with a big ? until you claim them */
+var _trIcon2=trIcon;trIcon=function(rw){var r=_trIcon2(rw);if(rw.look)r.ic='<span class="mysw"><span class="tri shot mys" data-shot="'+(r.ic.match(/data-shot="([^"]+)"/)||[0,'blaze'])[1]+'"></span><i class="q">?</i></span>';return r};
+/* lobby chip: trophies + a bar to the next reward */
+var _trChip=trChip;trChip=function(){_trChip();var c=document.getElementById('bslTroph');if(!c)return;var d=trData(),nx=null,pv=0;TR_ROAD.forEach(function(m){if(!nx&&d.n<m.at)nx=m;else if(d.n>=m.at)pv=m.at});
+  var pct=nx?Math.max(0,Math.min(100,(d.n-pv)/(nx.at-pv)*100)):100,b=c.querySelector('b');if(!b)return;var w=document.createElement('span');w.className='tc';b.parentNode.insertBefore(w,b);w.appendChild(b);
+  var bar=document.createElement('span');bar.className='tb';bar.innerHTML='<i style="width:'+pct+'%"></i><u>'+(nx?d.n+' / '+nx.at:'MAX')+'</u>';w.appendChild(bar)};
+(function(){var st=document.createElement('style');st.textContent=
+ '#trRoad .mysw{position:relative;display:block}#trRoad .ms:not(.done) .tri.mys{filter:brightness(0) drop-shadow(0 0 10px rgba(255,255,255,.55))!important}#trRoad .ms.done .mysw .q{display:none}'
++'#trRoad .mysw .q{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font:400 64px/1 "Lilita One",system-ui;font-style:normal;color:#fff;text-shadow:0 4px 0 #6a2fe0,3px 0 0 #3a1a8a,-3px 0 0 #3a1a8a,0 -3px 0 #3a1a8a,0 0 18px #b06bff;animation:trq 1.6s ease-in-out infinite}@keyframes trq{50%{transform:translateX(-50%) scale(1.12) rotate(6deg)}}'
++'#bslTroph .tc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1}#bslTroph .tb{position:relative;width:74px;height:11px;border-radius:6px;background:#0b1030;overflow:hidden}#bslTroph .tb i{position:absolute!important;left:0!important;top:0!important;bottom:0!important;height:100%!important;min-width:0!important;margin:0!important;border:0!important;border-radius:6px!important;box-shadow:none!important;background:linear-gradient(180deg,#ffe066,#ffb21a)!important}#bslTroph .tb u{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;font:400 8px "Lilita One",sans-serif;color:#fff;text-shadow:0 1px 0 #000}';
+ document.head.appendChild(st)})();
+setInterval(function(){try{trChip()}catch(e){}},1500);setTimeout(function(){try{trChip()}catch(e){}},1000);
 
 // ================= 🛠 MAP MAKER: draw your own track, pick a look, test drive it, save it on this device =================
 var MM_THEMES=[{id:'ring',n:'NIGHT STADIUM',c:'#2a7bff'},{id:'sunset',n:'SUNSET',c:'#ff8a3d'},{id:'frost',n:'SNOW',c:'#9fd8ff'}];
