@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795949149">
+<meta name="bs-build" content="1795949279">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -2382,7 +2382,7 @@ function scTreeFancy(k){if(SC_TREEF[k])return SC_TREEF[k];var p=[],R=scRand('tre
   return SC_TREEF[k]=scMerge(p)}
 function scTreeRound(){return scTreeFancy(0)}
 
-var _bTrack=buildTrack;buildTrack=function(id){sceneryReset();_bTrack(id);try{sceneryAdd()}catch(e){console.warn('scenery',e)}try{toonProps()}catch(e){console.warn('toon',e)}try{padsAdd()}catch(e){console.warn('pads',e)}try{if(MAPS[curMap]&&MAPS[curMap].toonRing)toonPass(scene)}catch(e){}};
+var _bTrack=buildTrack;buildTrack=function(id){sceneryReset();_bTrack(id);try{sceneryAdd()}catch(e){console.warn('scenery',e)}try{toonProps()}catch(e){console.warn('toon',e)}try{padsAdd()}catch(e){console.warn('pads',e)}try{edgeFill()}catch(e){console.warn('edge',e)}try{if(MAPS[curMap]&&MAPS[curMap].toonRing)toonPass(scene)}catch(e){}};
 buildTrack('ring');
 
 /* ================= BRICK CARS (original designs) ================= */
@@ -6662,9 +6662,9 @@ function toonWallBricks(G,R,cols){var gm=function(c){return new T.MeshToonMateri
     SD.forEach(function(d,i){o3.position.set(d.x,d.y,d.z);o3.rotation.set(0,d.ry,0);o3.updateMatrix();im.setMatrixAt(i,o3.matrix)});im.userData.noToon=1;G.add(im)}}
 
 /* big brick towers left and right of the road so the edge of the ground is never seen */
-function toonRingTowers(G,R){var cx=0,cz=0,n=0;for(var i=0;i<N;i+=10){cx+=P[i].x;cz+=P[i].z;n++}cx/=n;cz/=n;
-  var cols=[0x5a2fb8,0x7a3fe0,0xb02a4a,0x3a2a9a,0x2a4fc8],L=cols.map(function(){return []}),TOP=cols.map(function(){return []}),W=[];
-  scSpots(R,46,20,48,cx,cz,268,13).forEach(function(q){var hgt=1+(R()*5|0),ci=R()*cols.length|0,w=5+R()*5,d=5+R()*5;for(var j=0;j<hgt;j++){var c2=(ci+(j%2))%cols.length;L[c2].push([q[0],j*3.2,q[1],q[2],1,w,d])}
+function toonRingTowers(G,R,COLS,NOWIN,CNT){var cx=0,cz=0,n=0;for(var i=0;i<N;i+=10){cx+=P[i].x;cz+=P[i].z;n++}cx/=n;cz/=n;
+  var cols=COLS||[0x5a2fb8,0x7a3fe0,0xb02a4a,0x3a2a9a,0x2a4fc8],L=cols.map(function(){return []}),TOP=cols.map(function(){return []}),W=[];
+  scSpots(R,CNT||46,20,48,cx,cz,268,13).forEach(function(q){var hgt=1+(R()*5|0),ci=R()*cols.length|0,w=5+R()*5,d=5+R()*5;for(var j=0;j<hgt;j++){var c2=(ci+(j%2))%cols.length;L[c2].push([q[0],j*3.2,q[1],q[2],1,w,d])}
     TOP[(ci+hgt)%cols.length].push([q[0],hgt*3.2,q[1],q[2],1,w,d]);if(R()<.7)W.push([q[0],hgt*1.6,q[1],q[2],w,d,hgt*3.2])});
   var gm=function(c,e){return new T.MeshToonMaterial({color:c,gradientMap:toonGrad(),emissive:e||0})},bg=new T.BoxGeometry(1,3.2,1);bg.translate(0,1.6,0);
   var put=function(geo,mat,list,sy){if(!list.length)return;var im=new T.InstancedMesh(geo,mat,list.length),o=new T.Object3D();list.forEach(function(q,i){o.position.set(q[0],q[1],q[2]);o.rotation.set(0,q[3],0);o.scale.set(q[5],sy||1,q[6]);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.castShadow=true;im.receiveShadow=true;G.add(im)};
@@ -6673,7 +6673,7 @@ function toonRingTowers(G,R){var cx=0,cz=0,n=0;for(var i=0;i<N;i+=10){cx+=P[i].x
   studs.forEach(function(l,i){put(sg,gm(cols[i]),l,6)});
   /* glowing windows on the towers */
   var wt=toonTex(64,64,function(g,w,h){g.fillStyle='rgba(0,0,0,0)';g.clearRect(0,0,w,h);for(var y=4;y<h;y+=14)for(var x=4;x<w;x+=14)if(Math.random()<.6){g.fillStyle=Math.random()<.5?'#ffd77a':'#9fd0ff';g.fillRect(x,y,7,8)}});wt.wrapS=wt.wrapT=T.RepeatWrapping;
-  W.forEach(function(q){var pl=new T.Mesh(new T.BoxGeometry(q[4]+.05,q[6]*.8,q[5]+.05),new T.MeshBasicMaterial({map:wt,transparent:true,depthWrite:false}));pl.position.set(q[0],q[6]*.5,q[2]);pl.rotation.y=q[3];pl.userData.noToon=1;G.add(pl)})}
+  if(!NOWIN)W.forEach(function(q){var pl=new T.Mesh(new T.BoxGeometry(q[4]+.05,q[6]*.8,q[5]+.05),new T.MeshBasicMaterial({map:wt,transparent:true,depthWrite:false}));pl.position.set(q[0],q[6]*.5,q[2]);pl.rotation.y=q[3];pl.userData.noToon=1;G.add(pl)})}
 
 /* ================= 🎬 race intro: no buttons, just wind streaks rushing past ================= */
 var AIR={cv:null,g:null,L:[],on:false};
@@ -6692,6 +6692,22 @@ function airTick(){var on=false;try{on=race.on&&race.phase==='intro'&&!race.m2}c
     g.strokeStyle='rgba(255,255,255,'+al.toFixed(3)+')';g.lineWidth=p.w*(.6+p.r);g.beginPath();g.moveTo(cx+ca*r0,cy+sa*r0);g.lineTo(cx+ca*r1,cy+sa*r1);g.stroke()});
   /* soft dark edges to sell the speed */
   var vg=g.createRadialGradient(cx,cy,R*.35,cx,cy,R*1.05);vg.addColorStop(0,'rgba(10,8,30,0)');vg.addColorStop(1,'rgba(10,8,30,'+(.38*k).toFixed(3)+')');g.fillStyle=vg;g.fillRect(0,0,W,H)}
+
+/* ================= 🧱 every other map: big brick towers around the track, grandstands with fans, crate stacks ================= */
+var EDGE_SKIP={ring:1,sunset:1,canyon:1};
+var EDGE_THEME={frost:{c:[0xbfe6ff,0x7fb5e6,0xffffff,0x4a8fd0,0xe0f1ff],win:0},bridge:{c:[0x2a1d78,0x1d4fd8,0xff2fb4,0x29e0ff,0x3a2a9a],win:1},hill:{c:[0x2fae3e,0x8a5a2e,0xffd23c,0x1f8a36,0xe3322a],win:0},
+  neon:{c:[0x1a0b2e,0xff2fb4,0x29e0ff,0x3a1a6a,0x7a3fe0],win:1},drift:{c:[0x101a33,0x1d4fd8,0x7a5cff,0x2a2a4a,0xff8a1f],win:1},queens:{c:[0xffcf00,0xe3322a,0x1d4fd8,0x7a4a00,0xffffff],win:1}};
+function edgeFill(){var m=MAPS[curMap];if(!m||m.arena||!trackGroup||!P||!N)return;var look=m.look||curMap;if(EDGE_SKIP[look]||EDGE_SKIP[curMap]||/^cm_/.test(curMap))return;
+  if(trackGroup.getObjectByName('edgeFill'))return;var G=new T.Group();G.name='edgeFill';trackGroup.add(G);var R=scRand(curMap+'edge'),th=EDGE_THEME[look]||{c:m.walls.slice(0,5),win:1};
+  try{toonRingTowers(G,R,th.c,!th.win,40)}catch(e){console.warn('edge towers',e)}
+  /* grandstands full of fans on the long straights */
+  try{var ct=scCrowd(),st=scStraights(32);st.slice(0,3).forEach(function(k,i){var sd=i%2?1:-1,x=P[k].x+NX[k]*(E[k]+11)*sd,z=P[k].z+NZ[k]*(E[k]+11)*sd;if(!scFree(x,z,6))return;scBeside(G,scStand(26,ct),k,sd,10)})}catch(e){console.warn('edge stands',e)}
+  /* crate stacks and barrels behind the walls */
+  try{var cx=0,cz=0,nn=0;for(var i=0;i<N;i+=10){cx+=P[i].x;cz+=P[i].z;nn++}cx/=nn;cz/=nn;var crM=new T.MeshStandardMaterial({map:toonCrateTex(),roughness:.8}),stk=[];
+    scSpots(R,22,9,18,cx,cz,268,6).forEach(function(q){var n=2+(R()*3|0);for(var j=0;j<n;j++)stk.push([q[0]+(j%3)*1.85-1.8,(j>=3?1.8:0)+.9,q[1],q[2],1])});if(stk.length)scInst(G,new T.BoxGeometry(1.8,1.8,1.8),crM,stk,true)}catch(e){}
+  /* cheering 3D fans and floodlights (Higgsfield models, cartoon look only) */
+  try{tgExtras(G,R)}catch(e){}
+  if(toonOn())try{toonPass(G)}catch(e){}}
 
 /* ================= ABILITY VISUAL EFFECTS: comic word, flash, shockwaves, beams, puffs, flames ================= */
 function hexOf(col){return new T.Color(col).getHex()}
