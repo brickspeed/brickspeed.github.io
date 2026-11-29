@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795953907">
+<meta name="bs-build" content="1795954066">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -11490,6 +11490,18 @@ trDraw=function(keep){var ov=document.getElementById('trRoad');if(!ov)return;var
 +'#trRoad .me{top:calc(62% - 30px)!important;z-index:3}#trRoad .me span{display:block!important;font-size:48px!important;line-height:1}#trRoad .me b{font-size:22px!important}'
 +'#trRoad .tr-wrap::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27%3E%3Ctext x=%2730%27 y=%2775%27 font-size=%2760%27 font-family=%27Arial Black%27 fill=%27%23ffffff%27 fill-opacity=%27.06%27 transform=%27rotate(-12 60 60)%27%3EB%3C/text%3E%3C/svg%3E");pointer-events:none;z-index:-1}'
 +'@keyframes rfxSpin{to{transform:rotate(360deg)}}';document.head.appendChild(st)})();
+
+/* ===== 3D rewards on the Trophy Road: new drivers at 100 · 350 · 600 · 850, car looks show your own car in 3D ===== */
+(function(){var P=[];try{P=sh2Pool()}catch(e){}if(!P.length)return;var pick=[100,350,600,850];
+  TR_ROAD.forEach(function(m){var j=pick.indexOf(m.at);if(j<0)return;var c=P[(sh2Hash('trd'+m.at)%P.length)];m.rw={drv:c.id}})})();
+var _trIcon=trIcon;trIcon=function(rw){if(rw.drv){var c=sh2Char(rw.drv);return {ic:'<span class="tri shot" data-shot="'+rw.drv+'"></span>',v:(c?c.name.toUpperCase():'NEW')+' · NEW DRIVER!',k:'drv'}}
+  if(rw.look){var id='blaze';try{id=cur().id}catch(e){}return {ic:'<span class="tri shot" data-shot="'+id+'"></span>',v:'NEW CAR LOOK!',k:'look'}}return _trIcon(rw)};
+var _trGive=trGive;trGive=function(rw){if(rw.drv){var c=sh2Char(rw.drv);if(c&&!owned(c.id)){var d=storeData();d.chars=d.chars||{};d.chars[c.id]=1;jset('bs-store',d);try{draw()}catch(e){}return 'new driver '+c.name}wtCoins(300);return '300 coins'}return _trGive(rw)};
+var _trRw=trRwHtml;trRwHtml=function(rw){if(rw.drv){var c=sh2Char(rw.drv);return '<span class="wr">🏎<small>'+(c?c.name.toUpperCase():'DRIVER')+'</small></span>'}return _trRw(rw)};
+var _trDraw=trDraw;trDraw=function(keep){_trDraw(keep);var ov=document.getElementById('trRoad');if(!ov)return;
+  [].forEach.call(ov.querySelectorAll('[data-at],.ms'),function(){});TR_ROAD.forEach(function(m,i){if(m.rw.drv){var el=ov.querySelectorAll('.ms')[i];if(el)el.classList.add('big')}});
+  [].forEach.call(ov.querySelectorAll('.tri.shot'),function(el){try{sh2Img(el,el.dataset.shot)}catch(e){}})};
+(function(){var st=document.createElement('style');st.textContent='#trRoad .tri.shot{display:block;width:170px;height:110px;margin-top:-54px;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background-color:transparent!important;background:center/contain no-repeat;filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}#trRoad .tri.shot:not(.ok){background:radial-gradient(circle,rgba(255,255,255,.35),transparent 60%)}#trRoad .ms.big .card b{font-size:13px!important}';document.head.appendChild(st)})();
 
 // ================= 🛠 MAP MAKER: draw your own track, pick a look, test drive it, save it on this device =================
 var MM_THEMES=[{id:'ring',n:'NIGHT STADIUM',c:'#2a7bff'},{id:'sunset',n:'SUNSET',c:'#ff8a3d'},{id:'frost',n:'SNOW',c:'#9fd8ff'}];
