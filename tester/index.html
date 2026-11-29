@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1795950438">
+<meta name="bs-build" content="1795951011">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -931,7 +931,7 @@ var MAPS={
     hemi:[0xdfeaff,0x6b85a6,.95],moon:[0xffffff,1.0],exposure:1.0},
   /* figure 8: the second pass climbs a ramp and crosses OVER the first one; the far end splits in two around an island */
   bridge:{name:'Sky Bridge',ctrl:(function(){var a=[];for(var i=0;i<18;i++){var u=-.55+i/18*Math.PI*2;a.push([125*Math.sin(u),85*Math.sin(2*u)])}return a})(),
-    bridge:{at:[0,0],h:9,flat:22,ramp:52},fork:{at:[125,0],len:46,w:5},
+    bridge:{at:[0,0],h:9,flat:22,ramp:52},bridgeTun:1,fork:{at:[125,0],len:46,w:5},
     sky:0x0f0620,fog:[30,200],plate:'#24103d',stud:'#3a1a5e',hi:'rgba(255,120,255,.16)',curb:[0xff2fb4,0xf3e9ff],walls:[0xff2fb4,0x1a0b2e,0x29e0ff,0x1a0b2e,0xf3e9ff,0x1a0b2e],
     hemi:[0x8a5ad8,0x0a0414,.7],moon:[0xd9b8ff,1.0],exposure:1.1},
   /* roller coaster: hills, banked corners, a kicker jump, a dark tunnel through the S-bends, boost pads, ice + oil,
@@ -1110,6 +1110,7 @@ function buildTrack(id){
     for(i=0;i<N;i++)H[i]+=Math.abs(SL[i])*(HALF+1.5);
   }
   for(i=0;i<N;i++)GR[i]=(H[(i+1)%N]-H[(i-1+N)%N])/(2*DS);
+  if(m.bridgeTun&&m.bridge){var bx=m.bridge.at[0],bz=m.bridge.at[1];for(var s8=0;s8<N;s8++){var dd8=Math.hypot(P[s8].x-bx,P[s8].z-bz);if(H[s8]<.4&&dd8<30)TUN[s8]=Math.min(1,(30-dd8)/6)}}
   if(m.tunnel){var tA=nearIdx(m.tunnel.from[0],m.tunnel.from[1]),tB=nearIdx(m.tunnel.to[0],m.tunnel.to[1]),tl=(tB-tA+N)%N;for(var s7=0;s7<=tl;s7++)TUN[(tA+s7)%N]=Math.min(1,s7/6,(tl-s7)/6)}
   if(m.fork){
     var fk=m.fork,kf=nearIdx(fk.at[0],fk.at[1]),hl=Math.round(fk.len/DS);
@@ -6543,7 +6544,7 @@ function toonDesert(G,R,spots,place,cx,cz){var V=scVMat(),inst=function(geo,mat,
   '.bsToonUI .stkW{background:none!important;border:0!important;box-shadow:none!important}'+
   '.bsToonUI .stkW span{font:400 .7rem '+F+'!important;text-shadow:'+OL+';color:#fff!important}'+
   '.bsToonUI .board{'+NAVY+'}'+'.bsToonUI .stk{'+NAVY+'}.bsToonUI .stk i{background:radial-gradient(circle at 40% 35%,#fff,#c9d2ee 60%,#8a96c8)!important;box-shadow:0 4px 0 #0b1030!important}.bsToonUI .stk b,.bsToonUI .stk em{font-family:'+F+'!important;text-shadow:'+OL+'}'+
-  '.bsToonUI .count{font-family:'+F+'!important;text-shadow:0 5px 0 #0a0e26,4px 0 0 #0a0e26,-4px 0 0 #0a0e26,0 -4px 0 #0a0e26!important}'+
+  '.bsToonUI .count{font-size:clamp(64px,24vh,150px)!important;line-height:1.15!important;top:46%!important;padding:.1em .2em;font-family:'+F+'!important;text-shadow:0 5px 0 #0a0e26,4px 0 0 #0a0e26,-4px 0 0 #0a0e26,0 -4px 0 #0a0e26!important}'+
   '.bsToonUI .rcard{'+NAVY+'border-radius:20px!important}.bsToonUI .rcard h3,.bsToonUI .rcard small,.bsToonUI .rcard .rt{font-family:'+F+'!important;font-weight:400!important;text-shadow:'+OL+'}';
  var st=document.createElement('style');st.textContent=c;(document.head||document.documentElement).appendChild(st)})();
 
@@ -6638,7 +6639,7 @@ function tgExtras(G,R){if(!toonOn())return;TGFANS=TGFANS.filter(function(f){retu
   st.slice(0,6).forEach(function(k,i){var sd=i%2?1:-1,off=(E[k]||5.5)+12,x=P[k].x+NX[k]*off*sd,z=P[k].z+NZ[k]*off*sd;if(scFree(x,z,3))fl.push([x,0,z,ANG[k]+(sd>0?Math.PI:0),1])});
   tgInst(G,'flood',fl,24,null,R);
   st.slice(1,5).forEach(function(k,i){var sd=i%2?-1:1;for(var j=0;j<7;j++){var kk=(k+Math.round((j-3)*1.6/DS)+N)%N,off=(E[kk]||5.5)+5.2+(j%2)*1.2,x=P[kk].x+NX[kk]*off*sd,z=P[kk].z+NZ[kk]*off*sd;if(scFree(x,z,.8))fan.push([x,0,z,ANG[kk]+(sd>0?-Math.PI/2:Math.PI/2),1])}});
-  if(fan.length)tgGet('fan',function(tp){if(!G.parent)return;var half=Math.ceil(fan.length/2);[fan.slice(0,half),fan.slice(half)].forEach(function(L,gi){if(!L.length)return;var holder=new T.Group();G.add(holder);var im=new T.InstancedMesh(tp.geo,tp.mat,L.length),o=new T.Object3D(),s=2/tp.h;
+  fan=[];if(fan.length)tgGet('fan',function(tp){if(!G.parent)return;var half=Math.ceil(fan.length/2);[fan.slice(0,half),fan.slice(half)].forEach(function(L,gi){if(!L.length)return;var holder=new T.Group();G.add(holder);var im=new T.InstancedMesh(tp.geo,tp.mat,L.length),o=new T.Object3D(),s=2/tp.h;
     L.forEach(function(q,i){o.position.set(q[0],0,q[2]);o.rotation.set(0,q[3],0);o.scale.setScalar(s);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.castShadow=true;im.userData.noToon=1;holder.add(im);holder.userData.ph=gi*1.7;TGFANS.push(holder)})})}
 function tgFanTick(){if(!TGFANS.length)return;var tt=performance.now()/1000;TGFANS=TGFANS.filter(function(h){return h.parent});TGFANS.forEach(function(h){h.position.y=Math.max(0,Math.sin(tt*8+h.userData.ph))*(h.userData.amp||.35)})}
 
@@ -6712,7 +6713,7 @@ function edgeFill(){var m=MAPS[curMap];if(!m||m.arena||!trackGroup||!P||!N)retur
   if(toonOn())try{toonPass(G)}catch(e){}}
 
 /* 🪑 grandstands: the Higgsfield 3D fans sit on every row (the flat crowd picture hides once they load) */
-function standFans(root){if(!toonOn()||!root)return;var planes=[];root.traverse(function(o){var mm=o.material;if(o.isMesh&&mm&&mm.map&&mm.map.image&&mm.map.image.width===512&&mm.map.image.height===32&&!o.userData.fanned)planes.push(o)});if(!planes.length)return;
+function standFans(root){if(!toonOn()||!root)return;var planes=[];root.traverse(function(o){var mm=o.material;if(o.isMesh&&mm&&mm.map&&mm.map.image&&mm.map.image.width===512&&mm.map.image.height===32&&!o.userData.fanned)planes.push(o)});planes.forEach(function(pl){var mm=pl.material;mm.polygonOffset=true;mm.polygonOffsetFactor=-2;mm.polygonOffsetUnits=-2;mm.depthWrite=false;mm.alphaTest=.5;mm.needsUpdate=true;pl.position.z+=.12;pl.renderOrder=1});if(!planes.length)return;
   tgGet('fan',function(tp){var L=[[],[]],v=new T.Vector3(),q=new T.Quaternion(),e=new T.Euler();root.updateMatrixWorld(true);
     planes.forEach(function(pl,pi){if(pl.userData.fanned||!pl.parent)return;pl.userData.fanned=1;var w=pl.geometry.parameters.width||20;pl.getWorldQuaternion(q);e.setFromQuaternion(q,'YXZ');
       for(var x=-w/2+.7;x<w/2-.3;x+=1.25){if(Math.random()<.12)continue;v.set(x+(Math.random()-.5)*.3,-.45,-.15);pl.localToWorld(v);L[(Math.round(x/1.25)+pi)%2].push([v.x,v.y,v.z,e.y+(Math.random()-.5)*.5])}
@@ -6755,6 +6756,14 @@ function frostPlus(G,R){var V=scVMat(),cx=0,cz=0,n=0;for(var i=0;i<N;i+=10){cx+=
         SKI.push({o:ch,a:sd>0?a2:b2,b:sd>0?b2:a2,u:c/7})}})})}
 function skiTick(dt){if(!SKI.length)return;SKI=SKI.filter(function(c){return c.o.parent});SKI.forEach(function(c){c.u=(c.u+dt*.025)%1;c.o.position.lerpVectors(c.a,c.b,c.u)})}
 window.BSTp=function(fx,fz){var b=1e9,k=0;for(var j=0;j<N;j++){var d=(P[j].x-fx)*(P[j].x-fx)+(P[j].z-fz)*(P[j].z-fz);if(d<b){b=d;k=j}}var c=cars.filter(function(c){return c.me})[0];if(!c)return -1;c.x=P[k].x;c.z=P[k].z;c.a=ANG[k];return k};
+
+(function(){var st=document.createElement('style');st.textContent=
+ '.result{padding:max(6px,env(safe-area-inset-top)) 10px 6px!important}'
++'.rcard{max-height:calc(100dvh - 12px)!important;overflow:hidden!important;width:min(640px,96vw)!important;padding:10px 14px 12px!important;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:14px;align-items:center;border-radius:20px!important}'
++'.rcard>small,.rcard>h3,.rcard>.rt,.rcard>#rTroph{grid-column:1}.rcard>ol{grid-column:2;grid-row:1 / span 5;margin:0!important;line-height:1.55!important;font-size:.8rem!important}'
++'.rcard>.lbbox,.rcard>.btns{grid-column:1 / -1}.rcard h3{font-size:clamp(2.4rem,11vh,4rem)!important;margin:2px 0!important}.rcard .btns{margin-top:8px}'
++'@media (max-width:520px){.rcard{grid-template-columns:1fr}.rcard>ol{grid-column:1;grid-row:auto}}';
+ document.head.appendChild(st)})();
 
 /* ================= ABILITY VISUAL EFFECTS: comic word, flash, shockwaves, beams, puffs, flames ================= */
 function hexOf(col){return new T.Color(col).getHex()}
@@ -11186,7 +11195,7 @@ function sh2Tick(now){SHL.raf=0;SHL.list=SHL.list.filter(function(x){return x.cv
 
 /* ===== BrickSpeed account: email sign-in + cloud save (Firebase Auth + Firestore REST, no SDK) ===== */
 var ACC_KEY='AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',ACC_DB='https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents';
-var ACC_SYNC=['bs-store','bs-earn','bsStory','bs-maps','bs-mp-name','bs-tag','bs-friends','bs-hangar','bsSteer','bsTut','bs-adv','bs-pass','bs-votes','bs-layout','bs-layout-v','bs-nk','bs-name-ok'];
+var ACC_SYNC=['bs-store','bs-earn','bsStory','bs-maps','bs-mp-name','bs-tag','bs-friends','bs-hangar','bsSteer','bsTut','bs-adv','bs-pass','bs-votes','bs-layout','bs-layout-v','bs-nk','bs-name-ok','bs-troph'];
 function accGet(){try{return JSON.parse(localStorage.getItem('bs-acc')||'null')}catch(e){return null}}
 function accSet(a){try{a?localStorage.setItem('bs-acc',JSON.stringify(a)):localStorage.removeItem('bs-acc')}catch(e){}}
 function accErr(m){m=String(m||'');var M={EMAIL_EXISTS:'That email already has an account. Log in instead.',EMAIL_NOT_FOUND:'No account with that email.',INVALID_PASSWORD:'Wrong password.',INVALID_LOGIN_CREDENTIALS:'Wrong email or password.',INVALID_EMAIL:'That email does not look right.',MISSING_PASSWORD:'Type a password.',USER_DISABLED:'This account is disabled.'};
@@ -11349,6 +11358,50 @@ function passTicket(){return '<svg viewBox="0 0 64 56" aria-hidden="true"><g tra
 +'#bslPassT .bar{position:relative;flex:1;height:13px;border-radius:7px;background:#1a0e40;overflow:hidden;min-width:50px}#bslPassT .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#ffe066,#ffb21a);border-radius:7px}'
 +'#bslPassT .bar u{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;font:400 10px "Lilita One",sans-serif;color:#fff;text-shadow:0 1px 0 #000}'
 +'#bslPassT .chev{font:900 normal 22px system-ui;color:#fff}#bslPassT .dot{position:absolute;top:-8px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#ff3b3b;border:2px solid #fff;font:800 11px system-ui;font-style:normal;display:grid;place-items:center;padding:0 4px}';
+ document.head.appendChild(st)})();
+
+/* ================= 🏆 TROPHIES: win races to gain them, lose a few for bad places; a trophy road with rewards ================= */
+var TR_KEY=/\/tester\//.test(location.pathname)?'bs-troph-t':'bs-troph';
+var TR_GAIN=[0,8,6,4,1,-2,-3];
+var TR_ROAD=(function(){var L=[];for(var i=1;i<=40;i++){var at=i*25,rw=i%10===0?{box:i>=30?4:3}:i%5===0?{box:2}:i%4===0?{gems:5+i}:i%3===0?{pp:20+i*2}:{c:40+i*10};L.push({at:at,rw:rw})}return L})();
+function trData(){var d=jget(TR_KEY);if(!d||typeof d.n!=='number')d={n:0,best:0,got:{}};return d}
+function trSave(d){jset(TR_KEY,d)}
+function trAdd(place,online){var d=trData(),g=TR_GAIN[place]||0;if(online&&g>0)g+=2;if(d.n+g<0)g=-d.n;d.n+=g;d.best=Math.max(d.best,d.n);trSave(d);trChip();return g}
+function trRwHtml(rw){if(rw.gems)return '<span class="wr">💎'+rw.gems+'</span>';return wtRwHtml(rw)}
+function trGive(rw){if(rw.gems){var s=storeData();s.gems=(s.gems||0)+rw.gems;jset('bs-store',s);try{gemChip()}catch(e){}return rw.gems+' gems'}return wtGive(rw)}
+function trClaimable(d){d=d||trData();return TR_ROAD.filter(function(m){return d.best>=m.at&&!d.got[m.at]}).length}
+/* race results add trophies */
+(function(){var be=window.BSEarn;if(!be)return;window.BSEarn=function(place,online,mode,laps,real){var r=be.apply(this,arguments);try{if(mode==='race'&&place>=1){var g=trAdd(place,online);setTimeout(function(){trShowDelta(g)},350)}}catch(e){}return r}})();
+function trShowDelta(g){var rt=document.getElementById('rtime');if(!rt)return;var e=document.getElementById('rTroph');if(!e){e=document.createElement('div');e.id='rTroph';rt.parentNode.insertBefore(e,rt.nextSibling)}
+  e.className='rtr '+(g>0?'up':g<0?'dn':'');e.innerHTML='🏆 '+(g>0?'+':'')+g+' <span>· '+trData().n+'</span>'}
+/* lobby chip */
+function trChip(){var top=document.querySelector('#bsl .bsl-top');if(!top)return;var c=document.getElementById('bslTroph');if(!c){c=document.createElement('button');c.type='button';c.id='bslTroph';c.className='bsl-cur';c.onclick=function(){try{vib(10)}catch(e){}trOpen()};var co=document.getElementById('bslCoins');top.insertBefore(c,co||null)}
+  var d=trData(),n=trClaimable(d);c.innerHTML='<span class="ti">🏆</span><b>'+d.n.toLocaleString()+'</b>'+(n?'<i class="dot">'+n+'</i>':'')}
+setInterval(trChip,3000);setTimeout(trChip,900);
+/* trophy road */
+function trOpen(){var ov=document.getElementById('trRoad');if(!ov){ov=document.createElement('div');ov.id='trRoad';document.body.appendChild(ov);ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.x')){ov.classList.remove('on');return}var b=e.target.closest('[data-at]');if(b)trClaim(+b.dataset.at)})}
+  trDraw();ov.classList.add('on');setTimeout(function(){var tr=ov.querySelector('.tr-road'),c=tr&&(tr.querySelector('.ms.ready')||tr.querySelector('.ms.next'));if(c)tr.scrollLeft=Math.max(0,c.offsetLeft-tr.clientWidth/2+60)},40)}
+function trDraw(keep){var ov=document.getElementById('trRoad');if(!ov)return;var old=ov.querySelector('.tr-road'),sl=old?old.scrollLeft:0,d=trData(),next=null,h='';
+  TR_ROAD.forEach(function(m){var got=d.got[m.at],ready=d.best>=m.at&&!got;if(!next&&d.best<m.at)next=m;
+    h+='<div class="ms'+(got?' done':ready?' ready':d.best<m.at&&next===m?' next':'')+'"'+(ready?' data-at="'+m.at+'"':'')+'><div class="card">'+trRwHtml(m.rw)+(got?'<em>✓</em>':ready?'<em>CLAIM</em>':'<em>🔒</em>')+'</div><div class="lvl">🏆 '+m.at+'</div></div>'});
+  var pct=Math.min(100,d.best/TR_ROAD[TR_ROAD.length-1].at*100);
+  ov.innerHTML='<div class="tr-card"><button type="button" class="x" aria-label="Close">✕</button><div class="tr-h"><b>🏆 TROPHY ROAD</b><small>WIN RACES FOR TROPHIES · 1ST +8 · 2ND +6 · 3RD +4 · 4TH +1 · 5TH −2 · 6TH −3 · ONLINE +2 BONUS</small></div>'
+   +'<div class="tr-top"><span class="big">🏆 '+d.n+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="nx">'+(next?'NEXT REWARD AT '+next.at:'ROAD COMPLETE!')+'</span><span class="best">BEST '+d.best+'</span></div>'
+   +'<div class="tr-road">'+h+'</div></div>';if(keep){var t2=ov.querySelector('.tr-road');if(t2)t2.scrollLeft=sl}}
+function trClaim(at){var d=trData();if(d.got[at]||d.best<at)return;var m=TR_ROAD.filter(function(x){return x.at===at})[0];if(!m)return;d.got[at]=1;trSave(d);var txt=trGive(m.rw);try{vib([30,40,80])}catch(e){}trDraw(true);trChip();try{wtRewardFx(trRwHtml(m.rw),txt,false)}catch(e){toast('🏆 '+txt)}}
+(function(){var st=document.createElement('style');st.textContent=
+ '#bslTroph{position:relative;display:flex;align-items:center;gap:6px}#bslTroph .ti{font-size:20px;line-height:1}#bslTroph b{font:400 clamp(15px,3.6vh,20px) "Lilita One","Saira Extra Condensed",sans-serif;color:#ffd23c}#bslTroph .dot{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#ff3b3b;border:2px solid #fff;font:800 10px system-ui;font-style:normal;display:grid;place-items:center;padding:0 3px;color:#fff}'
++'#trRoad{position:fixed;inset:0;z-index:9750;display:none;place-items:center;background:radial-gradient(circle at 50% 40%,#f0a419 0%,#c9700a 55%,#7a3a05 100%);font-family:system-ui;color:#fff}#trRoad.on{display:grid}'
++'#trRoad .tr-card{position:relative;width:min(980px,96vw);max-height:96dvh;display:flex;flex-direction:column;gap:8px;padding:10px 12px}'
++'#trRoad .x{position:absolute;right:6px;top:4px;width:40px;height:40px;border-radius:12px;border:3px solid #0b1030;background:#2a3566;color:#fff;font:900 18px system-ui;cursor:pointer;box-shadow:0 4px 0 #0b1030}'
++'#trRoad .tr-h b{display:block;font:400 clamp(24px,6vh,38px) "Lilita One",system-ui;text-shadow:0 3px 0 #5a2a00}#trRoad .tr-h small{font:800 10px system-ui;letter-spacing:.08em;opacity:.9}'
++'#trRoad .tr-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#trRoad .big{font:400 26px "Lilita One",system-ui;text-shadow:0 3px 0 #5a2a00}#trRoad .bar{flex:1;min-width:120px;height:14px;border-radius:8px;background:rgba(0,0,0,.3);overflow:hidden}#trRoad .bar i{display:block;height:100%;background:linear-gradient(180deg,#fff3a0,#ffd23c);border-radius:8px}#trRoad .nx,#trRoad .best{font:900 11px system-ui;letter-spacing:.06em}'
++'#trRoad .tr-road{display:flex;gap:10px;overflow-x:auto;padding:10px 4px 14px;-webkit-overflow-scrolling:touch}'
++'#trRoad .ms{flex:0 0 clamp(96px,22vh,130px);display:flex;flex-direction:column;align-items:center;gap:6px}'
++'#trRoad .card{position:relative;width:100%;aspect-ratio:.85;border-radius:16px;background:linear-gradient(180deg,#3a4a9a,#232d6a);border:3px solid #0b1030;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 5px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:900 18px system-ui}'
++'#trRoad .card em{font:900 10px system-ui;font-style:normal;letter-spacing:.08em}#trRoad .ms.ready .card{background:linear-gradient(180deg,#3dff8a,#18b85a);cursor:pointer;animation:trp 1.2s ease-in-out infinite}#trRoad .ms.done .card{opacity:.5}#trRoad .ms.next .card{border-color:#fff}'
++'#trRoad .lvl{font:400 14px "Lilita One",system-ui;background:#0b1030;border-radius:10px;padding:2px 10px}@keyframes trp{50%{transform:translateY(-4px) scale(1.04)}}'
++'.rtr{font:400 clamp(18px,4.5vh,26px) "Lilita One",system-ui;margin:2px 0 4px;color:#ffd23c;text-shadow:0 2px 0 #000}.rtr span{font-size:.7em;color:#fff;opacity:.8}.rtr.dn{color:#ff6b6b}';
  document.head.appendChild(st)})();
 
 // ================= 🛠 MAP MAKER: draw your own track, pick a look, test drive it, save it on this device =================
@@ -12062,6 +12115,8 @@ setInterval(gemChip,1500);
 
 /* 🎁 box rewards get a full Brawl-style screen: solid blue with rays (nothing see-through) */
 (function(){var st=document.createElement('style');st.textContent='#oshop .ov2{background:radial-gradient(circle at 50% 50%,#3a9bff 0%,#1f6fe8 45%,#0d3fae 100%)!important}#oshop .ov2::before{content:"";position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 9deg,transparent 9deg 18deg);animation:rfxSpin 8s linear infinite;pointer-events:none}@keyframes rfxSpin{to{transform:rotate(360deg)}}';document.head.appendChild(st)})();
+
+(function(){var st=document.createElement('style');st.textContent='#oshop .prize{background:linear-gradient(180deg,#ffffff 0%,#e4ecff 60%,#c9d7ff 100%)!important;border:4px solid #fff!important;box-shadow:0 0 0 4px #0b1030,0 10px 0 rgba(0,0,0,.35),0 0 50px var(--pc,rgba(255,196,0,.7))!important}#oshop .prize .ppb{color:#1f6fe8!important;text-shadow:0 3px 0 #0b1030!important}#oshop .prize>span,#oshop .prize>b{color:#0b1030}';document.head.appendChild(st)})();
 /* ===== Tutorial: dims the screen, lights up one thing, you tap it.
    Part 1 (first visit): driver -> Race -> first track -> laps -> DONE -> PLAY.
    Part 2 (after that first race): what the pad is and how coins get to it. ===== */
