@@ -5850,7 +5850,7 @@ var _rimT=0;function rimTick(day){var A=ARENA;if(!A||!A.rim)return;var nw=perfor
    it drifts through corners and fires its ability when it makes sense, with a human-ish delay */
 var BOTPOOL=[];
 function botRaceOn(){return race.on&&!race.m2&&!race.mp&&(race.mode==='race'||!race.mode)}
-function botChar(c){if(c.me||c.remote||c.human||!botRaceOn()||!window.BSChars)return;
+window.__bsBotAs=function(c,id){try{BOTPOOL=window.BSChars.filter(function(h){return h.id===id}).slice();botChar(c);return !!c.bch}catch(e){return false}};window.__bsXL=function(c){try{if(c.me)useAbility();else xLaunch(c)}catch(e){}};function botChar(c){if(c.me||c.remote||c.human||!botRaceOn()||!window.BSChars)return;
   if(!BOTPOOL.length){BOTPOOL=window.BSChars.filter(function(ch){return ch.id!=='skydrive'&&ch.id!=='chrono'&&ch.id!=='x'&&(!race.ch||ch.id!==race.ch.id)}).sort(function(){return Math.random()-.5})}
   var ch=BOTPOOL.pop();if(!ch)return;var spec=Object.assign({},ch,{skin:Math.random()<.5?null:(Math.random()*2)|0});
   if(!c.model0)c.model0=c.model;if(!c.d0)c.d0=c.d;
@@ -12679,6 +12679,7 @@ function drawP(){var cs=carsNow(),h='<div class="rw"><button class="tg'+(AI.on?'
  h+='<h4>FOLLOW</h4><div class="rw"><button class="tg'+(AI.grp?' s':'')+'" data-a="grp">GROUP MODE: '+(AI.grp?'ON (tap several)':'OFF')+'</button></div><div class="rw">';
  cs.forEach(function(c,i){var id=cid(c,i);h+='<button data-c="'+id+'"'+(AI.sel[id]?' class="s"':'')+'>'+cname(c,i)+'</button>'});
  h+='</div><div class="rw"><button data-a="top3">🏁 TOP 3</button><button data-a="all">👥 ALL</button><button data-a="none">CLEAR</button></div>';
+ h+='<h4>STUNTS (follow one car)</h4><div class="rw"><button data-a="mkx">🚀 TURN IT INTO X</button><button data-a="fire">🔥 LAUNCH / ABILITY</button></div>';
  h+='<h4>SHOT</h4><div class="rw">';SHOTS.forEach(function(s){h+='<button data-s="'+s+'"'+(AI.shot===s?' class="s"':'')+'>'+s+'</button>'});h+='</div>';
  aiP.innerHTML=h;lastSig=cs.map(cid).join(',')}
 ba.onclick=function(){var o=aiP.style.display==='block';aiP.style.display=o?'none':'block';if(!o){if(!Object.keys(AI.sel).length){var cs=carsNow();cs.forEach(function(c,i){if(c.me)AI.sel[cid(c,i)]=1})}drawP()}};
@@ -12690,7 +12691,11 @@ aiP.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)
   if(a==='all'){AI.sel={};cs.forEach(function(c,i){AI.sel[cid(c,i)]=1})}
   if(a==='none')AI.sel={};
   if(a==='grp'){AI.grp=!AI.grp;if(!AI.grp){var k0=Object.keys(AI.sel)[0];AI.sel={};if(k0)AI.sel[k0]=1}}
-  if(a==='top3'){AI.sel={top3:1}}AI.cur=null}
+  if(a==='top3'){AI.sel={top3:1}}
+  if(a==='mkx'||a==='fire'){var tg=targets()[0];if(!tg){alertMsg('Pick a car to follow first');return}
+   if(a==='mkx'){if(tg.me){alertMsg('Pick a bot (not YOU) to turn into X');return}var ok=window.__bsBotAs&&window.__bsBotAs(tg,'x');alertMsg(ok?cname(tg,0)+' is now X 🚀':'Only works in a normal offline race');AI.cur=null;drawP();return}
+   window.__bsXL&&window.__bsXL(tg);aiP.style.display='none';return}
+  AI.cur=null}
  drawP()});
 setInterval(function(){if(aiP.style.display==='block'&&carsNow().map(cid).join(',')!==lastSig)drawP()},1000);
 aiP.addEventListener('pointerdown',function(e){e.stopPropagation()});
@@ -12732,15 +12737,17 @@ function aiTick(dt,now){if(!AI.pos){AI.pos=V(0,0,0);AI.look=V(0,0,0)}var ts=targ
   AI.snap=true;rcCut=null;rcN=0}
  var s=AI.cur,want,look=c.clone().setY(c.y+.8),tt=(now-AI.t0)/1000,k=4,TR=trk(),srt=ts.slice().sort(function(a,b){return (b.prog||0)-(a.prog||0)}),
   lat=TR?latOf(srt[0],TR):0,kL=TR?srt[0].__fk:0,kB=TR?kOf(srt[srt.length-1],TR):0;
- function pp(kk,la,dy){if(!TR)return null;var n=TR.N,i=((Math.round(kk)%n)+n)%n,p=TR.P[i],e=TR.E&&TR.E[i]?TR.E[i]-.8:6;la=Math.max(-e,Math.min(e,la));return V(p.x+TR.NX[i]*la,(TR.H?TR.H[i]:0)+dy,p.z+TR.NZ[i]*la)}
+ var lift=TR?Math.max(0,c.y-(TR.H?TR.H[kL]||0:0)-0.8):0;
+ function pp(kk,la,dy){if(!TR)return null;var n=TR.N,i=((Math.round(kk)%n)+n)%n,p=TR.P[i],e=TR.E&&TR.E[i]?TR.E[i]-.8:6;la=Math.max(-e,Math.min(e,la));return V(p.x+TR.NX[i]*la,(TR.H?TR.H[i]:0)+dy+lift,p.z+TR.NZ[i]*la)}
  var st=TR?1/TR.DS:2;
- if(AI.snap&&(s==='SIDE'||s==='FLYBY')&&TR){AI.sd=lat>0?-1:1;if(s==='FLYBY')AI.snapFix=true}
+  if(AI.snap&&(s==='SIDE'||s==='FLYBY')&&TR){AI.sd=lat>0?-1:1;if(s==='FLYBY')AI.snapFix=true}
  if(s==='CHASE'){want=pp(kB-9*Z*st,lat*.6,3.2*Z)||c.clone().sub(dir.clone().multiplyScalar(9*Z)).setY(c.y+3.2*Z);look=pp(kL+7*st,lat*.5,.8)||look}
  else if(s==='SIDE'){want=pp((kL+kB)/2+1.5*st,lat+AI.sd*4,1.2)||c.clone().add(side.clone().multiplyScalar(AI.sd*5)).setY(c.y+1.2);k=6}
  else if(s==='FRONT'){want=pp(kL+11*Z*st,lat+AI.sd*1.2,1.3)||c.clone().add(dir.clone().multiplyScalar(10*Z)).setY(c.y+1.3)}
  else if(s==='AIR'){want=pp(kB-7*Z*st,0,22*Z)||c.clone().sub(dir.clone().multiplyScalar(6*Z)).setY(c.y+22*Z);k=2.5}
  else if(s==='ORBIT'){var a=AI.ang+tt*.45*AI.sd;want=c.clone().add(V(Math.sin(a)*9*Z,0,Math.cos(a)*9*Z)).setY(c.y+2.6*Z);k=5}
  else {if(AI.snapFix){AI.fix=pp(kL+30*Z*st,AI.sd*(TR.E?99:3.4),1.4)||AI.fix;AI.snapFix=false}want=AI.fix.clone();k=50}
+ if(lift>1.5){want=c.clone().sub(dir.clone().multiplyScalar(10*Z)).add(side.clone().multiplyScalar(AI.sd*3));want.y=c.y+3.5;look=c.clone();look.y+=.5;s='FLY'}
  want=unblock(look,want);
  if(AI.snap){AI.pos.copy(want);AI.look.copy(look);AI.snap=false}
  var a1=1-Math.exp(-dt*(s==='AIR'||s==='ORBIT'||s==='FLYBY'?k:12)),a2=1-Math.exp(-dt*25);AI.pos.lerp(want,a1);AI.look.lerp(look,a2);
