@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="bs-build" content="1795970188">
+<meta name="bs-build" content="1796048963">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -6806,6 +6806,18 @@ var SPECUI=null;function specTick(){var on=false;try{on=race.on&&me.out}catch(e)
      +'.bsSpec .hero .pads,.bsSpec .hero .drb,.bsSpec .hero #abil,.bsSpec .hero .abar,.bsSpec .hero #stkW,.bsSpec .hero #stkM,.bsSpec .hero #gearbox,.bsSpec .hero .tiltb,.bsSpec .hero #lyB,.bsSpec #stHud{display:none!important}';document.head.appendChild(st)}
   if(on){var p=window.__specP,b=SPECUI.querySelector('b');var n=p?((p.d&&p.d.name)||p.name||'PLAYER'):'';if(b.textContent!==n)b.textContent=n}}
 
+/* 🎬 trailer camera: freeze the game loop and render chosen shots frame by frame */
+window.BSCine=(function(){var cam=null;function C(){if(!cam){cam=new T.PerspectiveCamera(62,1,.1,2000)}cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();return cam}
+  function pt(k){k=((k%N)+N)%N;var i=Math.floor(k),j=(i+1)%N,f=k-i;return {x:P[i].x+(P[j].x-P[i].x)*f,z:P[i].z+(P[j].z-P[i].z)*f,y:(H[i]||0),tx:TX[i],tz:TZ[i],nx:NX[i],nz:NZ[i]}}
+  return {on:function(v){window.BSCINE=!!v;try{document.body.classList.toggle('bsCine',!!v)}catch(e){}},
+   N:function(){return N},
+   step:function(dt){try{step(dt)}catch(e){}try{afxTick(dt);propsTick(dt);toonTick(dt);toonPropsTick(dt);padsTick(dt);skiTick(dt);xmasTick(dt);snowTick(dt)}catch(e){}},
+   road:function(k,h,back,side,ahead){var c=C(),a=pt(k-(back||0)),b=pt(k+(ahead||14));c.position.set(a.x+a.nx*(side||0),a.y+(h||3),a.z+a.nz*(side||0));c.lookAt(b.x,b.y+1,b.z);renderer.render(scene,c)},
+   car:function(dist,h){var c=C(),m=cars.filter(function(q){return q.me})[0];var fx=Math.sin(m.a),fz=Math.cos(m.a);c.position.set(m.x+fx*dist,(m.y||0)+(h||1.2),m.z+fz*dist);c.lookAt(m.x,(m.y||0)+.9,m.z);renderer.render(scene,c);return [m.x,m.z,m.v]},
+   me:function(){var m=cars.filter(function(q){return q.me})[0];return m},
+   place:function(k){var m=cars.filter(function(q){return q.me})[0],p=pt(k);m.x=p.x;m.z=p.z;m.a=Math.atan2(p.tx,p.tz);m.prog=Math.floor(k);return true}}})();
+(function(){var st=document.createElement('style');st.textContent='.bsCine .hero .hud,.bsCine .hero .pads,.bsCine .hero #raceui,.bsCine .hero .abar,.bsCine .hero .drb,.bsCine #stHud,.bsCine .hero #rexit,.bsCine .hero .left-g,.bsCine .hero .lapbox,.bsCine #bsSpecUI,.bsCine .hero #stkW,.bsCine .hero #stkM,.bsCine .tbadge,.bsCine #bsAir{display:none!important}';document.head.appendChild(st)})();
+
 /* ================= ABILITY VISUAL EFFECTS: comic word, flash, shockwaves, beams, puffs, flames ================= */
 function hexOf(col){return new T.Color(col).getHex()}
 function beam(a,b,colr,dur){var g=new T.BufferGeometry().setFromPoints([new T.Vector3(a.x,(a.y||0)+1.2,a.z),new T.Vector3(b.x,(b.y||0)+1.2,b.z)]),ln=new T.Line(g,new T.LineBasicMaterial({color:colr,transparent:true}));ln.frustumCulled=false;scene.add(ln);
@@ -7566,6 +7578,7 @@ function addBomb(x,z,owner,col){
 var last=performance.now(),running=true;
 function frame(now){
   if(!running)return;
+  if(window.BSCINE){last=now;requestAnimationFrame(frame);return}
   var raw=Math.min(.35,Math.max(0,(now-last)/1000)),sub=Math.max(1,Math.ceil(raw/.05-1e-6)),dt=raw/sub*(window.BSTimeK||1);last=now;   /* long frame = several small steps, so the clock never falls behind */
   var reps=race.on&&race.dz&&race.phase==='go'&&!cars.some(function(c){return alive(c)&&(c.me||c.human)})?4:1;   /* every human is out: fast forward to the end */
   requestAnimationFrame(frame);   /* first, so one bad frame can never stop the game */
@@ -11021,7 +11034,7 @@ setInterval(function(){try{var n=NETo();if(!n||!n.on||!n.host||!n.rematch||n.rac
    The operator device keeps a private key (made on that device, never leaves it). The game only trusts gifts signed with it.
    Tap the BRICKSPEED logo 7 times to open the operator panel. Anyone can redeem a gift code in the panel's REDEEM box. */
 var OP_PUB='BSOP-BK13Spgjih195p8qI8Vnp5RlC7cJVsCULzDQH-uxE3yqTEFBm67tsAo2lFRl7u989Y5Wgugb7J-VVfCZyN4X19U';  /* operator public keys (BSOP-…), safe to publish */
-var OP_PUBS=[OP_PUB,'BSOP-BAzdw6UFe73NsQ40Sp_AyVHcmoxIPEBKnE8ew0bS_RPLP_SiFe69m546izES10PMSk4HQ-pLTFI92VDLVcbZOcQ'];
+var OP_PUBS=[OP_PUB,'BSOP-BAzdw6UFe73NsQ40Sp_AyVHcmoxIPEBKnE8ew0bS_RPLP_SiFe69m546izES10PMSk4HQ-pLTFI92VDLVcbZOcQ','BSOP-BCbAB2FwSjhO7btYjLQACZAOHAKCw2qafxGLHl_3_2O2IfAGm-Rl5-TOMWH9TuV9YguBdYCX1FrjsErTbTGBDBU','BSOP-BHXgcrxOXxD3zaD3szUZbaxxa9eDRqSacNXjlvdtoCA1ESg2Re-_wayoZlr1kA4xaqf4JdTDsyvGH9CwUwcVor4'];
 function b64u(buf){var b=new Uint8Array(buf),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function ub64(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 var OPC=window.crypto&&crypto.subtle,OPA={name:'ECDSA',namedCurve:'P-256'},OPS={name:'ECDSA',hash:'SHA-256'};
