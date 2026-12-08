@@ -1153,7 +1153,7 @@ function conn(){
  ws.onclose=function(){ok=false;$('led').className='led';setTimeout(conn,300)};
  ws.onerror=function(){try{ws.close()}catch(e){}};
  ws.onmessage=function(e){handle(e.data)}}
-function reopen(){$('busyOv').classList.remove('on');if(U.rb&&Date.now()-U.rb>3000){var cj=U.job&&U.job.car;U.rb=0;U.job=null;try{localStorage.setItem('bsscr',cj?'upd':'')}catch(e){}if(!T){location.reload();return}show(cj?'upd':'lobby');if(cj)unote('Sending the new software to '+cj+'… keep it close',true)}if(U.spin){U.note='';U.spin=false}if(U.job&&!U.job.done&&(U.job.ph==2||U.job.ph==9)){var J=U.job;setTimeout(function(){if(U.job===J&&!J.done)ujobEnd(J.ph==2,J.ph==9?'The download failed. Try again.':(U.us||'Updated'))},1500)}setTimeout(function(){imuSent=null;imuMode(true)},250);if(stMode)setTimeout(function(){send('g1')},200);if(curScr=='upd')setTimeout(function(){send('Y1')},300)}
+function reopen(){$('busyOv').classList.remove('on');if(U.rb&&Date.now()-U.rb>3000){var cj=U.job&&(U.job.car||U.job.stay);U.rb=0;U.job=null;try{localStorage.setItem('bsscr',cj?'upd':'')}catch(e){}if(!T){location.reload();return}show(cj?'upd':'lobby');if(cj&&U.job===null&&typeof cj=='string')unote('Sending the new software to '+cj+'… keep it close',true)}if(U.spin){U.note='';U.spin=false}if(U.job&&!U.job.done&&(U.job.ph==2||U.job.ph==9)){var J=U.job;setTimeout(function(){if(U.job===J&&!J.done)ujobEnd(J.ph==2,J.ph==9?'The download failed. Try again.':(U.us||'Updated'))},1500)}setTimeout(function(){imuSent=null;imuMode(true)},250);if(stMode)setTimeout(function(){send('g1')},200);if(curScr=='upd')setTimeout(function(){send('Y1')},300)}
 function send(t){if(!ok)return;if(T){T.send(t);return}if(ws&&ws.readyState==1){try{ws.send(t)}catch(e){}}}
 /* top chip: is this phone really talking to the pad right now? (a page cannot read the Wi-Fi name, so: does the pad answer?) */
 var padNm='',netOnl=0;try{padNm=localStorage.bsPadNm||''}catch(e){}
@@ -1724,28 +1724,30 @@ $('aGift').onclick=function(){send('G');buzz(20);toast('+100 tokens · +100 powe
 // ---------- updates (inside the pad, no separate hub) ----------
 var U={rb:0,fw:'',cnew:'',cache:'',cur:-1,q:0,n:0,ch:0,ck:0,pid:'',note:'',spin:false,job:null,off:false,msg:'',us:'',ssid:'',rn:'',cars:[]},UCOL=['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#fb8c00'];
 function vNew(a,b){a=(a||'0.0.0').split('.').map(Number);b=(b||'0.0.0').split('.').map(Number);for(var i=0;i<3;i++)if(a[i]!=b[i])return a[i]>b[i];return false}
-function updMsg(d){if(d.up!=null){if(!U.job)U.job={t:'Updating',ph:0,pct:-1,at:0,done:0};if(!U.job.done){U.job.ph=d.uph;U.job.pct=d.up;U.job.at=Date.now()}if(d.uph==2||d.uph==5)U.rb=Date.now()}
- if(d.u!=null&&U.job&&!U.job.done&&U.job.ph!=5&&U.job.at&&Date.now()-U.job.at>8000&&U.job.seen!==1){U.job.seen=1;var was=U.fw;setTimeout(function(){if(!U.job||U.job.done)return;ujobEnd(U.job.ph!=9,U.job.ph==9?'The download failed. Try again.':(U.us||'Updated'))},600)}
+function updMsg(d){if(d.up!=null){if(!U.job)U.job={t:'Updating',ph:0,pct:-1,at:0,done:0};if(!U.job.done){U.job.ph=d.uph;U.job.pct=d.up;U.job.at=Date.now();if(d.uph==1)U.job.pd=1}if(d.uph==2||d.uph==5)U.rb=Date.now()}
+ if(d.u!=null&&U.job&&U.job.push&&!U.job.done){var pm=String(d.msg||''),pc=pm.match(/sending (\d+)%/),busy=d.cur>=0||d.q>0;if(pc){U.job.pct=+pc[1];U.job.at=Date.now();U.job.went=1}else if(busy){U.job.went=1}
+  if(/updated to/.test(pm)&&!busy&&U.job.went){U.job.pct=100;var J=U.job;setTimeout(function(){if(U.job===J)ujobEnd(true,pm.replace(/, restarting$/,'')+' 🎉 The car restarts by itself.')},300)}else if(/failed|skipped/.test(pm)&&!busy&&(U.job.went||Date.now()-U.job.at>2500)){ujobEnd(false,pm)}}
+ if(d.u!=null&&U.job&&!U.job.push&&!U.job.done&&U.job.ph!=5&&U.job.at&&Date.now()-U.job.at>8000&&U.job.seen!==1){U.job.seen=1;var was=U.fw;setTimeout(function(){if(!U.job||U.job.done)return;ujobEnd(U.job.ph!=9,U.job.ph==9?'The download failed. Try again.':(U.us||'Updated'))},600)}
  if(d.u!=null){['fw','cnew','cache','cur','q','n','ch','ck','pid','msg'].forEach(function(k){U[k]=d[k]});U.cars.length=Math.min(U.cars.length,d.n)}
  if(d.us!=null){U.us=d.us;U.ssid=d.ssid;U.rn=d.rn}
  if(d.uc!=null)U.cars[d.uc]={n:d.nm,c:d.c,v:d.v,b:d.b,x:d.x,k:d.k||0,a:d.a};
  if(curScr=='upd')updDraw();$('lUpd').textContent=U.cnew?'NEW '+U.cnew:'CHECK'}
 function unote(t,spin){U.note=t||'';U.spin=!!spin;if(curScr=='upd')updDraw()}
-var UPH={0:'Joining your home Wi-Fi…',4:'Looking for updates…',1:'Downloading pad software',3:'Downloading car software',2:'Installing · restarting…',5:'Restarting',9:'Download failed · restarting…'};
+var UPH={0:'Joining your home Wi-Fi…',4:'Looking for updates…',1:'Downloading pad software',3:'Downloading car software',2:'Installing · restarting…',5:'Restarting',6:'Sending to the car',9:'Download failed · restarting…'};
 function ujob(t){U.job={t:t,ph:0,pct:-1,at:Date.now(),done:0};U.note='';U.spin=false;if(curScr!='upd')show('upd');updDraw()}
 function ujobEnd(ok,txt){if(!U.job||U.job.done)return;U.job.done=ok?1:2;U.job.end=txt||'';updDraw();setTimeout(function(){U.job=null;updDraw()},ok?3000:4500)}
 setInterval(function(){if(U.job&&!U.job.done&&Date.now()-(U.job.at||0)>240000&&U.job.at){ujobEnd(false,'No answer from the pad. Switch it off and on.')}},5000);
 function uloadDraw(){var j=U.job,L=$('uLoad');L.hidden=!j;$('uStrip').hidden=!!j;var sw=document.querySelector('.uswipe');if(sw)sw.hidden=!!j;if(!j)return;
  L.classList.toggle('done',j.done==1);L.classList.toggle('bad',j.done==2||j.ph==9);
- if(j.ph==5&&!j.done){L.classList.add('done');L.classList.remove('bad');$('uLbar').parentNode.classList.remove('ind');$('uLbar').style.width='100%';$('uLic').textContent='✅';$('uLt').textContent=j.car?'Car software downloaded!':'Update installed!';
-  $('uLp').textContent='The pad restarts in '+Math.max(0,j.pct)+' s…';$('uLpct').textContent='';$('uLs').textContent=j.car?'🏎️ Keep '+j.car+' switched on next to the pad. After the restart the pad sends the update to it by itself. (Using the app? Close it and open it again, then open Updates.)':'📱 Now close the BrickSpeed Pad app and open it again. If this page is open in the browser, it refreshes by itself.';return}
+ if(j.ph==5&&!j.done){L.classList.add('done');L.classList.remove('bad');$('uLbar').parentNode.classList.remove('ind');$('uLbar').style.width='100%';$('uLic').textContent='✅';$('uLt').textContent=j.car?'Car software downloaded!':j.stay&&j.pd?'Pad updated! Car software is next':'Update installed!';
+  $('uLp').textContent='The pad restarts in '+Math.max(0,j.pct)+' s…';$('uLpct').textContent='';$('uLs').textContent=j.stay&&j.pd?'After the restart the pad gets the car software by itself. (Using the app? Close it, open it again and open Updates.)':j.stay?'Done. Your cars show UPDATE now if they need it.':j.car?'🏎️ Keep '+j.car+' switched on next to the pad. After the restart the pad sends the update to it by itself. (Using the app? Close it and open it again, then open Updates.)':'📱 Now close the BrickSpeed Pad app and open it again. If this page is open in the browser, it refreshes by itself.';return}
  var bar=$('uLbar').parentNode,pc=j.done==1?100:j.ph==2?100:j.pct,ind=j.done!=1&&(pc<0||j.ph==0||j.ph==4);
  bar.classList.toggle('ind',ind);$('uLbar').style.width=(ind?0:Math.max(2,pc))+'%';
  $('uLic').textContent=j.done==1?'✅':j.done==2||j.ph==9?'⚠️':j.ph==2?'🔄':'⬇️';
  $('uLt').textContent=j.done==1?'Done!':j.t;
  $('uLp').textContent=j.done?(j.end||(j.done==1?'All updated':'Something went wrong')):U.off&&j.ph!=2?'Reconnecting to the pad…':(UPH[j.ph]||'Working…');
  $('uLpct').textContent=j.done==1?'100%':(!ind&&pc>=0)?pc+'%':'';
- $('uLs').textContent=j.done?'':j.ph==2?'The pad restarts by itself. This screen comes back in a few seconds.':'Keep the pad switched on and close by.'}
+ $('uLs').textContent=j.done?'':j.ph==6?'🏎️ Keep the car switched on and right next to the pad. Do not drive it.':j.ph==2?'The pad restarts by itself. This screen comes back in a few seconds.':'Keep the pad switched on and close by.'}
 function updDraw(){
  uloadDraw();
  $('uFw').textContent=U.fw?'v'+U.fw:'';
@@ -1763,11 +1765,11 @@ function updDraw(){
    (now?'<div class="cs">'+((U.msg||'').match(/\d+%/)?'Sending '+U.msg.match(/\d+%/)[0]:'Starting…')+'</div><div class="cbar"><i style="width:'+(((U.msg||'').match(/(\d+)%/)||[0,2])[1])+'%"></i></div>':get?'<button class="g" data-g="1" data-i="'+i+'"'+(c.x||U.cur>=0?' disabled':'')+'>GET SOFTWARE</button>':old?'<button data-i="'+i+'"'+(low||c.x||U.cur>=0?' disabled':'')+'>'+(low?'CHARGE FIRST':'UPDATE')+'</button>':'<div class="ok">Up to date ✅</div>')+'</div>'}
  if(nOld>1&&U.cur<0)h+='<div class="panel ucard ucarC ucarE"><b>'+nOld+' cars to update</b><button data-a="1">UPDATE ALL</button></div>';
  var w=$('uCars');if(w.__h!==h){w.__h=h;w.innerHTML=h;
-  [].forEach.call(w.querySelectorAll('button[data-i]'),function(b){b.onclick=function(){var nm=U.cars[+b.dataset.i].n||'car';if(b.dataset.g){ujob('Getting software for '+nm);U.job.car=nm;setTimeout(function(){send('Kc'+b.dataset.i)},300);return}send('Kc'+b.dataset.i);unote('Updating '+nm+'… keep it close to the pad',true)}});
-  var ab=w.querySelector('button[data-a]');if(ab)ab.onclick=function(){send('Ka');unote('Updating all cars, one at a time…',true)}}
+  [].forEach.call(w.querySelectorAll('button[data-i]'),function(b){b.onclick=function(){var nm=U.cars[+b.dataset.i].n||'car';if(b.dataset.g){ujob('Getting software for '+nm);U.job.car=nm;setTimeout(function(){send('Kc'+b.dataset.i)},300);return}ujob('Updating '+nm);U.job.push=nm;U.job.ph=6;send('Kc'+b.dataset.i)}});
+  var ab=w.querySelector('button[data-a]');if(ab)ab.onclick=function(){ujob('Updating all cars');U.job.push='all';U.job.ph=6;send('Ka')}}
  var ae=document.activeElement;if(ae!==$('uSsid')&&!$('uSsid').value)$('uSsid').value=U.ssid||''}
 function busy(h,p){$('busyH').textContent=h;$('busyP').textContent=p;$('busyOv').classList.add('on');setTimeout(function(){$('busyOv').classList.remove('on')},90000)}
-$('uChk').onclick=function(){if(!U.ssid){unote('Save your home Wi-Fi first (card 1).');return}ujob('Checking for updates');setTimeout(function(){send('Ks')},300)};
+$('uChk').onclick=function(){if(!U.ssid){unote('Save your home Wi-Fi first (card 1).');return}ujob('Checking for updates');U.job.stay=1;setTimeout(function(){send('Ks')},300)};
 $('uPadB').onclick=function(){ujob('Updating the pad');setTimeout(function(){send('Kp')},300)};
 $('uCode').oninput=function(){var v=this.value.replace(/\D/g,'').slice(0,8);if(v!==this.value)this.value=v};
 $('uAct').onclick=function(){var c=$('uCode').value.replace(/\D/g,'');if(c.length!=8){unote('The code has 8 digits.');return}if(!U.ssid){unote('Save your home Wi-Fi first (card 1).');return}$('uCode').value='';ujob('Checking your tester code');setTimeout(function(){send('Kv'+c)},300)};
