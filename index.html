@@ -1844,7 +1844,7 @@ function mmRot(P){var out=[],err=0,km=MM.cal.k,n=P.p.length;
  if(Math.abs(err)>0.09)out.push({d:P.len-1,deg:Math.round(err*180/Math.PI)});return out}
 function mmStartPass(which){if(!mmCarOk())return;var W=mmWorld();MM.pass=which;MM.run={P:mmPath(which=='o'?W.O:W.I),d:0,at:Date.now(),go:false,next:MM_PART};MM.run.rot=mmRot(MM.run.P);MM.run.ri=0;MM.step='pass';mmSide();mmRender()}
 // ---- the side panel: one step at a time ----
-function mmSz(c,lab,v){return '<p><b>'+lab+'</b></p><div class="mmrow mmsz">'+mmB('mm'+c+'m','−')+'<input type="number" id="mm'+c+'" min="1" max="8" step="0.25" inputmode="decimal" value="'+(v/1000)+'"><span>m</span>'+mmB('mm'+c+'p','+')+'</div>'}
+function mmSz(c,lab,v){return '<p><b>'+lab+'</b> <span class="mmv" id="mm'+c+'v">'+(v/1000).toFixed(2).replace(/0$/,'')+' m</span></p><input type="range" id="mm'+c+'" min="1000" max="8000" step="250" value="'+v+'">'}
 function mmB(id,txt,cls){return '<button class="mmb'+(cls?' '+cls:'')+'" id="'+id+'">'+txt+'</button>'}
 function mmOn(id,f){var e=$(id);if(e)e.onclick=f}
 function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
@@ -1884,8 +1884,7 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
  mmOn('mmUndo',function(){if(MM.i){MM.i=null}else{MM.o=null;MM.draw='o'}MM.draw=MM.o?'i':'o';mmSide();mmRender()});
  mmOn('mmClr',function(){MM.o=MM.i=null;MM.draw='o';mmSide();mmRender()});
  mmOn('mmBack',function(){MM.step=st0=='floor'?'home':st0=='draw'?'floor':'draw';if(MM.step=='draw')MM.draw=MM.o?'i':'o';mmSide();mmRender()});
- ['W','H'].forEach(function(c){var e=$('mm'+c);if(!e)return;var set=function(m){m=Math.max(1,Math.min(8,Math.round(m*4)/4));e.value=m;var v=m*1000;if(c=='W')MM.fw=v;else MM.fh=v;if(MM.o||MM.i){MM.o=MM.i=null;MM.draw='o'}mmRender()};
-  e.onchange=function(){set(+e.value||1)};mmOn('mm'+c+'m',function(){set(+e.value-0.25);buzz(5)});mmOn('mm'+c+'p',function(){set(+e.value+0.25);buzz(5)})});
+ ['W','H'].forEach(function(c){var e=$('mm'+c);if(!e)return;e.oninput=function(){var v=+e.value;if(c=='W')MM.fw=v;else MM.fh=v;$('mm'+c+'v').textContent=(v/1000).toFixed(2).replace(/0$/,'')+' m';if(MM.o||MM.i){MM.o=MM.i=null;MM.draw='o'}mmRender()}});
  mmOn('mmNext',function(){if(st0=='draw'){if(!MM.o||!MM.i){toast('Draw both lines first');return}var C=mmCheck(mmWorld());if(!C.ok){toast(C.warn[0]);return}MM.step=MM.cal?'setup':'cal';MM.back='setup'}
   else if(st0=='floor'){MM.step='draw';MM.draw=MM.o?'i':'o'}
   else if(st0=='cal'){if(!MM.cal){toast('Do the speed and turn test first');return}mmStop();MM.step=MM.back=='home'?'home':(MM.o&&MM.i?'setup':'home')}
