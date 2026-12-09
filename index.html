@@ -880,6 +880,17 @@ body.xmas #lob .podium{box-shadow:0 0 0 4px #000,0 0 0 10px transparent,0 0 30px
 .upid{margin:10px 0 6px;font-size:14px;opacity:.85}.upid b{font-family:monospace;font-size:17px;letter-spacing:.08em;margin-left:6px}
 .ucode{font-size:24px;letter-spacing:.35em;text-align:center;font-family:monospace}
 
+/* ===== FIRST-TIME SETUP ===== */
+#onb{position:fixed;inset:0;z-index:9000;display:none;place-items:center;background:radial-gradient(circle at 50% 35%,#17285f,#050814 75%)}#onb.on{display:grid}
+#onb .ob{width:min(560px,92vw);display:grid;justify-items:center;gap:12px;text-align:center}
+#onb .oi{font-size:min(64px,14vh);line-height:1}#onb h2{margin:0;font:italic 900 clamp(22px,5vw,34px) system-ui;color:#fff}#onb p{margin:0;font:700 15px/1.4 system-ui;color:#c9d6f5;max-width:460px}
+#onb .os{font:900 14px system-ui;color:#ffc400;min-height:18px}#onb .os.ok{color:#5dffb0}
+#onb .og{height:58px;min-width:240px;border:0;border-radius:16px;background:linear-gradient(#ffd84d,#ffb300);color:#1d1400;font:italic 900 22px system-ui;letter-spacing:.03em;box-shadow:0 6px 0 #8a5a00}#onb .og:disabled{filter:grayscale(1) brightness(.6);box-shadow:none}
+#onb .odots{display:flex;gap:8px}#onb .odots i{width:10px;height:10px;border-radius:50%;background:#2a3c75}#onb .odots i.on{background:#ffc400}
+#onb .osk{border:0;background:none;color:#7d90bd;font:800 13px system-ui;padding:6px}
+/* Updates: one big "next step" button */
+.ubar .unext{margin-left:auto;height:38px;border:0;border-radius:12px;padding:0 16px;background:linear-gradient(#ffd84d,#ffb300);color:#1d1400;font:900 13px system-ui;letter-spacing:.03em;white-space:nowrap;box-shadow:0 3px 0 #8a5a00}.ubar .unext.done{background:#173a2c;color:#5dffb0;box-shadow:none}.ubar .unext.cnt{background:#2ee6ff;color:#031a24;box-shadow:none}
+#tUpd.carup{border-color:#ffc400!important;box-shadow:0 0 18px #ffc40066}
 /* ===== MAP MAKER ===== */
 body.s-mm #mm{display:grid}
 #mm{grid-template-columns:minmax(0,1fr) minmax(220px,32%);gap:8px;min-height:0;height:100%}
@@ -1041,12 +1052,13 @@ body:not(.s-drive) #carC,body:not(.s-drive) #batC{display:none!important}
  </div>
 </section>
 <section class="scr" id="stn"><div class="sth" id="stnH"></div><div class="stmid" id="stnM"></div><div class="stbot" id="stnB"></div></section>
+<div id="onb" role="dialog" aria-modal="true" aria-labelledby="obH"><div class="ob"><div class="oi" id="obI">👋</div><h2 id="obH">Welcome to BrickSpeed!</h2><p id="obP"></p><div class="os" id="obS"></div><button class="og" id="obB">LET'S GO</button><div class="odots" id="obD"><i></i><i></i><i></i></div><button class="osk" id="obX">Skip</button></div></div>
 <section class="scr" id="mm">
  <div class="mmc"><canvas id="mmCv"></canvas><span class="mmtag" id="mmTag">MAP MAKER</span></div>
  <div class="mmside" id="mmSide"></div>
 </section>
 <section class="scr" id="upd">
- <div class="ubar"><b>UPDATES</b><span class="uch" id="uCh">RELEASE</span><span class="unote" id="uNote"><i class="uspin" id="uSpin" hidden></i><span id="uNoteT">Not checked yet.</span></span><span class="uswipe">swipe ⇆</span></div>
+ <div class="ubar"><b>UPDATES</b><button class="unext" id="uNext" hidden></button><span class="uch" id="uCh">RELEASE</span><span class="unote" id="uNote"><i class="uspin" id="uSpin" hidden></i><span id="uNoteT">Not checked yet.</span></span><span class="uswipe">swipe ⇆</span></div>
  <div class="panel uload" id="uLoad" hidden>
   <div class="ulic" id="uLic">⬇️</div>
   <div class="ult" id="uLt">Updating</div>
@@ -1166,7 +1178,7 @@ body:not(.s-drive) #carC,body:not(.s-drive) #batC{display:none!important}
  <div class="sec">PAD</div>
  <div class="acts">
   <button class="ab" id="aCtr">Re-centre tilt</button><button class="ab" id="aFull">Full screen</button>
-  <button class="ab" id="aHub">Hub &amp; updates</button><button class="ab" id="aReset">Reset settings</button>
+  <button class="ab" id="aHub">Hub &amp; updates</button><button class="ab" id="aTour">👋 Welcome tour</button><button class="ab" id="aReset">Reset settings</button>
  </div>
  <div class="foot" id="foot">BrickSpeed Pad</div>
 </div></div>
@@ -1383,7 +1395,7 @@ function tiltCentre(){holdAng();if(STEER()=='tilt')lockLand();tiltZero=tiltNow;s
 $('aCtr').onclick=tiltCentre;
 $('str').addEventListener('pointerdown',function(e){if(STEER()!='tilt'||e.target.closest('.pedal'))return;e.preventDefault();tiltCentre()});   // Tilt wheel: tap the wheel to centre
 $('aFull').onclick=function(){var d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen){d.requestFullscreen().then(function(){try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}}).catch(function(){toast('Full screen not available')})}else if(document.exitFullscreen)document.exitFullscreen().catch(function(){})};
-$('aHub').onclick=function(){closeSet();show('upd')};
+$('aHub').onclick=function(){closeSet();show('upd')};$('aTour').onclick=function(){closeSet();show('lobby');setTimeout(obOpen,200)};
 $('layEd').onclick=function(){layEdit(true)};$('layDone').onclick=function(){layEdit(false)};$('layReset').onclick=function(){S.lay=null;lay();layApply();save();buzz(10)};
 $('aReset').onclick=function(){try{localStorage.removeItem('bspad')}catch(e){}load();apply();toast('Settings reset')};
 // ---------- settings UI ----------
@@ -1956,6 +1968,24 @@ function mmQuick(k){if(!MM.tr[k]){MM.slot=k;MM.o=MM.i=null;MM.draw='o';MM.name='
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 $('tMap').onclick=function(){MM.step='home';show('mm');mmSide();setTimeout(mmRender,60);mmPadHas=false;send('m?')};
 window.addEventListener('resize',function(){if(curScr=='mm')mmRender()});
+
+// ===== FIRST-TIME SETUP: 3 big steps, then you drive =====
+var OB={i:0,on:false,scanT:0};
+function obDraw(){var i=OB.i,S=[['👋','Welcome to BrickSpeed!','In 3 quick steps you are driving your car. Ready?',"LET'S GO"],
+  ['🔌','Switch on your car','Put it on the floor next to the pad. It shows up here by itself.','NEXT'],
+  ['🏁','You are ready!','Hold the phone sideways. Left thumb = gas ⬆️ · right thumb = steer ⬅️➡️. Have fun!','DRIVE!']][i];
+ $('obI').textContent=S[0];$('obH').textContent=S[1];$('obP').textContent=S[2];$('obB').textContent=S[3];
+ [].forEach.call($('obD').children,function(d,k){d.classList.toggle('on',k<=i)});
+ var s=$('obS'),b=$('obB');s.className='os';s.textContent='';b.disabled=false;
+ if(i==1){var n=st.c||0;if(n>0){s.textContent='✅ Found '+n+' car'+(n>1?'s':'')+'!';s.classList.add('ok')}else{s.textContent=ok?'🔎 Looking for cars…':'📶 Connecting to the pad…';b.disabled=!ok&&false}b.textContent=n>0?'NEXT':'MY CAR IS ON'}}
+function obOpen(){OB.on=true;OB.i=0;$('onb').classList.add('on');obDraw()}
+function obDone(){OB.on=false;clearInterval(OB.scanT);$('onb').classList.remove('on');try{localStorage.setItem('bsOnb','1')}catch(e){}}
+$('obX').onclick=function(){obDone();toast('You can do the setup again in Settings')};
+$('obB').onclick=function(){buzz(12);if(OB.i==0){OB.i=1;send('S');clearInterval(OB.scanT);OB.scanT=setInterval(function(){if(!OB.on||OB.i!=1)return;if(!(st.c>0))send('S');obDraw()},5000);obDraw();return}
+ if(OB.i==1){if(!(st.c>0)){send('S');toast('Looking… make sure the car is switched on 🔋');obDraw();return}OB.i=2;obDraw();return}
+ obDone();setTimeout(function(){$('playB').click()},200)};
+setInterval(function(){if(OB.on&&OB.i==1)obDraw()},700);
+setTimeout(function(){try{if(!localStorage.getItem('bsOnb')&&curScr=='lobby'&&!(st.g>0||st.t>0))obOpen();else if(!localStorage.getItem('bsOnb'))localStorage.setItem('bsOnb','1')}catch(e){}},2600);
 window.BSShop=function(t){show('box');shopTab(t)};window.BSShowPass=function(){show('pass')};
 function passDraw(){var n=tierNow(),xp=PS.xp||0,h='';
  $('pTierB').setAttribute('data-n',n);var into=n>=PASS_TIERS?TIER_XP:xp%TIER_XP;$('pXpF').style.width=(into/TIER_XP*100)+'%';$('pXpT').textContent=n>=PASS_TIERS?'MAX TIER':into+'/'+TIER_XP+' XP';
@@ -2044,10 +2074,28 @@ function updDraw(){
    '<div class="cs">'+(c.k?'PCB car':'Car')+(c.b?' · '+(c.b/1000).toFixed(2)+' V':'')+(c.a>6?' · not seen':'')+(low?' · charge it first':'')+'</div>'+
    (now?'<div class="cs">'+((U.msg||'').match(/\d+%/)?'Sending '+U.msg.match(/\d+%/)[0]:'Starting…')+'</div><div class="cbar"><i style="width:'+(((U.msg||'').match(/(\d+)%/)||[0,2])[1])+'%"></i></div>':get?'<button class="g" data-g="1" data-i="'+i+'"'+(c.x||U.cur>=0?' disabled':'')+'>GET SOFTWARE</button>':old?'<button data-i="'+i+'"'+(low||c.x||U.cur>=0?' disabled':'')+'>'+(low?'CHARGE FIRST':'UPDATE')+'</button>':'<div class="ok">Up to date ✅</div>')+'</div>'}
  if(nOld>1&&U.cur<0)h+='<div class="panel ucard ucarC ucarE"><b>'+nOld+' cars to update</b><button data-a="1">UPDATE ALL</button></div>';
- var w=$('uCars');if(w.__h!==h){w.__h=h;w.innerHTML=h;
+ var w=$('uCars');var reb=w.__h!==h;if(reb){w.__h=h;w.innerHTML=h;
   [].forEach.call(w.querySelectorAll('button[data-i]'),function(b){b.onclick=function(){var nm=U.cars[+b.dataset.i].n||'car';if(b.dataset.g){ujob('Getting software for '+nm);U.job.car=nm;setTimeout(function(){send('Kc'+b.dataset.i)},300);return}ujob('Updating '+nm);U.job.push=nm;U.job.ph=6;send('Kc'+b.dataset.i)}});
   var ab=w.querySelector('button[data-a]');if(ab)ab.onclick=function(){ujob('Updating all cars');U.job.push='all';U.job.ph=6;send('Ka')}}
- var ae=document.activeElement;if(ae!==$('uSsid')&&!$('uSsid').value)$('uSsid').value=U.ssid||''}
+ var ae=document.activeElement;if(ae!==$('uSsid')&&!$('uSsid').value)$('uSsid').value=U.ssid||'';updNext()}
+// the one big button: always shows the next thing to do; an outdated car gets updated by itself after 4 s
+function updNeed(){for(var i=0;i<U.n;i++){var c=U.cars[i];if(!c)continue;var get=!U.cache||c.k!=U.ck;if(!get&&vNew(U.cache,c.v)&&!(c.b&&c.b<3800)&&!c.x&&c.a<=6)return i}return -1}
+function updNext(){var b=$('uNext');if(!b)return;var busy=(U.job&&!U.job.done)||U.cur>=0||U.q,nd=updNeed(),old=0,get=0;
+ for(var i=0;i<U.n;i++){var c=U.cars[i];if(!c)continue;if(!U.cache||c.k!=U.ck)get++;else if(vNew(U.cache,c.v))old++}
+ try{localStorage.setItem('bsCarUpd',old?'1':'')}catch(e){}
+ var t,f,cls='';
+ if(busy){b.hidden=true;clearTimeout(U.autoT);U.autoAt=0;return}
+ if(!U.ssid){t="1️⃣ SAVE YOUR WI-FI";f=function(){try{$('uSsid').scrollIntoView({behavior:'smooth',inline:'center'});$('uSsid').focus()}catch(e){}}}
+ else if(U.cnew){t='⬇️ UPDATE THE PAD';f=function(){$('uPadB').click()}}
+ else if(nd>=0){var nm=U.cars[nd].n||'CAR '+(nd+1);U.auto=U.auto||{};
+  if(!U.auto[nm]){if(!U.autoAt){U.autoAt=Date.now()+4000;U.autoT=setTimeout(function(){U.autoAt=0;U.auto[nm]=1;var x=$('uCars').querySelector('button[data-i="'+nd+'"]:not([data-g])');if(x&&!x.disabled)x.click()},4000)}
+   t='🏎️ UPDATING '+nm+' IN '+Math.max(1,Math.ceil((U.autoAt-Date.now())/1000))+'… · STOP';cls='cnt';f=function(){clearTimeout(U.autoT);U.autoAt=0;U.auto[nm]=1;updNext()}}
+  else{t='🏎️ UPDATE '+nm;f=function(){var x=$('uCars').querySelector('button[data-i="'+nd+'"]:not([data-g])');if(x)x.click()}}}
+ else if(get&&U.n){t='⬇️ GET THE CAR SOFTWARE';f=function(){$('uChk').click()}}
+ else if(!U.us||/not checked/i.test(U.us)){t='🔍 CHECK FOR UPDATES';f=function(){$('uChk').click()}}
+ else{t='✅ ALL UP TO DATE';cls='done';f=function(){$('uChk').click()}}
+ b.hidden=false;b.textContent=t;b.className='unext '+cls;b.onclick=function(){buzz(10);f()}}
+setInterval(function(){if(curScr=='upd'&&U.autoAt)updNext()},500);
 function busy(h,p){$('busyH').textContent=h;$('busyP').textContent=p;$('busyOv').classList.add('on');setTimeout(function(){$('busyOv').classList.remove('on')},90000)}
 $('uChk').onclick=function(){if(!U.ssid){unote('Save your home Wi-Fi first (card 1).');return}ujob('Checking for updates');U.job.stay=1;setTimeout(function(){send('Ks')},300)};
 $('uPadB').onclick=function(){ujob('Updating the pad');setTimeout(function(){send('Kp')},300)};
@@ -2172,7 +2220,7 @@ function heroDraw(){var c=drvCur(),u=+String(PS.ks||'').charAt(c)||0,si=u?c*2+u-
  window.BSCar3d(cv,si,parseInt(CH[c][3].slice(1),16),{bare:1,fail:function(){h.innerHTML='<span class="hfb">'+charArt(c)+'</span>'}})}
 (function(){var h=$('hero'),x0=0,y0=0,t0=0;h.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY;t0=Date.now()});h.addEventListener('pointerup',function(e){if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)<10&&Date.now()-t0<450){buzz(8);show('col')}});h.setAttribute('aria-label','Your driver: tap to open the Collection')})();
 $('hPrev').onclick=function(e){e.stopPropagation();drvStep(-1)};$('hNext').onclick=function(e){e.stopPropagation();drvStep(1)};
-function lobbyDraw(){var has=st.s>=0,dc=drvCur(),u=+String(PS.ks||'').charAt(dc)||0;
+function lobbyDraw(){try{var cu=localStorage.getItem('bsCarUpd')=='1';$('tUpd').classList.toggle('carup',cu);if(cu&&!U.cnew)$('lUpd').textContent='🏎️ CAR UPDATE READY'}catch(e){}var has=st.s>=0,dc=drvCur(),u=+String(PS.ks||'').charAt(dc)||0;
  var pd=$('pDrv');if(pd.__k!==dc){pd.__k=dc;pd.innerHTML=charArt(dc);pd.style.setProperty('--dc',CH[dc][3])}
  $('pName').textContent=CH[dc][0]+' · LV '+lvl(dc);
  $('pSub').textContent=(u?SKN[dc*2+u-1][0]+' · ':'')+(has?'CAR '+(st.s+1):(st.c?st.c+' found':'no car yet'));
