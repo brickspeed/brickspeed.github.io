@@ -1306,7 +1306,7 @@ function compute(){var dz=S.dz/100,expo=1.9-S.sen*0.11;
  outT=Math.round(shape(rawT,dz,1)*255*S.lim/100);outS=Math.round(shape(rawS,dz,expo)*100);
  var p=Math.round(outT/2.55);$('thrV').innerHTML=(p<0?'R ':'')+Math.abs(p)+'<small>%</small>';meter(outT/255);steerGfx(outS/100)}
 var lastSent='',lastAt=0;
-setInterval(function(){compute();var m=(typeof MM!='undefined'&&MM.on)?'J '+MM.t+' '+MM.s:'J '+outT+' '+outS,n=Date.now();if(m!=lastSent||n-lastAt>90){send(m);lastSent=m;lastAt=n}},20);
+setInterval(function(){compute();var m=(typeof MM!='undefined'&&MM.on)?'J '+(Date.now()<(MM.kick||0)?Math.max(-255,Math.min(255,MM.t*3)):MM.t)+' '+MM.s:'J '+outT+' '+outS,n=Date.now();if(m!=lastSent||n-lastAt>90){send(m);lastSent=m;lastAt=n}},20);
 // ---------- page turned back to landscape while tilting (the phone itself went portrait) ----------
 var ROT=0;
 function rotPt(dx,dy){if(!ROT)return [dx,dy];var a=-ROT*Math.PI/180,c=Math.cos(a),n=Math.sin(a);return [dx*c-dy*n,dx*n+dy*c]}
@@ -1750,11 +1750,17 @@ $('rcL').addEventListener('click',function(){$('trkP').classList.remove('on');RE
 // ===== MAP MAKER: draw a track, the car drives its lines very slowly so you can put barriers behind it =====
 var MM={step:'home',o:null,i:null,draw:'o',fw:3000,fh:2000,cur:null,on:false,t:0,s:0,nud:0,run:null,cal:null,tr:[],P:null,msg:''};
 try{MM.cal=JSON.parse(localStorage.getItem('bsCal')||'null');MM.tr=JSON.parse(localStorage.getItem('bsTracks')||'[]')||[]}catch(e){}
-if(!MM.cal||MM.cal.ver!==3)MM.cal=null;               /* v3 = calibrated at the 7 % crawl speed */
+MM.floor=(function(){try{return localStorage.getItem('bsFloor')||'WOOD'}catch(e){return 'WOOD'}})();mmLoadCal();               /* v3 = calibrated at the 7 % crawl speed */
 function mmMig(t){if(!t||t.fw)return t;var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;t.o.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});   /* old tracks: drawing units -> mm */
  var sc=(t.m||3)*1000/Math.max(x1-x0,y1-y0,1e-6),M=200,f=function(p){return p.map(function(a){return[Math.round((a[0]-x0)*sc+M),Math.round((a[1]-y0)*sc+M)]})};return{n:t.n,fw:Math.round((x1-x0)*sc+2*M),fh:Math.round((y1-y0)*sc+2*M),o:f(t.o),i:f(t.i),at:t.at}}
 MM.tr=(MM.tr||[]).slice(0,3).map(mmMig);while(MM.tr.length<3)MM.tr.push(null);var MM_THR=18,MM_PART=500;   /* 7 % of full throttle; the car stops every 50 cm so you can check the barriers */
-function mmSaveCal(){try{localStorage.setItem('bsCal',JSON.stringify(MM.cal))}catch(e){}}
+function mmSaveCal(){try{localStorage.setItem('bsCal_'+MM.floor,JSON.stringify(MM.cal));localStorage.setItem('bsFloor',MM.floor)}catch(e){}}
+function mmLoadCal(){var c=null;try{c=JSON.parse(localStorage.getItem('bsCal_'+MM.floor)||(MM.floor=='WOOD'?localStorage.getItem('bsCal'):'null')||'null')}catch(e){}MM.cal=c&&c.ver===3?c:null}
+// ---- the car model from the calibration (no extra hardware) ----
+function mmK(left){var c=MM.cal;return(left?c.kL:c.kR)||c.k}                      /* tightest curve left / right (1/mm) */
+function mmKmin(){return Math.min(mmK(true),mmK(false))}
+function mmSteer(kap){var c=MM.cal,left=kap>0,f=Math.min(1,Math.abs(kap)/mmK(left)),v=100*Math.pow(f,1/(c.p||1));return(left?-v:v)+(c.trim||0)}   /* real steering curve + trim */
+function mmVel(sv){var c=MM.cal,b=1;if(c.mv&&st.cb>2500)b=Math.max(.75,Math.min(1.2,st.cb/c.mv));return c.v*b*(1-(1-(c.vr||1))*Math.min(1,Math.abs(sv)/100))}   /* slower in curves, battery compensated */
 function mmSaveTr(){try{localStorage.setItem('bsTracks',JSON.stringify(MM.tr.slice(0,3)))}catch(e){}}
 function mmPct(t){return Math.round(t/2.55)+' %'}
 var mmCv=$('mmCv'),mmX=mmCv.getContext('2d');
@@ -1795,7 +1801,7 @@ function mmCheck(W){var r={ok:true,warn:[]};if(!W){r.ok=false;return r}
  var gmin=1e9,gs=0;W.I.forEach(function(q){var m=1e9;W.O.forEach(function(o){m=Math.min(m,mmLen(q,o))});gmin=Math.min(gmin,m);gs+=m});r.wmin=gmin;r.wavg=gs/W.I.length;
  if(gmin<120)r.warn.push('Somewhere the track is only '+Math.round(gmin/10)+' cm wide. The car needs about 15 cm.');
  r.PI=mmPath(W.I);r.PO=mmPath(W.O);
- if(MM.cal){var km=MM.cal.k,ti=0,to=0;r.PI.kap.forEach(function(v){if(Math.abs(v)>km*0.95)ti++});r.PO.kap.forEach(function(v){if(Math.abs(v)>km*0.95)to++});
+ if(MM.cal){var km=mmKmin(),ti=0,to=0;r.PI.kap.forEach(function(v){if(Math.abs(v)>km*0.95)ti++});r.PO.kap.forEach(function(v){if(Math.abs(v)>km*0.95)to++});
   if(ti||to){r.warn.push('Some curves are tighter than your car can turn ('+Math.round(2/km/10)+' cm circle). Make the track bigger or the curves rounder.');r.tight=true}}
  return r}
 // ---- drawing on the canvas ----
@@ -1867,19 +1873,19 @@ mmCv.addEventListener('pointerup',function(){MM.fp=null;if(MM.rubbing){MM.rubbin
 // ---- driving the car ----
 function mmIdx(P,d){var lo=0,hi=P.cum.length-1;while(lo<hi){var m=(lo+hi+1)>>1;if(P.cum[m]<=d)lo=m;else hi=m-1}return lo}
 var mmTick=null;
-function mmDrive(t,s){MM.on=true;MM.t=t|0;MM.s=Math.max(-100,Math.min(100,s|0))}
+function mmDrive(t,s){if(!MM.on||!MM.t)MM.kick=Date.now()+150;MM.on=true;MM.t=t|0;MM.s=Math.max(-100,Math.min(100,s|0))}
 function mmStop(){MM.on=false;MM.t=0;MM.s=0;if(MM.run)MM.run.go=false;clearTimeout(MM.tmr);send('J 0 0')}
 function mmCarOk(){if(st.c==null||st.c<0){toast('Connect your car first (CARS)');return false}if(st.l){toast('Not during a race');return false}if(!MM.cal&&MM.step!='cal'){toast('Do the 30-second calibration first');return false}return true}
 function mmTimed(t,s,ms,then){if(!mmCarOk())return;send('~0');mmDrive(t,s);clearTimeout(MM.tmr);MM.tmr=setTimeout(function(){mmStop();then&&then()},ms)}
 setInterval(function(){var R=MM.run;if(!R||!R.go)return;if(!ok){R.go=false;mmStop();toast('Lost the pad: paused');mmSide();return}
- var n=Date.now();R.d+=(n-R.at)/1000*MM.cal.v;R.at=n;
+ var n=Date.now();R.d+=(n-R.at)/1000*mmVel(MM.s);R.at=n;
  if(R.d>=R.P.len){mmStop();MM.run.fin=true;MM.did=MM.did||{};MM.did[MM.pass]=true;buzz([40,40,120]);mmSide();mmRender();return}
  var rt=R.rot&&R.rot[R.ri];if(rt&&R.d>=rt.d){R.ri++;R.go=false;R.turn=rt.deg;mmStop();buzz([20,30,20,30,20]);mmSide();mmRender();return}
  if(R.d>=R.next){R.go=false;R.check=true;R.next+=MM_PART;mmStop();buzz([30,40,30]);mmSide();mmRender();return}
- var k=mmIdx(R.P,Math.min(R.P.len-1,R.d+MM.cal.v*0.15));mmDrive(MM.cal.thr,-R.P.kap[k]/MM.cal.k*100*(MM.cal.dir||1)+MM.nud);
+ var k=mmIdx(R.P,Math.min(R.P.len-1,R.d+MM.cal.v*0.15));mmDrive(MM.cal.thr,mmSteer(R.P.kap[k])+MM.nud);
  var b=$('mmPb');if(b)b.style.width=(R.d/R.P.len*100).toFixed(1)+'%';mmRender()},50);
-function mmRot(P){var out=[],err=0,km=MM.cal.k,n=P.p.length;
- for(var k=0;k<n;k++){var ds=mmLen(P.p[k],P.p[(k+1)%n])||1,want=P.kap[k]*ds,can=Math.max(-km*ds,Math.min(km*ds,want));err+=want-can;
+function mmRot(P){var out=[],err=0,n=P.p.length;
+ for(var k=0;k<n;k++){var ds=mmLen(P.p[k],P.p[(k+1)%n])||1,want=P.kap[k]*ds,km=mmK(want>0),can=Math.max(-km*ds,Math.min(km*ds,want));err+=want-can;
   var tight=Math.abs(want)>Math.abs(can)+1e-9;   /* one stop at the end of each too-tight curve, with the whole angle */
   if((!tight&&Math.abs(err)>0.14)||Math.abs(err)>0.8){out.push({d:P.cum[k]+ds,deg:Math.round(err*180/Math.PI)});err=0}else if(!tight&&Math.abs(err)<=0.14)err*=0.5}
  if(Math.abs(err)>0.09)out.push({d:P.len-1,deg:Math.round(err*180/Math.PI)});return out}
@@ -1897,12 +1903,16 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
  else if(st0=='draw'){W=MM.o&&MM.i?mmWorld():null;C=W?mmCheck(W):null;var gp=MM.oo?'red':MM.io?'blue':'';W=gp?null:W;C=gp?null:C;h='<span class="mmst">STEP 2 · DRAW</span><div class="mmrow">'+mmB('mmPen','✏️ PEN',MM.tool=='pen'?'go':'')+mmB('mmRub','🧽 RUBBER',MM.tool=='rub'?'go':'')+'</div><h3>'+(gp?'Close the gap ✏️':MM.tool=='rub'?'Rub out a part':MM.draw=='o'&&!MM.o?'Draw the OUTSIDE line':'Draw the INSIDE line')+'</h3><p>'+(gp?'Draw the missing part of the '+gp+' line: start at one ● end and finish at the other.':MM.tool=='rub'?'Rub over the part you want to change. Then draw it again with the pen.':'Draw one closed loop with your finger. End where you started. '+(MM.o?'Red = outside ✅. Now draw the blue inside line inside it.':''))+'</p>'+
   (C?'<p>Width '+Math.round(C.wmin/10)+'–'+Math.round(C.wavg*2/10-C.wmin/10)+' cm · lap '+(C.PO.len/1000).toFixed(1)+' m</p>'+(C.warn.length?'<p class="mmwarn">⚠️ '+C.warn.join('<br>⚠️ ')+'</p>':'<p class="mmok">✅ Looks good!</p>'):'<p class="mmok">💡 While you draw the inside line, the track width shows in cm next to your finger.</p>')+
   '<div class="mmrow">'+mmB('mmUndo','↩ REDRAW')+mmB('mmClr','🗑 CLEAR')+'</div><div class="mmrow">'+mmB('mmBack','‹ FLOOR')+mmB('mmNext','NEXT ›','go')+'</div>';}
- else if(st0=='cal'){h='<span class="mmst">CALIBRATION · 30 s</span><h3>Teach me your car 🎯</h3><p>Put the car on the floor with 1 m of free space. Battery charged. Crawl speed is always <b>7 %</b>.</p>'+
-  '<p><b>1. Test</b>: the car should creep forward.</p>'+mmB('mmTest','▶ TEST')+
-  '<p><b>2. Speed test</b>: the car drives straight for 5 s. Type how far it went (cm).</p><p class="mmok">📏 Tip: use a measuring tape (meter). Put the 0 at the front of the car before it drives, then read the number at the front of the car after.</p>'+mmB('mmSp','▶ DRIVE 5 s')+'<input type="number" id="mmCm" placeholder="cm it drove" inputmode="decimal" value="'+(MM.ccm||'')+'">'+
-  '<p><b>3. Turn test</b>: it drives in a circle. Tap ✋ when it points the same way as at the start (one full circle).</p><div class="mmrow">'+mmB('mmTu','▶ START CIRCLE')+mmB('mmTd','✋ FULL CIRCLE','red')+'</div>'+mmB('mmTr','↺ RESET · COUNT FROM NOW')+
-  '<p>Or measure the circle and type its size (cm across):</p><input type="number" id="mmDia" placeholder="circle diameter, cm" inputmode="decimal" value="'+(MM.cal&&MM.cal.dia?MM.cal.dia:'')+'">'+
-  (MM.cal?'<p class="mmok">Now: 7 % · '+(MM.cal.v/10).toFixed(1)+' cm/s · turns in a '+Math.round(2/MM.cal.k/10)+' cm circle</p>':'')+'<div class="mmrow">'+mmB('mmStopB','■ STOP','red')+mmB('mmNext','DONE ›','go')+'</div>';}
+ else if(st0=='cal'){var c=MM.cal||{},sm=function(id){var d=c['d'+id],k=c['k'+id];return d?'✅ '+d+' cm':k?'✅ '+Math.round(2/k/10)+' cm':''};
+  h='<span class="mmst">CALIBRATION</span><h3>Teach me your car 🎯</h3><p>Every floor is different. Pick yours:</p><div class="mmrow">'+['WOOD','CARPET','TILES'].map(function(f){return '<button class="mmb'+(MM.floor==f?' go':'')+'" data-fl="'+f+'">'+{WOOD:'🪵',CARPET:'🧶',TILES:'🔲'}[f]+' '+f+'</button>'}).join('')+'</div>'+
+  '<p>Charged battery, 1 m of free floor. Crawl speed is always <b>7 %</b>.</p>'+
+  '<p><b>1. Speed</b>: the car drives straight for 5 s. Type how far it went (cm).</p><p class="mmok">📏 Tip: use a measuring tape (meter). Put the 0 at the front of the car before it drives, then read the number at the front of the car after.</p>'+mmB('mmSp','▶ DRIVE 5 s')+'<input type="number" id="mmCm" placeholder="cm it drove" inputmode="decimal" value="'+(c.v?Math.round(c.v/2):'')+'">'+
+  '<p><b>2. Straight?</b> Did it drive straight? '+(c.trim?'<span class="mmok">trim '+(c.trim>0?'+':'')+c.trim+'</span>':'')+'</p><div class="mmrow">'+mmB('mmDl','⬅ LEFT')+mmB('mmDs','✅ YES')+mmB('mmDr','RIGHT ➡')+'</div>'+
+  '<p><b>3. Circles</b>: tap ▶, then ✋ when it points the same way again (one full circle). Best: also measure the circle and type its size (cm across).</p>'+
+  [['R','↪ Full right'],['L','↩ Full left'],['H','↪ Half right']].map(function(x){return '<p><b>'+x[1]+'</b> '+sm(x[0])+'</p><div class="mmrow">'+mmB('mmC'+x[0],'▶')+mmB('mmF'+x[0],'✋ ONE CIRCLE','red')+'<input type="number" id="mmD'+x[0]+'" placeholder="cm across" inputmode="decimal" value="'+(c['d'+x[0]]||'')+'"></div>'}).join('')+
+  mmB('mmTr','↺ RESET · COUNT FROM NOW')+
+  (c.v?'<p class="mmok">'+MM.floor+': '+(c.v/10).toFixed(1)+' cm/s'+(c.kR?' · right '+Math.round(2/c.kR/10)+' cm':'')+(c.kL?' · left '+Math.round(2/c.kL/10)+' cm':'')+(c.p&&c.p!=1?' · curve '+c.p.toFixed(2):'')+(c.vr&&c.vr<0.98?' · '+Math.round(c.vr*100)+' % speed in curves':'')+'</p>':'')+
+  '<div class="mmrow">'+mmB('mmStopB','■ STOP','red')+mmB('mmNext','DONE ›','go')+'</div>';}
  else if(st0=='setup'){W=mmWorld();C=mmCheck(W);var a=W.I[0],b=W.O[0],th=mmPath(W.I).th[0],vx=b[0]-a[0],vy=b[1]-a[1],fw=vx*Math.cos(th)+vy*Math.sin(th),lf=-vx*Math.sin(th)+vy*Math.cos(th);MM.off={f:fw,l:lf};MM.did={};
   h='<span class="mmst">STEP 3 · GET READY</span><h3>Before the car drives</h3><ol><li>Clear about '+(W.w/1000).toFixed(1)+' × '+(W.h/1000).toFixed(1)+' m of floor.</li><li>Get about '+Math.ceil((C.PO.len+C.PI.len)/1000*4)+' barriers (bricks, books, cups…).</li><li>Charge the car. Pad tilt steering is off during the setup.</li><li>Pick a line. Put the car on its ★ facing the arrow (<b style="color:#4ab8ff">blue = inside</b>, <b style="color:#ff7a6a">red = outside</b>).</li><li>The car stops every 50 cm so you can check the barriers.</li></ol>'+
   (C.tight?'<p class="mmwarn">⚠️ Some curves are too tight. The car will make them rounder.</p>':'')+'<div class="mmrow">'+mmB('mmGo','GO · INSIDE','go')+mmB('mmGoO','GO · OUTSIDE','go')+'</div>'+mmB('mmBack','‹ DRAW');}
@@ -1929,16 +1939,26 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
  ['W','H'].forEach(function(c){var e=$('mm'+c);if(!e)return;e.oninput=function(){var v=+e.value;if(c=='W')MM.fw=v;else MM.fh=v;$('mm'+c+'v').textContent=(v/1000).toFixed(2).replace(/0$/,'')+' m';if(MM.o||MM.i){MM.o=MM.i=null;MM.draw='o'}mmRender()}});
  mmOn('mmNext',function(){if(st0=='draw'){if(MM.oo||MM.io){toast('Close the gap in the line first');return}if(!MM.o||!MM.i){toast('Draw both lines first');return}var C=mmCheck(mmWorld());if(!C.ok){toast(C.warn[0]);return}MM.step=MM.cal?'setup':'cal';MM.back='setup'}
   else if(st0=='floor'){MM.step='draw';MM.draw=MM.o?'i':'o'}
-  else if(st0=='cal'){if(!MM.cal){toast('Do the speed and turn test first');return}mmStop();MM.step=MM.back=='home'?'home':(MM.o&&MM.i?'setup':'home')}
+  else if(st0=='cal'){if(!MM.cal||!MM.cal.v||!(MM.cal.kR||MM.cal.kL)){toast('Do the speed test and at least the right circle');return}mmStop();MM.step=MM.back=='home'?'home':(MM.o&&MM.i?'setup':'home')}
   mmSide();mmRender()});
  
- mmOn('mmTest',function(){mmTimed(MM_THR,0,1500)});
+ 
  mmOn('mmSp',function(){mmTimed(MM_THR,0,5000,function(){toast('Now measure how far it went 📏');var c=$('mmCm');if(c)c.focus()})});
- var cm=$('mmCm');if(cm)cm.onchange=function(){var v=+cm.value;MM.ccm=v;if(v>1&&v<1000){MM.cal=MM.cal||{k:0.004};MM.cal.ver=3;MM.cal.thr=MM_THR;MM.cal.v=v*10/5;mmSaveCal();toast('Speed: '+Math.round(MM.cal.v/10)+' cm/s ✅');mmSide()}};
- mmOn('mmTu',function(){if(!MM.cal||!MM.cal.v){toast('Do the speed test first');return}if(!mmCarOk())return;send('~0');MM.turn0=Date.now();mmDrive(MM.cal.thr,100);clearTimeout(MM.tmr);MM.tmr=setTimeout(mmStop,90000)});
+ var cm=$('mmCm');if(cm)cm.onchange=function(){var v=+cm.value;if(v>1&&v<1000){MM.cal=MM.cal||{};MM.cal.ver=3;MM.cal.thr=MM_THR;MM.cal.v=v*10/5;if(st.cb>2500)MM.cal.mv=st.cb;if(!MM.cal.k)MM.cal.k=0.004;mmSaveCal();toast('Speed: '+(MM.cal.v/10).toFixed(1)+' cm/s ✅');mmSide()}};
+ [].forEach.call(S.querySelectorAll('[data-fl]'),function(b){b.onclick=function(){MM.floor=b.dataset.fl;try{localStorage.setItem('bsFloor',MM.floor)}catch(e){}mmLoadCal();toast(MM.cal?MM.floor+': calibration loaded ✅':MM.floor+': new floor, calibrate it once');mmSide()}});
+ mmOn('mmDl',function(){if(!MM.cal){toast('Do the speed test first');return}MM.cal.trim=Math.min(30,(MM.cal.trim||0)+5);mmSaveCal();toast('Steering trim '+MM.cal.trim+' · drive again to check');mmSide()});
+ mmOn('mmDr',function(){if(!MM.cal){toast('Do the speed test first');return}MM.cal.trim=Math.max(-30,(MM.cal.trim||0)-5);mmSaveCal();toast('Steering trim '+MM.cal.trim+' · drive again to check');mmSide()});
+ mmOn('mmDs',function(){toast('Straight ✅');buzz(10)});
+ function mmFit2(){var c=MM.cal;if(c.kR&&c.kL)c.k=Math.min(c.kR,c.kL);else c.k=c.kR||c.kL||c.k;if(c.kH&&c.kR){var r=c.kH/c.kR;c.p=Math.max(.4,Math.min(3,Math.log(Math.max(.05,Math.min(.99,r)))/Math.log(.5)))}
+  var vs=[];['R','L'].forEach(function(x){if(c['d'+x]&&c['t'+x])vs.push(Math.PI*c['d'+x]*10/c['t'+x]/c.v)});if(vs.length)c.vr=Math.max(.5,Math.min(1.1,vs.reduce(function(a,b){return a+b},0)/vs.length));mmSaveCal()}
+ [['R',100],['L',-100],['H',50]].forEach(function(x){var id=x[0];
+  mmOn('mmC'+id,function(){if(!MM.cal||!MM.cal.v){toast('Do the speed test first');return}if(!mmCarOk())return;send('~0');MM.turn0=Date.now();MM.turnId=id;mmDrive(MM.cal.thr,x[1]+(MM.cal.trim||0));clearTimeout(MM.tmr);MM.tmr=setTimeout(mmStop,90000)});
+  mmOn('mmF'+id,function(){if(!MM.turn0||MM.turnId!=id){toast('Tap ▶ first');return}var T=(Date.now()-MM.turn0)/1000;MM.turn0=0;mmStop();if(T<0.8){toast('Too fast, try again');return}var c=MM.cal;c['t'+id]=T;if(!c['d'+id])c['k'+id]=(2*Math.PI/T)/c.v;mmFit2();buzz([20,30,60]);toast('Circle: '+Math.round(2/c['k'+id]/10)+' cm ✅ · measure it and type the size for the best result');mmSide()});
+  var di=$('mmD'+id);if(di)di.onchange=function(){var v=+di.value;if(!(v>10&&v<2000)){toast('Type the circle size in cm');return}if(!MM.cal||!MM.cal.v){toast('Do the speed test first');return}MM.cal['d'+id]=v;MM.cal['k'+id]=2/(v*10);mmFit2();toast('Circle: '+v+' cm ✅');mmSide()}});
+ 
  mmOn('mmTr',function(){if(!MM.turn0){toast('Start the circle first');return}MM.turn0=Date.now();buzz(12);toast('↺ Counting again from here')});
- var di=$('mmDia');if(di)di.onchange=function(){var v=+di.value;if(!(v>10&&v<1000)){toast('Type the circle size in cm');return}if(!MM.cal||!MM.cal.v){toast('Do the speed test first');return}MM.cal.k=2/(v*10);MM.cal.dia=v;MM.cal.dir=1;mmSaveCal();toast('Turning: '+v+' cm circle ✅');mmSide()};
- mmOn('mmTd',function(){if(!MM.turn0){return}var T=(Date.now()-MM.turn0)/1000;MM.turn0=0;mmStop();if(T<0.8){toast('Too fast, try again');return}MM.cal.k=(2*Math.PI/T)/MM.cal.v;MM.cal.dia=Math.round(2/MM.cal.k/10);MM.cal.dir=1;mmSaveCal();buzz([20,30,60]);toast('Turning: '+Math.round(2/MM.cal.k/10)+' cm circle ✅');mmSide()});
+ 
+ 
  mmOn('mmStopB',function(){mmStop();MM.turn0=0;if(MM.run&&!MM.run.fin){MM.run.go=false}mmSide()});
  mmOn('mmGo',function(){mmStartPass('i')});mmOn('mmGoO',function(){mmStartPass('o')});mmOn('mmOther',function(){mmStartPass(MM.pass=='o'?'i':'o')});
  mmOn('mmOut',function(){mmStartPass('o')});
