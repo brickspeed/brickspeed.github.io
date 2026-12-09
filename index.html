@@ -1180,6 +1180,7 @@ body:not(.s-drive) #carC,body:not(.s-drive) #batC{display:none!important}
  <div class="acts">
   <button class="ab" id="aCtr">Re-centre tilt</button><button class="ab" id="aFull">Full screen</button>
   <button class="ab" id="aHub">Hub &amp; updates</button><button class="ab" id="aTour">👋 Welcome tour</button><button class="ab" id="aReset">Reset settings</button>
+  <div id="dgBox" style="margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:13px;line-height:1.5;text-align:left"><b>📶 Connection check</b><div id="dgNow">Waiting for the pad…</div><div id="dgLog" style="opacity:.85"></div></div>
  </div>
  <div class="foot" id="foot">BrickSpeed Pad</div>
 </div></div>
@@ -1195,7 +1196,7 @@ function save(){try{localStorage.setItem('bspad',JSON.stringify(S))}catch(e){}}
 load();
 // ---------- link ----------
 var ws=null,ok=false,lostT=0,lastMsg=0,st={c:0,s:-1,sc:0,t:0,x:0,l:0},tokShown=0;
-function handle(txt){lastMsg=Date.now();var d;try{d=JSON.parse(txt)}catch(er){return}if(window.bootP){if(d.ps!=null)bootP(100,'Ready!');else if(d.c!=null)bootP(80,'Loading your cars and coins…')}if(d.ap!=null){apGot(d);return}if(d.apoff!=null){netOnl=Date.now()+17000;netDraw();return}if(d.pn!=null){padNm=String(d.pn);try{localStorage.bsPadNm=padNm}catch(e){}netDraw();return}if(d.toast!=null){bigToast(d.toast);return}if(d.ri!=null){raceInfo(d);return}if(d.stl!=null){STL=d.stl;if(curScr=='stn')stnDraw();return}if(d.lb!=null){lbMsg(d);return}if(d.ps!=null){PS=d;window.__PS=d;shopRefresh();syncOut();return}if(d.pt!=null){ptResult(d);return}if(d.rc!=null){recMsg(d);return}if(d.mt!=null){mmRx(d);return}if(d.sn!=null){snResult(d);return}if(d.kb!=null){kbResult(d);return}if(d.bb!=null){window.__bbResult&&window.__bbResult(d);return}if(d.onl!=null){onlAck(d);return}if(Array.isArray(d.rn)){RNM=d.rn;if(RI)rdyDraw();return}if(d.ex!=null){exResult(d);return}if(d.pb!=null){pbResult(d);return}if(d.cl!=null){clResult(d);return}if(d.w!=null){wheelResult(d);return}if(d.lv!=null){upgResult(d);return}if(d.u!=null||d.us!=null||d.uc!=null||d.up!=null){updMsg(d);return}if(d.sv!=null){svMsg(d);return}if(d.dr!=null){if(d.dc>=d.dm)bigToast('+'+d.c+' COIN · DAILY DRIVING COINS DONE');else toast('+'+d.c+' COIN · '+(d.dr>=1000?(d.dr/1000).toFixed(2)+' km':d.dr+' m')+' driven');return}st=d;status();if(!window.__dy||Date.now()-window.__dy>600000){window.__dy=Date.now();send('d'+Math.floor(Date.now()/86400000))}}
+function handle(txt){lastMsg=Date.now();var d;try{d=JSON.parse(txt)}catch(er){return}if(window.bootP){if(d.ps!=null)bootP(100,'Ready!');else if(d.c!=null)bootP(80,'Loading your cars and coins…')}if(d.ap!=null){apGot(d);return}if(d.apoff!=null){netOnl=Date.now()+17000;netDraw();return}if(d.pn!=null){padNm=String(d.pn);try{localStorage.bsPadNm=padNm}catch(e){}netDraw();return}if(d.toast!=null){bigToast(d.toast);return}if(d.ri!=null){raceInfo(d);return}if(d.stl!=null){STL=d.stl;if(curScr=='stn')stnDraw();return}if(d.lb!=null){lbMsg(d);return}if(d.ps!=null){PS=d;window.__PS=d;shopRefresh();syncOut();return}if(d.pt!=null){ptResult(d);return}if(d.rc!=null){recMsg(d);return}if(d.dg!=null){dgMsg(d);return}if(d.mt!=null){mmRx(d);return}if(d.sn!=null){snResult(d);return}if(d.kb!=null){kbResult(d);return}if(d.bb!=null){window.__bbResult&&window.__bbResult(d);return}if(d.onl!=null){onlAck(d);return}if(Array.isArray(d.rn)){RNM=d.rn;if(RI)rdyDraw();return}if(d.ex!=null){exResult(d);return}if(d.pb!=null){pbResult(d);return}if(d.cl!=null){clResult(d);return}if(d.w!=null){wheelResult(d);return}if(d.lv!=null){upgResult(d);return}if(d.u!=null||d.us!=null||d.uc!=null||d.up!=null){updMsg(d);return}if(d.sv!=null){svMsg(d);return}if(d.dr!=null){if(d.dc>=d.dm)bigToast('+'+d.c+' COIN · DAILY DRIVING COINS DONE');else toast('+'+d.c+' COIN · '+(d.dr>=1000?(d.dr/1000).toFixed(2)+' km':d.dr+' m')+' driven');return}st=d;status();if(!window.__dy||Date.now()-window.__dy>600000){window.__dy=Date.now();send('d'+Math.floor(Date.now()/86400000))}}
 var T=null,wsAt=0;
 // a socket can stay "open" while nothing arrives (phone Wi-Fi paused, screen was off): drop it and connect again
 function wsKick(){if(T||!ws)return;try{ws.close()}catch(e){}}
@@ -1307,6 +1308,14 @@ function compute(){var dz=S.dz/100,expo=1.9-S.sen*0.11;
  outT=Math.round(shape(rawT,dz,1)*255*S.lim/100);outS=Math.round(shape(rawS,dz,expo)*100);
  var p=Math.round(outT/2.55);$('thrV').innerHTML=(p<0?'R ':'')+Math.abs(p)+'<small>%</small>';meter(outT/255);steerGfx(outS/100)}
 var lastSent='',lastAt=0;
+/* CONNECTION CHECK: the pad tells us every 3 s how its loop, the car and our messages are doing; the phone measures itself too */
+var DG=null,DGlog=[],dgJank=0,dgJ=0,dgT=Date.now();
+setInterval(function(){var n=Date.now(),l=n-dgT-100;if(l>dgJank)dgJank=l;dgT=n},100);
+function dgWhy(g,j){var r=[];if(g[0]>300)r.push('⏸ pad froze '+(g[0]/1000).toFixed(1)+' s');if(g[3]>5&&g[1]<80)r.push('🚗 car answered only '+g[1]+' %');if(g[2]>700)r.push('📱→pad nothing for '+(g[2]/1000).toFixed(1)+' s');if(j>500)r.push('📱 phone was busy '+(j/1000).toFixed(1)+' s');return r.join(' · ')}
+function dgMsg(d){DG=d.dg;dgJ=dgJank;dgJank=0;var w=dgWhy(DG,dgJ);if(w){var t=new Date();DGlog.unshift(('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)+':'+('0'+t.getSeconds()).slice(-2)+'  '+w);if(DGlog.length>6)DGlog.length=6}dgDraw()}
+function dgDraw(){var a=$('dgNow'),b=$('dgLog');if(!a||!DG)return;var g=DG,ok=function(x){return x?'✅':'⚠️'};
+ a.innerHTML='Pad loop '+g[0]+' ms '+ok(g[0]<=150)+' · Car answers '+(g[3]?g[1]+' %':'–')+' '+ok(!g[3]||g[1]>=90)+'<br>Phone→pad gap '+g[2]+' ms '+ok(g[2]<=400)+' · Phone busy '+Math.max(0,dgJ)+' ms '+ok(dgJ<=200);
+ b.innerHTML=DGlog.length?'<b>Last problems:</b><br>'+DGlog.join('<br>'):'No problems seen yet 👍'}
 setInterval(function(){compute();if(typeof MM!='undefined'&&MM.on){var rs=Math.max(1.5,Math.abs((MM.cal&&MM.cal.thr)||18)/10);MM.ta=(MM.ta||0)+Math.max(-rs,Math.min(rs,MM.t-(MM.ta||0)))}var m=(typeof MM!='undefined'&&MM.on)?'J '+Math.round(MM.ta)+' '+MM.s:'J '+outT+' '+outS,n=Date.now();if(m!=lastSent||n-lastAt>90){send(m);lastSent=m;lastAt=n}},20);
 // ---------- page turned back to landscape while tilting (the phone itself went portrait) ----------
 var ROT=0;
