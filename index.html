@@ -888,6 +888,7 @@ body.s-mm #mm{display:grid}
 #mm .mmtag{position:absolute;left:10px;top:8px;font:900 12px system-ui;letter-spacing:.06em;color:#fff;background:#000a;border-radius:8px;padding:4px 8px;pointer-events:none}
 #mm .mmside{display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto;padding-right:2px}
 #mm .mmside>*{flex-shrink:0}
+#mm .mmsz{align-items:center}#mm .mmsz .mmb{flex:0 0 52px;font-size:24px}#mm .mmsz input{flex:1;text-align:center;font-size:22px;color:#ffc400}#mm .mmsz span{font:900 16px system-ui;color:#c9d6f5}
 #mm .mmst{font:900 11px system-ui;letter-spacing:.1em;color:var(--mu)}
 #mm h3{margin:0;font:italic 900 20px system-ui;color:#fff}
 #mm p{margin:0;font:600 13px/1.35 system-ui;color:#c9d6f5}
@@ -1787,9 +1788,18 @@ function mmCheck(W){var r={ok:true,warn:[]};if(!W){r.ok=false;return r}
  return r}
 // ---- drawing on the canvas ----
 var mmTx=null;
-function mmFit(W,r){var pad=34,s=Math.min((r.width-2*pad)/Math.max(W.w,1),(r.height-2*pad)/Math.max(W.h,1));var ox=(r.width-W.w*s)/2,oy=(r.height-W.h*s)/2;return function(q){return[ox+q[0]*s,oy+(W.h-q[1])*s]}}
+function mmFit(W,r){var pad=34,s=Math.min((r.width-2*pad)/Math.max(W.w,1),(r.height-2*pad)/Math.max(W.h,1));MM.fs=s;var ox=(r.width-W.w*s)/2,oy=(r.height-W.h*s)/2;return function(q){return[ox+q[0]*s,oy+(W.h-q[1])*s]}}
 function mmLine(pts,tf,col,wd,closed,dash){if(!pts||pts.length<2)return;mmX.beginPath();pts.forEach(function(q,k){var a=tf?tf(q):q;k?mmX.lineTo(a[0],a[1]):mmX.moveTo(a[0],a[1])});if(closed)mmX.closePath();mmX.strokeStyle=col;mmX.lineWidth=wd;mmX.lineCap=mmX.lineJoin='round';mmX.setLineDash(dash||[]);mmX.stroke();mmX.setLineDash([])}
-function mmCar(a,ang,col){mmX.save();mmX.translate(a[0],a[1]);mmX.rotate(-ang);mmX.fillStyle=col;mmX.strokeStyle='#000';mmX.lineWidth=2;mmX.beginPath();mmX.moveTo(14,0);mmX.lineTo(-9,-8);mmX.lineTo(-5,0);mmX.lineTo(-9,8);mmX.closePath();mmX.fill();mmX.stroke();mmX.restore()}
+function mmRR(x,y,w,h,r){mmX.beginPath();mmX.moveTo(x+r,y);mmX.arcTo(x+w,y,x+w,y+h,r);mmX.arcTo(x+w,y+h,x,y+h,r);mmX.arcTo(x,y+h,x,y,r);mmX.arcTo(x,y,x+w,y,r);mmX.closePath()}
+function mmCar(a,ang,col,live){var s=Math.max(MM.fs||0.15,0.11),L=115*s,W=80*s;mmX.save();mmX.translate(a[0],a[1]);
+ if(live){var g=mmX.createRadialGradient(0,0,0,0,0,L*1.3);g.addColorStop(0,'rgba(74,184,255,.45)');g.addColorStop(1,'rgba(74,184,255,0)');mmX.fillStyle=g;mmX.beginPath();mmX.arc(0,0,L*1.3,0,7);mmX.fill()}   // like the blue glow in a map app
+ mmX.rotate(-ang);mmX.shadowColor='rgba(0,0,0,.6)';mmX.shadowBlur=6;
+ mmX.fillStyle='#111';[[.24,-.56],[.24,.56],[-.3,-.56],[-.3,.56]].forEach(function(w){mmRR(w[0]*L-L*.1,w[1]*W-W*.09,L*.2,W*.18,W*.05);mmX.fill()});   // wheels
+ mmX.shadowBlur=0;mmX.fillStyle=col;mmX.strokeStyle='#000';mmX.lineWidth=Math.max(1,W*.06);mmRR(-L/2,-W/2,L,W,W*.28);mmX.fill();mmX.stroke();          // body, 11.5 × 8 cm
+ mmX.fillStyle='rgba(20,30,50,.85)';mmRR(L*.08,-W*.34,L*.2,W*.68,W*.12);mmX.fill();                                                          // windscreen
+ mmX.fillStyle='rgba(255,255,255,.35)';mmRR(-L*.32,-W*.3,L*.3,W*.6,W*.12);mmX.fill();                                                         // roof
+ mmX.fillStyle='#fff6b0';mmX.beginPath();mmX.arc(L*.46,-W*.3,W*.08,0,7);mmX.arc(L*.46,W*.3,W*.08,0,7);mmX.fill();                            // headlights
+ mmX.restore()}
 function mmRender(){var r=mmSize();mmX.clearRect(0,0,r.width,r.height);var tag=$('mmTag');
  if(MM.step=='draw'||MM.step=='home'||MM.step=='floor'){var f=mmFloor(r);mmGrid();
   mmLine(MM.o,f,'#ff5a4a',5,true);mmLine(MM.i,f,'#4ab8ff',5,true);if(MM.cur)mmLine(MM.cur,f,MM.draw=='o'?'#ff9a8a':'#9ad8ff',5,false);
@@ -1800,7 +1810,7 @@ function mmRender(){var r=mmSize();mmX.clearRect(0,0,r.width,r.height);var tag=$
  mmLine(Wd.O,tf,'#ff5a4a',4,true);mmLine(Wd.I,tf,'#4ab8ff',4,true);
  var R=MM.run,act=R?R.P:null;if(MM.step=='setup'){[[Wd.I,'#4ab8ff'],[Wd.O,'#ff7a6a']].forEach(function(L){var P=mmPath(L[0]),a0=tf(P.p[0]);mmX.font='900 20px system-ui';mmX.fillStyle='#ffc400';mmX.fillText('★',a0[0]-8,a0[1]-12);mmCar(a0,P.th[0],L[1])})}
  if(act){var a0=tf(act.p[0]);mmX.font='900 20px system-ui';mmX.fillStyle='#ffc400';mmX.fillText('★',a0[0]-8,a0[1]-12);mmCar(a0,act.th[0],'#ffc400')}
- if(R){var d=R.d||0,k=mmIdx(R.P,d),done=R.P.p.slice(0,k+1);mmLine(done,tf,'#5dffb0',7,false);mmCar(tf(R.P.p[k]),R.P.th[k],'#ffffff')}
+ if(R){var d=R.d||0,k=mmIdx(R.P,d),done=R.P.p.slice(0,k+1);mmLine(done,tf,'#5dffb0',7,false);mmCar(tf(R.P.p[k]),R.P.th[k],'#e5492b',true)}
  tag.textContent=MM.step=='pass'?(MM.pass=='o'?'OUTSIDE PASS':'INSIDE PASS'):'TRACK · '+(Wd.w/1000).toFixed(1)+' × '+(Wd.h/1000).toFixed(1)+' m'}
 function mmPt(e){var r=mmCv.getBoundingClientRect(),F=MM.F||{s:1,ox:0,oy:0};return[Math.max(0,Math.min(MM.fw,(e.clientX-r.left-F.ox)/F.s)),Math.max(0,Math.min(MM.fh,(e.clientY-r.top-F.oy)/F.s))]}
 mmCv.addEventListener('pointerdown',function(e){if(MM.step!='draw')return;mmCv.setPointerCapture(e.pointerId);MM.cur=[mmPt(e)];mmRender()});
@@ -1825,13 +1835,14 @@ setInterval(function(){var R=MM.run;if(!R||!R.go)return;if(!ok){R.go=false;mmSto
  var b=$('mmPb');if(b)b.style.width=(R.d/R.P.len*100).toFixed(1)+'%';mmRender()},50);
 function mmStartPass(which){if(!mmCarOk())return;var W=mmWorld();MM.pass=which;MM.run={P:mmPath(which=='o'?W.O:W.I),d:0,at:Date.now(),go:false,next:MM_PART};MM.step='pass';mmSide();mmRender()}
 // ---- the side panel: one step at a time ----
+function mmSz(c,lab,v){return '<p><b>'+lab+'</b></p><div class="mmrow mmsz">'+mmB('mm'+c+'m','−')+'<input type="number" id="mm'+c+'" min="1" max="8" step="0.25" inputmode="decimal" value="'+(v/1000)+'"><span>m</span>'+mmB('mm'+c+'p','+')+'</div>'}
 function mmB(id,txt,cls){return '<button class="mmb'+(cls?' '+cls:'')+'" id="'+id+'">'+txt+'</button>'}
 function mmOn(id,f){var e=$(id);if(e)e.onclick=f}
 function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
  if(st0=='home'){h='<span class="mmst">MAP MAKER</span><h3>Build a real track 🏁</h3><p>3 track slots. Tap a track to set it up on the floor, ✏️ to change it, or an empty slot to draw a new one.</p><div class="mmlist">';
   MM.tr.forEach(function(t,k){h+=t?'<button class="mmtr" data-k="'+k+'"><span>'+(k+1)+' · '+esc(t.n)+'</span><small>'+(t.fw/1000)+'×'+(t.fh/1000)+' m</small><b data-ed="'+k+'">✏️</b><b data-del="'+k+'">🗑</b></button>':'<button class="mmtr emp" data-new="'+k+'"><span>'+(k+1)+' · ✏️ NEW TRACK</span></button>'});h+='</div>'
   h+=mmB('mmCalB',MM.cal?'🎯 RE-CALIBRATE CAR':'🎯 CALIBRATE CAR (30 s)')}
- else if(st0=='floor'){h='<span class="mmst">STEP 1 · YOUR FLOOR</span><h3>How big is your floor?</h3><p>Measure the free space where the track goes.</p><p><b>Width</b> <span class="mmv" id="mmWv">'+(MM.fw/1000).toFixed(1)+' m</span></p><input type="range" id="mmW" min="1000" max="8000" step="250" value="'+MM.fw+'"><p><b>Length</b> <span class="mmv" id="mmHv">'+(MM.fh/1000).toFixed(1)+' m</span></p><input type="range" id="mmH" min="1000" max="8000" step="250" value="'+MM.fh+'">'+
+ else if(st0=='floor'){h='<span class="mmst">STEP 1 · YOUR FLOOR</span><h3>How big is your floor?</h3><p>Measure the free space where the track goes.</p>'+mmSz('W','Width',MM.fw)+mmSz('H','Length',MM.fh)+
   '<p>Every square on the grid is a real size, so you draw to scale.</p>'+mmB('mmNext','✏️ DRAW ›','go')+mmB('mmBack','‹ BACK')}
  else if(st0=='draw'){W=MM.o&&MM.i?mmWorld():null;C=W?mmCheck(W):null;h='<span class="mmst">STEP 2 · DRAW</span><h3>'+(MM.draw=='o'&&!MM.o?'Draw the OUTSIDE line':'Draw the INSIDE line')+'</h3><p>Draw one closed loop with your finger. End where you started. '+(MM.o?'Red = outside ✅. Now draw the blue inside line inside it.':'')+'</p>'+
   (C?'<p>Width '+Math.round(C.wmin/10)+'–'+Math.round(C.wavg*2/10-C.wmin/10)+' cm · lap '+(C.PO.len/1000).toFixed(1)+' m</p>'+(C.warn.length?'<p class="mmwarn">⚠️ '+C.warn.join('<br>⚠️ ')+'</p>':'<p class="mmok">✅ Looks good!</p>'):'<p class="mmok">💡 While you draw the inside line, the track width shows in cm next to your finger.</p>')+
@@ -1839,7 +1850,8 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
  else if(st0=='cal'){h='<span class="mmst">CALIBRATION · 30 s</span><h3>Teach me your car 🎯</h3><p>Put the car on the floor with 1 m of free space. Battery charged. Crawl speed is always <b>7 %</b>.</p>'+
   '<p><b>1. Test</b>: the car should creep forward.</p>'+mmB('mmTest','▶ TEST')+
   '<p><b>2. Speed test</b>: the car drives straight for 5 s. Type how far it went (cm).</p><p class="mmok">📏 Tip: use a measuring tape (meter). Put the 0 at the front of the car before it drives, then read the number at the front of the car after.</p>'+mmB('mmSp','▶ DRIVE 5 s')+'<input type="number" id="mmCm" placeholder="cm it drove" inputmode="decimal" value="'+(MM.ccm||'')+'">'+
-  '<p><b>3. Turn test</b>: it drives in a circle. Tap ✋ when it points the same way as at the start (one full circle).</p><div class="mmrow">'+mmB('mmTu','▶ START CIRCLE')+mmB('mmTd','✋ FULL CIRCLE','red')+'</div>'+
+  '<p><b>3. Turn test</b>: it drives in a circle. Tap ✋ when it points the same way as at the start (one full circle).</p><div class="mmrow">'+mmB('mmTu','▶ START CIRCLE')+mmB('mmTd','✋ FULL CIRCLE','red')+'</div>'+mmB('mmTr','↺ RESET · COUNT FROM NOW')+
+  '<p>Or measure the circle and type its size (cm across):</p><input type="number" id="mmDia" placeholder="circle diameter, cm" inputmode="decimal" value="'+(MM.cal&&MM.cal.dia?MM.cal.dia:'')+'">'+
   (MM.cal?'<p class="mmok">Now: 7 % · '+(MM.cal.v/10).toFixed(1)+' cm/s · turns in a '+Math.round(2/MM.cal.k/10)+' cm circle</p>':'')+'<div class="mmrow">'+mmB('mmStopB','■ STOP','red')+mmB('mmNext','DONE ›','go')+'</div>';}
  else if(st0=='setup'){W=mmWorld();C=mmCheck(W);var a=W.I[0],b=W.O[0],th=mmPath(W.I).th[0],vx=b[0]-a[0],vy=b[1]-a[1],fw=vx*Math.cos(th)+vy*Math.sin(th),lf=-vx*Math.sin(th)+vy*Math.cos(th);MM.off={f:fw,l:lf};MM.did={};
   h='<span class="mmst">STEP 3 · GET READY</span><h3>Before the car drives</h3><ol><li>Clear about '+(W.w/1000).toFixed(1)+' × '+(W.h/1000).toFixed(1)+' m of floor.</li><li>Get about '+Math.ceil((C.PO.len+C.PI.len)/1000*4)+' barriers (bricks, books, cups…).</li><li>Charge the car. Pad tilt steering is off during the setup.</li><li>Pick a line. Put the car on its ★ facing the arrow (<b style="color:#4ab8ff">blue = inside</b>, <b style="color:#ff7a6a">red = outside</b>).</li><li>The car stops every 50 cm so you can check the barriers.</li></ol>'+
@@ -1863,7 +1875,8 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
  mmOn('mmUndo',function(){if(MM.i){MM.i=null}else{MM.o=null;MM.draw='o'}MM.draw=MM.o?'i':'o';mmSide();mmRender()});
  mmOn('mmClr',function(){MM.o=MM.i=null;MM.draw='o';mmSide();mmRender()});
  mmOn('mmBack',function(){MM.step=st0=='floor'?'home':st0=='draw'?'floor':'draw';if(MM.step=='draw')MM.draw=MM.o?'i':'o';mmSide();mmRender()});
- ['W','H'].forEach(function(c){var e=$('mm'+c);if(e)e.oninput=function(){var v=+e.value;if(c=='W')MM.fw=v;else MM.fh=v;$('mm'+c+'v').textContent=(v/1000).toFixed(1)+' m';if(MM.o||MM.i){MM.o=MM.i=null;MM.draw='o'}mmRender()}});
+ ['W','H'].forEach(function(c){var e=$('mm'+c);if(!e)return;var set=function(m){m=Math.max(1,Math.min(8,Math.round(m*4)/4));e.value=m;var v=m*1000;if(c=='W')MM.fw=v;else MM.fh=v;if(MM.o||MM.i){MM.o=MM.i=null;MM.draw='o'}mmRender()};
+  e.onchange=function(){set(+e.value||1)};mmOn('mm'+c+'m',function(){set(+e.value-0.25);buzz(5)});mmOn('mm'+c+'p',function(){set(+e.value+0.25);buzz(5)})});
  mmOn('mmNext',function(){if(st0=='draw'){if(!MM.o||!MM.i){toast('Draw both lines first');return}var C=mmCheck(mmWorld());if(!C.ok){toast(C.warn[0]);return}MM.step=MM.cal?'setup':'cal';MM.back='setup'}
   else if(st0=='floor'){MM.step='draw';MM.draw=MM.o?'i':'o'}
   else if(st0=='cal'){if(!MM.cal){toast('Do the speed and turn test first');return}mmStop();MM.step=MM.back=='home'?'home':(MM.o&&MM.i?'setup':'home')}
@@ -1873,7 +1886,9 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
  mmOn('mmSp',function(){mmTimed(MM_THR,0,5000,function(){toast('Now measure how far it went 📏');var c=$('mmCm');if(c)c.focus()})});
  var cm=$('mmCm');if(cm)cm.onchange=function(){var v=+cm.value;MM.ccm=v;if(v>1&&v<1000){MM.cal=MM.cal||{k:0.004};MM.cal.ver=3;MM.cal.thr=MM_THR;MM.cal.v=v*10/5;mmSaveCal();toast('Speed: '+Math.round(MM.cal.v/10)+' cm/s ✅');mmSide()}};
  mmOn('mmTu',function(){if(!MM.cal||!MM.cal.v){toast('Do the speed test first');return}if(!mmCarOk())return;send('~0');MM.turn0=Date.now();mmDrive(MM.cal.thr,100);clearTimeout(MM.tmr);MM.tmr=setTimeout(mmStop,90000)});
- mmOn('mmTd',function(){if(!MM.turn0){return}var T=(Date.now()-MM.turn0)/1000;MM.turn0=0;mmStop();if(T<0.8){toast('Too fast, try again');return}MM.cal.k=(2*Math.PI/T)/MM.cal.v;MM.cal.dir=1;mmSaveCal();buzz([20,30,60]);toast('Turning: '+Math.round(2/MM.cal.k/10)+' cm circle ✅');mmSide()});
+ mmOn('mmTr',function(){if(!MM.turn0){toast('Start the circle first');return}MM.turn0=Date.now();buzz(12);toast('↺ Counting again from here')});
+ var di=$('mmDia');if(di)di.onchange=function(){var v=+di.value;if(!(v>10&&v<1000)){toast('Type the circle size in cm');return}if(!MM.cal||!MM.cal.v){toast('Do the speed test first');return}MM.cal.k=2/(v*10);MM.cal.dia=v;MM.cal.dir=1;mmSaveCal();toast('Turning: '+v+' cm circle ✅');mmSide()};
+ mmOn('mmTd',function(){if(!MM.turn0){return}var T=(Date.now()-MM.turn0)/1000;MM.turn0=0;mmStop();if(T<0.8){toast('Too fast, try again');return}MM.cal.k=(2*Math.PI/T)/MM.cal.v;MM.cal.dia=Math.round(2/MM.cal.k/10);MM.cal.dir=1;mmSaveCal();buzz([20,30,60]);toast('Turning: '+Math.round(2/MM.cal.k/10)+' cm circle ✅');mmSide()});
  mmOn('mmStopB',function(){mmStop();MM.turn0=0;if(MM.run&&!MM.run.fin){MM.run.go=false}mmSide()});
  mmOn('mmGo',function(){mmStartPass('i')});mmOn('mmGoO',function(){mmStartPass('o')});mmOn('mmOther',function(){mmStartPass(MM.pass=='o'?'i':'o')});
  mmOn('mmOut',function(){mmStartPass('o')});
