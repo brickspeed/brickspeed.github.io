@@ -880,6 +880,31 @@ body.xmas #lob .podium{box-shadow:0 0 0 4px #000,0 0 0 10px transparent,0 0 30px
 .upid{margin:10px 0 6px;font-size:14px;opacity:.85}.upid b{font-family:monospace;font-size:17px;letter-spacing:.08em;margin-left:6px}
 .ucode{font-size:24px;letter-spacing:.35em;text-align:center;font-family:monospace}
 
+/* ===== MAP MAKER ===== */
+body.s-mm #mm{display:grid}
+#mm{grid-template-columns:minmax(0,1fr) minmax(220px,32%);gap:8px;min-height:0;height:100%}
+#mm .mmc{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(0deg,#0c1534 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#0c1534 0 1px,#081028 1px 24px);border:1px solid var(--ln)}
+#mm canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#mm .mmtag{position:absolute;left:10px;top:8px;font:900 12px system-ui;letter-spacing:.06em;color:#fff;background:#000a;border-radius:8px;padding:4px 8px;pointer-events:none}
+#mm .mmside{display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto;padding-right:2px}
+#mm .mmst{font:900 11px system-ui;letter-spacing:.1em;color:var(--mu)}
+#mm h3{margin:0;font:italic 900 20px system-ui;color:#fff}
+#mm p{margin:0;font:600 13px/1.35 system-ui;color:#c9d6f5}
+#mm .mmb{height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--p1);color:#fff;font:900 14px system-ui;letter-spacing:.04em;padding:0 12px}
+#mm .mmb.go{background:linear-gradient(#ffd84d,#ffb300);color:#1d1400;border:0}
+#mm .mmb.red{background:#ff3b30;border:0}
+#mm .mmb:disabled{opacity:.4}
+#mm .mmrow{display:flex;gap:6px}#mm .mmrow .mmb{flex:1}
+#mm .mmv{font:900 26px system-ui;color:#ffc400}
+#mm input[type=range]{width:100%}
+#mm input[type=number],#mm input[type=text]{height:42px;border-radius:10px;border:1px solid var(--ln);background:#0a1230;color:#fff;font:800 16px system-ui;padding:0 10px;width:100%;box-sizing:border-box}
+#mm .mmwarn{color:#ffb4a8;font:800 12px system-ui}
+#mm .mmok{color:#5dffb0;font:800 12px system-ui}
+#mm .mmbar{height:12px;border-radius:8px;background:#0c1638;overflow:hidden;border:1px solid #2a3c75}#mm .mmbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffc400,#ff7a00)}
+#mm .mmlist{display:flex;flex-direction:column;gap:6px}
+#mm .mmtr{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--p1);border:1px solid var(--ln);color:#fff;font:800 13px system-ui;text-align:left}
+#mm .mmtr span{flex:1}#mm .mmtr small{color:var(--mu)}
+#mm ol{margin:0;padding-left:18px;font:600 13px/1.45 system-ui;color:#c9d6f5}
 /* recordings (drive solo) */
 .shrow:not(#shrow){gap:5px}.shrow:not(#shrow) .horn{flex:0 0 42px;font-size:17px}.shrow:not(#shrow) #bc{white-space:nowrap;font-size:11px;letter-spacing:.03em;gap:5px;padding:0 6px}
 .shrow .rec{color:#ff3b30;font-size:18px}.shrow .rec.on{background:#ff3b30;color:#fff;border-color:#ff3b30;animation:recP 1s ease-in-out infinite}@keyframes recP{50%{opacity:.55}}
@@ -951,6 +976,7 @@ body:not(.s-drive) #carC,body:not(.s-drive) #batC{display:none!important}
  <div class="rcol">
   <button class="tile" id="tUpd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><b>UPDATES</b><span id="lUpd">CHECK</span></button>
   <button class="tile" id="tSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><b>SETTINGS</b><span id="lMode">TWO STICKS</span></button>
+  <button class="tile" id="tMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c3-9 6 2 9-6s5-5 7-4"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/><path d="M15 20l5-5 2 2-5 5h-2z"/></svg><b>MAP MAKER</b><span>DRAW A TRACK</span></button>
   <div class="playrow">
   <button class="play" id="playB"><span id="playT">PLAY</span><small id="playS">FIND MY CAR</small></button>
   <button class="cancel" id="cancelB" hidden>CANCEL</button>
@@ -1011,6 +1037,10 @@ body:not(.s-drive) #carC,body:not(.s-drive) #batC{display:none!important}
  </div>
 </section>
 <section class="scr" id="stn"><div class="sth" id="stnH"></div><div class="stmid" id="stnM"></div><div class="stbot" id="stnB"></div></section>
+<section class="scr" id="mm">
+ <div class="mmc"><canvas id="mmCv"></canvas><span class="mmtag" id="mmTag">MAP MAKER</span></div>
+ <div class="mmside" id="mmSide"></div>
+</section>
 <section class="scr" id="upd">
  <div class="ubar"><b>UPDATES</b><span class="uch" id="uCh">RELEASE</span><span class="unote" id="uNote"><i class="uspin" id="uSpin" hidden></i><span id="uNoteT">Not checked yet.</span></span><span class="uswipe">swipe ⇆</span></div>
  <div class="panel uload" id="uLoad" hidden>
@@ -1260,7 +1290,7 @@ function compute(){var dz=S.dz/100,expo=1.9-S.sen*0.11;
  outT=Math.round(shape(rawT,dz,1)*255*S.lim/100);outS=Math.round(shape(rawS,dz,expo)*100);
  var p=Math.round(outT/2.55);$('thrV').innerHTML=(p<0?'R ':'')+Math.abs(p)+'<small>%</small>';meter(outT/255);steerGfx(outS/100)}
 var lastSent='',lastAt=0;
-setInterval(function(){compute();var m='J '+outT+' '+outS,n=Date.now();if(m!=lastSent||n-lastAt>90){send(m);lastSent=m;lastAt=n}},20);
+setInterval(function(){compute();var m=(typeof MM!='undefined'&&MM.on)?'J '+MM.t+' '+MM.s:'J '+outT+' '+outS,n=Date.now();if(m!=lastSent||n-lastAt>90){send(m);lastSent=m;lastAt=n}},20);
 // ---------- page turned back to landscape while tilting (the phone itself went portrait) ----------
 var ROT=0;
 function rotPt(dx,dy){if(!ROT)return [dx,dy];var a=-ROT*Math.PI/180,c=Math.cos(a),n=Math.sin(a);return [dx*c-dy*n,dx*n+dy*c]}
@@ -1698,6 +1728,135 @@ function recDraw(){var P=$('recP');if(!P)return;var on=REC.open||REC.m;P.classLi
 function recMsg(d){REC.m=d.rc;if(d.rs!=null)REC.s=d.rs;if(d.rt!=null)REC.t=d.rt;if(d.rl)REC.l=d.rl;if(d.msg)toast(d.msg);recDraw()}
 $('rcB').addEventListener('click',function(){if(REC.m==1){send('qs');buzz([20,40,20]);return}if(st.l){toast('Recordings are for solo driving');return}if(st.c==null||st.c<0){toast('Pick your car first');return}if(REC.m==2)send('qs');send('qr');buzz(30);toast('● Recording · drive, then tap ⏹')});
 $('rcL').addEventListener('click',function(){REC.open=!REC.open;if(REC.open)send('q?');recDraw();buzz(6)});
+// ===== MAP MAKER: draw a track, the car drives its lines very slowly so you can put barriers behind it =====
+var MM={step:'home',o:null,i:null,draw:'o',m:3,cur:null,on:false,t:0,s:0,nud:0,run:null,cal:null,tr:[],P:null,msg:''};
+try{MM.cal=JSON.parse(localStorage.getItem('bsCal')||'null');MM.tr=JSON.parse(localStorage.getItem('bsTracks')||'[]')||[]}catch(e){}
+function mmSaveCal(){try{localStorage.setItem('bsCal',JSON.stringify(MM.cal))}catch(e){}}
+function mmSaveTr(){try{localStorage.setItem('bsTracks',JSON.stringify(MM.tr.slice(0,10)))}catch(e){}}
+var mmCv=$('mmCv'),mmX=mmCv.getContext('2d');
+function mmSize(){var r=mmCv.getBoundingClientRect(),d=window.devicePixelRatio||1;mmCv.width=Math.max(10,r.width*d|0);mmCv.height=Math.max(10,r.height*d|0);mmX.setTransform(d,0,0,d,0,0);return r}
+// ---- geometry ----
+function mmLen(a,b){return Math.hypot(b[0]-a[0],b[1]-a[1])}
+function mmResample(p,N){var c=p.concat([p[0]]),L=[0];for(var k=1;k<c.length;k++)L.push(L[k-1]+mmLen(c[k-1],c[k]));var T=L[L.length-1],o=[],j=0;
+ for(var n=0;n<N;n++){var d=T*n/N;while(j<L.length-2&&L[j+1]<d)j++;var f=(d-L[j])/((L[j+1]-L[j])||1);o.push([c[j][0]+(c[j+1][0]-c[j][0])*f,c[j][1]+(c[j+1][1]-c[j][1])*f])}return o}
+function mmSmooth(p,it){for(var r=0;r<it;r++){var q=[],n=p.length;for(var k=0;k<n;k++){var sx=0,sy=0;for(var w=-2;w<=2;w++){var a=p[(k+w+n)%n];sx+=a[0];sy+=a[1]}q.push([sx/5,sy/5])}p=q}return p}
+function mmArea(p){var a=0;for(var k=0;k<p.length;k++){var b=p[(k+1)%p.length];a+=p[k][0]*b[1]-b[0]*p[k][1]}return a/2}
+function mmInside(pt,poly){var c=false;for(var k=0,j=poly.length-1;k<poly.length;j=k++){var a=poly[k],b=poly[j];if((a[1]>pt[1])!=(b[1]>pt[1])&&pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+// drawing units (x right, y down, by canvas width) -> millimetres (x right, y UP), counter-clockwise, evenly spaced
+function mmWorld(){if(!MM.o||!MM.i)return null;var all=MM.o,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;all.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
+ var sc=MM.m*1000/Math.max(x1-x0,y1-y0,1e-6);
+ function conv(p,N){var q=p.map(function(a){return[(a[0]-x0)*sc,(y1-a[1])*sc]});q=mmSmooth(mmResample(q,N),3);q=mmResample(q,N);if(mmArea(q)<0)q.reverse();return q}
+ var O=conv(MM.o,260),I=conv(MM.i,220);
+ var k0=0,bd=1e18;O.forEach(function(q,k){var d=mmLen(q,I[0]);if(d<bd){bd=d;k0=k}});O=O.slice(k0).concat(O.slice(0,k0));   // outside start = next to the inside start
+ return{O:O,I:I,sc:sc,w:(x1-x0)*sc,h:(y1-y0)*sc}}
+function mmPath(p){var n=p.length,cum=[0],th=[],kap=[];for(var k=0;k<n;k++){var b=p[(k+1)%n];th.push(Math.atan2(b[1]-p[k][1],b[0]-p[k][0]));if(k)cum.push(cum[k-1]+mmLen(p[k-1],p[k]))}
+ var len=cum[n-1]+mmLen(p[n-1],p[0]);
+ for(var k=0;k<n;k++){var d=th[(k+1)%n]-th[k];while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;var ds=mmLen(p[k],p[(k+1)%n])||1;kap.push(d/ds)}
+ var ks=kap.map(function(v,k){var s=0;for(var w=-2;w<=2;w++)s+=kap[(k+w+n)%n];return s/5});   // smoother steering
+ return{p:p,cum:cum,th:th,kap:ks,len:len}}
+function mmCheck(W){var r={ok:true,warn:[]};if(!W){r.ok=false;return r}
+ if(!W.I.every(function(q){return mmInside(q,W.O)})){r.ok=false;r.warn.push('The inside line must be completely inside the outside line.')}
+ var gmin=1e9,gs=0;W.I.forEach(function(q){var m=1e9;W.O.forEach(function(o){m=Math.min(m,mmLen(q,o))});gmin=Math.min(gmin,m);gs+=m});r.wmin=gmin;r.wavg=gs/W.I.length;
+ if(gmin<120)r.warn.push('Somewhere the track is only '+Math.round(gmin/10)+' cm wide. The car needs about 15 cm.');
+ r.PI=mmPath(W.I);r.PO=mmPath(W.O);
+ if(MM.cal){var km=MM.cal.k,ti=0,to=0;r.PI.kap.forEach(function(v){if(Math.abs(v)>km*0.95)ti++});r.PO.kap.forEach(function(v){if(Math.abs(v)>km*0.95)to++});
+  if(ti||to){r.warn.push('Some curves are tighter than your car can turn ('+Math.round(2/km/10)+' cm circle). Make the track bigger or the curves rounder.');r.tight=true}}
+ return r}
+// ---- drawing on the canvas ----
+var mmTx=null;
+function mmFit(W,r){var pad=34,s=Math.min((r.width-2*pad)/Math.max(W.w,1),(r.height-2*pad)/Math.max(W.h,1));var ox=(r.width-W.w*s)/2,oy=(r.height-W.h*s)/2;return function(q){return[ox+q[0]*s,oy+(W.h-q[1])*s]}}
+function mmLine(pts,tf,col,wd,closed,dash){if(!pts||pts.length<2)return;mmX.beginPath();pts.forEach(function(q,k){var a=tf?tf(q):q;k?mmX.lineTo(a[0],a[1]):mmX.moveTo(a[0],a[1])});if(closed)mmX.closePath();mmX.strokeStyle=col;mmX.lineWidth=wd;mmX.lineCap=mmX.lineJoin='round';mmX.setLineDash(dash||[]);mmX.stroke();mmX.setLineDash([])}
+function mmCar(a,ang,col){mmX.save();mmX.translate(a[0],a[1]);mmX.rotate(-ang);mmX.fillStyle=col;mmX.strokeStyle='#000';mmX.lineWidth=2;mmX.beginPath();mmX.moveTo(14,0);mmX.lineTo(-9,-8);mmX.lineTo(-5,0);mmX.lineTo(-9,8);mmX.closePath();mmX.fill();mmX.stroke();mmX.restore()}
+function mmRender(){var r=mmSize();mmX.clearRect(0,0,r.width,r.height);var tag=$('mmTag');
+ if(MM.step=='draw'||MM.step=='home'){var W=r.width,f=function(q){return[q[0]*W,q[1]*W]};
+  mmLine(MM.o,f,'#ff5a4a',6,true);mmLine(MM.i,f,'#4ab8ff',6,true);if(MM.cur)mmLine(MM.cur,f,MM.draw=='o'?'#ff9a8a':'#9ad8ff',6,false);
+  tag.textContent=MM.step=='home'?'MAP MAKER':MM.draw=='o'?'✏️ DRAW THE OUTSIDE LINE':'✏️ DRAW THE INSIDE LINE';return}
+ var Wd=mmWorld();if(!Wd)return;var tf=mmFit(Wd,r);
+ mmX.fillStyle='rgba(80,90,110,.35)';mmX.beginPath();Wd.O.forEach(function(q,k){var a=tf(q);k?mmX.lineTo(a[0],a[1]):mmX.moveTo(a[0],a[1])});mmX.closePath();Wd.I.slice().reverse().forEach(function(q,k){var a=tf(q);k?mmX.lineTo(a[0],a[1]):mmX.moveTo(a[0],a[1])});mmX.closePath();mmX.fill('evenodd');
+ mmLine(Wd.O,tf,'#ff5a4a',4,true);mmLine(Wd.I,tf,'#4ab8ff',4,true);
+ var R=MM.run,act=R?R.P:(MM.step=='setup'||MM.step=='pass'?(MM.pass=='o'?mmPath(Wd.O):mmPath(Wd.I)):null);
+ if(act){var a0=tf(act.p[0]);mmX.font='900 20px system-ui';mmX.fillStyle='#ffc400';mmX.fillText('★',a0[0]-8,a0[1]-12);mmCar(a0,act.th[0],'#ffc400')}
+ if(R){var d=R.d||0,k=mmIdx(R.P,d),done=R.P.p.slice(0,k+1);mmLine(done,tf,'#5dffb0',7,false);mmCar(tf(R.P.p[k]),R.P.th[k],'#ffffff')}
+ tag.textContent=MM.step=='pass'?(MM.pass=='o'?'OUTSIDE PASS':'INSIDE PASS'):'TRACK · '+(Wd.w/1000).toFixed(1)+' × '+(Wd.h/1000).toFixed(1)+' m'}
+function mmPt(e){var r=mmCv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width]}
+mmCv.addEventListener('pointerdown',function(e){if(MM.step!='draw')return;mmCv.setPointerCapture(e.pointerId);MM.cur=[mmPt(e)];mmRender()});
+mmCv.addEventListener('pointermove',function(e){if(!MM.cur)return;var p=mmPt(e),l=MM.cur[MM.cur.length-1];if(mmLen(p,l)>0.006){MM.cur.push(p);mmRender()}});
+mmCv.addEventListener('pointerup',function(){if(!MM.cur)return;var c=MM.cur;MM.cur=null;if(c.length<12){toast('Draw a bigger loop');mmRender();return}
+ var span=mmLen(c[0],c[c.length-1]);if(span>0.18){toast('Close the loop: end where you started');mmRender();return}
+ if(MM.draw=='o'){MM.o=c;MM.i=null;MM.draw='i';buzz(15)}else{MM.i=c;buzz([15,30,15])}mmSide();mmRender()});
+// ---- driving the car ----
+function mmIdx(P,d){var lo=0,hi=P.cum.length-1;while(lo<hi){var m=(lo+hi+1)>>1;if(P.cum[m]<=d)lo=m;else hi=m-1}return lo}
+var mmTick=null;
+function mmDrive(t,s){MM.on=true;MM.t=t|0;MM.s=Math.max(-100,Math.min(100,s|0))}
+function mmStop(){MM.on=false;MM.t=0;MM.s=0;if(MM.run)MM.run.go=false;clearTimeout(MM.tmr);send('J 0 0')}
+function mmCarOk(){if(st.c==null||st.c<0){toast('Connect your car first (CARS)');return false}if(st.l){toast('Not during a race');return false}if(!MM.cal&&MM.step!='cal'){toast('Do the 30-second calibration first');return false}return true}
+function mmTimed(t,s,ms,then){if(!mmCarOk())return;send('~0');mmDrive(t,s);clearTimeout(MM.tmr);MM.tmr=setTimeout(function(){mmStop();then&&then()},ms)}
+setInterval(function(){var R=MM.run;if(!R||!R.go)return;if(!ok){R.go=false;mmStop();toast('Lost the pad: paused');mmSide();return}
+ var n=Date.now();R.d+=(n-R.at)/1000*MM.cal.v;R.at=n;
+ if(R.d>=R.P.len){mmStop();MM.run.fin=true;buzz([40,40,120]);mmSide();mmRender();return}
+ var k=mmIdx(R.P,Math.min(R.P.len-1,R.d+MM.cal.v*0.15));mmDrive(MM.cal.thr,-R.P.kap[k]/MM.cal.k*100*(MM.cal.dir||1)+MM.nud);
+ var b=$('mmPb');if(b)b.style.width=(R.d/R.P.len*100).toFixed(1)+'%';mmRender()},50);
+function mmStartPass(which){if(!mmCarOk())return;var W=mmWorld();MM.pass=which;MM.run={P:mmPath(which=='o'?W.O:W.I),d:0,at:Date.now(),go:false};MM.step='pass';mmSide();mmRender()}
+// ---- the side panel: one step at a time ----
+function mmB(id,txt,cls){return '<button class="mmb'+(cls?' '+cls:'')+'" id="'+id+'">'+txt+'</button>'}
+function mmOn(id,f){var e=$(id);if(e)e.onclick=f}
+function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
+ if(st0=='home'){h='<span class="mmst">MAP MAKER</span><h3>Build a real track 🏁</h3><p>Draw your track, then the car drives its lines very slowly. You put barriers (bricks, books, cups) behind it.</p>'+mmB('mmNew','✏️ NEW TRACK','go');
+  if(MM.tr.length){h+='<span class="mmst">YOUR TRACKS</span><div class="mmlist">';MM.tr.forEach(function(t,k){h+='<button class="mmtr" data-k="'+k+'"><span>'+esc(t.n)+'</span><small>'+t.m+' m</small><b data-del="'+k+'">🗑</b></button>'});h+='</div>'}
+  h+=mmB('mmCalB',MM.cal?'🎯 RE-CALIBRATE CAR':'🎯 CALIBRATE CAR (30 s)')}
+ else if(st0=='draw'){h='<span class="mmst">STEP 1 · DRAW</span><h3>'+(MM.draw=='o'&&!MM.o?'Draw the OUTSIDE line':'Draw the INSIDE line')+'</h3><p>Draw one closed loop with your finger. End where you started. '+(MM.o?'Red = outside ✅. Now draw the blue inside line inside it.':'')+'</p>'+
+  '<div class="mmrow">'+mmB('mmUndo','↩ REDRAW')+mmB('mmClr','🗑 CLEAR')+'</div>'+mmB('mmNext','NEXT ›','go');}
+ else if(st0=='size'){W=mmWorld();C=mmCheck(W);h='<span class="mmst">STEP 2 · SIZE</span><h3>How big is your floor?</h3><p>The longest side of your track:</p><div class="mmv" id="mmMv">'+MM.m.toFixed(1)+' m</div><input type="range" id="mmM" min="1" max="8" step="0.1" value="'+MM.m+'">'+
+  '<p>Track: '+(W.w/100|0)/10+' × '+(W.h/100|0)/10+' m · width '+Math.round(C.wavg/10)+' cm · lap '+(C.PO.len/1000).toFixed(1)+' m</p>'+(C.warn.length?'<p class="mmwarn">⚠️ '+C.warn.join('<br>⚠️ ')+'</p>':'<p class="mmok">✅ Looks good!</p>')+
+  (MM.cal?'':'<p class="mmwarn">Next: a quick calibration so the car knows its speed and turning.</p>')+'<div class="mmrow">'+mmB('mmBack','‹ DRAW')+mmB('mmNext','NEXT ›','go')+'</div>';}
+ else if(st0=='cal'){var c=MM.cal||{thr:80};h='<span class="mmst">CALIBRATION · 30 s</span><h3>Teach me your car 🎯</h3><p>Put the car on the floor with 1 m of free space. Battery charged.</p>'+
+  '<p><b>1. Crawl speed</b> (slow but it must move)</p><input type="range" id="mmT" min="40" max="200" value="'+(MM.ct||c.thr)+'"><div class="mmrow">'+mmB('mmTest','▶ TEST 1 s')+'</div>'+
+  '<p><b>2. Speed test</b>: drives straight 3 s. Measure how far (cm).</p>'+mmB('mmSp','▶ DRIVE 3 s')+'<input type="number" id="mmCm" placeholder="cm it drove" inputmode="decimal" value="'+(MM.ccm||'')+'">'+
+  '<p><b>3. Turn test</b>: it drives in a circle. Tap ✋ when it points the same way as at the start (one full circle).</p><div class="mmrow">'+mmB('mmTu','▶ START CIRCLE')+mmB('mmTd','✋ FULL CIRCLE','red')+'</div>'+
+  (MM.cal?'<p class="mmok">Now: '+Math.round(MM.cal.v/10)+' cm/s · turns in a '+Math.round(2/MM.cal.k/10)+' cm circle</p>':'')+'<div class="mmrow">'+mmB('mmStopB','■ STOP','red')+mmB('mmNext','DONE ›','go')+'</div>';}
+ else if(st0=='setup'){W=mmWorld();C=mmCheck(W);var a=W.I[0],b=W.O[0],th=mmPath(W.I).th[0],vx=b[0]-a[0],vy=b[1]-a[1],fw=vx*Math.cos(th)+vy*Math.sin(th),lf=-vx*Math.sin(th)+vy*Math.cos(th);MM.off={f:fw,l:lf};
+  h='<span class="mmst">STEP 3 · GET READY</span><h3>Before the car drives</h3><ol><li>Clear about '+(W.w/1000).toFixed(1)+' × '+(W.h/1000).toFixed(1)+' m of floor.</li><li>Get about '+Math.ceil((C.PO.len+C.PI.len)/1000*4)+' barriers (bricks, books, cups…).</li><li>Charge the car. Pad tilt steering is turned off during the passes.</li><li>Put the car on the ★ facing the arrow: that is the start of the <b style="color:#4ab8ff">inside line</b>.</li></ol>'+
+  (C.tight?'<p class="mmwarn">⚠️ Some curves are too tight. The car will make them rounder.</p>':'')+'<div class="mmrow">'+mmB('mmBack','‹ SIZE')+mmB('mmGo','GO · INSIDE PASS','go')+'</div>';}
+ else if(st0=='pass'){var R=MM.run,inn=MM.pass!='o',fin=R&&R.fin;
+  h='<span class="mmst">'+(inn?'STEP 4 · INSIDE PASS':'STEP 5 · OUTSIDE PASS')+'</span><h3>'+(fin?'Pass done ✅':R.go?'Place barriers behind the car 🧱':'Ready on the ★?')+'</h3>'+
+  '<p>'+(fin?(inn?'Now the outside line. Move the car <b>'+Math.round(Math.abs(MM.off.l)/10)+' cm to the '+(MM.off.l>0?'left':'right')+'</b>'+(Math.abs(MM.off.f)>30?' and '+Math.round(Math.abs(MM.off.f)/10)+' cm '+(MM.off.f>0?'forward':'back'):'')+', same direction.':'Both lines are done. Check the gaps, then save your track!'):'The car crawls along the '+(inn?'blue inside':'red outside')+' line. Put a barrier on its '+(inn?'inside (towards the middle)':'outside')+' every ~25 cm. Hold ◀ ▶ to correct it.')+'</p>'+
+  '<div class="mmbar"><i id="mmPb" style="width:'+(R?(R.d/R.P.len*100).toFixed(1):0)+'%"></i></div>'+
+  (fin?(inn?mmB('mmOut','GO · OUTSIDE PASS','go'):mmB('mmFin','FINISH ›','go'))+mmB('mmAgain','↺ DRIVE THIS LINE AGAIN'):
+   '<div class="mmrow">'+mmB('mmL','◀')+mmB('mmPl',R.go?'⏸ PAUSE':(R.d?'▶ GO ON':'▶ START'),R.go?'':'go')+mmB('mmR','▶')+'</div>'+mmB('mmStopB','■ STOP','red'))}
+ else if(st0=='done'){h='<span class="mmst">STEP 6 · DONE</span><h3>Your track is ready 🏁</h3><p>Give it a name and drive!</p><input type="text" id="mmNm" maxlength="20" value="'+esc(MM.name||'MY TRACK '+(MM.tr.length+1))+'">'+mmB('mmSave','💾 SAVE & DRIVE','go')+mmB('mmAgain2','↺ REDO THE PASSES')}
+ S.innerHTML=h;
+ // ---- buttons ----
+ mmOn('mmNew',function(){MM.o=MM.i=null;MM.draw='o';MM.name='';MM.step='draw';mmSide();mmRender()});
+ mmOn('mmCalB',function(){MM.back='home';MM.step='cal';mmSide();mmRender()});
+ [].forEach.call(S.querySelectorAll('.mmtr'),function(b){b.onclick=function(e){var k=+b.dataset.k;if(e.target.dataset.del!=null){if(b.dataset.sure){MM.tr.splice(k,1);mmSaveTr();mmSide()}else{b.dataset.sure=1;toast('Tap 🗑 again to delete')}return}
+  var t=MM.tr[k];MM.o=t.o;MM.i=t.i;MM.m=t.m;MM.name=t.n;MM.step='size';mmSide();mmRender()}});
+ mmOn('mmUndo',function(){if(MM.i){MM.i=null}else{MM.o=null;MM.draw='o'}MM.draw=MM.o?'i':'o';mmSide();mmRender()});
+ mmOn('mmClr',function(){MM.o=MM.i=null;MM.draw='o';mmSide();mmRender()});
+ mmOn('mmBack',function(){MM.step=st0=='size'?'draw':'size';if(MM.step=='draw')MM.draw='i';mmSide();mmRender()});
+ var mr=$('mmM');if(mr)mr.oninput=function(){MM.m=+mr.value;$('mmMv').textContent=MM.m.toFixed(1)+' m';clearTimeout(MM.sz);MM.sz=setTimeout(function(){mmSide();mmRender()},250);mmRender()};
+ mmOn('mmNext',function(){if(st0=='draw'){if(!MM.o||!MM.i){toast('Draw both lines first');return}var C=mmCheck(mmWorld());if(!C.ok){toast(C.warn[0]);return}MM.step='size'}
+  else if(st0=='size'){MM.step=MM.cal?'setup':'cal';MM.back='setup'}
+  else if(st0=='cal'){if(!MM.cal){toast('Do the speed and turn test first');return}mmStop();MM.step=MM.back=='home'?'home':(MM.o&&MM.i?'setup':'home')}
+  mmSide();mmRender()});
+ var tr=$('mmT');if(tr)tr.oninput=function(){MM.ct=+tr.value};
+ mmOn('mmTest',function(){mmTimed(MM.ct||(MM.cal&&MM.cal.thr)||80,0,1000)});
+ mmOn('mmSp',function(){var t=MM.ct||(MM.cal&&MM.cal.thr)||80;MM.ct=t;mmTimed(t,0,3000,function(){toast('Now measure how far it went 📏');var c=$('mmCm');if(c)c.focus()})});
+ var cm=$('mmCm');if(cm)cm.onchange=function(){var v=+cm.value;MM.ccm=v;if(v>3&&v<1000){MM.cal=MM.cal||{k:0.004};MM.cal.thr=MM.ct||MM.cal.thr||80;MM.cal.v=v*10/3;mmSaveCal();toast('Speed: '+Math.round(MM.cal.v/10)+' cm/s ✅');mmSide()}};
+ mmOn('mmTu',function(){if(!MM.cal||!MM.cal.v){toast('Do the speed test first');return}if(!mmCarOk())return;send('~0');MM.turn0=Date.now();mmDrive(MM.cal.thr,100);clearTimeout(MM.tmr);MM.tmr=setTimeout(mmStop,20000)});
+ mmOn('mmTd',function(){if(!MM.turn0){return}var T=(Date.now()-MM.turn0)/1000;MM.turn0=0;mmStop();if(T<0.8){toast('Too fast, try again');return}MM.cal.k=(2*Math.PI/T)/MM.cal.v;MM.cal.dir=1;mmSaveCal();buzz([20,30,60]);toast('Turning: '+Math.round(2/MM.cal.k/10)+' cm circle ✅');mmSide()});
+ mmOn('mmStopB',function(){mmStop();MM.turn0=0;if(MM.run&&!MM.run.fin){MM.run.go=false}mmSide()});
+ mmOn('mmGo',function(){mmStartPass('i')});
+ mmOn('mmOut',function(){mmStartPass('o')});
+ mmOn('mmAgain',function(){mmStartPass(MM.pass)});
+ mmOn('mmFin',function(){mmStop();MM.step='done';MM.run=null;imuMode(true);mmSide();mmRender()});
+ mmOn('mmAgain2',function(){MM.step='setup';MM.run=null;mmSide();mmRender()});
+ mmOn('mmPl',function(){var R=MM.run;if(!R)return;if(R.go){R.go=false;mmStop()}else{if(!mmCarOk())return;send('~0');R.go=true;R.at=Date.now()}buzz(10);mmSide()});
+ ['mmL','mmR'].forEach(function(id,k){var e=$(id);if(!e)return;var v=k?35:-35;e.onpointerdown=function(){MM.nud=v};e.onpointerup=e.onpointerleave=e.onpointercancel=function(){MM.nud=0}});
+ mmOn('mmSave',function(){var n=($('mmNm').value||'MY TRACK').toUpperCase().slice(0,20);MM.tr=MM.tr.filter(function(t){return t.n!=n});MM.tr.unshift({n:n,o:MM.o,i:MM.i,m:MM.m,at:Date.now()});mmSaveTr();toast('Saved "'+n+'" 🏁');MM.step='home';show('drive')});
+}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+$('tMap').onclick=function(){MM.step='home';show('mm');mmSide();setTimeout(mmRender,60)};
+window.addEventListener('resize',function(){if(curScr=='mm')mmRender()});
 window.BSShop=function(t){show('box');shopTab(t)};window.BSShowPass=function(){show('pass')};
 function passDraw(){var n=tierNow(),xp=PS.xp||0,h='';
  $('pTierB').setAttribute('data-n',n);var into=n>=PASS_TIERS?TIER_XP:xp%TIER_XP;$('pXpF').style.width=(into/TIER_XP*100)+'%';$('pXpT').textContent=n>=PASS_TIERS?'MAX TIER':into+'/'+TIER_XP+' XP';
@@ -1898,7 +2057,7 @@ function carSVG(col){return '<rect x="34" y="66" width="252" height="44" rx="12"
  '<circle cx="234" cy="112" r="26" fill="#111"/><circle cx="234" cy="112" r="13" fill="#9aa4b2"/><circle cx="234" cy="112" r="5" fill="#333"/></g>'+
  '<text x="160" y="96" text-anchor="middle" font-size="15" font-weight="900" font-style="italic" fill="#fff" font-family="system-ui,sans-serif" opacity=".9">BRICKSPEED</text>'}
 var curScr='lobby',searching=false,picked=false,srchT=0;
-function show(s){if(s=='drive'&&!EDIT&&banOn()){toast('You left the race. You can drive again when it is over.');return}var was=curScr;curScr=s;if(s=='lobby'&&stMode)stSet(false);if(s=='lobby'&&joinId)stnLeave();B.classList.remove('s-lobby','s-cars','s-drive','s-col','s-box','s-upd','s-pass','s-stn');B.classList.add('s-'+s);rawT=rawS=0;
+function show(s){if(s=='drive'&&!EDIT&&banOn()){toast('You left the race. You can drive again when it is over.');return}var was=curScr;curScr=s;if(s=='lobby'&&stMode)stSet(false);if(s=='lobby'&&joinId)stnLeave();if(was=='mm'&&s!='mm'&&typeof MM!='undefined'){if(MM.run)MM.run.go=false;mmStop();imuMode(true)}B.classList.remove('s-lobby','s-cars','s-drive','s-col','s-box','s-upd','s-pass','s-stn','s-mm');B.classList.add('s-'+s);rawT=rawS=0;
  if(was=='upd'&&s!='upd')send('Y0');
  if(s=='upd'){send('Y1');updDraw()}
  try{localStorage.setItem('bsscr',s=='upd'?'upd':'')}catch(e){}
