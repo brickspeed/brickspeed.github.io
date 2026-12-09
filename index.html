@@ -1802,8 +1802,11 @@ function mmCar(a,ang,col,live){var s=Math.max(MM.fs||0.15,0.11),L=115*s,W=80*s;m
  mmX.restore()}
 function mmRender(){var r=mmSize();mmX.clearRect(0,0,r.width,r.height);var tag=$('mmTag');
  if(MM.step=='draw'||MM.step=='home'||MM.step=='floor'){var f=mmFloor(r);mmGrid();
-  mmLine(MM.o,f,'#ff5a4a',5,true);mmLine(MM.i,f,'#4ab8ff',5,true);if(MM.cur)mmLine(MM.cur,f,MM.draw=='o'?'#ff9a8a':'#9ad8ff',5,false);
+  mmLine(MM.o,f,'#ff5a4a',5,!MM.oo);mmLine(MM.i,f,'#4ab8ff',5,!MM.io);if(MM.cur)mmLine(MM.cur,f,(MM.oo?'o':MM.io?'i':MM.draw)=='o'?'#ff9a8a':'#9ad8ff',5,false);
+  [['o',MM.oo],['i',MM.io]].forEach(function(g){if(!g[1]||!MM[g[0]])return;var a=MM[g[0]];[a[0],a[a.length-1]].forEach(function(q){var z=f(q);mmX.fillStyle='#fff';mmX.strokeStyle=g[0]=='o'?'#ff5a4a':'#4ab8ff';mmX.lineWidth=3;mmX.beginPath();mmX.arc(z[0],z[1],7,0,7);mmX.fill();mmX.stroke()})});
+  if(MM.rubbing&&MM.fp){var z=f(MM.fp);mmX.strokeStyle='#ff6b5e';mmX.lineWidth=2;mmX.setLineDash([4,3]);mmX.beginPath();mmX.arc(z[0],z[1],mmRubR()*MM.F.s,0,7);mmX.stroke();mmX.setLineDash([])}
   if(MM.cur&&MM.draw=='i'&&MM.o){var lp=MM.cur[MM.cur.length-1],wd=mmDist(lp,MM.o),a=f(lp);mmX.font='900 15px system-ui';mmX.fillStyle=wd<150?'#ff6b5e':'#5dffb0';mmX.strokeStyle='#000';mmX.lineWidth=4;var tx=Math.round(wd/10)+' cm';mmX.strokeText(tx,a[0]+14,a[1]-14);mmX.fillText(tx,a[0]+14,a[1]-14)}
+  if(MM.step=='draw'&&MM.fp)mmLoupe(MM.fp);
   var sq=mmSq();tag.textContent=(MM.step=='draw'?(MM.draw=='o'?'✏️ OUTSIDE LINE':'✏️ INSIDE LINE')+' · ':'')+(MM.fw/1000)+' × '+(MM.fh/1000)+' m · 1 □ = '+(sq>=1000?sq/1000+' m':sq/10+' cm');return}
  var Wd=mmWorld();if(!Wd)return;var tf=mmFit(Wd,r);
  mmX.fillStyle='rgba(80,90,110,.35)';mmX.beginPath();Wd.O.forEach(function(q,k){var a=tf(q);k?mmX.lineTo(a[0],a[1]):mmX.moveTo(a[0],a[1])});mmX.closePath();Wd.I.slice().reverse().forEach(function(q,k){var a=tf(q);k?mmX.lineTo(a[0],a[1]):mmX.moveTo(a[0],a[1])});mmX.closePath();mmX.fill('evenodd');
@@ -1816,13 +1819,39 @@ function mmRender(){var r=mmSize();mmX.clearRect(0,0,r.width,r.height);var tag=$
   mmCar(tf(R.P.p[k]),R.P.th[k]-(R.turn?R.turn*Math.PI/180:0),'#e5492b',true)}
  tag.textContent=MM.step=='pass'?(MM.pass=='o'?'OUTSIDE PASS':'INSIDE PASS'):'TRACK · '+(Wd.w/1000).toFixed(1)+' × '+(Wd.h/1000).toFixed(1)+' m'}
 function mmPt(e){var r=mmCv.getBoundingClientRect(),F=MM.F||{s:1,ox:0,oy:0};return[Math.max(0,Math.min(MM.fw,(e.clientX-r.left-F.ox)/F.s)),Math.max(0,Math.min(MM.fh,(e.clientY-r.top-F.oy)/F.s))]}
-mmCv.addEventListener('pointerdown',function(e){if(MM.step!='draw')return;mmCv.setPointerCapture(e.pointerId);MM.cur=[mmPt(e)];mmRender()});
-mmCv.addEventListener('pointermove',function(e){if(!MM.cur)return;var p=mmPt(e),l=MM.cur[MM.cur.length-1];if(mmLen(p,l)>Math.max(MM.fw,MM.fh)/170){MM.cur.push(p);mmRender()}});
-mmCv.addEventListener('pointerup',function(){if(!MM.cur)return;var c=MM.cur;MM.cur=null;if(c.length<12){toast('Draw a bigger loop');mmRender();return}
- var span=mmLen(c[0],c[c.length-1]);if(span>Math.max(MM.fw,MM.fh)*0.12){toast('Close the loop: end where you started');mmRender();return}
- if(mmSelfX(c)){toast('❌ The line crosses itself. Draw one clean loop (no figure 8)');buzz([60,40,60]);mmRender();return}
- if(MM.draw=='i'&&MM.o&&(mmCrossX(c,MM.o)||!mmInside(c[0],MM.o))){toast('❌ The inside line must stay inside the red line');buzz([60,40,60]);mmRender();return}
- if(MM.draw=='o'){MM.o=c;MM.i=null;MM.draw='i';buzz(15)}else{MM.i=c;buzz([15,30,15])}mmSide();mmRender()});
+// pen + rubber. A line with a rubbed-out gap is "open" (MM.oo / MM.io): draw from one end of the gap to the other to close it again
+MM.tool='pen';MM.oo=MM.io=false;
+function mmRubR(){return Math.max(MM.fw,MM.fh)*0.035}
+function mmErase(p){var R=mmRubR(),hit=false;['o','i'].forEach(function(L){var a=MM[L];if(!a)return;var keep=a.map(function(q){return mmLen(q,p)>R});if(keep.every(Boolean))return;hit=true;
+  var open=MM[L+'o'],n=a.length,best=[],cur=[],k,st=0;
+  if(!open){for(k=0;k<n;k++)if(!keep[k]){st=k;break}for(var m=1;m<=n;m++){k=(st+m)%n;if(keep[k])cur.push(a[k]);else{if(cur.length>best.length)best=cur;cur=[]}}if(cur.length>best.length)best=cur}
+  else{for(k=0;k<n;k++){if(keep[k])cur.push(a[k]);else{if(cur.length>best.length)best=cur;cur=[]}}if(cur.length>best.length)best=cur}
+  if(best.length<5){MM[L]=null;MM[L+'o']=false;if(L=='o'){MM.i=null;MM.io=false}}else{MM[L]=best;MM[L+'o']=true}});
+ if(hit){MM.draw=MM.oo||!MM.o?'o':'i';buzz(4)}return hit}
+function mmLoupe(p){var F=MM.F;if(!F||!p)return;var d=window.devicePixelRatio||1,cx=F.ox+p[0]*F.s,cy=F.oy+p[1]*F.s,R=42,Z=2.2,by=cy-R-34;if(by<R+4)by=cy+R+34;var bx=Math.max(R+4,Math.min(mmCv.width/d-R-4,cx));
+ mmX.save();mmX.beginPath();mmX.arc(bx,by,R,0,7);mmX.closePath();mmX.fillStyle='#0a1638';mmX.fill();mmX.clip();
+ var sw=R*2/Z;mmX.drawImage(mmCv,(cx-sw/2)*d,(cy-sw/2)*d,sw*d,sw*d,bx-R,by-R,R*2,R*2);mmX.restore();
+ mmX.strokeStyle='#fff';mmX.lineWidth=3;mmX.beginPath();mmX.arc(bx,by,R,0,7);mmX.stroke();
+ mmX.strokeStyle=MM.tool=='rub'?'#ff6b5e':'#ffc400';mmX.lineWidth=1.5;mmX.beginPath();mmX.moveTo(bx-9,by);mmX.lineTo(bx+9,by);mmX.moveTo(bx,by-9);mmX.lineTo(bx,by+9);mmX.stroke();
+ if(MM.tool=='rub'){mmX.beginPath();mmX.arc(bx,by,mmRubR()*F.s*Z,0,7);mmX.stroke()}}
+mmCv.addEventListener('pointerdown',function(e){if(MM.step!='draw')return;mmCv.setPointerCapture(e.pointerId);var p=mmPt(e);MM.fp=p;
+ if(MM.tool=='rub'){MM.rubbing=true;mmErase(p);mmRender();return}MM.cur=[p];mmRender()});
+mmCv.addEventListener('pointermove',function(e){if(MM.step!='draw')return;var p=mmPt(e);
+ if(MM.rubbing){MM.fp=p;mmErase(p);mmRender();return}if(!MM.cur)return;MM.fp=p;var l=MM.cur[MM.cur.length-1];if(mmLen(p,l)>Math.max(MM.fw,MM.fh)/170)MM.cur.push(p);mmRender()});
+function mmClosedOk(c,L){if(mmSelfX(c)){toast('❌ The line crosses itself. Draw one clean loop (no figure 8)');buzz([60,40,60]);return false}
+ if(L=='i'&&MM.o&&(mmCrossX(c,MM.o)||!mmInside(c[0],MM.o))){toast('❌ The inside line must stay inside the red line');buzz([60,40,60]);return false}
+ if(L=='o'&&MM.i&&(mmCrossX(c,MM.i)||!mmInside(MM.i[0],c))){toast('❌ The red line must stay around the blue line');buzz([60,40,60]);return false}return true}
+mmCv.addEventListener('pointerup',function(){MM.fp=null;if(MM.rubbing){MM.rubbing=false;if(MM.oo||MM.io)MM.tool='pen';mmSide();mmRender();return}if(!MM.cur)return;var c=MM.cur;MM.cur=null;var G=Math.max(MM.fw,MM.fh)*0.12;
+ var gap=MM.oo?'o':MM.io?'i':null;
+ if(gap){var a=MM[gap],A=a[0],B=a[a.length-1],s0=c[0],s1=c[c.length-1],nl=null;   // close a rubbed-out gap: B -> stroke -> A
+  if(mmLen(s0,B)<G&&mmLen(s1,A)<G)nl=a.concat(c);else if(mmLen(s0,A)<G&&mmLen(s1,B)<G)nl=a.concat(c.slice().reverse());
+  if(!nl){toast('Draw from one ● end of the gap to the other');mmRender();return}
+  if(!mmClosedOk(nl,gap)){mmRender();return}MM[gap]=nl;MM[gap+'o']=false;MM.draw=MM.io?'i':MM.i?'i':(MM.o?'i':'o');buzz([15,30,15]);mmSide();mmRender();return}
+ if(c.length<12){toast('Draw a bigger loop');mmRender();return}
+ if(mmLen(c[0],c[c.length-1])>G){toast('Close the loop: end where you started');mmRender();return}
+ if(!mmClosedOk(c,MM.draw)){mmRender();return}
+ if(MM.draw=='o'){MM.o=c;MM.i=null;MM.io=false;MM.draw='i';buzz(15)}else{MM.i=c;buzz([15,30,15])}mmSide();mmRender()});
+
 // ---- driving the car ----
 function mmIdx(P,d){var lo=0,hi=P.cum.length-1;while(lo<hi){var m=(lo+hi+1)>>1;if(P.cum[m]<=d)lo=m;else hi=m-1}return lo}
 var mmTick=null;
@@ -1853,7 +1882,7 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
   h+=mmB('mmCalB',MM.cal?'🎯 RE-CALIBRATE CAR':'🎯 CALIBRATE CAR (30 s)')}
  else if(st0=='floor'){h='<span class="mmst">STEP 1 · YOUR FLOOR</span><h3>How big is your floor?</h3><p>Measure the free space where the track goes.</p>'+mmSz('W','Width',MM.fw)+mmSz('H','Length',MM.fh)+
   '<p>Every square on the grid is a real size, so you draw to scale.</p>'+mmB('mmNext','✏️ DRAW ›','go')+mmB('mmBack','‹ BACK')}
- else if(st0=='draw'){W=MM.o&&MM.i?mmWorld():null;C=W?mmCheck(W):null;h='<span class="mmst">STEP 2 · DRAW</span><h3>'+(MM.draw=='o'&&!MM.o?'Draw the OUTSIDE line':'Draw the INSIDE line')+'</h3><p>Draw one closed loop with your finger. End where you started. '+(MM.o?'Red = outside ✅. Now draw the blue inside line inside it.':'')+'</p>'+
+ else if(st0=='draw'){W=MM.o&&MM.i?mmWorld():null;C=W?mmCheck(W):null;var gp=MM.oo?'red':MM.io?'blue':'';W=gp?null:W;C=gp?null:C;h='<span class="mmst">STEP 2 · DRAW</span><div class="mmrow">'+mmB('mmPen','✏️ PEN',MM.tool=='pen'?'go':'')+mmB('mmRub','🧽 RUBBER',MM.tool=='rub'?'go':'')+'</div><h3>'+(gp?'Close the gap ✏️':MM.tool=='rub'?'Rub out a part':MM.draw=='o'&&!MM.o?'Draw the OUTSIDE line':'Draw the INSIDE line')+'</h3><p>'+(gp?'Draw the missing part of the '+gp+' line: start at one ● end and finish at the other.':MM.tool=='rub'?'Rub over the part you want to change. Then draw it again with the pen.':'Draw one closed loop with your finger. End where you started. '+(MM.o?'Red = outside ✅. Now draw the blue inside line inside it.':''))+'</p>'+
   (C?'<p>Width '+Math.round(C.wmin/10)+'–'+Math.round(C.wavg*2/10-C.wmin/10)+' cm · lap '+(C.PO.len/1000).toFixed(1)+' m</p>'+(C.warn.length?'<p class="mmwarn">⚠️ '+C.warn.join('<br>⚠️ ')+'</p>':'<p class="mmok">✅ Looks good!</p>'):'<p class="mmok">💡 While you draw the inside line, the track width shows in cm next to your finger.</p>')+
   '<div class="mmrow">'+mmB('mmUndo','↩ REDRAW')+mmB('mmClr','🗑 CLEAR')+'</div><div class="mmrow">'+mmB('mmBack','‹ FLOOR')+mmB('mmNext','NEXT ›','go')+'</div>';}
  else if(st0=='cal'){h='<span class="mmst">CALIBRATION · 30 s</span><h3>Teach me your car 🎯</h3><p>Put the car on the floor with 1 m of free space. Battery charged. Crawl speed is always <b>7 %</b>.</p>'+
@@ -1879,13 +1908,14 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
  // ---- buttons ----
  mmOn('mmNew',function(){MM.o=MM.i=null;MM.draw='o';MM.name='';MM.step='draw';mmSide();mmRender()});
  mmOn('mmCalB',function(){MM.back='home';MM.step='cal';mmSide();mmRender()});
- [].forEach.call(S.querySelectorAll('.mmtr'),function(b){b.onclick=function(e){if(b.dataset['new']!=null){MM.slot=+b.dataset['new'];MM.o=MM.i=null;MM.draw='o';MM.name='';MM.quick=false;MM.step='floor';mmSide();mmRender();return}var k=+b.dataset.k;if(e.target.dataset.del!=null){if(b.dataset.sure){MM.tr[k]=null;mmSaveTr();send('md'+k);mmSide()}else{b.dataset.sure=1;toast('Tap 🗑 again to delete')}return}
+ [].forEach.call(S.querySelectorAll('.mmtr'),function(b){b.onclick=function(e){if(b.dataset['new']!=null){MM.slot=+b.dataset['new'];MM.oo=MM.io=false;MM.tool='pen';MM.o=MM.i=null;MM.draw='o';MM.name='';MM.quick=false;MM.step='floor';mmSide();mmRender();return}var k=+b.dataset.k;if(e.target.dataset.del!=null){if(b.dataset.sure){MM.tr[k]=null;mmSaveTr();send('md'+k);mmSide()}else{b.dataset.sure=1;toast('Tap 🗑 again to delete')}return}
   if(e.target.dataset.ed!=null){mmLoad(k);MM.draw='i';MM.step='draw';mmSide();mmRender();return}mmLoad(k);MM.step=MM.cal?'setup':'cal';MM.back='setup';mmSide();mmRender()}});
- mmOn('mmUndo',function(){if(MM.i){MM.i=null}else{MM.o=null;MM.draw='o'}MM.draw=MM.o?'i':'o';mmSide();mmRender()});
- mmOn('mmClr',function(){MM.o=MM.i=null;MM.draw='o';mmSide();mmRender()});
+ mmOn('mmPen',function(){MM.tool='pen';mmSide()});mmOn('mmRub',function(){if(!MM.o){toast('Nothing to rub out yet');return}MM.tool='rub';mmSide()});
+ mmOn('mmUndo',function(){MM.oo=MM.io=false;if(MM.i){MM.i=null}else{MM.o=null;MM.draw='o'}MM.draw=MM.o?'i':'o';mmSide();mmRender()});
+ mmOn('mmClr',function(){MM.oo=MM.io=false;MM.tool='pen';MM.o=MM.i=null;MM.draw='o';mmSide();mmRender()});
  mmOn('mmBack',function(){MM.step=st0=='floor'?'home':st0=='draw'?'floor':'draw';if(MM.step=='draw')MM.draw=MM.o?'i':'o';mmSide();mmRender()});
  ['W','H'].forEach(function(c){var e=$('mm'+c);if(!e)return;e.oninput=function(){var v=+e.value;if(c=='W')MM.fw=v;else MM.fh=v;$('mm'+c+'v').textContent=(v/1000).toFixed(2).replace(/0$/,'')+' m';if(MM.o||MM.i){MM.o=MM.i=null;MM.draw='o'}mmRender()}});
- mmOn('mmNext',function(){if(st0=='draw'){if(!MM.o||!MM.i){toast('Draw both lines first');return}var C=mmCheck(mmWorld());if(!C.ok){toast(C.warn[0]);return}MM.step=MM.cal?'setup':'cal';MM.back='setup'}
+ mmOn('mmNext',function(){if(st0=='draw'){if(MM.oo||MM.io){toast('Close the gap in the line first');return}if(!MM.o||!MM.i){toast('Draw both lines first');return}var C=mmCheck(mmWorld());if(!C.ok){toast(C.warn[0]);return}MM.step=MM.cal?'setup':'cal';MM.back='setup'}
   else if(st0=='floor'){MM.step='draw';MM.draw=MM.o?'i':'o'}
   else if(st0=='cal'){if(!MM.cal){toast('Do the speed and turn test first');return}mmStop();MM.step=MM.back=='home'?'home':(MM.o&&MM.i?'setup':'home')}
   mmSide();mmRender()});
@@ -1909,7 +1939,7 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
  [].forEach.call(S.querySelectorAll('[data-slot]'),function(b){b.onclick=function(){MM.slot=+b.dataset.slot;var v=$('mmNm').value;mmSide();$('mmNm').value=v}});
  mmOn('mmSave',function(){var n=($('mmNm').value||'MY TRACK').toUpperCase().slice(0,20),k=MM.slot==null?0:MM.slot;MM.tr[k]={n:n,fw:MM.fw,fh:MM.fh,o:mmRound(MM.o),i:mmRound(MM.i),at:Date.now()};mmSaveTr();mmUp(k);toast('Saved in slot '+(k+1)+': "'+n+'" 🏁');MM.step='home';show('drive')});
 }
-function mmLoad(k){var t=MM.tr[k];if(!t)return;MM.slot=k;MM.o=t.o;MM.i=t.i;MM.fw=t.fw;MM.fh=t.fh;MM.name=t.n}
+function mmLoad(k){var t=MM.tr[k];if(!t)return;MM.oo=MM.io=false;MM.tool='pen';MM.slot=k;MM.o=t.o;MM.i=t.i;MM.fw=t.fw;MM.fh=t.fh;MM.name=t.n}
 function mmRound(p){return mmResample(p,120).map(function(a){return[Math.round(a[0]),Math.round(a[1])]})}
 // ---- tracks live on the pad (3 slots), so every phone sees them ----
 function mmEnc(t){var c=function(v){v=Math.max(0,Math.min(46655,Math.round(v)));return('00'+v.toString(36)).slice(-3)},L=function(p){return p.map(function(a){return c(a[0])+c(a[1])}).join('')};
