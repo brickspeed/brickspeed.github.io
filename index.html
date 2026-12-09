@@ -1785,7 +1785,7 @@ function mmWorld(){if(!MM.o||!MM.i)return null;var H=MM.fh;
  var O=conv(MM.o,260),I=conv(MM.i,220),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;O.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
  var sh=function(p){return p.map(function(a){return[a[0]-x0,a[1]-y0]})};O=sh(O);I=sh(I);
  var k0=0,bd=1e18;O.forEach(function(q,k){var d=mmLen(q,I[0]);if(d<bd){bd=d;k0=k}});O=O.slice(k0).concat(O.slice(0,k0));   // outside start = next to the inside start
- return{O:O,I:I,w:x1-x0,h:y1-y0}}
+ return{O:O,I:I,w:x1-x0,h:y1-y0,x0:x0,y0:y0,H:H}}
 function mmSegD(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,t=L?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
 function mmDist(p,poly){var m=1e18;for(var k=0;k<poly.length;k++)m=Math.min(m,mmSegD(p,poly[k],poly[(k+1)%poly.length]));return m}
 // the floor, drawn to scale with real squares
@@ -1795,6 +1795,11 @@ function mmGrid(){var F=MM.F,sq=mmSq(),x,y;mmX.fillStyle='#0a1638';mmX.fillRect(
  for(x=0;x<=MM.fw+1;x+=sq){var mj=x%1000==0;mmX.strokeStyle=mj?'#3e5fb0':'#1d2d60';mmX.lineWidth=mj?1.6:1;mmX.beginPath();mmX.moveTo(F.ox+x*F.s,F.oy);mmX.lineTo(F.ox+x*F.s,F.oy+MM.fh*F.s);mmX.stroke();if(mj){mmX.fillStyle='#8ea5cc';mmX.fillText(x/1000+' m',F.ox+x*F.s-8,F.oy+MM.fh*F.s+12)}}
  for(y=0;y<=MM.fh+1;y+=sq){var mj2=y%1000==0;mmX.strokeStyle=mj2?'#3e5fb0':'#1d2d60';mmX.lineWidth=mj2?1.6:1;mmX.beginPath();mmX.moveTo(F.ox,F.oy+y*F.s);mmX.lineTo(F.ox+MM.fw*F.s,F.oy+y*F.s);mmX.stroke();if(mj2&&y){mmX.fillStyle='#8ea5cc';mmX.fillText(y/1000+'',F.ox-14,F.oy+y*F.s+4)}}
  mmX.strokeStyle='#7d9be0';mmX.lineWidth=2;mmX.strokeRect(F.ox,F.oy,MM.fw*F.s,MM.fh*F.s)}
+function mmFl(W,q){return[q[0]+W.x0,W.H-(q[1]+W.y0)]}
+function mmPose(W,which){var P=mmPath(which=='o'?W.O:W.I),f=mmFl(W,P.p[0]),d=Math.round((-P.th[0]*180/Math.PI+720)%360);return{x:f[0],y:f[1],deg:d,th:P.th[0],dir:['→ right','↘','↓ down','↙','← left','↖','↑ up','↗'][Math.round(d/45)%8]}}
+function mmPoseTxt(o){return MM.unit=='car'?'X <b>'+(o.x/80).toFixed(1)+'</b> car widths · Y <b>'+(o.y/115).toFixed(1)+'</b> car lengths':'X <b>'+Math.round(o.x/10)+' cm</b> · Y <b>'+Math.round(o.y/10)+' cm</b>'}
+function mmPoseHtml(W,which){var o=mmPose(W,which);return '<p>📍 '+(which=='o'?'<b style="color:#ff7a6a">Outside</b>':'<b style="color:#4ab8ff">Inside</b>')+' start: '+mmPoseTxt(o)+' · nose '+o.dir+' ('+o.deg+'°)</p>'}
+function mmUnitBtn(){return '<div class="mmrow">'+mmB('muCm','📏 CM',MM.unit!='car'?'go':'')+mmB('muCar','🚗 CARS',MM.unit=='car'?'go':'')+'</div>'}
 function mmPath(p){var n=p.length,cum=[0],th=[],kap=[];for(var k=0;k<n;k++){var b=p[(k+1)%n];th.push(Math.atan2(b[1]-p[k][1],b[0]-p[k][0]));if(k)cum.push(cum[k-1]+mmLen(p[k-1],p[k]))}
  var len=cum[n-1]+mmLen(p[n-1],p[0]);
  for(var k=0;k<n;k++){var d=th[(k+1)%n]-th[k];while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;var ds=mmLen(p[k],p[(k+1)%n])||1;kap.push(d/ds)}
@@ -1822,6 +1827,18 @@ function mmCar(a,ang,col,live){var s=Math.max(MM.fs||0.15,0.11),L=115*s,W=80*s;m
  mmX.fillStyle='rgba(255,255,255,.35)';mmRR(-L*.32,-W*.3,L*.3,W*.6,W*.12);mmX.fill();                                                         // roof
  mmX.fillStyle='#fff6b0';mmX.beginPath();mmX.arc(L*.46,-W*.3,W*.08,0,7);mmX.arc(L*.46,W*.3,W*.08,0,7);mmX.fill();                            // headlights
  mmX.restore()}
+// 0,0 in the top-left corner, dashed lines to the start, and (in car units) real-size cars lined up along the edges
+function mmPlace(W,Ff){var R=MM.run,wh=[];if(MM.step=='setup')wh=['i','o'];else if(MM.step=='pass'&&R){if(R.fin){var ot=MM.pass=='o'?'i':'o';if(!(MM.did&&MM.did[ot]))wh=[ot]}else if(!R.go&&!R.d)wh=[MM.pass]}
+ var o0=Ff([0,0]);mmX.fillStyle='#ffc400';mmX.beginPath();mmX.arc(o0[0],o0[1],5,0,7);mmX.fill();mmX.font='900 11px system-ui';mmX.fillText('0,0',o0[0]+6,o0[1]+14);
+ mmX.strokeStyle='#ffc400';mmX.lineWidth=2;mmX.beginPath();mmX.moveTo(o0[0],o0[1]);mmX.lineTo(o0[0]+34,o0[1]);mmX.moveTo(o0[0],o0[1]);mmX.lineTo(o0[0],o0[1]+34);mmX.stroke();mmX.fillText('X',o0[0]+38,o0[1]+4);mmX.fillText('Y',o0[0]-3,o0[1]+46);
+ wh.forEach(function(w,n){var o=mmPose(W,w),p=Ff([o.x,o.y]),col=w=='o'?'#ff7a6a':'#4ab8ff',sx=Ff([o.x,0]),sy=Ff([0,o.y]);
+  mmX.setLineDash([5,4]);mmX.strokeStyle=col;mmX.lineWidth=2;mmX.beginPath();mmX.moveTo(sx[0],sx[1]);mmX.lineTo(p[0],p[1]);mmX.lineTo(sy[0],sy[1]);mmX.stroke();mmX.setLineDash([]);
+  mmX.font='900 11px system-ui';mmX.fillStyle=col;
+  if(MM.unit=='car'&&n==0){var s0=MM.F.s,cw=80*s0,cl=115*s0,nx=o.x/80,ny=o.y/115;
+   for(var i=0;i<Math.ceil(nx);i++){var a=Ff([i*80,0]),fr=Math.min(1,nx-i);mmX.globalAlpha=fr<1?.45:.9;mmX.fillStyle=col;mmRR(a[0]+1,a[1]+1,cw*fr-2,cl-2,Math.min(cw,cl)*.2);mmX.fill()}
+   for(var j=0;j<Math.ceil(ny);j++){var b=Ff([0,j*115]),fy=Math.min(1,ny-j);mmX.globalAlpha=fy<1?.45:.9;mmX.fillStyle=col;mmRR(b[0]+1,b[1]+1,cw-2,cl*fy-2,Math.min(cw,cl)*.2);mmX.fill()}
+   mmX.globalAlpha=1;mmX.fillStyle='#fff';mmX.fillText(nx.toFixed(1)+' cars',sx[0]+4,sx[1]+cl+12);mmX.fillText(ny.toFixed(1)+' cars',sy[0]+cw+4,sy[1]+4)}
+  else{mmX.fillText(Math.round(o.x/10)+' cm',sx[0]+4,sx[1]+12);mmX.fillText(Math.round(o.y/10)+' cm',sy[0]+4,sy[1]-4)}})}
 function mmRender(){var r=mmSize();mmX.clearRect(0,0,r.width,r.height);var tag=$('mmTag');
  if(MM_CALP.indexOf(MM.step)>=0){var cx=r.width/2,cy=r.height/2+10,sc=Math.min(r.width/150,r.height/190),L=115*sc,W=80*sc,a=svT*0.5*Math.PI/180*4;
   mmX.setLineDash([8,6]);mmX.strokeStyle='#5dffb0';mmX.lineWidth=2;mmX.beginPath();mmX.moveTo(cx,cy+L*.7);mmX.lineTo(cx,12);mmX.stroke();mmX.setLineDash([]);
@@ -1836,11 +1853,12 @@ function mmRender(){var r=mmSize();mmX.clearRect(0,0,r.width,r.height);var tag=$
   if(MM.cur&&MM.draw=='i'&&MM.o){var lp=MM.cur[MM.cur.length-1],wd=mmDist(lp,MM.o),a=f(lp);mmX.font='900 15px system-ui';mmX.fillStyle=wd<150?'#ff6b5e':'#5dffb0';mmX.strokeStyle='#000';mmX.lineWidth=4;var tx=Math.round(wd/10)+' cm';mmX.strokeText(tx,a[0]+14,a[1]-14);mmX.fillText(tx,a[0]+14,a[1]-14)}
   if(MM.step=='draw'&&MM.fp)mmLoupe(MM.fp);
   var sq=mmSq();tag.textContent=(MM.step=='draw'?(MM.draw=='o'?'✏️ OUTSIDE LINE':'✏️ INSIDE LINE')+' · ':'')+(MM.fw/1000)+' × '+(MM.fh/1000)+' m · 1 □ = '+(sq>=1000?sq/1000+' m':sq/10+' cm');return}
- var Wd=mmWorld();if(!Wd){tag.textContent='MAP MAKER';return}var tf=mmFit(Wd,r);
+ var Wd=mmWorld();if(!Wd){tag.textContent='MAP MAKER';return}var Ff=mmFloor(r);mmGrid();MM.fs=MM.F.s;var tf=function(q){return Ff(mmFl(Wd,q))};
  mmX.fillStyle='rgba(80,90,110,.35)';mmX.beginPath();Wd.O.forEach(function(q,k){var a=tf(q);k?mmX.lineTo(a[0],a[1]):mmX.moveTo(a[0],a[1])});mmX.closePath();Wd.I.slice().reverse().forEach(function(q,k){var a=tf(q);k?mmX.lineTo(a[0],a[1]):mmX.moveTo(a[0],a[1])});mmX.closePath();mmX.fill('evenodd');
  mmLine(Wd.O,tf,'#ff5a4a',4,true);mmLine(Wd.I,tf,'#4ab8ff',4,true);
  var R=MM.run,act=R?R.P:null;if(MM.step=='setup'){[[Wd.I,'#4ab8ff'],[Wd.O,'#ff7a6a']].forEach(function(L){var P=mmPath(L[0]),a0=tf(P.p[0]);mmX.font='900 20px system-ui';mmX.fillStyle='#ffc400';mmX.fillText('★',a0[0]-8,a0[1]-12);mmCar(a0,P.th[0],L[1])})}
  if(act){var a0=tf(act.p[0]);mmX.font='900 20px system-ui';mmX.fillStyle='#ffc400';mmX.fillText('★',a0[0]-8,a0[1]-12);mmCar(a0,act.th[0],'#ffc400')}
+ mmPlace(Wd,Ff);
  if(R){var d=R.d||0,k=mmIdx(R.P,d),done=R.P.p.slice(0,k+1);mmLine(done,tf,'#5dffb0',7,false);
   if(R.turn){var c=tf(R.P.p[k]),a1=-R.P.th[k],a0=a1+R.turn*Math.PI/180,rr=26;mmX.strokeStyle='#ffc400';mmX.lineWidth=4;mmX.beginPath();mmX.arc(c[0],c[1],rr,Math.min(a0,a1),Math.max(a0,a1));mmX.stroke();
    var hx=c[0]+Math.cos(a1)*rr,hy=c[1]+Math.sin(a1)*rr;mmX.fillStyle='#ffc400';mmX.beginPath();mmX.arc(hx,hy,6,0,7);mmX.fill();mmLine([c,[c[0]+Math.cos(a1)*44,c[1]+Math.sin(a1)*44]],null,'#ffc400',3,false,[5,4])}
@@ -1934,13 +1952,13 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
   else{h=hd+'<h3>All set? 💾</h3><div class="mmlist"><p>🎯 Middle '+(svT>0?'+':'')+(svT*.5).toFixed(1)+'°</p><p>🏠 '+MM.floor+' · '+mmPct(c.thr||mmCT())+'</p><p>📏 '+(c.v?(c.v*(c.sf||1)/10).toFixed(1)+' cm/s':'—')+'</p><p>🔄 right '+(c.kR?Math.round(2/c.kR/10)+' cm':'—')+' · left '+(c.kL?Math.round(2/c.kL/10)+' cm':'—')+' · half '+(c.kH?Math.round(2/c.kH/10)+' cm':'—')+'</p></div>'+
    '<div class="mmrow">'+mmB('mmBack','‹ BACK')+'</div>'+mmB('mmSaveC','💾 SAVE CALIBRATION','go')}}
  else if(st0=='setup'){W=mmWorld();C=mmCheck(W);var a=W.I[0],b=W.O[0],th=mmPath(W.I).th[0],vx=b[0]-a[0],vy=b[1]-a[1],fw=vx*Math.cos(th)+vy*Math.sin(th),lf=-vx*Math.sin(th)+vy*Math.cos(th);MM.off={f:fw,l:lf};MM.did={};
-  h='<span class="mmst">STEP 3 · GET READY</span><h3>Before the car drives</h3><ol><li>Clear about '+(W.w/1000).toFixed(1)+' × '+(W.h/1000).toFixed(1)+' m of floor.</li><li>Get about '+Math.ceil((C.PO.len+C.PI.len)/1000*4)+' barriers (bricks, books, cups…).</li><li>Charge the car. Pad tilt steering is off during the setup.</li><li>Pick a line. Put the car on its ★ facing the arrow (<b style="color:#4ab8ff">blue = inside</b>, <b style="color:#ff7a6a">red = outside</b>).</li><li>The car stops every 50 cm so you can check the barriers.</li></ol>'+
+  h='<span class="mmst">STEP 3 · GET READY</span><h3>Before the car drives</h3><ol><li>Clear about '+(W.w/1000).toFixed(1)+' × '+(W.h/1000).toFixed(1)+' m of floor.</li><li>Get about '+Math.ceil((C.PO.len+C.PI.len)/1000*4)+' barriers (bricks, books, cups…).</li><li>Charge the car. Pad tilt steering is off during the setup.</li><li>Pick a line and put the car on its ★ facing the arrow. Measure from the <b>0,0 corner</b> (top-left) to the middle of the car:</li></ol>'+mmPoseHtml(W,'i')+mmPoseHtml(W,'o')+mmUnitBtn()+'<ol start="5"><li>The car stops every 50 cm so you can check the barriers.</li></ol>'+
   (C.tight?'<p class="mmwarn">⚠️ Some curves are too tight. The car will make them rounder.</p>':'')+'<div class="mmrow">'+mmB('mmGo','GO · INSIDE','go')+mmB('mmGoO','GO · OUTSIDE','go')+'</div>'+mmB('mmBack','‹ DRAW');}
  else if(st0=='pass'){var R=MM.run,inn=MM.pass!='o',fin=R&&R.fin,parts=Math.max(1,Math.ceil(R.P.len/MM_PART)),part=Math.min(parts,R.check?Math.max(1,Math.round(R.d/MM_PART)):Math.floor(R.d/MM_PART)+1),oth=inn?'o':'i',othDone=MM.did&&MM.did[oth],sg=inn?1:-1,mv=MM.off||{f:0,l:0};
   h='<span class="mmst">'+(inn?'INSIDE LINE':'OUTSIDE LINE')+' · PART '+part+'/'+parts+'</span><h3>'+(fin?'Line done ✅':R.turn?'Turn the car by hand 🔄':R.check?'Barriers placed? 🧱':R.go?'Place barriers behind the car 🧱':'Ready on the ★?')+'</h3>'+
-  '<p>'+(fin?(othDone?'Both lines are done. Check the gaps, then finish!':'Now the '+(inn?'outside':'inside')+' line. Move the car <b>'+Math.round(Math.abs(mv.l)/10)+' cm to the '+(mv.l*sg>0?'left':'right')+'</b>'+(Math.abs(mv.f)>30?' and '+Math.round(Math.abs(mv.f)/10)+' cm '+(mv.f*sg>0?'forward':'back'):'')+', same direction.'):
+  '<p>'+(fin?(othDone?'Both lines are done. Check the gaps, then finish!':'Now the '+(inn?'outside':'inside')+' line. Put the car here (from the 0,0 corner to the middle of the car):</p>'+mmPoseHtml(mmWorld(),oth)+mmUnitBtn()+'<p>'):
    R.turn?'This curve is tighter than the car can turn. Rotate the car about <b>'+Math.abs(R.turn)+'° to the '+(R.turn>0?'left':'right')+'</b> so it points along the line (see the arrow), put the barriers, then go on.':R.check?'Put the barriers. <b>Is the real car at the same spot as the 🔴 car on the map?</b> Tell me, so the map car keeps the real speed. If it is off the line, fix it with the buttons (hold).':'The car crawls along the '+(inn?'blue inside':'red outside')+' line. Put a barrier on its '+(inn?'inside (towards the middle)':'outside')+' every ~25 cm.')+'</p>'+
-  '<div class="mmbar"><i id="mmPb" style="width:'+(R?(R.d/R.P.len*100).toFixed(1):0)+'%"></i></div>'+
+  (!fin&&!R.go&&!R.d?mmPoseHtml(mmWorld(),MM.pass)+mmUnitBtn():'')+'<div class="mmbar"><i id="mmPb" style="width:'+(R?(R.d/R.P.len*100).toFixed(1):0)+'%"></i></div>'+
   (fin?(othDone?mmB('mmFin','FINISH ›','go'):mmB('mmOther','GO · '+(inn?'OUTSIDE':'INSIDE')+' LINE','go')+mmB('mmFin','SKIP · FINISH'))+mmB('mmAgain','↺ DRIVE THIS LINE AGAIN'):
    (R.check?'<span class="mmst">REAL CAR VS MAP CAR · '+Math.round(R.d/10)+' cm driven</span><div class="mmrow">'+mmB('mmSB','⬅ BEHIND')+mmB('mmSS','✅ SAME')+mmB('mmSA','AHEAD ➡')+'</div>':'')+(!R.go&&R.d>0?'<span class="mmst">FIX THE CAR (HOLD)</span><div class="mmrow">'+mmB('mcL','↖')+mmB('mcF','⬆')+mmB('mcR','↗')+mmB('mcB','⬇')+'</div>'+mmB('mmPl',R.turn?'✅ TURNED · GO ON':R.check?'✅ NEXT PART':'▶ GO ON','go'):
     '<div class="mmrow">'+mmB('mmL','◀')+mmB('mmPl',R.go?'⏸ PAUSE':'▶ START',R.go?'':'go')+mmB('mmR','▶')+'</div>')+mmB('mmStopB','■ STOP','red'))}
@@ -1994,6 +2012,7 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
  var stv=function(v){if(!svOk){toast('Connect to your car first');return}svT=Math.max(-30,Math.min(30,v));svPush();mmSide();mmRender()};
  mmOn('msL',function(){stv(svT-1)});mmOn('msR',function(){stv(svT+1)});mmOn('ms0',function(){stv(0)});var mt=$('msT');if(mt)mt.onchange=function(){stv(+mt.value)};
  mmOn('mmSaveC',function(){mmStop();if(!MM.cal||!MM.cal.v||!MM.cal.kR){toast('Do the speed test and the right circle first');return}if(svOk)svPush();MM.cal.trim=0;mmSaveCal();buzz([20,40,90]);toast('💾 Calibration saved ✅ Steering middle is on the car');MM.lob=false;if(MM.ret){MM.step=MM.o&&MM.i?MM.ret:'home';MM.ret=null;mmSide();mmRender()}else show('lobby')});
+ mmOn('muCm',function(){MM.unit='cm';mmSide();mmRender()});mmOn('muCar',function(){MM.unit='car';mmSide();mmRender()});
  mmOn('mmPl',function(){var R=MM.run;if(!R)return;if(R.go){R.go=false;R.brk=false;mmHold()}else{if(!mmCarOk())return;send('~0');R.check=false;R.turn=0;R.go=true;R.at=Date.now()}buzz(10);mmSide()});
  [['mcL',1,-70],['mcF',1,0],['mcR',1,70],['mcB',-1,0]].forEach(function(c){var e=$(c[0]);if(!e)return;e.onpointerdown=function(){if(!mmCarOk())return;send('~0');mmDrive(c[1]*((MM.cal&&MM.cal.thr)||MM_THR),c[2])};e.onpointerup=e.onpointerleave=e.onpointercancel=function(){MM.t=0;var R=MM.run;if(R){var k=mmIdx(R.P,R.d);MM.s=Math.max(-100,Math.min(100,Math.round(mmSteer(R.P.kap[k]))))}}});
  ['mmL','mmR'].forEach(function(id,k){var e=$(id);if(!e)return;var v=k?35:-35;e.onpointerdown=function(){MM.nud=v};e.onpointerup=e.onpointerleave=e.onpointercancel=function(){MM.nud=0}});
