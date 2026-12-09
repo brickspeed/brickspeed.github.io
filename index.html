@@ -880,6 +880,14 @@ body.xmas #lob .podium{box-shadow:0 0 0 4px #000,0 0 0 10px transparent,0 0 30px
 .upid{margin:10px 0 6px;font-size:14px;opacity:.85}.upid b{font-family:monospace;font-size:17px;letter-spacing:.08em;margin-left:6px}
 .ucode{font-size:24px;letter-spacing:.35em;text-align:center;font-family:monospace}
 
+/* recordings (drive solo) */
+.shrow:not(#shrow){gap:5px}.shrow:not(#shrow) .horn{flex:0 0 42px;font-size:17px}.shrow:not(#shrow) #bc{white-space:nowrap;font-size:11px;letter-spacing:.03em;gap:5px;padding:0 6px}
+.shrow .rec{color:#ff3b30;font-size:18px}.shrow .rec.on{background:#ff3b30;color:#fff;border-color:#ff3b30;animation:recP 1s ease-in-out infinite}@keyframes recP{50%{opacity:.55}}
+#recP{position:fixed;left:50%;top:54px;transform:translateX(-50%);z-index:30;display:none;align-items:center;gap:8px;padding:6px 8px;border-radius:14px;background:rgba(8,14,34,.92);border:1px solid var(--ln);box-shadow:0 6px 24px #0008;max-width:calc(100vw - 20px)}
+body.s-drive #recP.on{display:flex}#recP .rst{font:900 11px system-ui;letter-spacing:.08em;color:var(--mu);white-space:nowrap;padding:0 4px}#recP .rst.live{color:#ff3b30}#recP .rst.play{color:#2ee6a0}
+#recP .rsl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#recP .rcc{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--ln);background:var(--p1);color:#fff;font:800 12px system-ui;white-space:nowrap}
+#recP .rcc.emp{color:var(--mu);border-style:dashed}#recP .rcc.pl{background:#2ee6a0;color:#04140d;border-color:#2ee6a0}#recP .rcc .del{margin-left:2px;opacity:.7;font-size:13px;padding:4px}
 /* lobby: no driver arrows, tap the driver to open the Collection */
 .harr{display:none!important}
 /* drive-only chips: the car number and its battery only show while driving */
@@ -954,6 +962,7 @@ body:not(.s-drive) #carC,body:not(.s-drive) #batC{display:none!important}
  <div class="chead"><b>Cars</b><span class="sub" id="cInfo">TAP A CAR TO DRIVE IT</span><span class="sp"></span><button class="ab pri" id="scanB2">Scan again</button></div>
  <div class="clist" id="clist"></div>
 </section>
+<div id="recP" aria-live="polite"><span class="rst" id="rcS">YOUR RECORDINGS</span><div class="rsl" id="rcSl"></div></div>
 <div class="main">
  <div class="zone" id="thr">
   <span class="lab" id="thrL">THROTTLE</span><span class="read" id="thrV">0<small>%</small></span>
@@ -967,7 +976,7 @@ body:not(.s-drive) #carC,body:not(.s-drive) #batC{display:none!important}
   <svg class="mwheel" id="mw" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
   <button class="abil" id="ab" aria-label="Use ability"><i class="abcd" aria-hidden="true"></i><div><b>ABILITY</b><span>TAP</span></div><em class="abst" id="abS"></em></button>
   <div class="gears" id="gears"><button class="gb" id="dn" aria-label="Gear down">‹</button><span class="gl">GEAR</span><button class="gb" id="up" aria-label="Gear up">›</button></div>
-  <div class="shrow"><button class="show" id="bc"><span class="led"></span>HOLD · SHOW CAR</button><button class="show horn" id="hn" aria-label="Horn">📯</button></div>
+  <div class="shrow"><button class="show" id="bc"><span class="led"></span>HOLD · SHOW CAR</button><button class="show horn" id="hn" aria-label="Horn">📯</button><button class="show horn rec" id="rcB" aria-label="Record your driving">⏺</button><button class="show horn" id="rcL" aria-label="Your recordings">🎞</button></div>
  </div>
  <div class="zone" id="str">
   <span class="lab">STEERING</span><span class="read" id="strV">0<small>°</small></span>
@@ -1139,7 +1148,7 @@ function save(){try{localStorage.setItem('bspad',JSON.stringify(S))}catch(e){}}
 load();
 // ---------- link ----------
 var ws=null,ok=false,lostT=0,lastMsg=0,st={c:0,s:-1,sc:0,t:0,x:0,l:0},tokShown=0;
-function handle(txt){lastMsg=Date.now();var d;try{d=JSON.parse(txt)}catch(er){return}if(window.bootP){if(d.ps!=null)bootP(100,'Ready!');else if(d.c!=null)bootP(80,'Loading your cars and coins…')}if(d.ap!=null){apGot(d);return}if(d.apoff!=null){netOnl=Date.now()+17000;netDraw();return}if(d.pn!=null){padNm=String(d.pn);try{localStorage.bsPadNm=padNm}catch(e){}netDraw();return}if(d.toast!=null){bigToast(d.toast);return}if(d.ri!=null){raceInfo(d);return}if(d.stl!=null){STL=d.stl;if(curScr=='stn')stnDraw();return}if(d.lb!=null){lbMsg(d);return}if(d.ps!=null){PS=d;window.__PS=d;shopRefresh();syncOut();return}if(d.pt!=null){ptResult(d);return}if(d.sn!=null){snResult(d);return}if(d.kb!=null){kbResult(d);return}if(d.bb!=null){window.__bbResult&&window.__bbResult(d);return}if(d.onl!=null){onlAck(d);return}if(Array.isArray(d.rn)){RNM=d.rn;if(RI)rdyDraw();return}if(d.ex!=null){exResult(d);return}if(d.pb!=null){pbResult(d);return}if(d.cl!=null){clResult(d);return}if(d.w!=null){wheelResult(d);return}if(d.lv!=null){upgResult(d);return}if(d.u!=null||d.us!=null||d.uc!=null||d.up!=null){updMsg(d);return}if(d.sv!=null){svMsg(d);return}if(d.dr!=null){if(d.dc>=d.dm)bigToast('+'+d.c+' COIN · DAILY DRIVING COINS DONE');else toast('+'+d.c+' COIN · '+(d.dr>=1000?(d.dr/1000).toFixed(2)+' km':d.dr+' m')+' driven');return}st=d;status();if(!window.__dy||Date.now()-window.__dy>600000){window.__dy=Date.now();send('d'+Math.floor(Date.now()/86400000))}}
+function handle(txt){lastMsg=Date.now();var d;try{d=JSON.parse(txt)}catch(er){return}if(window.bootP){if(d.ps!=null)bootP(100,'Ready!');else if(d.c!=null)bootP(80,'Loading your cars and coins…')}if(d.ap!=null){apGot(d);return}if(d.apoff!=null){netOnl=Date.now()+17000;netDraw();return}if(d.pn!=null){padNm=String(d.pn);try{localStorage.bsPadNm=padNm}catch(e){}netDraw();return}if(d.toast!=null){bigToast(d.toast);return}if(d.ri!=null){raceInfo(d);return}if(d.stl!=null){STL=d.stl;if(curScr=='stn')stnDraw();return}if(d.lb!=null){lbMsg(d);return}if(d.ps!=null){PS=d;window.__PS=d;shopRefresh();syncOut();return}if(d.pt!=null){ptResult(d);return}if(d.rc!=null){recMsg(d);return}if(d.sn!=null){snResult(d);return}if(d.kb!=null){kbResult(d);return}if(d.bb!=null){window.__bbResult&&window.__bbResult(d);return}if(d.onl!=null){onlAck(d);return}if(Array.isArray(d.rn)){RNM=d.rn;if(RI)rdyDraw();return}if(d.ex!=null){exResult(d);return}if(d.pb!=null){pbResult(d);return}if(d.cl!=null){clResult(d);return}if(d.w!=null){wheelResult(d);return}if(d.lv!=null){upgResult(d);return}if(d.u!=null||d.us!=null||d.uc!=null||d.up!=null){updMsg(d);return}if(d.sv!=null){svMsg(d);return}if(d.dr!=null){if(d.dc>=d.dm)bigToast('+'+d.c+' COIN · DAILY DRIVING COINS DONE');else toast('+'+d.c+' COIN · '+(d.dr>=1000?(d.dr/1000).toFixed(2)+' km':d.dr+' m')+' driven');return}st=d;status();if(!window.__dy||Date.now()-window.__dy>600000){window.__dy=Date.now();send('d'+Math.floor(Date.now()/86400000))}}
 var T=null,wsAt=0;
 // a socket can stay "open" while nothing arrives (phone Wi-Fi paused, screen was off): drop it and connect again
 function wsKick(){if(T||!ws)return;try{ws.close()}catch(e){}}
@@ -1676,6 +1685,19 @@ function snResult(d){if(!d.sn){toast(d.msg||'Could not buy');return}PS.sn=d.o;PS
  if(d.sn==1){confetti([SOUNDS[d.i].c,'#ffffff'],90);buzz([30,30,90]);bigToast('NEW ENGINE: '+SOUNDS[d.i].n+'!');sndPreview(d.i)}else toast(d.i?SOUNDS[d.i].n+' sound on · drive to hear it':'Stock motor sound')}
 setInterval(function(){var e=$('snLeft');if(!e||curScr!='box')return;var ms=(Math.floor(Date.now()/86400000)+1)*86400000-Date.now(),h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60;
  e.textContent='3 NEW EVERY DAY · NEXT IN '+h+'h '+(m<10?'0':'')+m+'m';sndDraw()},1000);
+
+// ===== RECORDINGS: record your solo driving, the car replays it by itself =====
+var REC={m:0,s:-1,t:0,l:[0,0,0,0,0],open:false};
+function recSec(t){var s=Math.round(t/10);return Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60)}
+function recDraw(){var P=$('recP');if(!P)return;var on=REC.open||REC.m;P.classList.toggle('on',!!on);$('rcB').classList.toggle('on',REC.m==1);$('rcB').textContent=REC.m==1?'⏹':'⏺';
+ var S=$('rcS');S.className='rst'+(REC.m==1?' live':REC.m==2?' play':'');S.textContent=REC.m==1?'● REC '+recSec(REC.t)+' / 1:00':REC.m==2?'▶ REC '+(REC.s+1)+' · touch the sticks to take over':'YOUR RECORDINGS';
+ var h='';if(REC.m!=1)for(var i=0;i<5;i++){var L=REC.l[i];h+=L?'<button class="rcc'+(REC.m==2&&REC.s==i?' pl':'')+'" data-i="'+i+'">'+(REC.m==2&&REC.s==i?'⏹':'▶')+' REC '+(i+1)+' · '+recSec(L)+(REC.m?'':'<span class="del" data-d="'+i+'" role="button" aria-label="Delete REC '+(i+1)+'">🗑</span>')+'</button>':'<span class="rcc emp">REC '+(i+1)+' · empty</span>'}
+ var g=$('rcSl');if(g.__h!==h){g.__h=h;g.innerHTML=h;[].forEach.call(g.querySelectorAll('button.rcc'),function(b){b.onclick=function(ev){var i=+b.dataset.i;
+  if(ev.target.dataset.d!=null){ev.stopPropagation();if(b.dataset.sure){send('qd'+i);buzz(15);toast('REC '+(i+1)+' deleted')}else{b.dataset.sure=1;toast('Tap 🗑 again to delete REC '+(i+1));setTimeout(function(){delete b.dataset.sure},2500)}return}
+  if(REC.m==2&&REC.s==i){send('qs');return}if(st.l){toast('Recordings are for solo driving');return}send('qp'+i);buzz(12);toast('▶ REC '+(i+1)+' · keep your fingers off the sticks')}})}}
+function recMsg(d){REC.m=d.rc;if(d.rs!=null)REC.s=d.rs;if(d.rt!=null)REC.t=d.rt;if(d.rl)REC.l=d.rl;if(d.msg)toast(d.msg);recDraw()}
+$('rcB').addEventListener('click',function(){if(REC.m==1){send('qs');buzz([20,40,20]);return}if(st.l){toast('Recordings are for solo driving');return}if(st.c==null||st.c<0){toast('Pick your car first');return}if(REC.m==2)send('qs');send('qr');buzz(30);toast('● Recording · drive, then tap ⏹')});
+$('rcL').addEventListener('click',function(){REC.open=!REC.open;if(REC.open)send('q?');recDraw();buzz(6)});
 window.BSShop=function(t){show('box');shopTab(t)};window.BSShowPass=function(){show('pass')};
 function passDraw(){var n=tierNow(),xp=PS.xp||0,h='';
  $('pTierB').setAttribute('data-n',n);var into=n>=PASS_TIERS?TIER_XP:xp%TIER_XP;$('pXpF').style.width=(into/TIER_XP*100)+'%';$('pXpT').textContent=n>=PASS_TIERS?'MAX TIER':into+'/'+TIER_XP+' XP';
