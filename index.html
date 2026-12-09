@@ -1810,7 +1810,10 @@ function mmRender(){var r=mmSize();mmX.clearRect(0,0,r.width,r.height);var tag=$
  mmLine(Wd.O,tf,'#ff5a4a',4,true);mmLine(Wd.I,tf,'#4ab8ff',4,true);
  var R=MM.run,act=R?R.P:null;if(MM.step=='setup'){[[Wd.I,'#4ab8ff'],[Wd.O,'#ff7a6a']].forEach(function(L){var P=mmPath(L[0]),a0=tf(P.p[0]);mmX.font='900 20px system-ui';mmX.fillStyle='#ffc400';mmX.fillText('★',a0[0]-8,a0[1]-12);mmCar(a0,P.th[0],L[1])})}
  if(act){var a0=tf(act.p[0]);mmX.font='900 20px system-ui';mmX.fillStyle='#ffc400';mmX.fillText('★',a0[0]-8,a0[1]-12);mmCar(a0,act.th[0],'#ffc400')}
- if(R){var d=R.d||0,k=mmIdx(R.P,d),done=R.P.p.slice(0,k+1);mmLine(done,tf,'#5dffb0',7,false);mmCar(tf(R.P.p[k]),R.P.th[k],'#e5492b',true)}
+ if(R){var d=R.d||0,k=mmIdx(R.P,d),done=R.P.p.slice(0,k+1);mmLine(done,tf,'#5dffb0',7,false);
+  if(R.turn){var c=tf(R.P.p[k]),a1=-R.P.th[k],a0=a1+R.turn*Math.PI/180,rr=26;mmX.strokeStyle='#ffc400';mmX.lineWidth=4;mmX.beginPath();mmX.arc(c[0],c[1],rr,Math.min(a0,a1),Math.max(a0,a1));mmX.stroke();
+   var hx=c[0]+Math.cos(a1)*rr,hy=c[1]+Math.sin(a1)*rr;mmX.fillStyle='#ffc400';mmX.beginPath();mmX.arc(hx,hy,6,0,7);mmX.fill();mmLine([c,[c[0]+Math.cos(a1)*44,c[1]+Math.sin(a1)*44]],null,'#ffc400',3,false,[5,4])}
+  mmCar(tf(R.P.p[k]),R.P.th[k]-(R.turn?R.turn*Math.PI/180:0),'#e5492b',true)}
  tag.textContent=MM.step=='pass'?(MM.pass=='o'?'OUTSIDE PASS':'INSIDE PASS'):'TRACK · '+(Wd.w/1000).toFixed(1)+' × '+(Wd.h/1000).toFixed(1)+' m'}
 function mmPt(e){var r=mmCv.getBoundingClientRect(),F=MM.F||{s:1,ox:0,oy:0};return[Math.max(0,Math.min(MM.fw,(e.clientX-r.left-F.ox)/F.s)),Math.max(0,Math.min(MM.fh,(e.clientY-r.top-F.oy)/F.s))]}
 mmCv.addEventListener('pointerdown',function(e){if(MM.step!='draw')return;mmCv.setPointerCapture(e.pointerId);MM.cur=[mmPt(e)];mmRender()});
@@ -1830,10 +1833,16 @@ function mmTimed(t,s,ms,then){if(!mmCarOk())return;send('~0');mmDrive(t,s);clear
 setInterval(function(){var R=MM.run;if(!R||!R.go)return;if(!ok){R.go=false;mmStop();toast('Lost the pad: paused');mmSide();return}
  var n=Date.now();R.d+=(n-R.at)/1000*MM.cal.v;R.at=n;
  if(R.d>=R.P.len){mmStop();MM.run.fin=true;MM.did=MM.did||{};MM.did[MM.pass]=true;buzz([40,40,120]);mmSide();mmRender();return}
+ var rt=R.rot&&R.rot[R.ri];if(rt&&R.d>=rt.d){R.ri++;R.go=false;R.turn=rt.deg;mmStop();buzz([20,30,20,30,20]);mmSide();mmRender();return}
  if(R.d>=R.next){R.go=false;R.check=true;R.next+=MM_PART;mmStop();buzz([30,40,30]);mmSide();mmRender();return}
  var k=mmIdx(R.P,Math.min(R.P.len-1,R.d+MM.cal.v*0.15));mmDrive(MM.cal.thr,-R.P.kap[k]/MM.cal.k*100*(MM.cal.dir||1)+MM.nud);
  var b=$('mmPb');if(b)b.style.width=(R.d/R.P.len*100).toFixed(1)+'%';mmRender()},50);
-function mmStartPass(which){if(!mmCarOk())return;var W=mmWorld();MM.pass=which;MM.run={P:mmPath(which=='o'?W.O:W.I),d:0,at:Date.now(),go:false,next:MM_PART};MM.step='pass';mmSide();mmRender()}
+function mmRot(P){var out=[],err=0,km=MM.cal.k,n=P.p.length;
+ for(var k=0;k<n;k++){var ds=mmLen(P.p[k],P.p[(k+1)%n])||1,want=P.kap[k]*ds,can=Math.max(-km*ds,Math.min(km*ds,want));err+=want-can;
+  var tight=Math.abs(want)>Math.abs(can)+1e-9;   /* one stop at the end of each too-tight curve, with the whole angle */
+  if((!tight&&Math.abs(err)>0.14)||Math.abs(err)>0.8){out.push({d:P.cum[k]+ds,deg:Math.round(err*180/Math.PI)});err=0}else if(!tight&&Math.abs(err)<=0.14)err*=0.5}
+ if(Math.abs(err)>0.09)out.push({d:P.len-1,deg:Math.round(err*180/Math.PI)});return out}
+function mmStartPass(which){if(!mmCarOk())return;var W=mmWorld();MM.pass=which;MM.run={P:mmPath(which=='o'?W.O:W.I),d:0,at:Date.now(),go:false,next:MM_PART};MM.run.rot=mmRot(MM.run.P);MM.run.ri=0;MM.step='pass';mmSide();mmRender()}
 // ---- the side panel: one step at a time ----
 function mmSz(c,lab,v){return '<p><b>'+lab+'</b></p><div class="mmrow mmsz">'+mmB('mm'+c+'m','−')+'<input type="number" id="mm'+c+'" min="1" max="8" step="0.25" inputmode="decimal" value="'+(v/1000)+'"><span>m</span>'+mmB('mm'+c+'p','+')+'</div>'}
 function mmB(id,txt,cls){return '<button class="mmb'+(cls?' '+cls:'')+'" id="'+id+'">'+txt+'</button>'}
@@ -1857,12 +1866,12 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
   h='<span class="mmst">STEP 3 · GET READY</span><h3>Before the car drives</h3><ol><li>Clear about '+(W.w/1000).toFixed(1)+' × '+(W.h/1000).toFixed(1)+' m of floor.</li><li>Get about '+Math.ceil((C.PO.len+C.PI.len)/1000*4)+' barriers (bricks, books, cups…).</li><li>Charge the car. Pad tilt steering is off during the setup.</li><li>Pick a line. Put the car on its ★ facing the arrow (<b style="color:#4ab8ff">blue = inside</b>, <b style="color:#ff7a6a">red = outside</b>).</li><li>The car stops every 50 cm so you can check the barriers.</li></ol>'+
   (C.tight?'<p class="mmwarn">⚠️ Some curves are too tight. The car will make them rounder.</p>':'')+'<div class="mmrow">'+mmB('mmGo','GO · INSIDE','go')+mmB('mmGoO','GO · OUTSIDE','go')+'</div>'+mmB('mmBack','‹ DRAW');}
  else if(st0=='pass'){var R=MM.run,inn=MM.pass!='o',fin=R&&R.fin,parts=Math.max(1,Math.ceil(R.P.len/MM_PART)),part=Math.min(parts,Math.max(1,Math.ceil((R.d-(R.check?1:0))/MM_PART)||1)),oth=inn?'o':'i',othDone=MM.did&&MM.did[oth],sg=inn?1:-1,mv=MM.off||{f:0,l:0};
-  h='<span class="mmst">'+(inn?'INSIDE LINE':'OUTSIDE LINE')+' · PART '+part+'/'+parts+'</span><h3>'+(fin?'Line done ✅':R.check?'Barriers placed? 🧱':R.go?'Place barriers behind the car 🧱':'Ready on the ★?')+'</h3>'+
+  h='<span class="mmst">'+(inn?'INSIDE LINE':'OUTSIDE LINE')+' · PART '+part+'/'+parts+'</span><h3>'+(fin?'Line done ✅':R.turn?'Turn the car by hand 🔄':R.check?'Barriers placed? 🧱':R.go?'Place barriers behind the car 🧱':'Ready on the ★?')+'</h3>'+
   '<p>'+(fin?(othDone?'Both lines are done. Check the gaps, then finish!':'Now the '+(inn?'outside':'inside')+' line. Move the car <b>'+Math.round(Math.abs(mv.l)/10)+' cm to the '+(mv.l*sg>0?'left':'right')+'</b>'+(Math.abs(mv.f)>30?' and '+Math.round(Math.abs(mv.f)/10)+' cm '+(mv.f*sg>0?'forward':'back'):'')+', same direction.'):
-   R.check?'Put the barriers for this part. If the car is off the line, fix it with the buttons (hold), then go on.':'The car crawls along the '+(inn?'blue inside':'red outside')+' line. Put a barrier on its '+(inn?'inside (towards the middle)':'outside')+' every ~25 cm.')+'</p>'+
+   R.turn?'This curve is tighter than the car can turn. Rotate the car about <b>'+Math.abs(R.turn)+'° to the '+(R.turn>0?'left':'right')+'</b> so it points along the line (see the arrow), put the barriers, then go on.':R.check?'Put the barriers for this part. If the car is off the line, fix it with the buttons (hold), then go on.':'The car crawls along the '+(inn?'blue inside':'red outside')+' line. Put a barrier on its '+(inn?'inside (towards the middle)':'outside')+' every ~25 cm.')+'</p>'+
   '<div class="mmbar"><i id="mmPb" style="width:'+(R?(R.d/R.P.len*100).toFixed(1):0)+'%"></i></div>'+
   (fin?(othDone?mmB('mmFin','FINISH ›','go'):mmB('mmOther','GO · '+(inn?'OUTSIDE':'INSIDE')+' LINE','go')+mmB('mmFin','SKIP · FINISH'))+mmB('mmAgain','↺ DRIVE THIS LINE AGAIN'):
-   (!R.go&&R.d>0?'<span class="mmst">FIX THE CAR (HOLD)</span><div class="mmrow">'+mmB('mcL','↖')+mmB('mcF','⬆')+mmB('mcR','↗')+mmB('mcB','⬇')+'</div>'+mmB('mmPl',R.check?'✅ NEXT PART':'▶ GO ON','go'):
+   (!R.go&&R.d>0?'<span class="mmst">FIX THE CAR (HOLD)</span><div class="mmrow">'+mmB('mcL','↖')+mmB('mcF','⬆')+mmB('mcR','↗')+mmB('mcB','⬇')+'</div>'+mmB('mmPl',R.turn?'✅ TURNED · GO ON':R.check?'✅ NEXT PART':'▶ GO ON','go'):
     '<div class="mmrow">'+mmB('mmL','◀')+mmB('mmPl',R.go?'⏸ PAUSE':'▶ START',R.go?'':'go')+mmB('mmR','▶')+'</div>')+mmB('mmStopB','■ STOP','red'))}
  else if(st0=='done'){if(MM.slot==null){MM.slot=MM.tr.indexOf(null);if(MM.slot<0)MM.slot=0}h='<span class="mmst">STEP 6 · DONE</span><h3>Your track is ready 🏁</h3><p>Name it, pick a slot and drive!</p><input type="text" id="mmNm" maxlength="20" value="'+esc(MM.name||'MY TRACK '+(MM.slot+1))+'"><div class="mmrow">';
   for(var q=0;q<3;q++)h+='<button class="mmb'+(MM.slot==q?' go':'')+'" data-slot="'+q+'">'+(q+1)+(MM.tr[q]?' · '+esc(MM.tr[q].n.slice(0,6)):' · empty')+'</button>';h+='</div>'+mmB('mmSave','💾 SAVE & DRIVE','go')+mmB('mmAgain2','↺ REDO THE PASSES')}
@@ -1895,7 +1904,7 @@ function mmSide(){var h='',S=$('mmSide'),st0=MM.step,W,C;
  mmOn('mmAgain',function(){mmStartPass(MM.pass)});
  mmOn('mmFin',function(){mmStop();MM.run=null;imuMode(true);if(MM.quick){MM.quick=false;MM.step='home';toast('Track set up 🏁 Drive!');show('drive');return}MM.step='done';mmSide();mmRender()});
  mmOn('mmAgain2',function(){MM.step='setup';MM.run=null;mmSide();mmRender()});
- mmOn('mmPl',function(){var R=MM.run;if(!R)return;if(R.go){R.go=false;mmStop()}else{if(!mmCarOk())return;send('~0');R.check=false;R.go=true;R.at=Date.now()}buzz(10);mmSide()});
+ mmOn('mmPl',function(){var R=MM.run;if(!R)return;if(R.go){R.go=false;mmStop()}else{if(!mmCarOk())return;send('~0');R.check=false;R.turn=0;R.go=true;R.at=Date.now()}buzz(10);mmSide()});
  [['mcL',1,-70],['mcF',1,0],['mcR',1,70],['mcB',-1,0]].forEach(function(c){var e=$(c[0]);if(!e)return;e.onpointerdown=function(){if(!mmCarOk())return;send('~0');mmDrive(c[1]*MM_THR,c[2])};e.onpointerup=e.onpointerleave=e.onpointercancel=function(){MM.on=false;MM.t=MM.s=0;send('J 0 0')}});
  ['mmL','mmR'].forEach(function(id,k){var e=$(id);if(!e)return;var v=k?35:-35;e.onpointerdown=function(){MM.nud=v};e.onpointerup=e.onpointerleave=e.onpointercancel=function(){MM.nud=0}});
  [].forEach.call(S.querySelectorAll('[data-slot]'),function(b){b.onclick=function(){MM.slot=+b.dataset.slot;var v=$('mmNm').value;mmSide();$('mmNm').value=v}});
