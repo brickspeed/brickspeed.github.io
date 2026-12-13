@@ -47,8 +47,8 @@ MAIN = [
   ('src', 23.0, 1.6, 1.00, 0.5, 0.5, {}),
 ]
 # narration lines: (vo_start, vo_end, where: ('intro'|'main', shot index, offset into that shot))
-VOL = [(0.0, 3.36, ('intro', 0, 0.1)), (4.04, 7.32, ('intro', 3, 0.35)), (8.52, 11.08, ('main', 0, 0.2)),
-       (11.84, 15.28, ('main', 8, 0.0)), (16.0, 16.79, ('main', 12, 0.55)), (17.52, 28.16, ('end', 0, 0.0))]
+VOL = [(0.0, 3.40, ('intro', 0, 0.1)), (3.97, 7.36, ('intro', 3, 0.32)), (8.05, 11.12, ('main', 0, 0.0)),
+       (11.76, 15.32, ('main', 8, -0.05)), (15.93, 16.95, ('main', 12, 0.5)), (17.38, 28.08, ('end', 0, -0.14))]
 VO6 = 28.16 - 17.52
 END_START_SHIFT = -0.25  # end question starts just before the freeze shot ends
 # end-card shots, timed to the question's words (seconds into line 6)
@@ -160,7 +160,7 @@ def framed(img, z, cx, cy):
     return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 # ---------------- render picture ----------------
-NF = int(round(TOTAL * FPS))
+NF = 0 if os.environ.get('SKIP_VIDEO') else int(round(TOTAL * FPS))
 enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '/tmp/reel_video.mp4'], stdin=subprocess.PIPE)
 si = 0
@@ -198,6 +198,7 @@ for n in range(NF):
         fr = cv2.addWeighted(fr, 0.75, np.full_like(fr, 255), 0.25, 0)
     enc.stdin.write(fr.tobytes())
 enc.stdin.close(); enc.wait()
+if os.environ.get('SKIP_VIDEO'): os.replace('/tmp/reel_video_keep.mp4', '/tmp/reel_video.mp4') if os.path.exists('/tmp/reel_video_keep.mp4') else None
 
 # ---------------- sound ----------------
 N = int(TOTAL * SR) + SR
@@ -249,6 +250,13 @@ if VO != 'none' and os.path.exists(VO):
         seg = fade(np.stack([v[int(a * SR):int(b * SR)]] * 2, 1), 10); addst(vo, seg, o)
         i0, i1 = int((o - 0.1) * SR), int((o + b - a + 0.15) * SR); duck[max(0, i0):i1] = 0.42
     duck = np.convolve(duck, np.ones(int(.08 * SR)) / int(.08 * SR), 'same').astype(np.float32)
+if os.environ.get('STEMS'):
+    duck = np.ones(N, np.float32)
+    for a, b, o in vo_place:
+        i0, i1 = int((o - 0.1) * SR), int((o + b - a + 0.15) * SR); duck[max(0, i0):i1] = 0.42
+    duck = np.convolve(duck, np.ones(int(.08 * SR)) / int(.08 * SR), 'same').astype(np.float32)
+    st = (sfx * duck[:, None] * 0.8)[:int(TOTAL * SR)]
+    wavfile.write('/tmp/reel_sfx_ducked.wav', SR, (np.clip(st, -1, 1) * 32767).astype(np.int16)); print('stem peak', float(np.abs(st).max())); sys.exit(0)
 mix = sfx * duck[:, None] * 0.8 + vo
 mix = mix[:int(TOTAL * SR)]
 mix *= np.clip((TOTAL - np.arange(len(mix)) / SR) / 0.4, 0, 1)[:, None]

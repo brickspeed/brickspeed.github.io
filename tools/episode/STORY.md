@@ -17,7 +17,7 @@ Setting so far: a night-time maker workshop. X was 3D-printed on the printer bed
 ## Episodes
 | Ep | Path chosen | What happens | A | B | Votes | Posted |
 |----|-------------|--------------|---|---|-------|--------|
-| 1 | (start) | X is printed, a power surge wakes him, his rocket fizzles, Blaze and Shifter laugh | Train in secret and fix his rocket | Challenge Blaze and Shifter to a race | (fill in when EP2 is made) | not yet (waiting for the narration) |
+| 1 | (start) | X is printed, a power surge wakes him, his rocket fizzles, Blaze and Shifter laugh | Train in secret and fix his rocket | Challenge Blaze and Shifter to a race | (fill in when EP2 is made) | 2026-12-13 12:24 https://www.instagram.com/reel/Dg4w8O8MWGz/ (media id 18057971999810564) |
 
 ## Format of every episode (Reels cut)
 - 30 to 40 s, 1080x1920, 24 fps. No shot longer than 2 s (fast cuts, punch-ins).
