@@ -33,6 +33,7 @@ bomber (TRAP), chase (TRACTOR), chrono (SLOW TIME), elf (TANGLE), glider (SMOOTH
 
 ## Format of every episode (Reels cut)
 - 30 to 40 s, 1080x1920, 24 fps. No shot longer than 2 s (fast cuts, punch-ins).
+- **Opens with the TOP COMMENT card** (from EP3 on): the most-liked comment on the previous episode (topcomment.pick: owner's own comments, replies, links/contact details are skipped; ties go to the earliest), shown with @username, the text (4 lines max, cut with "…") and its likes, for about 3.7 s over two blurred frames, then the recap. If a top comment is mean, hateful, sexual, or names/targets a private person, skip it and take the next one. If there is no comment, skip the card.
 - Starts with the recap: "In this world, every car has its own ability, and they all race to become the ultimate champion!"
   over quick shots of the cars with name + ability tags, then the title card "X: Born to Rocket · Episode N".
   From EP2 on, add one line on the previous episode and which path won.
@@ -46,6 +47,6 @@ bomber (TRAP), chase (TRACTOR), chrono (SLOW TIME), elf (TANGLE), glider (SMOOTH
 2. Write `tools/episode/epN.js` (same EP.init / EP.render(t) / EP.DUR contract as ep1.js).
 3. `python3 tools/episode/film.py tools/episode/epN.js /tmp/epN 24 2 all` (1080x1920; renders in chunks of about 150 frames).
 4. Sound: an `epN_sound.py` like ep1_sound.py, synced to the epN.js beats.
-5. Narration with ElevenLabs, then `reel.py` (edit list, captions, A/B cards) to cut the Reel.
+5. Narration with ElevenLabs, then cut the Reel with `reel_ep.py` (copy and set its INTRO/PREV/MAIN/VOL/ENDS lists for the new episode; 4th argument = top-comment JSON {user,text,likes,fr,frame,frame2})
 6. Send the Reel to the owner for approval. Post only after their OK, at 18:00 Europe/Ljubljana.
 7. Add the episode row above and commit everything to this branch.
