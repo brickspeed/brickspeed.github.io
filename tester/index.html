@@ -2384,6 +2384,8 @@ function scTreeFancy(k){if(SC_TREEF[k])return SC_TREEF[k];var p=[],R=scRand('tre
 function scTreeRound(){return scTreeFancy(0)}
 
 var _bTrack=buildTrack;buildTrack=function(id){sceneryReset();_bTrack(id);try{sceneryAdd()}catch(e){console.warn('scenery',e)}try{toonProps()}catch(e){console.warn('toon',e)}try{padsAdd()}catch(e){console.warn('pads',e)}try{edgeFill()}catch(e){console.warn('edge',e)}try{standFans(trackGroup)}catch(e){}try{if(MAPS[curMap]&&MAPS[curMap].toonRing)toonPass(scene)}catch(e){}};
+/* cutscene hook (X: Born to Rocket episodes): build a track and hand its group + centerline to tools/episode scripts. Read-only, not used by the game itself. */
+window.BSTRACK={build:function(id){buildTrack(id);return {G:trackGroup,P:P,TX:TX,TZ:TZ,NX:NX,NZ:NZ,ANG:ANG,H:H,N:N,DS:DS,HALF:HALF,E:E,SL:SL,RL:RL,map:MAPS[curMap],bg:scene.background,fog:scene.fog,lights:scene.children.filter(function(o){return o.isLight})}}};
 buildTrack('ring');
 
 /* ================= BRICK CARS (original designs) ================= */

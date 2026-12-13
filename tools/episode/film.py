@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 THREE = open(os.path.join(HERE, '..', 'promo', 'three.min.js'), 'rb').read()
 # hosts let through for the real Higgsfield GLB cars: the GLTFLoader (jsdelivr) and the two GLB CDNs
 ALLOW = ('cdn.jsdelivr.net', 'd8j0ntlcm91z4.cloudfront.net', 'd2ol7oe51mr4n9.cloudfront.net')
-GLB_IDS = ('x', 'blaze', 'shifter')
+GLB_IDS = tuple(os.environ.get('EP_GLBS', 'x,blaze,shifter').split(','))  # e.g. EP_GLBS=x,blaze,shifter,techno,hunter
 # waits for each GLB with BSGLB.get; resolves with the ids that arrived (BSGLB.get never calls back on failure, so it times out)
 PRELOAD = """(ids)=>new Promise(res=>{var ok=[],n=0,done=false;function fin(){if(!done){done=true;res(ok)}}
   if(!window.BSGLB){fin();return}setTimeout(fin,60000);
