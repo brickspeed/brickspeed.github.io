@@ -1,0 +1,39 @@
+# X: Born to Rocket: series bible and daily log
+
+Vertical Instagram Reels on @brickspeed_official. One episode a day, choose-your-path: every episode ends
+with an A/B choice and the most-voted path in the comments becomes the next episode (random if no votes).
+
+## World
+Every car has its own ability, and they all race to become the ultimate champion.
+
+| Car | Ability | Look | Personality |
+|-----|---------|------|-------------|
+| X | ROCKET | white/silver Legendary car with red fins and a rocket booster (Higgsfield GLB `x`) | brand new, eager, his rocket doesn't work yet |
+| Blaze | TURBO | orange hot-rod (GLB `blaze`) | cocky, laughs a lot, Shifter's buddy |
+| Shifter | GEARS | dark green muscle car (GLB `shifter`) | cool, sly, laughs with Blaze |
+
+Setting so far: a night-time maker workshop. X was 3D-printed on the printer bed.
+
+## Episodes
+| Ep | Path chosen | What happens | A | B | Votes |
+|----|-------------|--------------|---|---|-------|
+| 1 | (start) | X is printed, a power surge wakes him, his rocket fizzles, Blaze and Shifter laugh | Train in secret and fix his rocket | Challenge Blaze and Shifter to a race | (fill in when EP2 is made) |
+
+## Format of every episode (Reels cut)
+- 30 to 40 s, 1080x1920, 24 fps. No shot longer than 2 s (fast cuts, punch-ins).
+- Starts with the recap: "In this world, every car has its own ability, and they all race to become the ultimate champion!"
+  over quick shots of the cars with name + ability tags, then the title card "X: Born to Rocket · Episode N".
+  From EP2 on, add one line on the previous episode and which path won.
+- Narration: ElevenLabs voice "Johnny Boy - Action Story Narrator", voice_id `7tRwuZTD1EWi6nydVerp`, model `eleven_v4`,
+  generations_count 1. Word timings from the result drive the captions.
+- Burned-in captions (Poppins Bold, yellow keywords), synced sound effects, A/B choice cards, "Comment A or B".
+- Instagram caption: short hook + "Comment A or B" + the two options + hashtags (see ep1/caption.txt).
+
+## Pipeline
+1. `python3 -m http.server 8777` in the repo root.
+2. Write `tools/episode/epN.js` (same EP.init / EP.render(t) / EP.DUR contract as ep1.js).
+3. `python3 tools/episode/film.py tools/episode/epN.js /tmp/epN 24 2 all` (1080x1920; renders in chunks of about 150 frames).
+4. Sound: an `epN_sound.py` like ep1_sound.py, synced to the epN.js beats.
+5. Narration with ElevenLabs, then `reel.py` (edit list, captions, A/B cards) to cut the Reel.
+6. Send the Reel to the owner for approval. Post only after their OK, at 18:00 Europe/Ljubljana.
+7. Add the episode row above and commit everything to this branch.
