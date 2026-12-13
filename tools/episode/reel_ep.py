@@ -75,14 +75,16 @@ shots, t = [], 0.0
 def add(lst, part):
     global t
     for s in lst: shots.append(dict(kind=s[0], fr=s[1], src=s[2], dur=s[3], z=s[4], cx=s[5], cy=s[6], ex=s[7], t0=t, part=part)); t += s[3]
-TOP_REPLY_T = None
-if TOP:
+intro0 = len(shots); add(INTRO, 'intro'); title_i = len(shots) - 1
+TOP_REPLY_T = None; top0 = len(shots)
+if TOP:  # the top comment + our voiced reply take the place of the "last time / you chose" segment
     rep = [v for v in VOL if v[2][0] == 'top']
     if rep: TOP_REPLY_T = rep[0][2][2]
     top_len = max(3.7, (TOP_REPLY_T + rep[0][1] - rep[0][0] + 0.6) if rep else 3.7)
     nsh = int(np.ceil(top_len / 1.85)); fl = TOP['frames']
     add([('still', TOP['fr'], fl[i % len(fl)], top_len / nsh, 1.12 + 0.12 * (i % 2), 0.5, 0.48, {'top': 1}) for i in range(nsh)], 'top')
-intro0 = len(shots); add(INTRO, 'intro'); prev0 = len(shots); add(PREV, 'prev'); main0 = len(shots); add(MAIN, 'main')
+    PREV = []
+prev0 = len(shots); add(PREV, 'prev'); main0 = len(shots); add(MAIN, 'main')
 end_t0 = t + END_START_SHIFT
 shots[-1]['dur'] += END_START_SHIFT; t = end_t0
 end0 = len(shots)
@@ -92,7 +94,7 @@ TOTAL = t
 assert all(s['dur'] <= 2.0 + 1e-6 for s in shots), [(i, s['dur']) for i, s in enumerate(shots) if s['dur'] > 2]
 def where(w):
     part, i, off = w
-    if part == 'top': return off
+    if part == 'top': return shots[top0]['t0'] + off
     if part == 'intro': return shots[intro0 + i]['t0'] + off
     if part == 'main': return shots[main0 + i]['t0'] + off
     if part == 'prev': return shots[prev0 + i]['t0'] + off
@@ -213,7 +215,7 @@ for n in range(NF):
         paste(fr, TAGS[key], W / 2, 430, pop(lt / 0.22))
     if ex.get('top'):
         fr = cv2.addWeighted(cv2.GaussianBlur(fr, (0, 0), 16), 0.5, np.zeros_like(fr), 0.5, 0)
-        tt0 = tt - shots[0]['t0']; cy = 640 if TOPREPLY is not None else 880
+        tt0 = tt - shots[top0]['t0']; cy = 640 if TOPREPLY is not None else 880
         paste(fr, TOPCARD, W / 2, cy, pop(tt0 / 0.3) if tt0 < 0.3 else 1.0)
         if TOPREPLY is not None and tt0 >= TOP_REPLY_T - 0.15:
             k = tt0 - TOP_REPLY_T + 0.15; paste(fr, TOPREPLY, W / 2 + 40, cy + TOPCARD.height / 2 + TOPREPLY.height / 2 + 6, pop(k / 0.3) if k < 0.3 else 1.0)
@@ -267,13 +269,13 @@ for s in shots:  # picture-synced sound for the story shots
         addst(sfx, fade(EPS[s['fr']][a:b]), s['t0'], 0.8 if s['part'] == 'prev' else 1.0)
     elif s['part'] == 'intro':
         addst(sfx, whoosh(), max(0, s['t0'] - 0.18), 0.5); addst(sfx, hit(0.7), s['t0'], 0.35)
-addst(sfx, hit(1.6, 1.0), shots[main0 - 1]['t0'] if not PREV else shots[prev0 - 1]['t0'], 0.9)  # title impact
+addst(sfx, hit(1.6, 1.0), shots[title_i]['t0'], 0.9)  # title impact
 if TOP:
-    addst(sfx, whoosh(0.4), 0, 0.5); ding = np.sin(2 * np.pi * 1318 * np.arange(int(.6 * SR)) / SR) * np.exp(-np.arange(int(.6 * SR)) / SR * 7)
-    addst(sfx, ding, 0.12, 0.12)
-    if TOP_REPLY_T is not None: addst(sfx, whoosh(0.3), max(0, TOP_REPLY_T - 0.25), 0.35)
-    addst(sfx, np.sin(2 * np.pi * 1760 * np.arange(int(.6 * SR)) / SR) * np.exp(-np.arange(int(.6 * SR)) / SR * 7), 0.24, 0.1)
-n = int(shots[(prev0 if PREV else main0) - 1]['t0'] * SR); rise = bp(rng.standard_normal(n), 300, 6000) * np.linspace(0, 1, n) ** 3
+    T0 = shots[top0]['t0']; addst(sfx, whoosh(0.4), max(0, T0 - 0.2), 0.5); ding = np.sin(2 * np.pi * 1318 * np.arange(int(.6 * SR)) / SR) * np.exp(-np.arange(int(.6 * SR)) / SR * 7)
+    addst(sfx, ding, T0 + 0.12, 0.12)
+    if TOP_REPLY_T is not None: addst(sfx, whoosh(0.3), T0 + max(0, TOP_REPLY_T - 0.25), 0.35)
+    addst(sfx, np.sin(2 * np.pi * 1760 * np.arange(int(.6 * SR)) / SR) * np.exp(-np.arange(int(.6 * SR)) / SR * 7), T0 + 0.24, 0.1)
+n = int(shots[title_i]['t0'] * SR); rise = bp(rng.standard_normal(n), 300, 6000) * np.linspace(0, 1, n) ** 3
 addst(sfx, rise, 0, 0.25)
 # intro music bed: pulsing low synth on 120 bpm
 n = int(shots[main0]['t0'] * SR); tb = np.arange(n) / SR
