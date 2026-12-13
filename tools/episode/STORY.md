@@ -12,12 +12,14 @@ Every car has its own ability, and they all race to become the ultimate champion
 | Blaze | TURBO | orange hot-rod (GLB `blaze`) | cocky, laughs a lot, Shifter's buddy |
 | Shifter | GEARS | dark green muscle car (GLB `shifter`) | cool, sly, laughs with Blaze |
 
-Setting so far: a night-time maker workshop. X was 3D-printed on the printer bed.
+Setting so far: a night-time maker workshop. X was 3D-printed on the printer bed. Since EP2 X has an orange booster (printed onto his rocket end) and his rocket works.
+Note for scenes: X's model faces local +z (his rocket end is -z); Blaze and Shifter face -z. See ep2.js (headlights moved to X's front).
 
 ## Episodes
 | Ep | Path chosen | What happens | A | B | Votes | Posted |
 |----|-------------|--------------|---|---|-------|--------|
-| 1 | (start) | X is printed, a power surge wakes him, his rocket fizzles, Blaze and Shifter laugh | Train in secret and fix his rocket | Challenge Blaze and Shifter to a race | (fill in when EP2 is made) | 2026-12-13 12:24 https://www.instagram.com/reel/Dg4w8O8MWGz/ (media id 18057971999810564) |
+| 1 | (start) | X is printed, a power surge wakes him, his rocket fizzles, Blaze and Shifter laugh | Train in secret and fix his rocket | Challenge Blaze and Shifter to a race | A (owner's pick, made right after EP1) | 2026-12-13 12:24 https://www.instagram.com/reel/Dg4w8O8MWGz/ (media id 18057971999810564) |
+| 2 | A: train in secret | Night, the rivals sleep; the printer prints X a booster; tests: cough, jolt, FULL ROCKET + spin-stop; the noise wakes Blaze and Shifter, they roll up to him | Race them right now | Hide the rocket and keep it secret | (fill in when EP3 is made) | not yet |
 
 ## Format of every episode (Reels cut)
 - 30 to 40 s, 1080x1920, 24 fps. No shot longer than 2 s (fast cuts, punch-ins).
