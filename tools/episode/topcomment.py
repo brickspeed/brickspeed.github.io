@@ -59,3 +59,18 @@ def card(user, text, likes, w=960):
 if __name__ == '__main__':
     import sys
     c = card(sys.argv[1], sys.argv[2], int(sys.argv[3])); c.save(sys.argv[4]); print(c.size)
+
+def reply_card(text, w=900, who='brickspeed_official'):
+    """Our reply bubble (dark, orange outline, tail on the right) shown under the top comment."""
+    f_u, f_t = ImageFont.truetype(FONT, 44), ImageFont.truetype(FONT, 52)
+    tmp = ImageDraw.Draw(Image.new('RGBA', (10, 10)))
+    lines = _wrap(tmp, text.replace("\n", " "), f_t, w - 90, 5)
+    h = 110 + len(lines) * 68 + 40
+    im = Image.new('RGBA', (w, h + 44), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 40, w - 1, h + 40 - 1), 42, fill=(24, 26, 38, 245), outline=ORG + (255,), width=7)
+    d.polygon([(w - 230, 46), (w - 130, 46), (w - 110, 0)], fill=(24, 26, 38, 245))      # tail pointing up at the comment
+    d.line([(w - 232, 43), (w - 110, 2), (w - 128, 43)], fill=ORG + (255,), width=7)
+    d.text((42, 62), '@' + who + ' replied', font=f_u, fill=ORG + (255,))
+    y = 132
+    for ln in lines: d.text((42, y), ln, font=f_t, fill=(255, 255, 255, 255)); y += 68
+    return im

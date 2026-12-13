@@ -8,7 +8,7 @@ from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 
 VO, WORDS, OUT = sys.argv[1:4]
-TOP = json.load(open(sys.argv[4])) if len(sys.argv) > 4 and sys.argv[4] != 'none' else None  # {user,text,likes,fr,frame,frame2}
+TOP = json.load(open(sys.argv[4])) if len(sys.argv) > 4 and sys.argv[4] != 'none' else None  # {user,text,likes,reply,fr,frames:[..]}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 FRS = {'ep1': '/tmp/epF', 'ep2': '/tmp/ep2F'}
 SNDS = {'ep1': '/home/claude/out/X Born to Rocket EP1 sound.wav', 'ep2': '/home/claude/out/X Born to Rocket EP2 sound.wav'}
@@ -75,7 +75,13 @@ shots, t = [], 0.0
 def add(lst, part):
     global t
     for s in lst: shots.append(dict(kind=s[0], fr=s[1], src=s[2], dur=s[3], z=s[4], cx=s[5], cy=s[6], ex=s[7], t0=t, part=part)); t += s[3]
-if TOP: add([('still', TOP['fr'], TOP['frame'], 1.8, 1.15, 0.5, 0.5, {'top': 1}), ('still', TOP['fr'], TOP['frame2'], 1.9, 1.3, 0.5, 0.45, {'top': 1})], 'top')
+TOP_REPLY_T = None
+if TOP:
+    rep = [v for v in VOL if v[2][0] == 'top']
+    if rep: TOP_REPLY_T = rep[0][2][2]
+    top_len = max(3.7, (TOP_REPLY_T + rep[0][1] - rep[0][0] + 0.6) if rep else 3.7)
+    nsh = int(np.ceil(top_len / 1.85)); fl = TOP['frames']
+    add([('still', TOP['fr'], fl[i % len(fl)], top_len / nsh, 1.12 + 0.12 * (i % 2), 0.5, 0.48, {'top': 1}) for i in range(nsh)], 'top')
 intro0 = len(shots); add(INTRO, 'intro'); prev0 = len(shots); add(PREV, 'prev'); main0 = len(shots); add(MAIN, 'main')
 end_t0 = t + END_START_SHIFT
 shots[-1]['dur'] += END_START_SHIFT; t = end_t0
@@ -86,6 +92,7 @@ TOTAL = t
 assert all(s['dur'] <= 2.0 + 1e-6 for s in shots), [(i, s['dur']) for i, s in enumerate(shots) if s['dur'] > 2]
 def where(w):
     part, i, off = w
+    if part == 'top': return off
     if part == 'intro': return shots[intro0 + i]['t0'] + off
     if part == 'main': return shots[main0 + i]['t0'] + off
     if part == 'prev': return shots[prev0 + i]['t0'] + off
@@ -97,7 +104,8 @@ if os.environ.get('PLACE_ONLY'): print(json.dumps({'total': TOTAL, 'vo': vo_plac
 words = [w for w in json.load(open(WORDS)) if not w['text'].startswith('[') and not w['text'].endswith(']')]
 def clean(s): return s.strip('.!?:,').lower()
 caps = []  # (t_on, t_off, [words])
-for a, b, o in vo_place:
+for (a, b, o), (_, _, wh) in zip(vo_place, VOL):
+    if wh[0] == 'top': continue  # the reply bubble already shows this line
     ws = [w for w in words if a - 0.01 <= w['start'] < b]
     chunk = []
     for j, w in enumerate(ws):
@@ -140,6 +148,7 @@ def pill_card(letter, text, col, dim=False):
 CARD_A, CARD_B = pill_card('A', 'RACE THEM RIGHT NOW', ORG), pill_card('B', 'HIDE THE ROCKET', (40, 170, 255))
 import topcomment
 TOPCARD = topcomment.card(TOP['user'], TOP['text'], TOP['likes']) if TOP else None
+TOPREPLY = topcomment.reply_card(TOP['reply']) if TOP and TOP.get('reply') and TOP_REPLY_T is not None else None
 CARD_CH = pill_card('A', 'TRAIN IN SECRET', ORG)
 CHOSE = text_img([('YOU CHOSE', YEL)], 110, 12)
 PREVTAG = text_img([('LAST TIME', (255, 255, 255))], 64, 9)
@@ -204,7 +213,10 @@ for n in range(NF):
         paste(fr, TAGS[key], W / 2, 430, pop(lt / 0.22))
     if ex.get('top'):
         fr = cv2.addWeighted(cv2.GaussianBlur(fr, (0, 0), 16), 0.5, np.zeros_like(fr), 0.5, 0)
-        tt0 = tt - shots[0]['t0']; paste(fr, TOPCARD, W / 2, 880, pop(tt0 / 0.3) if tt0 < 0.3 else 1.0)
+        tt0 = tt - shots[0]['t0']; cy = 640 if TOPREPLY is not None else 880
+        paste(fr, TOPCARD, W / 2, cy, pop(tt0 / 0.3) if tt0 < 0.3 else 1.0)
+        if TOPREPLY is not None and tt0 >= TOP_REPLY_T - 0.15:
+            k = tt0 - TOP_REPLY_T + 0.15; paste(fr, TOPREPLY, W / 2 + 40, cy + TOPCARD.height / 2 + TOPREPLY.height / 2 + 6, pop(k / 0.3) if k < 0.3 else 1.0)
     if ex.get('prev'):  # flashback look: cooler, darker, "LAST TIME" tag
         fr = cv2.addWeighted(fr, 0.72, np.full_like(fr, (90, 40, 20)), 0.28, 0)
         paste(fr, PREVTAG, W / 2, 300)
@@ -258,7 +270,9 @@ for s in shots:  # picture-synced sound for the story shots
 addst(sfx, hit(1.6, 1.0), shots[main0 - 1]['t0'] if not PREV else shots[prev0 - 1]['t0'], 0.9)  # title impact
 if TOP:
     addst(sfx, whoosh(0.4), 0, 0.5); ding = np.sin(2 * np.pi * 1318 * np.arange(int(.6 * SR)) / SR) * np.exp(-np.arange(int(.6 * SR)) / SR * 7)
-    addst(sfx, ding, 0.12, 0.12); addst(sfx, np.sin(2 * np.pi * 1760 * np.arange(int(.6 * SR)) / SR) * np.exp(-np.arange(int(.6 * SR)) / SR * 7), 0.24, 0.1)
+    addst(sfx, ding, 0.12, 0.12)
+    if TOP_REPLY_T is not None: addst(sfx, whoosh(0.3), max(0, TOP_REPLY_T - 0.25), 0.35)
+    addst(sfx, np.sin(2 * np.pi * 1760 * np.arange(int(.6 * SR)) / SR) * np.exp(-np.arange(int(.6 * SR)) / SR * 7), 0.24, 0.1)
 n = int(shots[(prev0 if PREV else main0) - 1]['t0'] * SR); rise = bp(rng.standard_normal(n), 300, 6000) * np.linspace(0, 1, n) ** 3
 addst(sfx, rise, 0, 0.25)
 # intro music bed: pulsing low synth on 120 bpm
