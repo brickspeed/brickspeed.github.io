@@ -28,8 +28,8 @@ bomber (TRAP), chase (TRACTOR), chrono (SLOW TIME), elf (TANGLE), glider (SMOOTH
 ## Episodes
 | Ep | Path chosen | What happens | A | B | Votes | Posted |
 |----|-------------|--------------|---|---|-------|--------|
-| 1 | (start) | X is printed, a power surge wakes him, his rocket fizzles, Blaze and Shifter laugh | Train in secret and fix his rocket | Challenge Blaze and Shifter to a race | A (owner's pick, made right after EP1) | 2026-12-13 12:24 https://www.instagram.com/reel/Dg4w8O8MWGz/ (media id 18057971999810564) |
-| 2 | A: train in secret | Night, the rivals sleep; the printer prints X a booster; tests: cough, jolt, FULL ROCKET + spin-stop; the noise wakes Blaze and Shifter, they roll up to him | Race them right now | Hide the rocket and keep it secret | (fill in when EP3 is made) | not yet |
+| 1 | (start) | X is printed, a power surge wakes him, his rocket fizzles, Blaze and Shifter laugh | Train in secret and fix his rocket | Challenge Blaze and Shifter to a race | A (owner's pick, made right after EP1); comments: A 2 votes (enri_kke12, nathanisbacklol), B 0 | 2026-12-13 12:24 https://www.instagram.com/reel/Dg4w8O8MWGz/ (media id 18057971999810564) |
+| 2 | A: train in secret | Night, the rivals sleep; the printer prints X a booster; tests: cough, jolt, FULL ROCKET + spin-stop; the noise wakes Blaze and Shifter, they roll up to him | Race them right now | Hide the rocket and keep it secret | (fill in when EP3 is made) | 2026-12-13 18:01 https://www.instagram.com/reel/Dg5XbsJBbh9/ (media id 18137601232665822) |
 
 ## Format of every episode (Reels cut)
 - 30 to 40 s, 1080x1920, 24 fps. No shot longer than 2 s (fast cuts, punch-ins).
