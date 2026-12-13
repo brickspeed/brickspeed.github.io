@@ -15,6 +15,16 @@ Every car has its own ability, and they all race to become the ultimate champion
 Setting so far: a night-time maker workshop. X was 3D-printed on the printer bed. Since EP2 X has an orange booster (printed onto his rocket end) and his rocket works.
 Note for scenes: X's model faces local +z (his rocket end is -z); Blaze and Shifter face -z. See ep2.js (headlights moved to X's front).
 
+## Track episodes (owner's rules)
+- When the story goes to a race track, film it **cinematic** (staged like ep1.js / ep2.js: exact moves, our own cameras), not raw gameplay.
+- Use **different camera angles** all the time: low kerb-level shots, helicopter/overhead, side tracking, in-front-looking-back, behind-the-car chase, wide crowd shots, close-ups on faces/headlights.
+- Always **6 to 8 NPC cars** on the track as side characters (from the game's Higgsfield cars below), with small reactions of their own, not just background.
+- Tracks in the game (tester/index.html MAPS): Brick Ring, Sunset Speedway, Brick Canyon, Frost Canyon, Sky Bridge, Hill Rush, Neon City, Midnight Drift, Queens.
+- The track code is private to the game's scope: to build an episode on a track, add one small read-only hook in tester/index.html that exposes the track builder and scene to the episode script (no change for players).
+
+## Other cars available as NPCs / new cast (Higgsfield GLBs already in the game, BSGLB ids)
+bomber (TRAP), chase (TRACTOR), chrono (SLOW TIME), elf (TANGLE), glider (SMOOTH), hunter (LOCK ON), police (SIREN), rally (RALLY), reindeer (HOP), rewind (TIME BACK), santa (SLEIGH), skydrive (SKY LAUNCH), snowman (SNOWBALL), starter (LAUNCH), swap (SWAP), techno (FLIP).
+
 ## Episodes
 | Ep | Path chosen | What happens | A | B | Votes | Posted |
 |----|-------------|--------------|---|---|-------|--------|
