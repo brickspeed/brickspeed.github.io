@@ -182,8 +182,9 @@ def pop(k):  # 0..1 -> overshoot scale
     k = min(1, max(0, k)); return 1 + 0.18 * np.sin(np.pi * k) * (1 - k) * 2 if k < 1 else 1.0
 
 cache = {}
+NFR = {k: len([f for f in os.listdir(v) if f.endswith('.jpg')]) for k, v in FRS.items() if os.path.isdir(v)}
 def src_frame(fr, i):
-    i = int(min(623, max(0, i)))
+    i = int(min(NFR[fr] - 1, max(0, i)))
     if (fr, i) not in cache:
         if len(cache) > 40: cache.pop(next(iter(cache)))
         cache[(fr, i)] = cv2.imread(os.path.join(FRS[fr], '%04d.jpg' % i))

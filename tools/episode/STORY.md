@@ -25,6 +25,11 @@ Note for scenes: X's model faces local +z (his rocket end is -z); Blaze and Shif
 ## Other cars available as NPCs / new cast (Higgsfield GLBs already in the game, BSGLB ids)
 bomber (TRAP), chase (TRACTOR), chrono (SLOW TIME), elf (TANGLE), glider (SMOOTH), hunter (LOCK ON), police (SIREN), rally (RALLY), reindeer (HOP), rewind (TIME BACK), santa (SLEIGH), skydrive (SKY LAUNCH), snowman (SNOWBALL), starter (LAUNCH), swap (SWAP), techno (FLIP).
 
+## Pre-made episodes
+- **EP3, path A ("Midnight Race")** is already made (13 Dec): tools/episode/ep3.js (workshop challenge -> Midnight Drift track via the BSTRACK hook in tester/index.html, 7 NPCs: Techno flips, Glider + Rally flash, Bomber laughs, Chrono watches, Hunter's red lock-on, Starter's countdown lights; one-lap race with lead changes, Shifter's drift, Blaze's TURBO, X's FULL ROCKET, overheating booster, side by side to the line), ep3_sound.py, narration take (ep3a/vo_words.json; recap lines come from EP2's take), cut script ep3a/reel_ep3a.py, caption ep3a/caption.txt. Frames are rendered with EP_GLBS=x,blaze,shifter,techno,glider,rally,starter,bomber,chrono,hunter.
+  If EP2's vote is A: only add the TOP COMMENT part ("Last time... you chose:" + card + voiced reply, generated as one short ElevenLabs take) after the title card, re-cut, and send it for approval. New A/B: A = keep the rocket ON (win it all or blow up), B = turn it OFF and trust his wheels.
+  If EP2's vote is B (hide the rocket): make EP3 for path B as usual and keep this one for later.
+
 ## Episodes
 | Ep | Path chosen | What happens | A | B | Votes | Posted |
 |----|-------------|--------------|---|---|-------|--------|
