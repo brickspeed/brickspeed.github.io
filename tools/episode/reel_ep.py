@@ -76,11 +76,12 @@ def add(lst, part):
     global t
     for s in lst: shots.append(dict(kind=s[0], fr=s[1], src=s[2], dur=s[3], z=s[4], cx=s[5], cy=s[6], ex=s[7], t0=t, part=part)); t += s[3]
 intro0 = len(shots); add(INTRO, 'intro'); title_i = len(shots) - 1
-TOP_REPLY_T = None; top0 = len(shots)
+TOP_REPLY_T = None; TOP_CARD_T = 0.0; top0 = len(shots)
 if TOP:  # the top comment + our voiced reply take the place of the "last time / you chose" segment
-    rep = [v for v in VOL if v[2][0] == 'top']
+    rep = [v for v in VOL if v[2][0] == 'top']; lead = [v for v in VOL if v[2][0] == 'toplead']
     if rep: TOP_REPLY_T = rep[0][2][2]
-    top_len = max(3.7, (TOP_REPLY_T + rep[0][1] - rep[0][0] + 0.6) if rep else 3.7)
+    TOP_CARD_T = (lead[0][2][2] + lead[0][1] - lead[0][0] - 0.05) if lead else 0.0   # card pops as "...you chose:" ends
+    top_len = max([3.7, TOP_CARD_T + 2.5] + [v[2][2] + v[1] - v[0] + 0.6 for v in rep + lead])
     nsh = int(np.ceil(top_len / 1.85)); fl = TOP['frames']
     add([('still', TOP['fr'], fl[i % len(fl)], top_len / nsh, 1.12 + 0.12 * (i % 2), 0.5, 0.48, {'top': 1}) for i in range(nsh)], 'top')
     PREV = []
@@ -94,7 +95,7 @@ TOTAL = t
 assert all(s['dur'] <= 2.0 + 1e-6 for s in shots), [(i, s['dur']) for i, s in enumerate(shots) if s['dur'] > 2]
 def where(w):
     part, i, off = w
-    if part == 'top': return shots[top0]['t0'] + off
+    if part in ('top', 'toplead'): return shots[top0]['t0'] + off
     if part == 'intro': return shots[intro0 + i]['t0'] + off
     if part == 'main': return shots[main0 + i]['t0'] + off
     if part == 'prev': return shots[prev0 + i]['t0'] + off
@@ -116,11 +117,11 @@ for (a, b, o), (_, _, wh) in zip(vo_place, VOL):
         weak = clean(txt) in ('to', 'a', 'and', 'the', 'is', 'his', 'in', 'its', 'or') or txt.endswith(':')
         last_word_next = nx[-1] in '.!?' and len(chunk) < 4
         if (len(chunk) >= 3 and not weak and not last_word_next) or len(chunk) == 5 or txt[-1] in '.!?' or txt.endswith('...'):
-            caps.append([o + chunk[0]['start'] - a, o + chunk[-1]['end'] - a, chunk]); chunk = []
-    if chunk: caps.append([o + chunk[0]['start'] - a, o + chunk[-1]['end'] - a, chunk])
+            caps.append([o + chunk[0]['start'] - a, o + chunk[-1]['end'] - a, chunk, wh[0]]); chunk = []
+    if chunk: caps.append([o + chunk[0]['start'] - a, o + chunk[-1]['end'] - a, chunk, wh[0]])
 for i in range(len(caps)):  # hold each caption until the next one (max 0.6 s extra)
     nxt = caps[i + 1][0] if i + 1 < len(caps) else TOTAL
-    caps[i][1] = min(nxt, caps[i][1] + 0.6)
+    caps[i][1] = min(nxt, caps[i][1] + (0.1 if caps[i][3] == 'toplead' else 0.6))  # the lead-in caption clears before the card
 HOT = {'x', 'rocket', 'champion', 'ability', 'almost', 'a', 'b', 'race', 'secret'}
 
 def text_img(parts, size, stroke=10):  # parts: [(text, color)] on one line
@@ -132,7 +133,7 @@ def text_img(parts, size, stroke=10):  # parts: [(text, color)] on one line
         d.text((x, stroke), txt, font=f, fill=col + (255,), stroke_width=stroke, stroke_fill=(0, 0, 0, 255)); x += ww + gap
     return im
 cap_imgs = []
-for on, off, ch in caps:
+for on, off, ch, _k in caps:
     parts = [(w['text'].replace('...', '').upper(), YEL if clean(w['text']) in HOT else (255, 255, 255)) for w in ch]
     parts = [p for p in parts if p[0]]
     im = text_img(parts, 96)
@@ -215,8 +216,8 @@ for n in range(NF):
         paste(fr, TAGS[key], W / 2, 430, pop(lt / 0.22))
     if ex.get('top'):
         fr = cv2.addWeighted(cv2.GaussianBlur(fr, (0, 0), 16), 0.5, np.zeros_like(fr), 0.5, 0)
-        tt0 = tt - shots[top0]['t0']; cy = 640 if TOPREPLY is not None else 880
-        paste(fr, TOPCARD, W / 2, cy, pop(tt0 / 0.3) if tt0 < 0.3 else 1.0)
+        tt0 = tt - shots[top0]['t0']; cy = 640 if TOPREPLY is not None else 880; kc = tt0 - TOP_CARD_T
+        if kc >= 0: paste(fr, TOPCARD, W / 2, cy, pop(kc / 0.3) if kc < 0.3 else 1.0)
         if TOPREPLY is not None and tt0 >= TOP_REPLY_T - 0.15:
             k = tt0 - TOP_REPLY_T + 0.15; paste(fr, TOPREPLY, W / 2 + 40, cy + TOPCARD.height / 2 + TOPREPLY.height / 2 + 6, pop(k / 0.3) if k < 0.3 else 1.0)
     if ex.get('prev'):  # flashback look: cooler, darker, "LAST TIME" tag
@@ -237,7 +238,7 @@ for n in range(NF):
     if ex.get('flash') and lt < 0.16:
         fr = cv2.addWeighted(fr, lt / 0.16, np.full_like(fr, 255), 1 - lt / 0.16, 0)
     if n % 1 == 0:
-        for (on, off, _), im in zip(caps, cap_imgs):
+        for (on, off, _, _k), im in zip(caps, cap_imgs):
             if on <= tt < off: paste(fr, im, W / 2, 1310, pop((tt - on) / 0.12) if tt - on < 0.12 else 1.0); break
     if s['part'] == 'end' and lt < 2 / FPS and si != end0:  # tiny white blink on end-card cuts
         fr = cv2.addWeighted(fr, 0.75, np.full_like(fr, 255), 0.25, 0)
@@ -271,10 +272,10 @@ for s in shots:  # picture-synced sound for the story shots
         addst(sfx, whoosh(), max(0, s['t0'] - 0.18), 0.5); addst(sfx, hit(0.7), s['t0'], 0.35)
 addst(sfx, hit(1.6, 1.0), shots[title_i]['t0'], 0.9)  # title impact
 if TOP:
-    T0 = shots[top0]['t0']; addst(sfx, whoosh(0.4), max(0, T0 - 0.2), 0.5); ding = np.sin(2 * np.pi * 1318 * np.arange(int(.6 * SR)) / SR) * np.exp(-np.arange(int(.6 * SR)) / SR * 7)
-    addst(sfx, ding, T0 + 0.12, 0.12)
+    T0 = shots[top0]['t0']; addst(sfx, whoosh(0.4), max(0, T0 + TOP_CARD_T - 0.2), 0.5); ding = np.sin(2 * np.pi * 1318 * np.arange(int(.6 * SR)) / SR) * np.exp(-np.arange(int(.6 * SR)) / SR * 7)
+    addst(sfx, ding, T0 + TOP_CARD_T + 0.12, 0.12)
     if TOP_REPLY_T is not None: addst(sfx, whoosh(0.3), T0 + max(0, TOP_REPLY_T - 0.25), 0.35)
-    addst(sfx, np.sin(2 * np.pi * 1760 * np.arange(int(.6 * SR)) / SR) * np.exp(-np.arange(int(.6 * SR)) / SR * 7), T0 + 0.24, 0.1)
+    addst(sfx, np.sin(2 * np.pi * 1760 * np.arange(int(.6 * SR)) / SR) * np.exp(-np.arange(int(.6 * SR)) / SR * 7), T0 + TOP_CARD_T + 0.24, 0.1)
 n = int(shots[title_i]['t0'] * SR); rise = bp(rng.standard_normal(n), 300, 6000) * np.linspace(0, 1, n) ** 3
 addst(sfx, rise, 0, 0.25)
 # intro music bed: pulsing low synth on 120 bpm
