@@ -316,10 +316,10 @@ function rivalB(i,t){/* i 0 = Blaze, 1 = Shifter */
 function renderB(tr){
   var t=Math.min(tr,FREEZE),frozen=tr>=FREEZE,cx=cars.x,o=xB(t);
   cx.rig.position.set(o.x,0,LANE);cx.rig.rotation.set(0,-PI/2,0);squash(cx,o.s);cx.sq.position.y=o.lift;cx.sq.rotation.set(0,o.ay,o.r);spinWheels(cx,o.x);
-  setHead(cx,0,o.hl);setHead(cx,1,o.hl);cx.heads.forEach(function(h){h.g.scale.multiplyScalar(.35)});
+  setHead(cx,0,o.hl);setHead(cx,1,o.hl);cx.heads.forEach(function(h){h.g.visible=false;h.disc.visible=false});
   setFlame(E.B,o.fl,0,t);
   [cars.blaze,cars.shifter].forEach(function(c,i){var r=rivalB(i,t);c.rig.position.set(r.x,0,r.z);c.rig.rotation.set(0,r.yaw,0);squash(c,r.s);c.sq.position.y=0;c.sq.rotation.set(r.p,0,0);spinWheels(c,r.dist);
-    setHead(c,0,r.hd);setHead(c,1,r.hd);c.heads.forEach(function(h){h.g.scale.multiplyScalar(.35)})});
+    setHead(c,0,r.hd);setHead(c,1,r.hd);c.heads.forEach(function(h){h.g.visible=false;h.disc.visible=false})});
   /* box: the burn hole + smoke */
   var jk=t>10.9&&t<11.35?Math.sin(PI*seg(t,10.9,11.35)):0;E.jet.visible=jk>.02;E.jet.scale.set(1,.4+jk,1);E.jet.position.y=3.2+.8*(.4+jk);E.jet.material.opacity=jk;E.jetG.material.opacity=jk*.9;E.jetL.intensity=5*jk;
   E.hole.visible=t>10.95;E.holeGlow.material.opacity=t>10.95?(.9*Math.exp(-(t-10.95)*1.2)+.15)*(.8+.2*Math.sin(t*20)):0;

@@ -9,7 +9,7 @@ from scipy.signal import butter, sosfilt
 
 VO, WORDS, OUT = sys.argv[1:4]
 TOP = json.load(open(sys.argv[4])) if len(sys.argv) > 4 and sys.argv[4] != 'none' else None  # {user,text,likes,reply,fr,frames:[..]}
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FRS = {'ep1': '/tmp/epF', 'ep2': '/tmp/ep2F', 'ep3': '/tmp/ep3F', 'ep3b': '/tmp/ep3bF'}
 SNDS = {'ep1': '/home/claude/out/X Born to Rocket EP1 sound.wav', 'ep2': '/home/claude/out/X Born to Rocket EP2 sound.wav', 'ep3': '/home/claude/out/X Born to Rocket EP3A sound.wav', 'ep3b': '/home/claude/out/X Born to Rocket EP3B sound.wav'}
 W, H, FPS, SR = 1080, 1920, 24, 48000
@@ -97,6 +97,8 @@ for (a, b, o), (_, _, wh) in zip(vo_place, VOL):
     ws = [w for w in words if a - 0.01 <= w['start'] < b]
     chunk = []
     for j, w in enumerate(ws):
+        if chunk and sum(len(clean(x['text'])) + 1 for x in chunk) + len(clean(w['text'])) > 16:  # keep each caption inside the frame
+            caps.append([o + chunk[0]['start'] - a, o + chunk[-1]['end'] - a, chunk, wh[0]]); chunk = []
         chunk.append(w)
         txt = w['text']; nx = ws[j + 1]['text'] if j + 1 < len(ws) else '.'
         weak = clean(txt) in ('to', 'a', 'and', 'the', 'is', 'his', 'in', 'its', 'or') or txt.endswith(':')
@@ -146,8 +148,8 @@ QUEST = text_img([('WHAT NEXT?', YEL)], 120, 12)
 TITLE1 = text_img([('X:', ORG), ('BORN TO ROCKET', (255, 255, 255))], 96, 11)
 if TITLE1.width > W - 80: TITLE1 = TITLE1.resize((W - 80, int(TITLE1.height * (W - 80) / TITLE1.width)), Image.LANCZOS)
 TITLE2 = text_img([('EPISODE 3', YEL)], 70, 9)
-LABEL1 = text_img([('MIDNIGHT DRIFT', (255, 255, 255))], 118, 13)
-LABEL2 = text_img([('THE COVER-UP', YEL)], 62, 9)
+LABEL1 = text_img([('THE COVER-UP', (255, 255, 255))], 118, 13)
+LABEL2 = text_img([('YOU CHOSE: HIDE IT', YEL)], 62, 9)
 def tag_img(name, ab, col):
     a = text_img([(name, (255, 255, 255))], 150, 12)
     f = font(64); bb = f.getbbox(ab); pw, ph = bb[2] + 80, 110
