@@ -97,7 +97,7 @@ for (a, b, o), (_, _, wh) in zip(vo_place, VOL):
     ws = [w for w in words if a - 0.01 <= w['start'] < b]
     chunk = []
     for j, w in enumerate(ws):
-        if chunk and sum(len(clean(x['text'])) + 1 for x in chunk) + len(clean(w['text'])) > 16:  # keep each caption inside the frame
+        if chunk and sum(len(clean(x['text'])) + 1 for x in chunk) + len(clean(w['text'])) > 14:  # keep each caption inside the frame
             caps.append([o + chunk[0]['start'] - a, o + chunk[-1]['end'] - a, chunk, wh[0]]); chunk = []
         chunk.append(w)
         txt = w['text']; nx = ws[j + 1]['text'] if j + 1 < len(ws) else '.'
