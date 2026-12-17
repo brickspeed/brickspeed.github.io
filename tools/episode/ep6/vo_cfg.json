@@ -1,0 +1,171 @@
+{
+ "dir": "/tmp/ep6V",
+ "dur": 33.0,
+ "seed": 7,
+ "voices": [
+  "x",
+  "b",
+  "s",
+  "h",
+  "n"
+ ],
+ "talk_js": "/tmp/claude-0/ep6/talk_rebuilt.js",
+ "narr": [
+  0.0,
+  8.4
+ ],
+ "lines": [
+  {
+   "who": "x",
+   "a": 0.0,
+   "b": 1.6,
+   "at": 0.334,
+   "exact": true,
+   "breath": false,
+   "guess": 0.42
+  },
+  {
+   "who": "b",
+   "a": 0.04,
+   "b": 2.5,
+   "at": 1.876,
+   "exact": true,
+   "guess": 2.21
+  },
+  {
+   "who": "b",
+   "a": 3.44,
+   "b": 4.5,
+   "at": 4.293,
+   "exact": true,
+   "guess": 4.39
+  },
+  {
+   "who": "s",
+   "a": 0.18,
+   "b": 2.9,
+   "at": 5.501,
+   "exact": true,
+   "guess": 5.68
+  },
+  {
+   "who": "x",
+   "a": 2.62,
+   "b": 4.5,
+   "at": 8.168,
+   "exact": true,
+   "guess": 8.5
+  },
+  {
+   "who": "s",
+   "a": 3.78,
+   "b": 5.6,
+   "at": 11.001,
+   "room": "box",
+   "exact": true,
+   "guess": 11.06
+  },
+  {
+   "who": "x",
+   "a": 5.36,
+   "b": 6.8,
+   "at": 13.02,
+   "room": "box",
+   "exact": true,
+   "guess": 13.02
+  },
+  {
+   "who": "s",
+   "a": 6.02,
+   "b": 6.5,
+   "at": 14.043,
+   "room": "box",
+   "exact": true,
+   "guess": 14.66
+  },
+  {
+   "who": "s",
+   "a": 6.68,
+   "b": 7.3,
+   "at": 15.751,
+   "room": "box",
+   "exact": true,
+   "breath": false,
+   "guess": 15.7
+  },
+  {
+   "who": "s",
+   "a": 7.74,
+   "b": 8.4,
+   "at": 16.751,
+   "room": "box",
+   "exact": true,
+   "breath": false,
+   "guess": 16.74
+  },
+  {
+   "who": "s",
+   "a": 8.72,
+   "b": 11.3,
+   "at": 18.4,
+   "room": "box",
+   "exact": true,
+   "breath": false,
+   "guess": 18.42
+  },
+  {
+   "who": "s",
+   "a": 12.22,
+   "b": 13.4,
+   "at": 20.19,
+   "room": "box",
+   "exact": true,
+   "breath": false,
+   "guess": 20.62
+  },
+  {
+   "who": "b",
+   "a": 5.3,
+   "b": 9.1,
+   "at": 21.543,
+   "exact": true,
+   "guess": 21.68
+  },
+  {
+   "who": "x",
+   "a": 7.7,
+   "b": 9.6,
+   "at": 25.334,
+   "exact": true,
+   "guess": 25.46
+  },
+  {
+   "who": "b",
+   "a": 9.92,
+   "b": 11.28,
+   "at": 27.209,
+   "exact": true,
+   "breath": false,
+   "guess": 27.48
+  },
+  {
+   "who": "h",
+   "a": 0.1,
+   "b": 1.2,
+   "at": 29.001,
+   "room": "outside",
+   "exact": true,
+   "guess": 28.98
+  },
+  {
+   "who": "h",
+   "a": 1.56,
+   "b": 2.96,
+   "at": 30.459,
+   "room": "outside",
+   "exact": true,
+   "breath": false,
+   "guess": 30.34
+  }
+ ]
+}
