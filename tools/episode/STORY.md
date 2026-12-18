@@ -15,6 +15,13 @@ Every car has its own ability, and they all race to become the ultimate champion
 Setting so far: a night-time maker workshop. X was 3D-printed on the printer bed. Since EP2 X has an orange booster (printed onto his rocket end) and his rocket works.
 Note for scenes: X's model faces local +z (his rocket end is -z); Blaze and Shifter face -z. See ep2.js (headlights moved to X's front).
 
+## Direction and detail (owner, 18 Dec: from EP7 on)
+- **Read and follow tools/episode/DIRECTING.md for every episode**: storyboard first (epN/storyboard.md), a wide establishing shot to open
+  and re-establish every 6-8 s, at least 8 different shot types per episode with no two of the same type in a row, rich detail on every
+  prop and set (no plain boxes), consistent characters, key + fill + rim light with atmosphere, and a music cue with an arc.
+- **The Collector's claw is tools/episode/claw_v2.js** (owner: the old gripper was "really bad"). Concatenate it into epN.js and use
+  CL2build() / CL2pose(); never use the old box claw from ep5/ep6.
+
 ## Track episodes (owner's rules)
 - When the story goes to a race track, film it **cinematic** (staged like ep1.js / ep2.js: exact moves, our own cameras), not raw gameplay.
 - Use **different camera angles** all the time: low kerb-level shots, helicopter/overhead, side tracking, in-front-looking-back, behind-the-car chase, wide crowd shots, close-ups on faces/headlights.
