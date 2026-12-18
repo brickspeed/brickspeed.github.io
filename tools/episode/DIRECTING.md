@@ -34,6 +34,23 @@ Write epN.js from that table (SH list = the storyboard rows). Check the rules be
 - At least one wide shot in every 3 shots. Close-ups are for reactions; wides are for geography and scale.
 - Scale moments (the claw over a car, the workshop around tiny cars): shoot from low and wide so the threat feels huge.
 
+## 3b. Action scenes: fast cartoon-action editing (owner, 18 Dec)
+When something big happens (a chase, a trap, a crash, an attack, a reveal), edit it like a fast cartoon action scene:
+- **Quick camera splits**: a new angle or punch-in about every 0.4-0.6 s, with a whip blur / whoosh on each split.
+- **Quick talk**: no dead air between lines; short, punchy lines ("NOW!", "Go go go!"), characters talk over the action.
+- **Speed ramps**: slow motion (0.35-0.4x, pitched-down sound) on the key moment (the snap, the impact), then snap back to full speed.
+- **Hits**: 2 white flash frames + camera shake on every impact.
+- **Cold-open hook**: open with 1 s of the episode's biggest moment, then "X HOURS EARLIER...".
+- Calm scenes (heart beats, jokes) still breathe: the contrast is what makes the action hit.
+The tool for this is ep7/reel_ep7_action.py (EDL of source segments with speed, ACTION windows, HITS); copy it for each episode.
+
+## 3c. Fixes queued from EP7 (do these in EP8)
+- Bloom on glowing things, a light colour grade and a vignette; orbs with swirling energy inside; curled tape; lair rim lights; busier workshop background.
+- Check every shot for something blocking the camera before the full render (EP7 had 3 blocked shots).
+- At most two extreme close-ups of the same thing per scene; give reactions to the other cars.
+- Logic: the claw wants the ROCKET, so a bait needs a fake rocket (Blaze in a cardboard rocket costume); the Collector's live feed comes from a hidden Grabber on the sill (plant it early as the episode's clue); every ability used must change the outcome (Hunter's LOCK ON shows the weak joint).
+- Aim for about 45 s.
+
 ## 4. Detail: nothing plain on screen
 - No bare boxes or plain cylinders for anything on screen longer than a second. Every prop and set piece gets:
   a texture (canvas noise, wear, scratches, rust or dirt), trim / bevel / panel lines, small parts (bolts, rivets, labels,
