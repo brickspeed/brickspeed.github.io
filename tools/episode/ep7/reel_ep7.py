@@ -31,7 +31,7 @@ for ln in cfg['lines']:
     for j, w in enumerate(ws):
         if chunk and sum(len(clean(x['text'])) + 1 for x in chunk) + len(clean(w['text'])) > 14: flush()
         chunk.append(w); txt = w['text']
-        if len(chunk) >= 3 or txt[-1] in '.!?' or txt.endswith('...') or txt.endswith(':'): flush()
+        if len(chunk) >= 3 or txt[-1] in '.!?' or txt.endswith('...'): flush()
     flush()
 caps.sort(key=lambda c: c[0])
 for i in range(len(caps)):
@@ -92,7 +92,7 @@ for n in range(int(round(TOTAL * FPS))):
     if tt > CARD_B_T: paste(fr, CARD_B, W / 2, 1020, pop((tt - CARD_B_T) / .3))
     if tt > COMMENT_T: paste(fr, COMMENT, W / 2, 1230, pop((tt - COMMENT_T) / .3) * (1 + .04 * np.sin(tt * 8)))
     for i, (on, off, ch, who) in enumerate(caps):
-        if on <= tt < off:
+        if on <= tt < off and tt < COMMENT_T:
             y = 1500 if tt < STORY_END else 1560
             paste(fr, cap_imgs[i], W / 2, y, pop((tt - on) / .18))
             if who in name_imgs and (i == 0 or caps[i - 1][3] != who or on - caps[i - 1][1] > .8): paste(fr, name_imgs[who], W / 2, y - 105, 1, min(1, (tt - on) / .15))
