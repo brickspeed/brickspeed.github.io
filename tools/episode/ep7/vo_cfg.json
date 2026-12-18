@@ -1,0 +1,152 @@
+{
+ "dir": "/tmp/ep7V",
+ "dur": 64.0,
+ "talk_dur": 53.0,
+ "seed": 7,
+ "voices": [
+  "x",
+  "b",
+  "s",
+  "h",
+  "c",
+  "n"
+ ],
+ "talk_js": "/home/claude/brickspeed.github.io/tools/episode/ep7_talk.js",
+ "lines": [
+  {
+   "who": "c",
+   "a": 0.15,
+   "b": 4.15,
+   "at": 0.3,
+   "exact": true,
+   "room": "lair",
+   "breath": false
+  },
+  {
+   "who": "c",
+   "a": 5.0,
+   "b": 5.95,
+   "at": 4.5,
+   "exact": true,
+   "room": "lair",
+   "breath": false
+  },
+  {
+   "who": "n",
+   "a": 0.0,
+   "b": 3.75,
+   "at": 6.7,
+   "exact": true,
+   "room": "dry",
+   "breath": false
+  },
+  {
+   "who": "s",
+   "a": 0.1,
+   "b": 4.7,
+   "at": 10.7,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "h",
+   "a": 0.15,
+   "b": 2.05,
+   "at": 15.4,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "b",
+   "a": 0.05,
+   "b": 3.95,
+   "at": 17.4,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "x",
+   "a": 0.05,
+   "b": 3.85,
+   "at": 21.5,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "b",
+   "a": 5.15,
+   "b": 6.15,
+   "at": 25.5,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "c",
+   "a": 6.95,
+   "b": 8.15,
+   "at": 27.0,
+   "exact": true,
+   "room": "lair",
+   "breath": false
+  },
+  {
+   "who": "x",
+   "a": 4.5,
+   "b": 5.2,
+   "at": 32.3,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "b",
+   "a": 7.4,
+   "b": 8.5,
+   "at": 37.2,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "s",
+   "a": 5.35,
+   "b": 7.45,
+   "at": 38.6,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "x",
+   "a": 6.6,
+   "b": 8.75,
+   "at": 41.3,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "c",
+   "a": 8.9,
+   "b": 11.7,
+   "at": 43.7,
+   "exact": true,
+   "room": "speaker",
+   "breath": false
+  },
+  {
+   "who": "c",
+   "a": 12.5,
+   "b": 13.75,
+   "at": 46.8,
+   "exact": true,
+   "room": "speaker",
+   "breath": false
+  },
+  {
+   "who": "n",
+   "a": 5.2,
+   "b": 19.15,
+   "at": 49.4,
+   "exact": true,
+   "room": "dry",
+   "breath": false
+  }
+ ]
+}

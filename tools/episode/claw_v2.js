@@ -125,3 +125,25 @@ function CL2pose(C,o){
   /* beacons rotate their flash, vents pulse */
   var al=o.alarm||0;C.beac.forEach(function(b,i){var f=Math.max(0,Math.sin(t*(5+5*al)+i*PI));b.dome.material.emissiveIntensity=.3+1.6*f;b.g.material.opacity=f*(.5+.5*al);b.g.scale.setScalar(1.1+1.2*f)});
   C.mats.vent.emissiveIntensity=1.0+.6*Math.sin(t*4)+.8*al}
+
+/* ---- GRABBERS: the Collector's mini claw-bots (same look as the claw: gunmetal, hazard band, iris eye, jointed talons).
+   CL2grabber() -> {g, legs, eye, eyeG}; CL2walk(G, t, speed, on) animates the legs (call after placing G.g). Size about 1.6 across. */
+function CL2grabber(){
+  if(!CL2grabber.M){var tm=cl2Metal(41,'#3c4048');tm.wrapS=tm.wrapT=T.RepeatWrapping;CL2grabber.M={b:std(0xffffff,{map:tm,r:.5,m:.65}),d:std(0x24272d,{r:.5,m:.6}),s:std(0x9ea4ad,{r:.3,m:.95}),
+    h:std(0xffffff,{map:cl2Hazard(),r:.6}),iris:new T.MeshBasicMaterial({map:cl2Iris()}),bez:std(0xc8a050,{r:.25,m:1}),ant:new T.MeshStandardMaterial({color:0x550000,emissive:0xff1010,emissiveIntensity:1.4})}}
+  var M=CL2grabber.M,G={},g=new T.Group();G.g=g;var body=new T.Group();g.add(body);G.body=body;
+  var hb=new T.Mesh(new T.CylinderGeometry(.55,.66,.5,6),M.b);hb.rotation.y=PI/6;hb.position.y=.85;hb.castShadow=true;body.add(hb);
+  var top=new T.Mesh(new T.CylinderGeometry(.36,.55,.2,6),M.d);top.rotation.y=PI/6;top.position.y=1.2;body.add(top);
+  var band=new T.Mesh(new T.CylinderGeometry(.62,.62,.1,6,1,true),M.h);band.rotation.y=PI/6;band.position.y=.66;body.add(band);
+  var eye=new T.Group();eye.position.set(0,.88,.52);body.add(eye);G.eye=eye;
+  var bz=new T.Mesh(new T.TorusGeometry(.22,.05,8,20),M.bez);eye.add(bz);var ir=new T.Mesh(new T.CircleGeometry(.2,20),M.iris);ir.position.z=-.01;eye.add(ir);
+  G.eyeG=glow(eye,0xffb020,1.1,0,0,.15);
+  var an=new T.Mesh(new T.CylinderGeometry(.025,.025,.5,6),M.s);an.position.set(.25,1.5,-.1);body.add(an);var tip=new T.Mesh(new T.SphereGeometry(.07,8,6),M.ant);tip.position.set(.25,1.77,-.1);body.add(tip);G.tip=tip;
+  G.legs=[];for(var i=0;i<4;i++){var root=new T.Group();root.rotation.y=i*PI/2+PI/4;root.position.y=.72;body.add(root);
+    var hip=new T.Group();hip.position.z=.5;root.add(hip);var up=box(hip,.16,.16,.75,M.d,0,0,.37);var kn=new T.Group();kn.position.z=.74;hip.add(kn);
+    cyl(kn,.09,.09,.22,M.s,0,0,0,8).rotation.z=PI/2;box(kn,.13,.8,.13,M.b,0,-.4,0);var cl=new T.Mesh(new T.ConeGeometry(.07,.3,6),M.s);cl.rotation.x=PI;cl.position.y=-.92;kn.add(cl);
+    G.legs.push({hip:hip,kn:kn,ph:i%2?PI:0})}
+  outline(body,.03);return G}
+function CL2walk(G,t,speed,on){G.g.visible=on;if(!on)return;var w=t*9*(speed||1);
+  G.legs.forEach(function(L){var s=Math.sin(w+L.ph);L.hip.rotation.x=-.35+.28*Math.max(0,s);L.hip.rotation.y=.25*Math.cos(w+L.ph);L.kn.rotation.x=.35-.2*s});
+  G.body.position.y=.05*Math.abs(Math.sin(w));G.eyeG.material.opacity=.75+.25*Math.sin(t*13+G.g.id);G.tip.material.emissiveIntensity=.6+1.2*Math.max(0,Math.sin(t*6+G.g.id))}

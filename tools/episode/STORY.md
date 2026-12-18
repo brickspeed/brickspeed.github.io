@@ -22,6 +22,25 @@ Note for scenes: X's model faces local +z (his rocket end is -z); Blaze and Shif
 - **The Collector's claw is tools/episode/claw_v2.js** (owner: the old gripper was "really bad"). Concatenate it into epN.js and use
   CL2build() / CL2pose(); never use the old box claw from ep5/ep6.
 
+## Voice cast (ElevenLabs, model eleven_v4, one take per character per episode; from EP7 on, keep these)
+| Who | voice_id | Voice | Notes |
+|-----|----------|-------|-------|
+| Narrator | `7tRwuZTD1EWi6nydVerp` | Johnny Boy - Action Story Narrator | recap, "Last time...", A/B question |
+| X | `467tX2b9Bky3cD6jXpNa` | Max - USA Energetic Animated Cartoon | eager, warm |
+| Blaze | `SOYHLrjzK2X1ezoPC6cr` | Harry - Fierce Warrior | cocky |
+| Shifter | `p2Kto0s92VEbu5hZ2jD8` | Jacob L. - Laid-Back California Surfer | sly, relaxed |
+| Hunter | `N2lVS1w4EtoT3dr4eOWO` | Callum - Husky Trickster | + robot tint in humanize_vo.py |
+| The Collector | `WzVKtqQpTUUQ2JNx8YxI` | Silas - Weathered Villain | quiet menace; room 'speaker' when he talks through the claw |
+(EP4-EP6 used other voices that were not recorded; EP7 set this cast.)
+
+## Season arc (owner OK'd 18 Dec)
+- The Collector steals cars' ABILITIES: a stolen car turns grey and powerless; its ability glows as an orb in a glass tube around his machine, THE ENGINE.
+  Tubes so far: RALLY, SIREN, SLOW TIME, SMOOTH, SKY LAUNCH, FLIP, and an EMPTY one labelled ROCKET (the last piece he needs).
+- His army: GRABBERS (mini claw-bots, CL2grabber in claw_v2.js). His face is never fully shown yet: a giant tyre, a chrome grille, one big claw-style eye.
+- Twist to build to (around EP10): the Collector is X-0, a failed earlier print from the same printer whose rocket never worked.
+- X's rocket levels up (orange -> blue -> final form) but overheats; Blaze goes from rival to real friend; one hidden clue per episode; finale race at Neon City.
+- Every episode cross-cuts two storylines (heroes <-> Collector), owner's request 18 Dec.
+
 ## Track episodes (owner's rules)
 - When the story goes to a race track, film it **cinematic** (staged like ep1.js / ep2.js: exact moves, our own cameras), not raw gameplay.
 - Use **different camera angles** all the time: low kerb-level shots, helicopter/overhead, side tracking, in-front-looking-back, behind-the-car chase, wide crowd shots, close-ups on faces/headlights.
@@ -45,7 +64,8 @@ bomber (TRAP), chase (TRACTOR), chrono (SLOW TIME), elf (TANGLE), glider (SMOOTH
 | 3 | B: hide the rocket (B 2 - A 0, 14 Dec 12:18) | POSTED: "The Cover-Up" - X hides the booster under a cardboard box, a hiccup flame gives him away, Blaze and Shifter laugh it off, but Hunter saw everything through the window | Go out and face Hunter | Wake Blaze and Shifter for help | A by owner (15 Dec 08:50, EP3 had 0 comments) | 14 Dec 18:01 https://www.instagram.com/reel/Dg78QengY6b/ (media 18132587326907610) |
 | 4 | A: face Hunter (owner pick; made 14 Dec with talking cars) | POSTED: "The Hunter's Trail" - X climbs a ruler to the window, rocket-jumps off the ledge, follows red tracks to Hunter's flowerpot lair: pin board of cars with abilities, some MISSING, X circled, centre: THE COLLECTOR. Hunter: "I'm not hunting you... your rocket is next." | Team up with Hunter | Race home and warn Blaze and Shifter | A by owner (15 Dec 08:50); comments: A 0 - B 0 (15 Dec 15:37; 0 comments, 4 likes) | 15 Dec 08:53 https://www.instagram.com/reel/Dg9iVVlMZ9S/ (media 18137654413770232) |
 | 5 | A: team up with Hunter (owner pick) | POSTED (new short format, 35 s): "Partners" - cold open: the Collector's claw truck snatches Rally off the track. X + Hunter team up, Hunter LOCK ON marks the claw, X ROCKET smashes it, Rally freed. Collector drops a circled photo of Blaze. | Chase the Collector | Get Blaze to safety | B by owner (15 Dec 20:10); comments: A 0 - B 0 (16 Dec 15:37; 0 comments, 3 likes); A 0 - B 0 (17 Dec 15:37; 1 comment, no vote, 3 likes) → A by the 0-votes rule, but owner kept EP6 as B (17 Dec) | 15 Dec 20:11 https://www.instagram.com/reel/Dg-v6nagqvs/ (media 17982315093148916) |
-| 6 | B: get Blaze to safety (owner pick) | POSTED: "Wake Up, Blaze" - X wakes Blaze as the Collector's claw comes, everyone hides in the FRAGILE box, Shifter sneezes, Blaze: "You saved my bumper, rookie", X: "So... partners?", Hunter: "He'll be back. And he's not alone." | Set a trap for the Collector | Find his hideout | A 0 - B 0 (18 Dec 15:37; 0 comments, 29 likes) → A by the 0-votes rule so far | 17 Dec 23:19 https://www.instagram.com/reel/DhEPFpqCV7S/ (media 18046720310838062) |
+| 6 | B: get Blaze to safety (owner pick) | POSTED: "Wake Up, Blaze" - X wakes Blaze as the Collector's claw comes, everyone hides in the FRAGILE box, Shifter sneezes, Blaze: "You saved my bumper, rookie", X: "So... partners?", Hunter: "He'll be back. And he's not alone." | Set a trap for the Collector | Find his hideout | A 0 - B 0 (18 Dec 15:37; 0 comments, 29 likes) → A by the 0-votes rule; owner: make A (18 Dec) | 17 Dec 23:19 https://www.instagram.com/reel/DhEPFpqCV7S/ (media 18046720310838062) |
+| 7 | A: set a trap (0 votes, owner said make A) | "The Trap" (made 18 Dec, cross-cut): cold open in the Collector's lair (the Engine, ability tubes, grey Rally, empty ROCKET tube, live feed of X). Workshop: tape-star trap, Blaze as bait, Hunter's LOCK ON, X: "if he takes you... it's my fault" / Blaze: "Then don't let him." Lair: "Bring me the rocket", Grabbers wake. Claw comes, trap springs, X rams it: caught! Then its eye wakes: "Cute trap. But you didn't catch me... I caught YOU." Grabbers pour in. | Rip out the tracker and follow it to the hideout | Hack the claw and use it against him | (fill in) | (not posted yet) |
 
 ## Format of every episode (Reels cut)
 - 30 to 40 s, 1080x1920, 24 fps. No shot longer than 2 s (fast cuts, punch-ins).

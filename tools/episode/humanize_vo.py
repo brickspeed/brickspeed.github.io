@@ -26,24 +26,26 @@ for ln in sorted(cfg['lines'], key=lambda l: l['at']):
     seg = SRC[w][int(a * SR):int(b * SR)].copy(); f = int(.012 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
     raw = seg.copy()
     if w == 'h': seg = robot(seg)
+    if ln.get('room') == 'speaker': seg = bp(np.tanh(bp(seg, 280, 4200) * 3.0) / 3.0 * 1.6, 250, 4500); seg = seg + .3 * robot(seg)
     if ln.get('room') == 'box': seg = sosfilt(butter(2, 2600, 'low', fs=SR, output='sos'), seg) * 1.15
-    seg = fftconvolve(seg, ROOMS[ln.get('room', 'workshop')])[:len(seg) + int(.3 * SR)]
+    seg = fftconvolve(seg, ROOMS[{'speaker': 'workshop'}.get(ln.get('room', 'workshop'), ln.get('room', 'workshop'))])[:len(seg) + int(.3 * SR)]
     at += rng.uniform(-.03, .03) if not ln.get('exact') else 0
     i = int(at * SR)
     if at - last_end > .6 and ln.get('breath', True): bb = breath(); j = max(0, i - len(bb) - int(.04 * SR)); trk[j:j + len(bb)] += bb
     trk[i:i + len(seg)] += seg * ln.get('g', 1.0); last_end = at + (b - a)
-    for k in range(int(len(raw) / SR * 24)):
+    for k in (range(int(len(raw) / SR * 24)) if w in env else []):
         fr = int(at * 24) + k
         if fr < len(env[w]): env[w][fr] = max(env[w][fr], np.sqrt((raw[int(k * SR / 24):int((k + 1) * SR / 24)] ** 2).mean()))
 trk = trk[:int(DUR * SR)]
 tone = bp(rng.standard_normal(len(trk)), 60, 900) * .0025; trk += tone            # room tone so silence isn't digital zero
 out = {}
 for w in env:
-    e = env[w][:int(DUR * 24)]; nz = e[e > 0]; e = e / (np.percentile(nz, 95) if len(nz) else 1); e = np.clip(e, 0, 1.2); s = np.zeros_like(e); v = 0
+    e = env[w][:int(cfg.get('talk_dur', DUR) * 24)]; nz = e[e > 0]; e = e / (np.percentile(nz, 95) if len(nz) else 1); e = np.clip(e, 0, 1.2); s = np.zeros_like(e); v = 0
     for i, val in enumerate(e): v = v + (val - v) * (.7 if val > v else .35); s[i] = v
     out[w] = np.round(s, 2).tolist()
 open(cfg['talk_js'], 'w').write('var TK=%s;\n' % json.dumps(out))
-N = SRC['n'][int(cfg['narr'][0] * SR):int(cfg['narr'][1] * SR)]
-d = trk / np.max(np.abs(trk)) * np.max(np.abs(N))
-vo = np.concatenate([d, N]); wavfile.write(f'{D}/vo.wav', SR, (vo / np.max(np.abs(vo)) * .95 * 32767).astype(np.int16))
+if cfg.get('narr'):
+    N = SRC['n'][int(cfg['narr'][0] * SR):int(cfg['narr'][1] * SR)]
+    d = trk / np.max(np.abs(trk)) * np.max(np.abs(N)); vo = np.concatenate([d, N])
+else: vo = trk; wavfile.write(f'{D}/vo.wav', SR, (vo / np.max(np.abs(vo)) * .95 * 32767).astype(np.int16))
 print('vo', round(len(vo) / SR, 2))
