@@ -1,0 +1,122 @@
+{
+ "dir": "/tmp/claude-0/-home-claude-brickspeed-github-io/f3b97235-4f07-5645-b8fa-1f29a221d703/scratchpad/ep8V",
+ "dur": 48.2,
+ "talk_dur": 48.2,
+ "seed": 8,
+ "voices": [
+  "x",
+  "b",
+  "s",
+  "h",
+  "c"
+ ],
+ "talk_js": "/home/claude/brickspeed.github.io/tools/episode/ep8_talk.js",
+ "lines": [
+  {
+   "who": "s",
+   "a": 0.1,
+   "b": 3.25,
+   "at": 1.0,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "h",
+   "a": 0.1,
+   "b": 2.35,
+   "at": 4.4,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "x",
+   "a": 0.0,
+   "b": 0.95,
+   "at": 6.85,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "b",
+   "a": 0.0,
+   "b": 2.4,
+   "at": 10.2,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "x",
+   "a": 1.95,
+   "b": 4.5,
+   "at": 12.7,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "s",
+   "a": 4.25,
+   "b": 7.12,
+   "at": 14.5,
+   "exact": true,
+   "room": "workshop"
+  },
+  {
+   "who": "c",
+   "a": 0.1,
+   "b": 3.5,
+   "at": 18.1,
+   "exact": true,
+   "room": "lair",
+   "breath": false
+  },
+  {
+   "who": "b",
+   "a": 3.7,
+   "b": 7.95,
+   "at": 26.5,
+   "exact": true,
+   "room": "outside"
+  },
+  {
+   "who": "x",
+   "a": 5.4,
+   "b": 6.2,
+   "at": 30.9,
+   "exact": true,
+   "room": "outside"
+  },
+  {
+   "who": "x",
+   "a": 6.95,
+   "b": 8.1,
+   "at": 35.2,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "h",
+   "a": 3.35,
+   "b": 6.72,
+   "at": 37.8,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "x",
+   "a": 9.05,
+   "b": 10.8,
+   "at": 42.2,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "c",
+   "a": 4.9,
+   "b": 6.72,
+   "at": 44.6,
+   "exact": true,
+   "room": "lair",
+   "breath": false
+  }
+ ]
+}

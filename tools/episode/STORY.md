@@ -14,6 +14,7 @@ Every car has its own ability, and they all race to become the ultimate champion
 
 Setting so far: a night-time maker workshop. X was 3D-printed on the printer bed. Since EP2 X has an orange booster (printed onto his rocket end) and his rocket works.
 Note for scenes: X's model faces local +z (his rocket end is -z); Blaze and Shifter face -z. See ep2.js (headlights moved to X's front).
+In the assembled episodes (ep7.js/ep8.js) buildCar normalises this: every car rig's forward is (-sin yaw, -cos yaw), and cf(car,[right,up,forward]) puts a camera in front of the car's face (X's face is the red nose disc).
 
 ## Direction and detail (owner, 18 Dec: from EP7 on)
 - **Read and follow tools/episode/DIRECTING.md for every episode**: storyboard first (epN/storyboard.md), a wide establishing shot to open
@@ -28,7 +29,7 @@ Note for scenes: X's model faces local +z (his rocket end is -z); Blaze and Shif
 | Narrator | `7tRwuZTD1EWi6nydVerp` | Johnny Boy - Action Story Narrator | recap, "Last time...", A/B question |
 | X | `467tX2b9Bky3cD6jXpNa` | Max - USA Energetic Animated Cartoon | eager, warm |
 | Blaze | `SOYHLrjzK2X1ezoPC6cr` | Harry - Fierce Warrior | cocky |
-| Shifter | `p2Kto0s92VEbu5hZ2jD8` | Jacob L. - Laid-Back California Surfer | sly, relaxed |
+| Shifter | `BD0Vhxn8UB99dnOFbsR9` | Jacob L. - Laid-Back California Surfer (library copy) | sly, relaxed; the workspace copy `p2Kto0s92VEbu5hZ2jD8` was disabled by its owner on 20 Dec, this is the same voice from the voice library |
 | Hunter | `N2lVS1w4EtoT3dr4eOWO` | Callum - Husky Trickster | + robot tint in humanize_vo.py |
 | The Collector | `WzVKtqQpTUUQ2JNx8YxI` | Silas - Weathered Villain | quiet menace; room 'speaker' when he talks through the claw |
 (EP4-EP6 used other voices that were not recorded; EP7 set this cast.)
@@ -66,6 +67,7 @@ bomber (TRAP), chase (TRACTOR), chrono (SLOW TIME), elf (TANGLE), glider (SMOOTH
 | 5 | A: team up with Hunter (owner pick) | POSTED (new short format, 35 s): "Partners" - cold open: the Collector's claw truck snatches Rally off the track. X + Hunter team up, Hunter LOCK ON marks the claw, X ROCKET smashes it, Rally freed. Collector drops a circled photo of Blaze. | Chase the Collector | Get Blaze to safety | B by owner (15 Dec 20:10); comments: A 0 - B 0 (16 Dec 15:37; 0 comments, 3 likes); A 0 - B 0 (17 Dec 15:37; 1 comment, no vote, 3 likes) → A by the 0-votes rule, but owner kept EP6 as B (17 Dec) | 15 Dec 20:11 https://www.instagram.com/reel/Dg-v6nagqvs/ (media 17982315093148916) |
 | 6 | B: get Blaze to safety (owner pick) | POSTED: "Wake Up, Blaze" - X wakes Blaze as the Collector's claw comes, everyone hides in the FRAGILE box, Shifter sneezes, Blaze: "You saved my bumper, rookie", X: "So... partners?", Hunter: "He'll be back. And he's not alone." | Set a trap for the Collector | Find his hideout | A 0 - B 0 (18 Dec 15:37; 0 comments, 29 likes) → A by the 0-votes rule; owner: make A (18 Dec) | 17 Dec 23:19 https://www.instagram.com/reel/DhEPFpqCV7S/ (media 18046720310838062) |
 | 7 | A: set a trap (0 votes, owner said make A) | "The Trap" (made 18 Dec, cross-cut): cold open in the Collector's lair (the Engine, ability tubes, grey Rally, empty ROCKET tube, live feed of X). Workshop: tape-star trap, Blaze as bait, Hunter's LOCK ON, X: "if he takes you... it's my fault" / Blaze: "Then don't let him." Lair: "Bring me the rocket", Grabbers wake. Claw comes, trap springs, X rams it: caught! Then its eye wakes: "Cute trap. But you didn't catch me... I caught YOU." Grabbers pour in. | Rip out the tracker and follow it to the hideout | Hack the claw and use it against him | A 0 - B 0 (19 Dec 15:38; 0 comments, 0 likes); A 0 - B 0 (20 Dec 15:37; 0 comments, 0 likes) → A by the 0-votes rule | 18 Dec 20:08 https://www.instagram.com/reel/DhGeB8LToUn/ (media 18114092965917575); posted the ACTION re-cut (ep7/reel_ep7_action.py, 65 s) |
+| 8 | A: rip out the tracker and follow it (A 0 - B 0, A by the 0-votes rule) | "The Hideout" (made 20 Dec, cross-cut, ep8.js via build_ep8.py): Hunter's LOCK ON finds the tracker on the trapped claw, X's FULL ROCKET rams it out and every Grabber powers down; the chip lands taped to X's bumper ("it's stuck on me" / "then you lead the way, rocket boy"). Lair: the Collector watches the blip ("Yes... follow it, little rocket."). Off the ledge, through the garden, Blaze: "whatever's down there, we go in together" / X: "Together." A glowing drain grate, a duct into the lair: the Engine, grey Rally, the tubes; clue: a dusty printer plate scratched X-0. The ROCKET tube lights, the gate slams, the eye opens: "Welcome home." No top comment (EP7 had 0 comments). | Free Rally and the stolen cars | Smash the Engine | | (awaiting owner OK) |
 
 ## Format of every episode (Reels cut)
 - 30 to 40 s, 1080x1920, 24 fps. No shot longer than 2 s (fast cuts, punch-ins).
