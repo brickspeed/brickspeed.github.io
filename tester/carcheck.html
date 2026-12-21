@@ -1,0 +1,83 @@
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>BrickSpeed wheel check</title><style>body{margin:0;background:#223;color:#fff;font:12px system-ui}#g{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px}.c{background:#456}canvas{display:block;width:100%}pre{margin:0;font:10px monospace;white-space:pre-wrap}</style><div id=g></div><p id=done>loading</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script>
+function xOrient(scene,p,id){var T=THREE,pts=[],v=new T.Vector3();
+  var grab=function(){pts=[];p.updateMatrixWorld(true);scene.traverse(function(o){if(!o.isMesh||!o.geometry||!o.geometry.attributes.position)return;var a=o.geometry.attributes.position,st=Math.max(1,Math.floor(a.count/1500));for(var i=0;i<a.count;i+=st){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);pts.push([v.x,v.y,v.z])}})};
+  grab();if(!pts.length)return;var ext=function(k){var lo=1e9,hi=-1e9;pts.forEach(function(q){lo=Math.min(lo,q[k]);hi=Math.max(hi,q[k])});return [lo,hi]};
+  var ex=ext(0),ez=ext(2);if(ex[1]-ex[0]>ez[1]-ez[0]){scene.rotation.y+=Math.PI/2;grab();ez=ext(2)}
+  var L=ez[1]-ez[0],wid=function(z0,z1){var lo=1e9,hi=-1e9,ylo=1e9,yhi=-1e9;pts.forEach(function(q){if(q[2]>=z0&&q[2]<=z1){lo=Math.min(lo,q[0]);hi=Math.max(hi,q[0]);ylo=Math.min(ylo,q[1]);yhi=Math.max(yhi,q[1])}});return hi>lo?(hi-lo)*(yhi-ylo):0};
+  var front=wid(ez[0],ez[0]+L*.18),back=wid(ez[1]-L*.18,ez[1]);if(front>back)scene.rotation.y+=Math.PI;if(id==='x'||id==='xr')scene.rotation.y+=Math.PI   /* the car's nose came out wider than its tail: flip */}
+
+window.xOrient=xOrient;
+(function(){
+var B='https://d2ol7oe51mr4n9.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/';
+var U={skydrive:'https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261124_165424_6e7a13f0-27fc-4556-9829-32a1362fe2ff.glb',bomber:'d3e2bbc1-b45f-476b-90e1-cea358813cdc',blaze:'4ca32db0-839f-45ff-9a57-96b531eb02b1',shifter:'a3b869f3-5a44-404b-97a2-268cb0c617e7',
+glider:'89069587-0f6a-4e80-b5bf-22d8d7c30e66',rally:'40e2ab3f-0a5c-469a-96d2-842a0bd50684',elf:'c2ac83e0-ee5f-4cc2-943b-5d5cc82cdcf2',
+reindeer:'fe425d2d-7432-492b-a09e-a548f15dca83',hunter:'e988f94e-2330-49c8-9ad1-ea251eb7aa65',police:'bd99b4e8-72e6-4e9b-99a7-14642efbf988',
+starter:'c5f2bae9-cba2-4804-b422-97fd9e19f105',chase:'87ff27f1-9e56-4df9-9332-06db46f57549',santa:'9968a821-fea6-43ba-9e1e-ad759970d360',
+snowman:'960552b1-976f-4be8-9a2f-e906b73312e5',techno:'ba9d24ec-2c4e-4988-b8a7-6e64f823fc79',rewind:'c6847258-9ebe-4a99-9391-8cc870f54fb0',
+swap:'767a578c-8380-4cc0-8ef4-4b410359edff',chrono:'https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261126_213139_57a86034-c95f-4b8d-9c36-f25307b74a9f.glb'};
+// which way each model faces: the SAM models face +z, Blaze (Meshy) faces -x. The game wants front = -z.
+U.x='https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261128_073611_8082da76-34c3-45cd-814f-6fd4907e36ae.glb';U.xr='https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261128_074448_4efba47e-6157-4d60-871b-a9fc0655164b.glb';var ROT={x:0,xr:0,blaze:-Math.PI/2,skydrive:Math.PI/2,chrono:Math.PI/2};U.sk3='https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261128_071415_344c7b61-8233-42bc-a400-be50e99668e3.glb';ROT.sk3=Math.PI/2;U.sk9='https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261128_071417_0b2cb1d1-992a-4232-8f1e-1f7fe612da14.glb';ROT.sk9=Math.PI/2;U.sk11='https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261128_071419_9d6e93f5-d664-4415-bed0-8e25ab1072a0.glb';ROT.sk11=Math.PI/2;U.sk15='https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261128_071420_9e4582a4-9566-4a4a-8866-a719369c654b.glb';ROT.sk15=Math.PI/2;U.sk20='https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261128_071859_06bdcf9c-33ca-4aee-92fb-34ba3e78336b.glb';ROT.sk20=Math.PI/2;U.sk22='https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261128_071901_a2d5ac5a-d22f-4d23-9d5f-c2ab00bf1d85.glb';ROT.sk22=Math.PI/2;U.sk25='https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261128_071903_600f709b-7728-4f91-9ca7-86fc64baed22.glb';ROT.sk25=Math.PI/2;U.sk29='https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261128_071905_121cf6a2-365d-4ed1-9714-2ad4cbbe1d41.glb';ROT.sk29=Math.PI/2;
+var LEN=4.9,WID=3.2,cache={},wait={},loader=null;
+function L(){if(!loader&&window.THREE&&THREE.GLTFLoader)loader=new THREE.GLTFLoader();return loader}
+function prep(id,scene){var T=THREE,p=new T.Group(),root=new T.Group();
+ scene.traverse(function(o){if(o.isMesh){if(o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();
+  var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(m){if(m&&'metalness' in m){m.metalness=0;m.roughness=Math.max(.45,m.roughness==null?.6:m.roughness)}});
+  o.castShadow=o.receiveShadow=true}});
+ scene.rotation.y=ROT[id]!=null?ROT[id]:Math.PI;p.add(scene);if((id==='x'||id==='xr')&&window.xOrient)try{window.xOrient(scene,p,id)}catch(e){console.warn('xOrient',e)}
+ var b=new T.Box3().setFromObject(p),s=new T.Vector3();b.getSize(s);var k=Math.min(LEN/(s.z||1),WID/(s.x||1))*({x:1.22,xr:1.3}[id]||1);p.scale.setScalar(k);
+ b.setFromObject(p);var c=new T.Vector3();b.getCenter(c);p.position.set(-c.x,-b.min.y,-c.z);root.add(p);try{glbSplit(root)}catch(e){console.warn('glbSplit',e)}return root}
+/* cut the real wheels out of a one-piece GLB car so they can spin: finds the 4 tyres from the shape, moves their triangles into their own meshes with the pivot on the axle */
+function glbSplit(root){var T=THREE;root.updateMatrixWorld(true);var inv=new T.Matrix4().copy(root.matrixWorld).invert(),parts=[],v=new T.Vector3();
+ root.traverse(function(o){if(!o.isMesh||!o.geometry||!o.geometry.attributes.position)return;var g=o.geometry.clone();g.applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));parts.push({g:g,m:o.material})});
+ if(!parts.length)return false;var bb=new T.Box3();parts.forEach(function(p){p.g.computeBoundingBox();bb.union(p.g.boundingBox)});
+ var W=bb.max.x-bb.min.x,H=bb.max.y-bb.min.y,L=bb.max.z-bb.min.z,cx=(bb.min.x+bb.max.x)/2,cz0=(bb.min.z+bb.max.z)/2,y0=bb.min.y;
+ /* find each tyre's ground contact: lowest points in each corner */
+ var Q=[[],[],[],[]];parts.forEach(function(p){var a=p.g.attributes.position;for(var i=0;i<a.count;i++){var x=a.getX(i),y=a.getY(i),z=a.getZ(i);if(y>y0+H*.045)continue;var q=(x>cx?1:0)+(z>cz0?2:0);Q[q].push([x,z])}});
+ var r=Math.min(L*.17,H*.38),C=[];
+ for(var q=0;q<4;q++){var pts=Q[q],cz,xs;if(pts.length<3){cz=cz0+(q>=2?1:-1)*(L/2-r*1.25)}else{var mn=1e9,mx=-1e9;pts.forEach(function(p){if(p[1]<mn)mn=p[1];if(p[1]>mx)mx=p[1]});cz=(mn+mx)/2;
+    if(mx-mn>r*2.6)cz=(q>=2?mx-r:mn+r)}
+   if(Math.abs(cz-cz0)<L*.14||Math.abs(cz-cz0)>L*.49)cz=cz0+(q>=2?1:-1)*(L/2-r*1.25);
+   C.push({x:(q&1)?1:-1,z:cz,y:y0+r})}
+ var band=W*.3,hw=W/2;
+ /* real tyre radius from the curve of the tyre bottom: a point d from the contact sits h higher, r=(d²+h²)/2h */
+ var est=[];C.forEach(function(c){parts.forEach(function(p){var a=p.g.attributes.position;for(var i=0;i<a.count;i++){var x=a.getX(i);if((x-cx)*c.x<hw-band)continue;var dz=a.getZ(i)-c.z,h=a.getY(i)-y0;
+   if(Math.abs(dz)>r*.95||h>r*.6||h<H*.01)continue;var e=(dz*dz+h*h)/(2*h);if(e<r*2)est.push(e)}})});
+ if(est.length>=8){est.sort(function(p,q){return p-q});var rm=est[Math.floor(est.length*.75)];r=Math.max(r*.6,Math.min(r*1.6,rm));C.forEach(function(c){c.y=y0+r})}
+ function inWheel(x,y,z,c){if((x-cx)*c.x<hw-band)return false;var dy=y-c.y,dz=z-c.z;return dy*dy+dz*dz<r*r*1.04}
+ var wheelGeo=C.map(function(){return []}),moved=0;
+ parts.forEach(function(p){var g=p.g,a=g.attributes.position,idx=g.index?g.index.array:null,n=idx?idx.length:a.count,keep=[];var per=C.map(function(){return []});
+   for(var t3=0;t3<n;t3+=3){var I=idx?[idx[t3],idx[t3+1],idx[t3+2]]:[t3,t3+1,t3+2],w=-1;
+     for(var k=0;k<4;k++){var c=C[k];if(inWheel(a.getX(I[0]),a.getY(I[0]),a.getZ(I[0]),c)&&inWheel(a.getX(I[1]),a.getY(I[1]),a.getZ(I[1]),c)&&inWheel(a.getX(I[2]),a.getY(I[2]),a.getZ(I[2]),c)){w=k;break}}
+     if(w<0)keep.push(I[0],I[1],I[2]);else{per[w].push(I[0],I[1],I[2]);moved++}}
+   var src=g.index?g:g;function sub(list){var ng=new T.BufferGeometry();for(var nm in g.attributes)ng.setAttribute(nm,g.attributes[nm]);ng.setIndex(list);return ng}
+   p.body=sub(keep);per.forEach(function(list,k){if(list.length)wheelGeo[k].push({g:sub(list),m:p.m})})});
+ if(moved<60)return false;
+ /* rebuild: body meshes + 4 wheel groups (pivot on the axle) */
+ while(root.children.length)root.remove(root.children[0]);
+ parts.forEach(function(p){var m=new T.Mesh(p.body,p.m);m.castShadow=m.receiveShadow=true;root.add(m)});
+ C.forEach(function(c,k){var wg=new T.Group();wg.name='glbwheel';wg.position.set(cx+c.x*(hw-band/2),c.y,c.z);var hold=new T.Object3D(),spin=new T.Group();wg.add(hold);wg.add(spin);
+   var off=new T.Vector3(-wg.position.x,-wg.position.y,-wg.position.z);
+   wheelGeo[k].forEach(function(e){var m=new T.Mesh(e.g,e.m);m.position.copy(off);m.castShadow=true;spin.add(m)});root.add(wg)});
+ root.userData.split=true;return true}
+
+var WHEELFIX=window.WHEELFIX;
+function pix(m){try{var im=m.map&&m.map.image;if(!im)return null;if(im.__p)return im.__p;var c=document.createElement('canvas');c.width=c.height=256;var g=c.getContext('2d');g.drawImage(im,0,0,256,256);return im.__p=g.getImageData(0,0,256,256).data}catch(e){return null}}
+function draw(cv,root,dir,tint,rot){var T=THREE,W=cv.width,H=cv.height,g=cv.getContext('2d'),im=g.createImageData(W,H),d=im.data,zb=new Float32Array(W*H).fill(-1e9),v=[new T.Vector3(),new T.Vector3(),new T.Vector3()];
+ if(rot!=null)root.traverse(function(o){if(o.name==='glbwheel')o.children[1].rotation.x=rot});root.updateMatrixWorld(true);var sc=W/5.6;
+ root.traverse(function(o){if(!o.isMesh||!o.visible)return;var a=o.geometry.attributes.position,u=o.geometry.attributes.uv,ix=o.geometry.index?o.geometry.index.array:null,n=ix?ix.length:a.count,P=pix(o.material),mc=o.material.color||{r:1,g:1,b:1},wh=false,q=o;while(q){if(q.name==='glbwheel')wh=true;q=q.parent}
+  for(var t=0;t<n;t+=3){var id=ix?[ix[t],ix[t+1],ix[t+2]]:[t,t+1,t+2],s=[];for(var k=0;k<3;k++){v[k].fromBufferAttribute(a,id[k]).applyMatrix4(o.matrixWorld);
+     s.push(dir===2?[W/2+v[k].x*sc,H*.55+v[k].z*sc,-v[k].y]:[W/2+v[k].z*sc*dir,H-8-v[k].y*sc,v[k].x*dir*-1])}
+   var x0=Math.max(0,Math.floor(Math.min(s[0][0],s[1][0],s[2][0]))),x1=Math.min(W-1,Math.ceil(Math.max(s[0][0],s[1][0],s[2][0]))),y0=Math.max(0,Math.floor(Math.min(s[0][1],s[1][1],s[2][1]))),y1=Math.min(H-1,Math.ceil(Math.max(s[0][1],s[1][1],s[2][1])));
+   var A=(s[1][0]-s[0][0])*(s[2][1]-s[0][1])-(s[2][0]-s[0][0])*(s[1][1]-s[0][1]);if(Math.abs(A)<1e-6)continue;var c=[mc.r*200,mc.g*200,mc.b*200];if(P&&u){var uu=(u.getX(id[0])+u.getX(id[1])+u.getX(id[2]))/3,vv=(u.getY(id[0])+u.getY(id[1])+u.getY(id[2]))/3;uu-=Math.floor(uu);vv-=Math.floor(vv);var pi=((vv*255|0)*256+(uu*255|0))*4;c=[P[pi],P[pi+1],P[pi+2]]}
+   if(wh&&tint)c=[c[0]*.6+90,c[1]*.6,c[2]*.6+70];
+   for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++){var b=((x+.5-s[0][0])*(s[2][1]-s[0][1])-(s[2][0]-s[0][0])*(y+.5-s[0][1]))/A,e=((s[1][0]-s[0][0])*(y+.5-s[0][1])-(x+.5-s[0][0])*(s[1][1]-s[0][1]))/A;if(b<-.02||e<-.02||b+e>1.02)continue;var z=s[0][2]+(s[1][2]-s[0][2])*b+(s[2][2]-s[0][2])*e,p=y*W+x;if(z<=zb[p])continue;zb[p]=z;d[p*4]=c[0]*1.25+18;d[p*4+1]=c[1]*1.25+18;d[p*4+2]=c[2]*1.25+18;d[p*4+3]=255}}});g.putImageData(im,0,0);return zb}
+var Q=new URLSearchParams(location.search),ids=(Q.get('c')||Object.keys(U).join()).split(','),G=document.getElementById('g'),left=ids.length;
+(async function(){for(const id of ids){await new Promise(function(res){new THREE.GLTFLoader().load(U[id].indexOf('http')===0?U[id]:B+U[id]+'.glb',function(gl){try{
+  var sp=glbSplit;glbSplit=function(){};var raw=prep(id,gl.scene.clone());glbSplit=sp;var root=prep(id,gl.scene);
+  var h=document.createElement('div');h.className='c';G.appendChild(h);var W=[];root.traverse(function(o){if(o.name==='glbwheel'){var n=0;o.children[1].children.forEach(function(m){n+=m.geometry.index.count/3});W.push('x'+o.position.x.toFixed(2)+' y'+o.position.y.toFixed(2)+' z'+o.position.z.toFixed(2)+' n'+n)}});
+  var bb=new THREE.Box3().setFromObject(raw),tri=0;raw.traverse(function(o){if(o.isMesh)tri+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3});
+  h.innerHTML='<b>'+id+'</b><pre>'+['x','y','z'].map(function(k){return k+' '+bb.min[k].toFixed(2)+'..'+bb.max[k].toFixed(2)}).join('  ')+'  tri '+Math.round(tri)+(root.userData.fl?' FLOAT':'')+'\n'+W.join(' | ')+'</pre>';
+  [[raw,1,0,null],[root,1,1,null],[root,1,0,.6],[raw,-1,0,null],[root,-1,0,.6]].slice(0,Q.get('n')?+Q.get('n'):5).forEach(function(q){var c=document.createElement('canvas');c.width=330;c.height=150;h.appendChild(c);draw(c,q[0],q[1],q[2],q[3])})
+ }catch(e){document.getElementById('done').textContent+=id+' '+e.stack}res()},undefined,function(e){document.getElementById('done').textContent+=' FAIL '+id;res()})})}document.getElementById('done').textContent+=' ALL DONE'})();
+})();</script>
