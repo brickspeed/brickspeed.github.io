@@ -10025,6 +10025,17 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
 .bsl-col{justify-content:center!important}
 #bslTFr .bdg{background:#1fc463;top:-8px;right:-4px;transform:skewX(7deg)}
 #bslTFr .bdg[hidden]{display:none}
+/* the settings button is pinned in the corner: whatever else is in the bar can never push it off the screen */
+.bsl-top{position:relative;padding-right:54px!important}
+.bsl-top #bslSetB{position:absolute!important;right:0;top:50%;transform:translateY(-50%);z-index:3}
+.bsl-top.fit1 #bslTroph .tb,.bsl-top.fit1 .bsl-cur small{display:none!important}.bsl-top.fit1{gap:5px}
+.bsl-top.fit2 #bslAdv,.bsl-top.fit2 #bslNameB .tt{display:none!important}.bsl-top.fit2 .bsl-cur{padding-left:6px!important;padding-right:8px!important}
+.bsl-top.fit3 #bslRoomChip{display:none!important}.bsl-top.fit3 #bslNameT{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.bsl-top.fit3 .bsl-cur span:not(.ti){font-size:14px!important}
+#bslDaily{position:absolute;left:50%;top:clamp(56px,16.5vh,78px);transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:9px;padding:5px 13px 6px 9px;border-radius:14px;border:2px solid #ffd23c;background:linear-gradient(180deg,rgba(60,30,130,.94),rgba(24,12,64,.94));color:#fff;cursor:pointer;pointer-events:auto;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+#bslDaily.tst{top:clamp(100px,27vh,112px)}
+#bslDaily>i{font:normal 22px/1 system-ui}#bslDaily b{display:block;font:800 italic 14px/1 var(--display);text-align:left}#bslDaily small{display:block;margin-top:3px;font:700 11px/1 var(--body);color:#ffe28a;text-align:left}
+#bslDaily .dt{display:flex;gap:4px}#bslDaily .dt u{width:15px;height:15px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35)}#bslDaily .dt u.on{background:#3dff8a;box-shadow:0 0 8px #3dff8a}
+#bslDaily.all{border-color:#3dff8a}#bslDaily.all small{color:#9dffc4}
 /* ---- game menu: groups left, choices right ---- */
 #bslPMode .bslp-b{display:grid;grid-template-columns:clamp(126px,20vw,210px) minmax(0,1fr);gap:12px;overflow:hidden;padding:2px 2px 4px}
 .mdT{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;min-height:0}
@@ -10289,13 +10300,13 @@ body.cdOn #bsFCb,body.cdOn #bsSndB{display:none!important}
    <p class="bsl-msg" id="bslFrMsg" role="status"></p></div>
   <div class="bslp" id="bslPSet"><div class="bslp-h"><button class="bsl-ib" data-back type="button" aria-label="Back">‹</button><h2>Settings</h2></div>
    <div class="bslp-b"><div class="bsl-set">
+    <div class="r" id="bslOpRow" hidden><span>⚙ Operator console</span><button class="bsl-btn dark" id="bslOpB" type="button">OPEN</button></div>
     <div class="r"><span>Driver name</span><input class="bsl-in" id="bslNameIn" maxlength="12" style="max-width:200px" aria-label="Driver name"><button class="bsl-btn" id="bslNameSave" type="button">SAVE</button></div>
     <div class="r"><span>Sound</span><button class="bsl-tg" id="bslSnd" type="button" aria-pressed="true" aria-label="Sound"></button></div>
     <div class="r"><span>Full screen</span><button class="bsl-tg" id="bslFs" type="button" aria-pressed="false" aria-label="Full screen"></button></div>
     <div class="r"><span>🎨 Cartoon graphics (off = classic look, restarts the game)</span><button class="bsl-tg" id="bslToon" type="button" aria-pressed="true" aria-label="Cartoon graphics"></button></div>
     <div class="r"><span>Open this lobby when I turn my phone sideways</span><button class="bsl-tg" id="bslAuto" type="button" aria-pressed="true" aria-label="Open the lobby automatically"></button></div>
     <div class="r"><span>Story mode: start again from the prison</span><button class="bsl-btn dark" id="bslStoryReset" type="button">RESTART STORY</button></div>
-    <div class="r" id="bslOpRow" hidden><span>⚙ Operator console</span><button class="bsl-btn dark" id="bslOpB" type="button">OPEN</button></div>
     <div class="r"><span>Got a gift code?</span><button class="bsl-btn dark" id="bslGift" type="button">REDEEM</button></div>
     <div class="r"><span>Show the tutorial again</span><button class="bsl-btn dark" id="bslTutAgain" type="button">START TOUR</button></div>
     <div class="r" hidden><span></span><button class="bsl-btn dark" id="bslSite" type="button"></button></div>
@@ -10719,7 +10730,7 @@ var PAINTS=[{n:'STOCK',c:null},{n:'FIRE RED',c:'#ff3b30'},{n:'OCEAN',c:'#1e90ff'
 function unb64u(s){s=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
 function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function onlSum(id,b,t,x){var s='BSK1|'+id+'|'+b+'|'+t+'|'+x,h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return (h>>>0).toString(16)}
-var DAYMAX=800;
+var DAYMAX=1500;
 function newBatch(){return {b:Math.floor(Math.random()*2147483646)+1,t:0,x:0}}
 function num(v,max){v=Math.floor(+v||0);return v<0?0:v>max?max:v}
 var PROF=jget('bs-prof');
@@ -10798,12 +10809,12 @@ function earn(){var E=jget('bs-earn')||{};if(!E.cur)E.cur=newBatch();if(!E.sent)
 function saveEarn(E){jset('bs-earn',E)}
 function pending(){var E=earn(),t=E.cur.t,x=E.cur.x;E.sent.concat(E.gq||[]).forEach(function(s){t+=s.t;x+=s.x});return {t:t,x:x}}
 window.BSEarn=function(place,online,mode,laps,real){var E=earn(),c,x,L=Math.max(1,Math.min(99,+laps||1)),lm=1+(L-1)*.6+(real?.5:0);
- if(mode==='race'){c=[0,50,30,20,10,5,2][place]||2;x=online?20:10;c=Math.round(c*lm);x=Math.round(x*Math.min(lm,4))}else{c=online?12:4;x=online?15:6}
+ if(mode==='race'){c=[0,80,60,45,30,20,15][place]||10;x=online?25:15;c=Math.round(c*lm);x=Math.round(x*Math.min(lm,4))}else{c=online?35:20;x=online?20:10}
  c=Math.min(c,Math.max(0,DAYMAX-E.dt));x=Math.min(x,Math.max(0,DAYMAX-E.dx));if(!E.pad){var room=Math.max(0,GUEST_MAX-guestT(E));c=Math.min(c,room);if(!room&&!x)return 'PHONE FULL: GET A PAD'}if(!c&&!x)return 'DAILY COIN LIMIT';
  E.cur.t+=c;E.cur.x+=x;E.dt+=c;E.dx+=x;if(E.cur.t>=500||E.cur.x>=500)freeze(E);saveEarn(E);draw();return '+'+c+' COINS · +'+x+' XP'};
 /* story jobs pay their own coins (same daily limit as online races) */
 window.BSEarnStory=function(n){var E=earn(),c=Math.max(0,Math.round(n)),x=Math.round(c/2);c=Math.min(c,Math.max(0,DAYMAX-E.dt));x=Math.min(x,Math.max(0,DAYMAX-E.dx));if(!E.pad){var room=Math.max(0,GUEST_MAX-guestT(E));c=Math.min(c,room)}if(!c&&!x)return 'DAILY COIN LIMIT';E.cur.t+=c;E.cur.x+=x;E.dt+=c;E.dx+=x;if(E.cur.t>=500||E.cur.x>=500)freeze(E);saveEarn(E);draw();return '+'+c+' COINS'};
-var GUEST_MAX=1800;
+var GUEST_MAX=5000;
 /* ================= ONLINE STORE: spend the online coins that are still on this phone (not yet moved to the pad) ================= */
 var ST_UP=[{id:'engine',n:'ENGINE',d:'+4% top speed per level'},{id:'armor',n:'ARMOUR',d:'+40 story health per level'},{id:'boost',n:'BOOST TANK',d:'Boost lasts 25% longer per level'},{id:'grip',n:'GRIP',d:'Sharper steering, less sliding'}],ST_UPP=[150,300,450];
 var ST_GLOW=[{id:'cyan',n:'CYAN',c:'#29e0ff',p:200},{id:'pink',n:'PINK',c:'#ff2fb4',p:200},{id:'lime',n:'LIME',c:'#7dff3a',p:200},{id:'gold',n:'GOLD',c:'#ffc400',p:250},{id:'rainbow',n:'RAINBOW',c:'linear-gradient(90deg,#f33,#fc0,#3f6,#29f,#c3f)',p:350}];
@@ -11470,7 +11481,10 @@ function opOpen(mode){var o=opKeyGet(),act=!!(o&&OP_PUBS.indexOf(o.pub)>=0),el=d
         outboxTry(it,function(res){out.innerHTML=res===true?'<b style="color:#3dff8a">✓ Delivered!</b> It popped up on their screen.':res===false?'They already have this gift.':'<b>They are offline.</b> It will be sent automatically when they come online (keep BrickSpeed open), or tap CODE in the list to send it yourself.'})},
         function(){b.disabled=false;out.textContent='Could not sign. Is this the operator device?'})}});}
 /* open: 7 taps on the BRICKSPEED logo (operator), the 🎁 button or Settings → Gift code (inbox) */
-(function(){var n=0,t0=0;document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('#bslGift')||e.target.closest('#bslInbox')){opOpen('inbox');return}if(e.target.closest('#bslOpB')){opOpen();return}if(!e.target.closest('.bsl-logo'))return;var now=Date.now();if(now-t0>2500)n=0;t0=now;n++;if(n>=7){n=0;opOpen()}},true)})();
+(function(){var n=0,t0=0;document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('#bslGift')||e.target.closest('#bslInbox')){opOpen('inbox');return}if(e.target.closest('#bslOpB')){opOpen();return}if(e.target.closest('#bsProf .goS')){var pz=document.getElementById('bsProf');if(pz)pz.remove();panel('bslPSet');return}if(e.target.closest('#bsProf .goO')){var pz2=document.getElementById('bsProf');if(pz2)pz2.remove();opOpen();return}if(!e.target.closest('.bsl-logo')&&!e.target.closest('#bslPSet .bslp-h h2'))return;var now=Date.now();if(now-t0>2500)n=0;t0=now;n++;if(n>=7){n=0;opOpen()}},true)})();
+/* top bar: when it gets too full, the less important things shrink first */
+setInterval(function(){var t=document.querySelector('#bsl .bsl-top');if(!t||!t.offsetWidth)return;var g=document.getElementById('bslSetB'),lim=function(){var m=0;[].forEach.call(t.children,function(e){if(e!==g&&e.offsetWidth&&!e.classList.contains('bsl-sp'))m=Math.max(m,e.getBoundingClientRect().right)});return m>g.getBoundingClientRect().left-3};
+  var key=innerWidth+'|'+[].map.call(t.children,function(e){return e.offsetWidth?e.textContent.length:''}).join(),n=t.__n||0;if(t.__k!==key&&n){t.classList.remove('fit1','fit2','fit3');n=0}while(n<3&&lim())t.classList.add('fit'+(++n));t.__n=n;t.__k=innerWidth+'|'+[].map.call(t.children,function(e){return e.offsetWidth?e.textContent.length:''}).join()},400);
 /* keep every coin counter on screen in sync: top chip, store wallet, box-shop wallet, prices */
 function coinsSync(){var w=0;try{w=wallet()}catch(e){return}try{coinsAll()}catch(e){}
   var o=$('osWal');if(o&&o.textContent!==w.toLocaleString())o.textContent=w.toLocaleString();
@@ -11490,7 +11504,7 @@ function profOpen(){var old=document.getElementById('bsProf');if(old)old.remove(
    '<div class="bd"><label>NAME</label><div class="row"><input class="ni" maxlength="11" value="'+esc(myBase())+'" autocomplete="off"><button type="button" class="sv">SAVE</button></div><p class="phn">Every name is unique: if someone already has it, pick another one.</p>'+
    '<div class="st"><div><b>'+wallet().toLocaleString()+'</b><span>ONLINE COINS</span></div><div><b>'+((PROF?PROF.t:0)).toLocaleString()+'</b><span>PAD COINS</span></div><div><b>'+own+'/'+CH.length+'</b><span>DRIVERS</span></div><div><b>'+sd+'/'+ST_COUNT()+'</b><span>STORY JOBS</span></div></div>'+
    '<label>PLAYER CODE</label><div class="row"><code>'+myCode()+'</code><button type="button" class="cp">COPY</button></div><p class="phn">Friends add you with this code, and gifts are sent to it.</p>'+
-   (typeof accHtml==='function'?accHtml():'')+'<label>ICON</label><div class="ics">'+ics.map(function(ic){var o=typeof osIconOwned==='function'?osIconOwned(ic,d):true;return '<button type="button" class="ic'+(o?'':' lk')+(ic.id===cur?' on':'')+'" data-ic="'+ic.id+'" title="'+esc(ic.n||'')+'">'+(typeof osIconHtml==='function'?osIconHtml(ic,46):'★')+(o?'':'<em>🔒</em>')+'</button>'}).join('')+'</div></div></div>';
+   '<div class="row" style="gap:8px;margin-top:8px"><button type="button" class="goS" style="flex:1">⚙ SETTINGS</button>'+(opKeyGet()?'<button type="button" class="goO" style="flex:1">🎁 OPERATOR</button>':'')+'</div>'+(typeof accHtml==='function'?accHtml():'')+'<label>ICON</label><div class="ics">'+ics.map(function(ic){var o=typeof osIconOwned==='function'?osIconOwned(ic,d):true;return '<button type="button" class="ic'+(o?'':' lk')+(ic.id===cur?' on':'')+'" data-ic="'+ic.id+'" title="'+esc(ic.n||'')+'">'+(typeof osIconHtml==='function'?osIconHtml(ic,46):'★')+(o?'':'<em>🔒</em>')+'</button>'}).join('')+'</div></div></div>';
   document.body.appendChild(el);try{accBind(el)}catch(x){}var q=function(x){return el.querySelector(x)};
   el.addEventListener('click',function(e){var b=e.target.closest('button');if(e.target===el||(b&&b.classList.contains('x'))){el.remove();return}if(!b)return;
     if(b.classList.contains('sv')){nmSet(q('.ni').value,function(){profOpen()});return}
@@ -11605,7 +11619,7 @@ function sh2Tick(now){SHL.raf=0;SHL.list=SHL.list.filter(function(x){return x.cv
 
 /* ===== BrickSpeed account: email sign-in + cloud save (Firebase Auth + Firestore REST, no SDK) ===== */
 var ACC_KEY='AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',ACC_DB='https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents';
-var ACC_SYNC=['bs-store','bs-earn','bsStory','bs-maps','bs-mp-name','bs-tag','bs-friends','bs-hangar','bsSteer','bsTut','bs-adv','bs-pass','bs-votes','bs-layout','bs-layout-v','bs-nk','bs-name-ok','bs-troph','bs-drop'];
+var ACC_SYNC=['bs-store','bs-earn','bsStory','bs-maps','bs-mp-name','bs-tag','bs-friends','bs-hangar','bsSteer','bsTut','bs-adv','bs-pass','bs-votes','bs-layout','bs-layout-v','bs-nk','bs-name-ok','bs-troph','bs-drop','bs-daily'];
 function accGet(){try{return JSON.parse(localStorage.getItem('bs-acc')||'null')}catch(e){return null}}
 function accSet(a){try{a?localStorage.setItem('bs-acc',JSON.stringify(a)):localStorage.removeItem('bs-acc')}catch(e){}}
 function accErr(m){m=String(m||'');var M={EMAIL_EXISTS:'That email already has an account. Log in instead.',EMAIL_NOT_FOUND:'No account with that email.',INVALID_PASSWORD:'Wrong password.',INVALID_LOGIN_CREDENTIALS:'Wrong email or password.',INVALID_EMAIL:'That email does not look right.',MISSING_PASSWORD:'Type a password.',USER_DISABLED:'This account is disabled.'};
@@ -11708,7 +11722,7 @@ function advDraw(){var ov=$('wtAdv');if(!ov)return;var A=advData(),t=wtAdvDay(),
 function advTap(i,b){var A=advData(),t=wtAdvDay();if(A.o[i]){toast('Already opened');return}if(i>t){toast('Door '+i+' opens on December '+i);vib(20);return}if(i<t){toast('You missed this one. Come every day!');return}
   A.o[i]=1;jset(WT_TEST?'bs-adv-t':'bs-adv',A);b.classList.add('pop');vib([30,40,90]);var got=wtGive(ADV[i-1]);toast('🎁 Door '+i+': '+got);setTimeout(function(){advDraw();wtChips()},450)}
 /* ---- 🎟 BRICKSPEED PASS (online season): 30 levels, free row + premium row ---- */
-var PASS_LV=30,PASS_XP=60,PASS_PRICE=120,PASS_SEASON='W26',PASS_END=new Date(2027,1,1);
+var PASS_LV=30,PASS_XP=45,PASS_PRICE=120,PASS_SEASON='W26',PASS_END=new Date(2027,1,1);
 var PASS_F=[],PASS_P=[];(function(){for(var l=1;l<=PASS_LV;l++){PASS_F.push(l%5===0?{box:l>=25?3:l>=15?2:1}:l%3===0?{pp:25}:{c:40+l*4});PASS_P.push(l===30?{box:4,c:500}:l%5===0?{box:l>=15?3:2}:l%4===1?(l%8===1?{glow:1}:{trail:1}):l%3===0?{icon:1}:{c:80+l*6})}})();
 function passData(){var P=jget(WT_TEST?'bs-pass-t':'bs-pass');if(!P||P.s!==PASS_SEASON)P={s:PASS_SEASON,xp:0,prem:0,f:{},p:{}};return P}
 function passLv(P){return Math.min(PASS_LV,Math.floor(P.xp/PASS_XP))}
@@ -11788,8 +11802,11 @@ function passTicket(){return '<svg viewBox="0 0 64 56" aria-hidden="true"><g tra
 
 /* ================= 🏆 TROPHIES: win races to gain them, lose a few for bad places; a trophy road with rewards ================= */
 var TR_KEY=/\/tester\//.test(location.pathname)?'bs-troph-t':'bs-troph';
-var TR_GAIN=[0,8,6,4,1,-2,-3];
-var TR_ROAD=(function(){var L=[];for(var i=1;i<=40;i++){var at=i*25,rw=i%10===0?{look:1}:i%5===0?{box:i>=25?3:2}:i%4===0?{gems:5+i}:i%3===0?{pp:20+i*2}:{c:40+i*10};L.push({at:at,rw:rw})}return L})();
+var TR_GAIN=[0,10,8,6,4,1,0];
+var TR_ROAD=(function(){var L=[];for(var i=1;i<=40;i++){var at=i*25,rw=i%10===0?{look:1}:i%5===0?{box:i>=25?3:2}:i%4===0?{gems:10+i}:i%3===0?{pp:30+i*3}:{c:70+i*12};L.push({at:at,rw:rw})}
+  /* extra stops on the first part of the road, so a new reward is never more than 2 races away */
+  [[10,{box:1}],[40,{c:120}],[60,{pp:40}],[90,{box:1}],[110,{gems:12}],[140,{c:160}],[160,{box:2}],[190,{pp:60}]].forEach(function(q){L.push({at:q[0],rw:q[1]})});return L.sort(function(a,b){return a.at-b.at})})();
+function trPosAt(n){for(var i=0,p=0;i<TR_ROAD.length;i++){if(n<TR_ROAD[i].at)return i-1+(n-p)/(TR_ROAD[i].at-p);p=TR_ROAD[i].at}return TR_ROAD.length-1+(n-p)/25}
 function trData(){var d=jget(TR_KEY);if(!d||typeof d.n!=='number')d={n:0,best:0,got:{}};return d}
 function trSave(d){jset(TR_KEY,d)}
 function trAdd(place,online){var d=trData(),g=TR_GAIN[place]||0;if(online&&g>0)g+=2;if(d.n+g<0)g=-d.n;d.n+=g;d.best=Math.max(d.best,d.n);trSave(d);trChip();return g}
@@ -11798,8 +11815,20 @@ function trGive(rw){if(rw.look){var a=wtGive({glow:1}),b=wtGive({trail:1});retur
 function trClaimable(d){d=d||trData();return TR_ROAD.filter(function(m){return d.best>=m.at&&!d.got[m.at]}).length}
 /* race results add trophies */
 (function(){var be=window.BSEarn;if(!be)return;window.BSEarn=function(place,online,mode,laps,real){var r=be.apply(this,arguments);try{if(mode==='race'&&place>=1){var g=trAdd(place,online);setTimeout(function(){trShowDelta(g)},350)}}catch(e){}return r}})();
+function trExtra(n){TR_GAIN[90]=n;return trAdd(90,false)}
+/* ===== DAILY REWARDS (3 a day, like star drops): a top 3 in a race, a party game, a story job or a Car Dropper level = one step ===== */
+var DW=[{t:'100 COINS + POWER',rw:{c:100,pp:20}},{t:'RARE BOX',rw:{box:1}},{t:'SUPER RARE BOX',rw:{box:2}}],DW_KEY=/\/tester\//.test(location.pathname)?'bs-daily-t':'bs-daily';
+function dwGet(){var d=jget(DW_KEY);if(!d||d.d!==today())d={d:today(),n:0,p:d&&d.p||[]};return d}
+function dwStep(){var d=dwGet();if(d.n>=DW.length)return;d.p.push(d.n);d.n++;jset(DW_KEY,d);dwDraw()}
+function dwDraw(){var h=document.querySelector('#bsl .bsl-app');if(!h)return;var e=document.getElementById('bslDaily');if(!e){e=document.createElement('button');e.id='bslDaily';e.type='button';if(/\/tester\//.test(location.pathname))e.className='tst';h.appendChild(e);e.onclick=function(){vib(8);var d=dwGet();toast(d.n>=DW.length?'All done for today. 3 new rewards tomorrow!':'Get a top 3 in a race, finish a Car Dropper level, a party game or a story job for the next reward')}}
+  var d=dwGet(),all=d.n>=DW.length,x='<i>🎁</i><span><b>DAILY REWARDS</b><small>'+(all?'ALL DONE · NEW ONES TOMORROW':'NEXT: '+DW[d.n].t)+'</small></span><span class="dt">'+DW.map(function(q,i){return '<u'+(i<d.n?' class="on"':'')+'></u>'}).join('')+'</span>';if(e.__h!==x){e.__h=x;e.innerHTML=x;e.classList.toggle('all',all)}}
+setInterval(function(){dwDraw();var d=dwGet(),b=document.body.classList;if(!d.p.length||!b.contains('bsl-on')||b.contains('racing')||b.contains('cdOn')||window.BSRacing||(typeof OS!=='undefined'&&OS.busy)||document.querySelector('.bslp.on,#oshop.on,.wt-rfx,.wt-ov.on,#trRoad.on,#bslTut,#osOpen.on,#bsSteerQ,#bsOp,#bsProf'))return;if((dwDraw.w=(dwDraw.w||0)+1)<2)return;dwDraw.w=0;
+  var i=d.p.shift();jset(DW_KEY,d);var q=DW[i]||DW[0];if(q.rw.box){toast('🎁 Daily reward: '+q.t);wtGive(q.rw)}else{var t=wtGive(q.rw);wtRewardFx(trRwHtml(q.rw),t,false)}},900);
+(function(){var be=window.BSEarn;if(be)window.BSEarn=function(place,online,mode){var r=be.apply(this,arguments);try{if(mode==='race'){if(place>=1&&place<=3)dwStep()}else if(mode&&mode!=='lab'&&mode!=='story'){trExtra(3);dwStep()}}catch(e){}return r};
+  var bs=window.BSEarnStory;if(bs)window.BSEarnStory=function(n){var r=bs.apply(this,arguments);try{if(!window.BSDropOn)dwStep()}catch(e){}return r}})();
 function trShowDelta(g){var rt=document.getElementById('rtime');if(!rt)return;var e=document.getElementById('rTroph');if(!e){e=document.createElement('div');e.id='rTroph';rt.parentNode.insertBefore(e,rt.nextSibling)}
-  e.className='rtr '+(g>0?'up':g<0?'dn':'');e.innerHTML=IC('troph',30)+' '+(g>0?'+':'')+g+' <span>· '+trData().n+'</span>'}
+  e.className='rtr '+(g>0?'up':g<0?'dn':'');e.innerHTML=IC('troph',30)+' '+(g>0?'+':'')+g+' <span>· '+trData().n+'</span>'+trNextTx()}
+function trNextTx(){var d=trData(),m=TR_ROAD.filter(function(x){return x.at>d.best})[0];return m?'<small style="display:block;font:700 12px system-ui;color:#ffe28a">'+(m.at-d.n)+' more to the next reward</small>':''}
 /* lobby chip */
 function trChip(){var top=document.querySelector('#bsl .bsl-top');if(!top)return;var c=document.getElementById('bslTroph');if(!c){c=document.createElement('button');c.type='button';c.id='bslTroph';c.className='bsl-cur';c.onclick=function(){try{vib(10)}catch(e){}trOpen()};var co=document.getElementById('bslNameB');top.insertBefore(c,co?co.nextSibling:null)}
   var d=trData(),n=trClaimable(d);c.innerHTML='<span class="ti">'+IC('troph',30)+'</span><b>'+d.n.toLocaleString()+'</b>'+(n?'<i class="dot">'+n+'</i>':'')}
@@ -11811,7 +11840,7 @@ function trDraw(keep){var ov=document.getElementById('trRoad');if(!ov)return;var
   TR_ROAD.forEach(function(m){var got=d.got[m.at],ready=d.best>=m.at&&!got;if(!next&&d.best<m.at)next=m;
     h+='<div class="ms'+(got?' done':ready?' ready':d.best<m.at&&next===m?' next':'')+'"'+(ready?' data-at="'+m.at+'"':'')+'><div class="card">'+trRwHtml(m.rw)+(got?'<em>✓</em>':ready?'<em>CLAIM</em>':'<em>🔒</em>')+'</div><div class="lvl">🏆 '+m.at+'</div></div>'});
   var pct=Math.min(100,d.best/TR_ROAD[TR_ROAD.length-1].at*100);
-  ov.innerHTML='<div class="tr-card"><button type="button" class="x" aria-label="Close">✕</button><div class="tr-h"><b>🏆 TROPHY ROAD</b><small>WIN RACES FOR TROPHIES · 1ST +8 · 2ND +6 · 3RD +4 · 4TH +1 · 5TH −2 · 6TH −3 · ONLINE +2 BONUS</small></div>'
+  ov.innerHTML='<div class="tr-card"><button type="button" class="x" aria-label="Close">✕</button><div class="tr-h"><b>🏆 TROPHY ROAD</b><small>WIN RACES FOR TROPHIES · 1ST +10 · 2ND +8 · 3RD +6 · 4TH +4 · 5TH +1 · ONLINE +2 BONUS</small></div>'
    +'<div class="tr-top"><span class="big">🏆 '+d.n+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="nx">'+(next?'NEXT REWARD AT '+next.at:'ROAD COMPLETE!')+'</span><span class="best">BEST '+d.best+'</span></div>'
    +'<div class="tr-road">'+h+'</div></div>';if(keep){var t2=ov.querySelector('.tr-road');if(t2)t2.scrollLeft=sl}}
 function trClaim(at){var d=trData();if(d.got[at]||d.best<at)return;var m=TR_ROAD.filter(function(x){return x.at===at})[0];if(!m)return;d.got[at]=1;trSave(d);var txt=trGive(m.rw);try{vib([30,40,80])}catch(e){}trDraw(true);trChip();try{wtRewardFx(trRwHtml(m.rw),txt,false)}catch(e){toast('🏆 '+txt)}}
@@ -11852,12 +11881,12 @@ trDraw=function(keep){var ov=document.getElementById('trRoad');if(!ov)return;var
   TR_ROAD.forEach(function(m,i){var got=d.got[m.at],ready=d.best>=m.at&&!got,I=trIcon(m.rw),x=i*W+W/2+40;
     h+='<div class="ms'+(got?' done':ready?' ready':' lock')+(m.rw.look?' big':'')+'" style="left:'+x+'px"'+(ready?' data-at="'+m.at+'"':'')+'><div class="card">'+I.ic+'<b'+(I.k==='box'?' class="sm"':'')+'>'+I.v+'</b>'+(got?'<span class="ck">✔</span>':ready?'<span class="cl">CLAIM!</span>':'<span class="lk">🔒</span>')+'</div><i class="tail"></i><i class="stem"></i></div>';
     lab+=(m.at%250===0?'<div class="nd'+(d.best>=m.at?' on':'')+'" style="left:'+x+'px"><span>'+IC('troph',40)+'</span><em>'+m.at+'</em></div>':'<div class="dm" style="left:'+x+'px"></div><div class="dl" style="left:'+x+'px">'+m.at+'</div>')});
-  var pos=40+W/2+(d.n/25-1)*W,total=TR_ROAD.length*W+80;
+  var pos=40+W/2+trPosAt(d.n)*W,total=TR_ROAD.length*W+80;
   ov.innerHTML='<div class="tr-wrap"><div class="tr-hd"><button type="button" class="x bk" aria-label="Back">‹</button><span class="cup">'+IC('troph',64)+'</span><div class="tt"><b>TROPHY ROAD</b><small>Reach new trophies and unlock awesome rewards!</small></div>'
    +'<div class="mine"><small>YOUR TROPHIES</small><b>'+IC('troph',30)+' '+d.n+'</b></div><button type="button" class="x hm" aria-label="Lobby">🏠</button></div>'
    +'<div class="tr-road"><div class="lane" style="width:'+total+'px">'+h+'<div class="bar" style="width:'+total+'px;right:auto"><i style="width:'+Math.max(0,pos)+'px"></i></div>'+lab+'<div class="me" style="left:'+Math.max(20,pos)+'px"><span>'+IC('troph',46)+'</span><b>'+d.n+'</b></div></div></div>'
    +'<div class="tr-ft"><button type="button" class="pp"><span class="tk">'+(typeof passTicket==='function'?passTicket():'🎟')+'</span><span><b>BRICKSPEED PASS</b><small>Unlock exclusive rewards!</small></span><span class="gp">GET PASS ›</span></button>'
-   +'<div class="inf"><i>i</i><span>Trophies are earned by winning races!<br><small>1st +8 · 2nd +6 · 3rd +4 · 4th +1 · 5th −2 · 6th −3</small></span><span class="fl">🏁</span></div></div></div>';
+   +'<div class="inf"><i>i</i><span>Win races, party games and Car Dropper levels!<br><small>1st +10 · 2nd +8 · 3rd +6 · 4th +4 · 5th +1 · new dropper level +10</small></span><span class="fl">🏁</span></div></div></div>';
   var tr=ov.querySelector('.tr-road');if(keep)tr.scrollLeft=sl;else setTimeout(function(){tr.scrollLeft=Math.max(0,pos-tr.clientWidth/2)},30);
   var pb=ov.querySelector('.pp');if(pb)pb.onclick=function(e){e.stopPropagation();ov.classList.remove('on');try{passOpen()}catch(x){}}};
 (function(){var F='"Lilita One","Saira Extra Condensed",system-ui',OL='0 3px 0 #0b1030,2px 0 0 #0b1030,-2px 0 0 #0b1030,0 -2px 0 #0b1030',st=document.createElement('style');st.textContent=
@@ -12060,7 +12089,7 @@ psBox=function(r){return BXI(r)};
 
 /* ===== 🏆 trophies per driver: each driver has its own trophies, the total is the sum ===== */
 function trCharId(){try{return cur().id}catch(e){return 'blaze'}}
-trAdd=(function(){return function(place,online){var d=trData(),id=trCharId();d.ch=d.ch||{};if(d.ch[id]==null&&!d.mig){d.mig=1;d.ch[id]=d.n}var mine=d.ch[id]||0,g=TR_GAIN[place]||0;if(online&&g>0)g+=2;if(mine+g<0)g=-mine;
+trAdd=(function(){return function(place,online){var d=trData(),id=trCharId();d.ch=d.ch||{};if(d.ch[id]==null&&!d.mig){d.mig=1;d.ch[id]=d.n}var mine=d.ch[id]||0;TR_GAIN[5]=mine>=400?-1:1;TR_GAIN[6]=mine>=400?-2:0;var g=TR_GAIN[place]||0;if(online&&g>0)g+=2;if(mine+g<0)g=-mine;
   d.ch[id]=mine+g;d.n=Math.max(0,d.n+g);d.best=Math.max(d.best,d.n);trSave(d);try{trChip()}catch(e){}if(g>0){TR_PEND2+=g;TR_PEND=0}return g}})();
 function trChar(id){var d=trData();d.ch=d.ch||{};return d.ch[id]!=null?d.ch[id]:(!d.mig&&id===trCharId()?d.n:0)}
 window.BSTrophNow=function(){return trChar(trCharId())};
@@ -12634,7 +12663,7 @@ function carSvg2(a,b){return carSvg(a).replace('<svg ','<svg class="skcar" ').re
 window.OSA={CH:CH,RC:RC,box3d:box3d,miniBox:miniBox,charArt:charArt,charNames:CH.map(function(c){return c[0]}),carSvg2:carSvg2,carSvg:carSvg,CROWN:CROWN,BOLTI:BOLTI,shade:shade,css:OSHOP_CSS};
 })();
 // ================= ONLINE SHOP: looks and works like the pad shop (boxes you tap open, drivers, bundles, upgrades, glow & trail), online-only items =================
-var OS_COST=[0,150,350,800,1800],OS_TAPS=[0,4,6,8,10],OS_RN=['','RARE','SUPER RARE','EPIC','LEGENDARY'],OS_BXD=['','#1f8a45','#1d56c4','#6f2bbd','#c98f00'],OS_CHP=[300,400,600,900,1500];
+var OS_COST=[0,120,280,650,1400],OS_TAPS=[0,4,6,8,10],OS_RN=['','RARE','SUPER RARE','EPIC','LEGENDARY'],OS_BXD=['','#1f8a45','#1d56c4','#6f2bbd','#c98f00'],OS_CHP=[300,400,600,900,1500];
 var OS={tap:null,busy:false};
 function osCss(){if($('oshopCss'))return;var st=document.createElement('style');st.id='oshopCss';st.textContent=window.OSA.css+
  '#oshop{position:fixed;inset:0;z-index:9500;display:none;flex-direction:column;background:radial-gradient(120% 90% at 50% 0%,#1a2350 0%,#070a18 62%);color:#fff;font-family:system-ui,Arial,sans-serif;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}'+
@@ -12711,8 +12740,8 @@ function osCrazy(os,rr,done){var rg=$('osRig'),jm=$('osJmp'),n=0,steps=4+rr*3,li
   if(n<steps)setTimeout(step,Math.max(170,380-k*200));else setTimeout(function(){os.classList.remove('crazy');done()},260)})()}
 function osLidOff(){var rg=$('osRig');rg.classList.add('opened');rg.style.setProperty('--lid','122deg');var jm=$('osJmp');jm.classList.remove('hop','boom','jhop','jspin');void jm.offsetWidth;jm.classList.add('boom')}
 function osRoll(r){var A=window.OSA,d=storeData(),pool=A.CH.map(function(c,i){return i}).filter(function(i){return A.CH[i][2]<=r&&A.CH[i][2]>=1&&!osOwnedIdx(i)&&i<12}),roll=Math.random(),icPool=OS_ICONS.filter(function(ic){return !(d.icons||{})[ic.id]&&ic.r<=r});
- if(r>=4&&!owned('x')&&roll<.15&&(!pool.length||Math.random()<.5))return {k:'x',rr:4};
- if(pool.length&&roll<.15){/* this chest's rarity or lower: its own rarity comes up most */var W=pool.map(function(i){return A.CH[i][2]==r?3:1}),sm=W.reduce(function(a,b){return a+b},0),q=Math.random()*sm,j=0;while(j<pool.length-1&&(q-=W[j])>0)j++;var ci=pool[j];return {k:'char',i:ci,rr:+A.CH[ci][2]}}
+ if(r>=4&&!owned('x')&&roll<.2&&(!pool.length||Math.random()<.5))return {k:'x',rr:4};
+ if(pool.length&&roll<.25){/* this chest's rarity or lower: its own rarity comes up most */var W=pool.map(function(i){return A.CH[i][2]==r?3:1}),sm=W.reduce(function(a,b){return a+b},0),q=Math.random()*sm,j=0;while(j<pool.length-1&&(q-=W[j])>0)j++;var ci=pool[j];return {k:'char',i:ci,rr:+A.CH[ci][2]}}
  if(icPool.length&&roll<.5){var ic=icPool[(Math.random()*icPool.length)|0];return {k:'icon',ic:ic,rr:Math.max(1,ic.r||1)}}
  return {k:'pp',rr:0}}
 /* teasers while you tap: a rarity guess (sometimes one step low, then "NO WAIT…"), then what kind of prize */
@@ -12723,7 +12752,7 @@ function osPlan(p,need){var RN=['POWER','RARE','SUPER RARE','EPIC','LEGENDARY'],
  return H}
 function osHint(h){var e=$('osHint');if(!e){e=document.createElement('div');e.id='osHint';$('osOpen').appendChild(e)}if(!h){e.className='';e.textContent='';return}var col=['#3fd0ff'].concat(window.OSA.RC.slice(1))[h.c]||'#fff';
  e.textContent=h.t;e.style.setProperty('--hc2',col);e.className='';void e.offsetWidth;e.className='on'+(h.big?' big':'');vib(h.big?[30,30,60]:20)}
-function osReveal(r){var A=window.OSA,os=$('osStage'),d=storeData(),PPR=[0,[10,25],[20,45],[40,80],[80,150]][r],pz=$('osPrize'),P=OS.pre||osRoll(r);osHint(null);
+function osReveal(r){var A=window.OSA,os=$('osStage'),d=storeData(),PPR=[0,[25,45],[45,80],[80,140],[150,260]][r],pz=$('osPrize'),P=OS.pre||osRoll(r);osHint(null);
  var fin=function(html,hype,cols,n,big){pz.innerHTML=html;$('osHype').textContent=hype;osFlash();osLidOff();os.className='ostage charge open burst kb'+r+(big?' hyped':'');osConf(cols,n);vib(big?[80,40,250]:[30,30,90]);setTimeout(function(){os.className='ostage open'+(big?' hyped':'')+' burst'},700);$('osText').textContent='TAP TO CLOSE';OS.done=true;OS.doneT=Date.now();osDraw();draw()};
  if(P.k==='char'){var i=P.i;d.chars=d.chars||{};d.chars[PADIDS[i]]=1;jset('bs-store',d);
   osCrazy(os,r,function(){fin('<div class="av">'+A.charArt(i)+'</div><b>'+A.CH[i][0]+'</b><span>'+OS_RN[r]+' · '+A.CH[i][1]+'</span><em>NEW DRIVER · ONLINE</em><span class="stars">'+'★★★★★'.slice(0,r+1)+'</span>','NEW DRIVER!',[A.RC[r],A.CH[i][3],'#ffffff','#ffc400'],r>=4?260:r>=3?200:150,true)});return}
@@ -12754,7 +12783,7 @@ function osIconsDraw(){var A=window.OSA,d=storeData(),coin='<span class="coin" a
  $('osIc').innerHTML=h;[].forEach.call($('osIc').children,function(b){b.onclick=function(){var ic=osIconById(b.dataset.ic),d2=storeData();if(!osIconOwned(ic,d2)){if(!spend(ic.p)){toast('Not enough online coins');vib(30);return}d2=storeData();d2.icons=d2.icons||{};d2.icons[ic.id]=1;osConf([A.RC[ic.r]||'#ffd23a','#fff'],70);toast('New icon!')}
   d2.icon=ic.id;jset('bs-store',d2);vib(20);osIconsDraw();try{iconChip()}catch(e){}}})}
 /* ===== DRIVER UPGRADES (like the pad): power points + coins, up to level 10 ===== */
-function osLvCost(lv){return {pp:15+lv*15,c:60+lv*60}}
+function osLvCost(lv){return {pp:10+lv*12,c:40+lv*45}}
 function osLevelsDraw(){var A=window.OSA,d=storeData(),coin='<span class="coin" aria-hidden="true"></span>',h='';$('osPP').innerHTML='⚡ '+(d.pp||0)+' POWER';
  A.CH.forEach(function(c,i){if(i>=16)return;var id=PADIDS[i];if(!owned(id))return;var lv=level(id),mx=lv>=10,k=osLvCost(lv),can=!mx&&(d.pp||0)>=k.pp&&wallet()>=k.c,pips='';for(var q=1;q<=10;q++)pips+='<i'+(q<=lv?' class="on"':'')+'></i>';
   h+='<button class="skc lvc'+(mx?' own on':'')+'" data-i="'+i+'" style="--fr:'+A.RC[Math.max(1,c[2])]+'"><span class="who">'+A.charArt(i)+'</span><b>'+c[0]+' <em class="lvt">LV '+lv+'</em></b><small>−'+Math.round((lv-1)*3)+'% COOLDOWN</small><span class="lvb l10">'+pips+'</span><span class="pb2'+(can?'':' poor')+'">'+(mx?'MAX':'UPGRADE · ⚡'+k.pp+' + '+coin+k.c)+'</span></button>'});
@@ -13160,7 +13189,7 @@ function ranks(){var a=NT.pl.map(function(p){var me=p.pid===NT.me,o=NT.R[p.pid]|
 function netResult(rows){if(!NT||!S)return;NT.over=true;$q('#cdSpec').hidden=true;var L=link(),host=!L||!L.on()||L.host(),r=$q('#cdRes'),me=rows.findIndex(function(q){return q.pid===NT.me}),q=rows[me]||{};if(!S.end){S.end='late';S.et=9;S.fin=S.t}
  r.hidden=false;$q('#cdHud').hidden=true;$q('#cdCtl').hidden=true;$q('#cdRes h3').textContent=q.e!==1?(rows.some(function(x){return x.e===1})?'You did not make it':'Nobody made it!'):me===0?'You won! 🏆':['','2nd place!','3rd place!','4th place','5th place','6th place'][me];
  $q('#cdRes .st').innerHTML='<ol class="rk">'+rows.map(function(x,i){return '<li class="'+(x.pid===NT.me?'me':'')+'"><i>'+(x.e===1?['🥇','🥈','🥉'][i]||(i+1)+'.':'✖')+'</i><b>'+esc(x.name)+'</b><span>'+(x.e===1?x.t.toFixed(1)+' s':x.left?'left':'ramp '+(x.k+1)+' of '+S.L.N)+'</span></li>'}).join('')+'</ol>';
- $q('#cdRes .a').textContent='Level '+(S.i+1)+' · '+S.L.n+(q.e===1?' · '+'★★★'.slice(0,q.st)+'☆☆☆'.slice(q.st):'')+(S.coin?' · '+S.coin:'');$q('#cdRes .b').textContent=host?'':'Waiting for the host to start the next one…';
+ $q('#cdRes .a').textContent='Level '+(S.i+1)+' · '+S.L.n+(q.e===1?' · '+'★★★'.slice(0,q.st)+'☆☆☆'.slice(q.st):'')+(S.coin?' · '+S.coin:'')+(S.tro?' · +'+S.tro+' trophies':'');$q('#cdRes .b').textContent=host?'':'Waiting for the host to start the next one…';
  var nx=$q('#cdRes [data-g=nx]'),re=$q('#cdRes [data-g=re]'),se=$q('#cdRes [data-g=sel]');se.textContent='ROOM';re.hidden=!host;$q('#cdRes [data-g=lv]').hidden=!host;re.textContent='AGAIN';nx.hidden=!host||S.i>=LV.length-1||!open(S.i+1);re.className=nx.hidden?'go':'';if(q.e===1&&me===0)snd('pling',4)}
 /* back to the room screen; the host takes everyone along */
 function netRoom(){var L=link();if(L&&L.on()&&L.host())L.back();netBye()}
@@ -13356,11 +13385,11 @@ function block(o,d,head){var v=S.v,sp=v.length(),n=v.x*NN.x+v.y*NN.y+v.z*NN.z;if
  S.p.x+=NN.x*Math.min(d,.5);S.p.z+=NN.z*Math.min(d,.5);if(n<0){v.x-=NN.x*n*1.35;v.y-=NN.y*n;v.z-=NN.z*n*1.1}v.x+=NN.x*3}
 function over(w){if(S.end)return;S.end=w;S.et=0;S.fin=S.t;joyOff();$q('#cdCtl').hidden=w==='win'||!rwLast();
  if(w==='win'){S.st=1+(S.falls?0:1)+(S.bull?1:0);snd('whoosh',1);snd('thud',1);vib([40,30,80]);msg(S.bull?'BULLSEYE!':'LANDED!','',1.6);
-  var d=save(),o=d[S.i]||{s:0},got=S.st-o.s,first=!o.s,c=0;if(got>0){c=(first?30+S.i*8:0)+got*10;d[S.i]={s:S.st,t:Math.round(S.fin*10)/10};jset('bs-drop',d);try{S.coin=window.BSEarnStory(c)}catch(e){}}}
+  var d=save(),o=d[S.i]||{s:0},got=S.st-o.s,first=!o.s,c=0;try{S.tro=trExtra((first?10:3)+Math.max(0,got-(first?1:0))*2);dwStep()}catch(e){}if(got>0){c=(first?60+S.i*12:0)+got*20;d[S.i]={s:S.st,t:Math.round(S.fin*10)/10};jset('bs-drop',d);try{S.coin=window.BSEarnStory(c)}catch(e){}}}
  else msg(w==='wreck'?'OUT OF HEARTS!':w==='miss'?'MISSED THE AIRBAG!':'YOU FELL!',rwLast()?'Press TIME BACK now!':'',rwLast()?3:1.6)}
 function result(){if(NT){return}$q('#cdRes [data-g=sel]').textContent='LEVELS';$q('#cdRes [data-g=lv]').hidden=true;$q('#cdRes [data-g=re]').hidden=false;var w=S.end==='win',r=$q('#cdRes');r.hidden=false;$q('#cdHud').hidden=true;$q('#cdRes h3').textContent=w?(S.i===LV.length-1&&S.st===3?'Dropper master!':'Level '+(S.i+1)+' done!'):'Out of hearts';
  $q('#cdRes .st').innerHTML=w?'★★★'.slice(0,S.st)+'<u>'+'★★★'.slice(S.st)+'</u>':'<u>★★★</u>';
- $q('#cdRes .a').textContent=w?(S.falls?S.falls+(S.falls>1?' hearts':' heart')+' lost · ':'No hearts lost · ')+S.fin.toFixed(1)+' s · top speed '+Math.round(S.top*3.6)+' km/h'+(S.perf?' · '+S.perf+'x PERFECT':'')+(S.coin?' · '+S.coin:''):'You made it to ramp '+(S.k+1)+' of '+S.L.N+'.';
+ $q('#cdRes .a').textContent=w?(S.falls?S.falls+(S.falls>1?' hearts':' heart')+' lost · ':'No hearts lost · ')+S.fin.toFixed(1)+' s · top speed '+Math.round(S.top*3.6)+' km/h'+(S.perf?' · '+S.perf+'x PERFECT':'')+(S.coin?' · '+S.coin:'')+(S.tro?' · +'+S.tro+' trophies':''):'You made it to ramp '+(S.k+1)+' of '+S.L.N+'.';
  $q('#cdRes .b').textContent=!w?(S.end==='wreck'?'Ride up the walls to get around things. DRIFT slows you down and turns harder.':S.end==='miss'?'Steer to the target in the air: the ring shows where you land.':'Be in the middle of the ramp when you jump.'):S.st===3?'All 3 stars!':'Missing: '+[S.falls?'keep all '+HMAX+' hearts':'',S.bull?'':'land in the yellow middle'].filter(Boolean).join(' · ');
  var nx=$q('#cdRes [data-g=nx]'),can=w&&S.i<LV.length-1&&open(S.i+1);nx.hidden=!can;$q('#cdRes [data-g=re]').className=can?'':'go';$q('#cdRes [data-g=re]').textContent=w?'AGAIN':'TRY AGAIN'}
 var acc=0;
@@ -13432,7 +13461,7 @@ var TPART=[[
 ],[
  {id:null,h:'Nice race! 🏆',p:'Now the important part: your BrickSpeed Pad, the controller for your real car.',btn:'SHOW ME',skip:1},
  {id:'bslTSync',h:'Your pad',p:'Tap MY PAD. Everything you win here belongs to your pad.',tap:1},
- {sel:'#bslPSync .bsl-box',h:'Coins you won',p:'Coins and XP from online races wait here, up to 300 coins a day.',btn:'NEXT'},
+ {sel:'#bslPSync .bsl-box',h:'Coins you won',p:'Coins and XP from online races wait here, up to 1500 coins a day.',btn:'NEXT'},
  {sel:'#bslPSync .bsl-box:nth-child(2)',h:'Send them to your pad',p:"Join your pad's Wi-Fi (BrickSpeed-Pad-…) and tap OPEN PAD. The pad adds the coins, and you spend them on boxes, drivers and skins.",btn:'NEXT',scroll:1},
  {sel:'#bslPSync .bsl-ib[data-back]',h:'Back',p:'Tap ‹ to go back.',tap:1},
  {id:'bslBackPad',h:'Drive your real car',p:'‹ PAD takes you to the pad: pick your car, drive, honk 📯 and race at the station.',btn:'NEXT'},
