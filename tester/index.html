@@ -9576,7 +9576,7 @@ body.bsl-on.racing .hero .hud,body.bsl-on.racing .hero .pads{visibility:visible}
 .bsl-box h3{margin:0;font:800 italic 21px/1 var(--display);letter-spacing:.03em}
 .bsl-in{height:44px;border-radius:12px;border:2px solid #2a3c6e;background:#050a18;color:#fff;padding:0 12px;font:800 italic 22px var(--display);letter-spacing:.08em;text-transform:uppercase;min-width:0;width:100%;user-select:text;-webkit-user-select:text}
 .bsl-join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-#bslRoomChip.off{display:none!important}#bslX{display:none!important}#bslFrIn #bslPCount,#bslFrIn .bsl-box:last-child>.bsl-grp{display:none!important}#bslFrIn #bslCodeL{display:none!important}#bslFrIn .bsl-code{gap:8px}#bslFrIn .bsl-code::before{content:'ROOM';font:800 11px var(--hud);letter-spacing:.16em;color:var(--mute)}#bslFrIn .bsl-code b{font-size:clamp(20px,5.5vh,30px);letter-spacing:.12em}#bslFrIn .bsl-box{padding-top:10px;padding-bottom:10px;gap:8px}
+#bslRoomChip.off{display:none!important}#bslX{display:none!important}#bslFrIn .bsl-code{gap:8px}#bslFrIn .bsl-code::before{content:'ROOM';font:800 11px var(--hud);letter-spacing:.16em;color:var(--mute)}#bslFrIn .bsl-code b{font-size:clamp(20px,5.5vh,30px);letter-spacing:.12em}#bslFrIn .bsl-box{padding-top:10px;padding-bottom:10px;gap:8px}
 .bsl-code{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .bsl-code b{font:900 italic clamp(36px,10vh,54px)/1 var(--display);letter-spacing:.14em;color:#ffcf00;text-shadow:0 3px 0 #000}
 .bsl-pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -9791,10 +9791,6 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
 
 /* ===== FRIENDS v2: matches the lobby (friends big on the left, actions as glossy tiles on the right) ===== */
 #bslPFr .bslp-b{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;align-content:start}
-#bslFriends{grid-column:1;grid-row:1/span 3}
-#bslFindBox,#bslFrOut,#bslFrIn{grid-column:2}
-#bslFrOut,#bslFrIn{grid-template-columns:1fr!important}
-#bslFrMsg{grid-column:1/-1}
 #bslPFr .bsl-box{--tc:#1e6bff;border-radius:18px;border:2px solid color-mix(in srgb,var(--tc) 70%,#fff)!important;
  background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 42%,#0b1640) 0%,color-mix(in srgb,var(--tc) 20%,#070d2a) 60%,#060a20 100%)!important;
  box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 5px 0 rgba(0,0,0,.5),0 0 20px color-mix(in srgb,var(--tc) 30%,transparent)}
@@ -9812,10 +9808,8 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
 #bslPFr .bsl-fl li.st-room{border-color:#3dff8a!important}
 #bslPFr .bsl-fl li .bsl-btn{border-radius:12px!important}
 #bslPFr .bsl-mycode{background:rgba(0,0,0,.35);border-radius:10px;padding:3px 8px}
-@media (max-width:620px){#bslPFr .bslp-b{grid-template-columns:1fr}#bslFriends,#bslFindBox,#bslFrOut,#bslFrIn{grid-column:1;grid-row:auto}}
 
 /* ===== FRIENDS v4: modern glass look (team slots on top, friend cards, glowing buttons) ===== */
-#bslFriends{grid-row:2/span 3!important}#bslFindBox{grid-row:2}#bslFrOut{grid-row:3}#bslFrIn{grid-row:2/span 3}#bslFrMsg{grid-row:5}
 .bfs-team{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 #bslPFr{background:radial-gradient(130% 100% at 20% 0%,rgba(76,60,220,.55),transparent 55%),radial-gradient(120% 90% at 100% 100%,rgba(0,200,255,.28),transparent 60%),rgba(6,10,32,.9)!important}
 #bslPFr .bslp-b{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}
@@ -9947,12 +9941,106 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
  var t0=Date.now();window.bsBootDone=function(){if(done)return;var w=2400-(Date.now()-t0);if(w>0){setTimeout(window.bsBootDone,w);return}done=true;clearInterval(iv);bar.style.width='100%';tp.textContent='GO!';setTimeout(function(){B.classList.add('out');setTimeout(function(){B.remove()},700)},350)};
  setTimeout(window.bsBootDone,16000);
  if(!/#lobby|\/tester\/|\/fun\//.test(location.href))setTimeout(window.bsBootDone,1200)})();</script>
+<style id="navCss">
+/* ===== EASY MENUS: every place is one tap from home; same header and shortcuts on every screen ===== */
+.bsl-app{grid-template-rows:auto minmax(0,1fr) auto!important}
+.bsl-bot{display:flex;align-items:stretch;gap:12px;min-width:0;height:clamp(58px,19vh,96px);pointer-events:none}
+.bsl-bot>*{pointer-events:auto}
+.bsl-bot .bsl-plate{position:static!important;transform:none!important;align-self:flex-end;margin:0 auto;min-width:0;height:44px;cursor:pointer}
+.bsl-bot #bslPlateA{display:none}
+.bsl-bot #bslPlateLv{flex:none;overflow:visible}
+.bsl-bot #bslPassT{width:clamp(150px,23vw,250px)!important;height:auto!important;max-height:64px;align-self:flex-end;margin:0!important;flex:none!important}
+.bsl-bot #bslTMode{flex:0 1 clamp(130px,21vw,240px)!important;height:auto!important;transform:none!important;border-radius:18px!important;padding:6px 12px!important}
+.bsl-bot #bslTMode>*{transform:none!important}
+.bsl-bot #bslTMode b{font-size:11px!important;letter-spacing:.12em;opacity:.85}
+.bsl-bot #bslTMode span.v{display:block!important;margin-top:3px;font:800 italic clamp(14px,4.2vh,21px)/1.05 var(--display)!important;letter-spacing:.02em;white-space:normal;color:#fff!important;opacity:1!important}
+.bsl-bot #bslTMode span.v small{display:block;font:700 11px/1.2 var(--body);letter-spacing:0;opacity:.85;margin-top:2px}
+.bsl-bot #bslTMode .mpic{opacity:.6!important}
+.bsl-bot .bsl-play{flex:0 0 clamp(170px,25vw,300px)!important;height:auto!important;margin:0!important}
+.bsl-main .bsl-tile{height:clamp(44px,13.5vh,64px)!important}
+.bsl-col{justify-content:center!important}
+#bslTFr .bdg{background:#1fc463;top:-8px;right:-4px;transform:skewX(7deg)}
+#bslTFr .bdg[hidden]{display:none}
+.bsl-top #bslLogo{display:none}
+@media (min-width:1100px){.bsl-top #bslLogo{display:flex}}
+@media (max-width:760px){#bslAdv span{display:none}}
+.bsl-top .bsl-ib{width:46px;height:42px}
+.bsl-top>*{flex-shrink:0}.bsl-top .bsl-sp{flex-shrink:1}
+body.bsl-on:not(.racing) #bsSndB{display:none!important}
+/* headers + shortcuts */
+.bslp-h{min-height:46px}
+.bslp-h>.bsl-ib[data-back]{width:58px;height:44px;flex:none;font:900 28px/1 system-ui!important}
+.bslp-h .sub{flex:0 1 auto;min-width:0}
+.bslp-h>.bsl-btn[data-back]{flex:none}
+.nvs{display:flex;gap:6px;margin-left:auto;flex:none}
+.nvs button{width:56px;height:44px;padding:3px 2px 4px;display:grid;justify-items:center;align-content:center;gap:2px;border-radius:12px;border:2px solid rgba(140,190,255,.35);background:linear-gradient(180deg,rgba(30,60,140,.95),rgba(8,18,50,.95));color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nvs button:active{transform:translateY(2px)}
+.nvs i{font:normal 17px/1 system-ui}.nvs b{font:800 9px/1 var(--body,system-ui);letter-spacing:.03em}
+.nvs button.on{background:linear-gradient(180deg,#ffe866,#ffaa00);color:#140c00;border-color:#fff3a0}
+@media (max-width:760px){.bslp-h .sub{display:none}#bslPMode .nvs{display:none}.nvs button{width:50px}}
+@media (max-width:560px){.nvs{display:none}}
+#oshop .nvs+.wal{margin-left:8px}
+/* friends */
+#bslPFr .bslp-b{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr);gap:12px;align-content:stretch;padding-bottom:2px}
+#bslFriends{grid-column:1;grid-row:1;margin:0!important;min-height:0;display:flex!important;flex-direction:column;gap:8px;padding:12px!important}
+#bslFriends[hidden],#bslTeam[hidden],#frSide[hidden],#bslFrIn[hidden]{display:none!important}
+#bslTeam{grid-column:1!important;grid-row:1!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;min-height:0}
+#bslTeam .bfs-slot{height:auto;min-height:96px}
+#bslTeam .bfs-slot .art{min-height:36px}#bslTeam .bfs-slot .art svg{max-height:100%}
+#bslTeam .af{min-height:28px;margin-top:2px;padding:0 10px;border:0;border-radius:9px;background:#ffcf00;color:#140c00;font:800 11px var(--body)}
+#frSide,#bslFrIn{grid-column:2;grid-row:1;display:flex!important;flex-direction:column;gap:8px;min-height:0;overflow-y:auto;scrollbar-width:none}
+#bslFrIn .bsl-box{display:flex;flex-direction:column;gap:10px;flex:1;padding:12px!important}
+#bslFrIn .bsl-code{display:flex;align-items:center;gap:10px}
+#bslFrIn .bsl-code b{font:900 italic 38px/1 var(--display)!important;letter-spacing:.1em;color:#ffcf00}
+#bslFrIn .bsl-rdyb{margin-top:auto}
+#bslFrIn .bsl-row{flex-wrap:nowrap}#bslFrIn .bsl-row .bsl-btn{flex:1;min-width:0;padding:0 8px}
+#bslFrIn .bsl-rdyb.y{background:linear-gradient(180deg,#5dff9c,#1fc463)!important;color:#03250f!important}
+.bsl-fh{flex:none;flex-wrap:nowrap!important}#bslFrOn{font:700 12px var(--body);color:#7dffcb;white-space:nowrap;flex:1}.bsl-fh h3{flex:none!important}
+#bslFl{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;align-content:start;grid-auto-rows:max-content}
+#bslPFr .bsl-fl li.st-off,#bslPFr .bsl-fl li[class="st-?"]{opacity:.72}
+#bslPFr .bsl-fl li .av.ic{background:none!important;box-shadow:none!important}
+#bslPFr .bsl-fl .st{display:block;margin-top:4px;font:600 12.5px/1.2 var(--body);color:#b9c6ea}
+#bslPFr .bsl-fl li.st-on .st,#bslPFr .bsl-fl li.st-room .st{color:#7dffcb}#bslPFr .bsl-fl li.st-race .st{color:#ffc27a}
+#bslPFr .bsl-fl li .bsl-btn{height:44px!important;min-width:92px}
+#bslPFr .bsl-fl li .x{width:40px;height:44px;font-size:20px}
+#bslPFr .bsl-btn.go{background:linear-gradient(180deg,#5dff9c,#1fc463)!important;color:#03250f!important;box-shadow:0 4px 0 #0a6b31!important}
+#bslPFr .bsl-fl li.none{flex-direction:column;justify-content:center;text-align:center;padding:22px 16px!important;opacity:1;gap:12px!important;border-style:dashed!important;font:600 14px/1.4 var(--body);color:#cfdcff}
+#bslPFr .bsl-fl li.none::before,#bslPFr .bsl-fl li.none::after{display:none}
+.frcode{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:rgba(4,8,28,.62);border:1px solid rgba(160,190,255,.3)}
+.frcode span{flex:1;font:700 12px/1 var(--body);color:#b9c6ea}.frcode span b{display:block;margin-top:4px;font:900 italic 28px/1 var(--display);letter-spacing:.12em;color:#ffcf00}
+.fra{flex:1 1 58px;min-height:56px;max-height:92px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 14px;border-radius:16px;text-align:left;color:#fff;border:2px solid rgba(255,255,255,.4)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 rgba(0,0,0,.5);cursor:pointer}
+.fra[class*=" "]{background:linear-gradient(180deg,var(--a),var(--b))}
+.fra.fgr{--a:#28b35c;--b:#13793a}.fra.foy{--a:#c27a00;--b:#8a5200}.fra.fbl{--a:#3a78ff;--b:#163fae}
+.fra:active{transform:translateY(3px)}
+.fra>i{font:normal 26px/1 system-ui;text-align:center}.fra b{display:block;font:800 italic 19px/1.05 var(--display)}.fra small{display:block;margin-top:3px;font:600 12px/1.2 var(--body);color:#fff}.fra em{font:900 normal 24px system-ui}
+#bslFrMsg{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:12;margin:0!important;max-width:86%;padding:10px 18px;border-radius:14px;background:#fff;color:#10183a!important;font:700 14px/1.3 var(--body)!important;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none!important;min-height:0!important}
+#bslFrMsg:empty{display:none}
+.frpop{position:absolute;inset:0;z-index:10;display:grid;justify-items:center;align-items:start;padding:max(14px,env(safe-area-inset-top)) 14px 14px;background:rgba(3,6,20,.78);overflow:auto}
+.frpop[hidden],.frpop section[hidden]{display:none}
+.frpop section{position:relative;width:min(470px,100%);padding:16px 18px 18px;border-radius:20px;background:linear-gradient(170deg,#23398f,#0d1642);border:2px solid rgba(160,190,255,.55);box-shadow:0 20px 50px rgba(0,0,0,.6);display:grid;gap:10px}
+.frpop h3{padding-right:48px;font-size:24px!important}.frpop p{margin:0;font:600 14px/1.4 var(--body);color:#d5e0ff}
+.frpop .cl{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:800 18px system-ui}
+.frpop .ln{display:flex;gap:8px}.frpop .ln .bsl-in{flex:1;min-width:0;height:52px}.frpop .ln .bsl-btn{height:52px;min-width:104px}
+.frpop input.code{font:900 italic 28px var(--display)!important;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+#bfd header{background:none!important;position:static;padding:0;border:0}#bfd .acts .more{display:none}
+#bfd header .x{width:44px;height:44px}#bfd li button{height:42px;min-width:74px}
+@media (max-width:620px){#bslPFr .bslp-b{grid-template-columns:1fr!important;grid-template-rows:auto;align-content:start}#bslFriends,#bslTeam,#frSide,#bslFrIn{grid-column:1!important;grid-row:auto!important;overflow:visible}#bslFl{overflow:visible}.bsl-bot #bslPassT{display:none!important}}
+@media (max-height:340px){.bsl-main .bsl-tile{height:42px!important}.fra{min-height:48px;flex-basis:48px}.frcode{padding:5px 6px 5px 12px}}
+#bslFrIn .bsl-box>.bsl-grp{display:block!important;font-size:12px;color:#cfdcff}#bslFrIn .bsl-code::before{content:none!important}
+#bslFrIn .frtop{font:700 13px/1.2 var(--body);color:#cfdcff;display:block}
+.fra b,.fra small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsl-bot #bslPassT em{white-space:nowrap;flex:none}
+@media (max-width:760px){.bsl-main .bsl-tile i.chev,.fra em{display:none!important}.bsl-main .bsl-tile{grid-template-columns:auto minmax(0,1fr)!important}#frAdd .lg{display:none}.fra{grid-template-columns:30px minmax(0,1fr);padding:6px 10px}.fra b{font-size:17px}
+.bsl-bot{gap:8px}.bsl-bot .bsl-plate{padding:5px 10px;gap:6px}.bsl-bot .bsl-plate>*:not(#bslPlateLv):not(#bslPlateN){display:none!important}.bsl-bot #bslTMode i.chev{display:none!important}.bsl-bot #bslTMode{grid-template-columns:minmax(0,1fr)!important}.bsl-bot #bslTMode span.v small{font-size:10px;white-space:nowrap}}
+#bslFrIn .frtop span{display:inline!important;font-size:13px!important;color:inherit!important}
+</style>
 <button id="bslOpen" type="button">🏁 LOBBY</button>
 <div id="bsl" role="dialog" aria-label="BrickSpeed player lobby">
  <div class="bsl-city" id="bslCity" aria-hidden="true"></div>
  <div class="bsl-app">
   <div class="bsl-top">
    <button class="bsl-chip bsl-back" id="bslBackPad" type="button" hidden aria-label="Back to my pad">‹ PAD</button>
+   <button class="bsl-chip" id="bslNameB" type="button" aria-label="Your name"><span class="bsl-ttl"><span id="bslNameT">PLAYER</span><em class="tt" id="bslTitleT">ROOKIE</em></span></button>
    <span class="bsl-logo" id="bslLogo"></span>
    <span class="bsl-chip off" id="bslRoomChip"><span class="dot"></span><span id="bslRoomT">OFFLINE</span></span>
    <span class="bsl-sp"></span>
@@ -9960,15 +10048,14 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
    <button class="bsl-cur" id="bslCoins" type="button" aria-label="Coins"><i></i><span id="bslCoinN">0</span><em id="bslCoinP"></em><small>COINS</small></button>
    <button class="bsl-cur bsl-gift" id="bslInbox" type="button" hidden aria-label="Gift inbox">🎁<span id="bslInboxN">0</span></button>
    <span class="bsl-cur" id="bslGems" aria-label="Gems"><i class="g"></i><span id="bslGemN">0</span></span>
-   <button class="bsl-chip" id="bslNameB" type="button" aria-label="Your name"><span class="bsl-ttl"><span id="bslNameT">PLAYER</span><em class="tt" id="bslTitleT">ROOKIE</em></span></button>
    <button class="bsl-ib" id="bslSetB" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M3.8 7l2.6 1.5M17.6 15.5l2.6 1.5M3.8 17l2.6-1.5M17.6 8.5l2.6-1.5"/></svg></button>
    <button class="bsl-ib" id="bslX" type="button" aria-label="Close the lobby and show the website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="bsl-main">
    <div class="bsl-col">
-    <button class="bsl-tile" id="bslTMode" type="button" style="--tc:#ff8a1f;flex:1.3"><span class="bsl-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="4" height="42" rx="2" fill="#ddd"/><path d="M12 6h30v22H12z" fill="#fff"/><path d="M12 6h7.5v5.5H12zM27 6h7.5v5.5H27zM19.5 11.5H27V17h-7.5zM34.5 11.5H42V17h-7.5zM12 17h7.5v5.5H12zM27 17h7.5v5.5H27zM19.5 22.5H27V28h-7.5zM34.5 22.5H42V28h-7.5z" fill="#111"/></svg></span><span><b>MODE</b><span class="v" id="bslVMode">RACE · BRICK RING · 1 LAP</span></span><i class="chev">›</i></button>
+    <button class="bsl-tile" id="bslTStore" type="button" style="--tc:#3dff8a"><span class="bsl-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h6l4 20h22l4-14H15" fill="none" stroke="#3dff8a" stroke-width="3.5" stroke-linejoin="round"/><circle cx="19" cy="37" r="3.5" fill="#3dff8a"/><circle cx="34" cy="37" r="3.5" fill="#3dff8a"/></svg></span><span><b>SHOP</b><span class="v" id="bslVStore">UPGRADES</span></span><i class="chev">›</i></button>
+    <button class="bsl-tile" id="bslTDrv" type="button" style="--tc:#ff8a1f;background:linear-gradient(180deg,#ff8f2e,#e0650a 50%,#a34404)!important"><span class="bsl-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 28C8 14 16 6 26 6s16 8 16 20v6H24z" fill="#fff"/><path d="M8 28h34v8c0 4-3 6-7 6H16c-5 0-8-3-8-7z" fill="#ffd9b0"/><path d="M22 19h20v9H25c-3 0-5-3-3-9z" fill="#15203f"/></svg></span><span><b>DRIVERS</b></span><i class="chev">›</i></button>
     <button class="bsl-tile" id="bslTPaint" type="button" style="--tc:#c45bff"><span class="bsl-ic"><span class="sw2" id="bslPaintSw" style="--pc:#8ea5cc"></span></span><span><b>GLOW</b><span class="v" id="bslVPaint">NO GLOW</span></span><i class="chev">›</i></button>
-    <button class="bsl-tile" id="bslTStore" type="button" style="--tc:#3dff8a"><span class="bsl-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h6l4 20h22l4-14H15" fill="none" stroke="#3dff8a" stroke-width="3.5" stroke-linejoin="round"/><circle cx="19" cy="37" r="3.5" fill="#3dff8a"/><circle cx="34" cy="37" r="3.5" fill="#3dff8a"/></svg></span><span><b>STORE</b><span class="v" id="bslVStore">UPGRADES</span></span><i class="chev">›</i></button>
    </div>
    <div class="bsl-stage" id="bslStage">
     <div class="bsl-pod" aria-hidden="true"></div>
@@ -9976,14 +10063,17 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
     <div class="bsl-name"><b id="bslStageName">PLAYER</b><small>TAP THE CAR TO CHANGE DRIVER</small></div>
     <button class="bsl-arrow l" id="bslPrev" type="button" aria-label="Previous driver">‹</button>
     <button class="bsl-arrow r" id="bslNext" type="button" aria-label="Next driver">›</button>
-    <div class="bsl-plate"><span class="lv" id="bslPlateLv">LV 1</span><b id="bslPlateN">BLAZE</b><span id="bslPlateA">TURBO · +25% POWER</span></div>
    </div>
    <div class="bsl-col">
-    <button class="bsl-tile" id="bslTFr" type="button" style="--tc:#3dff8a;flex:1.1"><span class="bsl-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="16" r="7" fill="#3dff8a"/><path d="M4 40c0-8 6-13 13-13s13 5 13 13z" fill="#3dff8a"/><circle cx="33" cy="18" r="6" fill="#2a7bff"/><path d="M24 40c1-7 5-11 10-11s10 4 10 11z" fill="#2a7bff"/></svg></span><span><b>FRIENDS</b><span class="v" id="bslVFr">CREATE OR JOIN A ROOM</span></span><i class="chev">›</i></button>
+    <button class="bsl-tile" id="bslTFr" type="button" style="--tc:#3dff8a;flex:1.1"><span class="bsl-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="16" r="7" fill="#3dff8a"/><path d="M4 40c0-8 6-13 13-13s13 5 13 13z" fill="#3dff8a"/><circle cx="33" cy="18" r="6" fill="#2a7bff"/><path d="M24 40c1-7 5-11 10-11s10 4 10 11z" fill="#2a7bff"/></svg></span><span><b>FRIENDS</b><span class="v" id="bslVFr">CREATE OR JOIN A ROOM</span></span><i class="chev">›</i><span class="bdg" id="bslFrB" hidden>0</span></button>
     <button class="bsl-tile bsl-sm" id="bslTTop" type="button" style="--tc:#ffcf00"><span class="bsl-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h20v8a10 10 0 0 1-20 0z" fill="#ffcf00" stroke="#8a5b00" stroke-width="2"/><path d="M14 11H7v3a7 7 0 0 0 7 7M34 11h7v3a7 7 0 0 1-7 7" fill="none" stroke="#ffcf00" stroke-width="3"/><rect x="21" y="26" width="6" height="8" fill="#e8a400"/><rect x="14" y="34" width="20" height="6" rx="2" fill="#ffcf00" stroke="#8a5b00" stroke-width="2"/></svg></span><span><b>TOP 10</b><span class="v">WORLD RANKING</span></span><i class="chev">›</i></button>
     <button class="bsl-tile bsl-sm" id="bslTSync" type="button" style="--tc:#2a7bff"><span class="bsl-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="22" rx="10" fill="#2a7bff" stroke="#fff" stroke-width="2.5"/><circle cx="16" cy="25" r="5" fill="#fff"/><circle cx="32" cy="22" r="2.5" fill="#ffcf00"/><circle cx="36" cy="27" r="2.5" fill="#3dff8a"/></svg></span><span><b>MY PAD</b><span class="v" id="bslVSync">CONNECT YOUR PAD</span></span><i class="chev">›</i></button>
-    <button class="bsl-play" id="bslPlay" type="button"><b id="bslPlayB">PLAY</b><small id="bslPlayS">RACE NOW</small></button>
    </div>
+  </div>
+  <div class="bsl-bot" id="bslBot">
+    <div class="bsl-plate"><span class="lv" id="bslPlateLv">LV 1</span><b id="bslPlateN">BLAZE</b><span id="bslPlateA">TURBO · +25% POWER</span></div>
+    <button class="bsl-tile" id="bslTMode" type="button" style="--tc:#ff8a1f;flex:1.3"><span class="bsl-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="4" height="42" rx="2" fill="#ddd"/><path d="M12 6h30v22H12z" fill="#fff"/><path d="M12 6h7.5v5.5H12zM27 6h7.5v5.5H27zM19.5 11.5H27V17h-7.5zM34.5 11.5H42V17h-7.5zM12 17h7.5v5.5H12zM27 17h7.5v5.5H27zM19.5 22.5H27V28h-7.5zM34.5 22.5H42V28h-7.5z" fill="#111"/></svg></span><span><b>MODE</b><span class="v" id="bslVMode">RACE · BRICK RING · 1 LAP</span></span><i class="chev">›</i></button>
+    <button class="bsl-play" id="bslPlay" type="button"><b id="bslPlayB">PLAY</b><small id="bslPlayS">RACE NOW</small></button>
   </div>
 
   <div class="bslp" id="bslPDrv"><div class="bslp-h"><button class="bsl-ib" data-back type="button" aria-label="Back">‹</button><h2>Pick your <i>driver</i></h2><span class="sub" id="bslDrvSub">YOUR PAD'S DRIVERS · LEVELS FROM YOUR PAD</span><span class="bsl-sp"></span><button class="bsl-btn" data-back type="button">DONE</button></div>
@@ -10007,30 +10097,38 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
     <div class="bsl-box"><h3>Won online</h3><div class="bsl-big" id="bslPend">0 coins</div><p class="bsl-note" id="bslPendX" style="margin:0"></p><p class="bsl-note" style="margin:0">Coins and XP you win here go back to your pad. More laps = more coins. Up to 800 coins a day.</p></div>
     <div class="bsl-box"><h3>Send them to your pad</h3><ol class="bsl-steps"><li>Join your pad's Wi-Fi (BrickSpeed-Pad-…)</li><li>Tap <b>OPEN PAD</b>. The pad adds the coins.</li></ol><p class="bsl-note" style="margin:0">In the BrickSpeed app (Bluetooth) they go to your pad by themselves next time you open it.</p><button class="bsl-btn blue" id="bslOpenPad" type="button">OPEN PAD</button></div>
    </div><p class="bsl-msg" id="bslSyncMsg"></p></div></div>
-  <div class="bslp" id="bslPFr"><div class="bslp-h"><button class="bsl-ib" data-back type="button" aria-label="Back">‹</button><h2>Friends <i>&amp; online</i></h2><span class="sub">YOUR FRIENDS FIRST · THEN RACES AND ROOMS</span></div>
+  <div class="bslp" id="bslPFr"><div class="bslp-h"><button class="bsl-ib" data-back type="button" aria-label="Back">‹</button><h2>Friends</h2></div>
    <div class="bslp-b">
-    <div class="bfs-team" id="bslTeam"></div>
-    <div class="bsl-box bsl-friends" id="bslFriends"><div class="bsl-fh"><h3>👥 My friends</h3><span class="bsl-mycode">YOUR CODE<b id="bslMyCode">----</b></span><button class="bsl-btn dark" id="bslMyShare" type="button">SHARE</button></div>
-     <ul class="bsl-fl" id="bslFl"></ul>
-     <div class="bsl-fadd"><input class="bsl-in" id="bslFAddN" maxlength="12" placeholder="FRIEND'S NAME" autocomplete="off" aria-label="Friend's name"><input class="bsl-in" id="bslFAddC" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Friend's code"><button class="bsl-btn" id="bslFAdd" type="button">ADD</button></div>
-     <p class="bsl-note" style="margin:0">When a friend creates a room, press JOIN next to their name. You can also add someone from a room with + FRIEND.</p></div>
-    <div class="bsl-box bsl-find" id="bslFindBox"><div><h3>🔍 Find a race</h3><p class="bsl-note" style="margin:0">Race real players from anywhere in the world. If nobody is around, bots fill the free spots after 30 s.</p></div><button class="bsl-btn bsl-findb" id="bslFind" type="button">FIND RACE</button></div>
-    <div class="bsl-two" id="bslFrOut">
-     <div class="bsl-box"><h3>Create a room</h3><p class="bsl-note" style="margin:0">You are the host. Your room uses your own code, so your friends can join with one tap.</p><button class="bsl-btn" id="bslCreate" type="button">CREATE ROOM</button></div>
-     <div class="bsl-box"><h3>Join a friend</h3><p class="bsl-note" style="margin:0">Type the 4-letter room code your friend sent you.</p><div class="bsl-join"><input class="bsl-in" id="bslCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Room code"><button class="bsl-btn blue" id="bslJoin" type="button">JOIN</button></div></div>
+    <div class="bsl-box bsl-friends" id="bslFriends"><div class="bsl-fh"><h3>My friends</h3><span id="bslFrOn"></span><button class="bsl-btn" id="frAdd" type="button">＋ ADD<span class="lg">&nbsp;FRIEND</span></button></div>
+     <ul class="bsl-fl" id="bslFl"></ul></div>
+    <div class="bfs-team" id="bslTeam" hidden></div>
+    <div id="frSide">
+     <div class="frcode"><span>Your friend code<b id="bslMyCode">----</b></span><button class="bsl-btn blue" id="bslMyShare" type="button">SHARE</button></div>
+     <button class="fra fgr" id="bslCreate" type="button"><i aria-hidden="true">👥</i><span><b>MAKE A ROOM</b><small>Play with your friends</small></span><em>›</em></button>
+     <button class="fra fbl" id="frJoin" type="button"><i aria-hidden="true">🔑</i><span><b>JOIN WITH CODE</b><small>Type a friend's room code</small></span><em>›</em></button>
+     <button class="fra foy" id="bslFind" type="button"><i aria-hidden="true">🌍</i><span><b>FIND A RACE</b><small>Race players from anywhere</small></span><em>›</em></button>
     </div>
-    <div class="bsl-two" id="bslFrIn" hidden>
-     <div class="bsl-box"><span class="bsl-grp" id="bslCodeL" style="margin:0">ROOM CODE</span><div class="bsl-code"><b id="bslCodeB">----</b></div>
+    <div id="bslFrIn" hidden>
+     <div class="bsl-box"><div class="frtop"><span id="bslCodeL">ROOM CODE</span> · <span id="bslPCount">1/6</span> players</div><div class="bsl-code"><b id="bslCodeB">----</b></div>
+      <p class="bsl-note" id="bslHostNote" style="margin:0"></p>
       <button class="bsl-btn bsl-rdyb n" id="bslRdy" type="button">READY?</button>
-      <div class="bsl-row" style="margin:0"><button class="bsl-btn" id="bslInvite" type="button">📨 INVITE FRIENDS</button><button class="bsl-btn red" id="bslLeave" type="button">LEAVE</button></div>
-      <p class="bsl-note" id="bslHostNote" style="margin:0"></p></div>
-     <div class="bsl-box"><span class="bsl-grp" style="margin:0">PLAYERS <span id="bslPCount">1/6</span></span><ol class="bsl-pl" id="bslPl"></ol></div>
+      <div class="bsl-row" style="margin:0"><button class="bsl-btn blue" id="bslInvite" type="button">INVITE</button><button class="bsl-btn red" id="bslLeave" type="button">LEAVE</button></div></div>
     </div>
-    <p class="bsl-msg" id="bslFrMsg" role="status"></p>
-   </div></div>
+   </div>
+   <div class="frpop" id="frPop" hidden>
+    <section data-p="add" hidden><button class="cl" type="button" aria-label="Close">✕</button><h3>Add a friend</h3><p>Type the friend code from their Friends screen.</p>
+     <div class="ln"><input class="bsl-in code" id="bslFAddC" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Friend's code"><input class="bsl-in" id="bslFAddN" maxlength="12" placeholder="Their name" autocomplete="off" aria-label="Friend's name"><button class="bsl-btn go" id="bslFAdd" type="button">ADD</button></div>
+     <p>Give them your code too, so you are on their list: <b id="frMine" style="color:#ffcf00;letter-spacing:.1em"></b></p></section>
+    <section data-p="join" hidden><button class="cl" type="button" aria-label="Close">✕</button><h3>Join a room</h3><p>Type the 4-letter room code your friend sent you.</p>
+     <div class="ln"><input class="bsl-in code" id="bslCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button class="bsl-btn go" id="bslJoin" type="button">JOIN</button></div></section>
+    <section data-p="del" hidden><button class="cl" type="button" aria-label="Close">✕</button><h3 id="frDelT"></h3><p>You can add them again later with their code.</p>
+     <div class="ln"><button class="bsl-btn dark" id="frKeep" type="button" style="flex:1">KEEP</button><button class="bsl-btn red" id="frDel" type="button" style="flex:1">REMOVE</button></div></section>
+   </div>
+   <p class="bsl-msg" id="bslFrMsg" role="status"></p></div>
   <div class="bslp" id="bslPSet"><div class="bslp-h"><button class="bsl-ib" data-back type="button" aria-label="Back">‹</button><h2>Settings</h2></div>
    <div class="bslp-b"><div class="bsl-set">
     <div class="r"><span>Driver name</span><input class="bsl-in" id="bslNameIn" maxlength="12" style="max-width:200px" aria-label="Driver name"><button class="bsl-btn" id="bslNameSave" type="button">SAVE</button></div>
+    <div class="r"><span>Sound</span><button class="bsl-tg" id="bslSnd" type="button" aria-pressed="true" aria-label="Sound"></button></div>
     <div class="r"><span>Full screen</span><button class="bsl-tg" id="bslFs" type="button" aria-pressed="false" aria-label="Full screen"></button></div>
     <div class="r"><span>🎨 Cartoon graphics (off = classic look, restarts the game)</span><button class="bsl-tg" id="bslToon" type="button" aria-pressed="true" aria-label="Cartoon graphics"></button></div>
     <div class="r"><span>Open this lobby when I turn my phone sideways</span><button class="bsl-tg" id="bslAuto" type="button" aria-pressed="true" aria-label="Open the lobby automatically"></button></div>
@@ -10643,7 +10741,7 @@ function draw(){var c=cur(),o=gameOpts(),md=o.mode||'race',n=NETo();if(!c)return
  var pc=PAINTS[PROF?PROF.sp:0].c||c.col;
  $('bsl').style.setProperty('--cc',c.col);
  $('bslPlateN').textContent=c.name;$('bslPlateA').textContent=c.ab+' · '+(c.a2||'').toUpperCase();$('bslPlateLv').textContent='LV '+level(c.id);
- $('bslVMode').textContent=modeOf(md).n.toUpperCase()+' · '+(md==='tag'?(o.arena==='city'?'TAG CITY':'TAG FUNPARK'):md==='bomb'?'BOMB RANGE':md==='koth'?'SNOW PEAK':md==='potato'?'THE FIELD':md==='lava'?'LAVA FLOOR':md==='story'?'BRICK TOWN':mapName(o.map).toUpperCase()+(md==='race'?' · '+o.laps+' LAP'+(o.laps>1?'S':''):''))+(+o.teams&&md!=='race'&&md!=='battle'?' · TEAMS':'');try{var mt=$('bslTMode'),mp=mt.querySelector('.mpic');if(!mp){mp=document.createElement('span');mp.className='mpic';mt.insertBefore(mp,mt.firstChild)}var im=mImg(md);mp.style.setProperty('--mimg',im?'url('+im+')':'none')}catch(e){}
+ $('bslVMode').textContent=modeOf(md).n.toUpperCase()+' · '+(md==='tag'?(o.arena==='city'?'TAG CITY':'TAG FUNPARK'):md==='bomb'?'BOMB RANGE':md==='koth'?'SNOW PEAK':md==='potato'?'THE FIELD':md==='lava'?'LAVA FLOOR':md==='story'?'BRICK TOWN':mapName(o.map).toUpperCase()+(md==='race'?' · '+o.laps+' LAP'+(o.laps>1?'S':''):''))+(+o.teams&&md!=='race'&&md!=='battle'?' · TEAMS':'');(function(){var v=$('bslVMode'),q=v.textContent.split(' · ');v.textContent=q.shift();var m=document.createElement('small');m.textContent=q.join(' · ');v.appendChild(m)})();try{var mt=$('bslTMode'),mp=mt.querySelector('.mpic');if(!mp){mp=document.createElement('span');mp.className='mpic';mt.insertBefore(mp,mt.firstChild)}var im=mImg(md);mp.style.setProperty('--mimg',im?'url('+im+')':'none')}catch(e){}
  var sp=PROF?PROF.sp:0;$('bslVPaint').textContent=sp?PAINTS[sp].n:'NO GLOW';$('bslPaintSw').style.setProperty('--pc',pc);
  var P=pending();coinsAll();$('bslCoinP').textContent='';$('bslGemN').textContent=storeData().gems||0;
  $('bslVSync').textContent=!PROF?(P.t?P.t+' COINS SAVED ON THIS PHONE':'CONNECT YOUR PAD'):P.t||P.x?'+'+P.t+' COINS TO SEND':'ALL SENT ✓';
@@ -10662,7 +10760,7 @@ function panel(id){try{lobCam(id)}catch(e){}if($('bslDrvPop')){$('bslDrvPop').hi
  if(id==='bslPSet'){$('bslNameIn').value=myName();$('bslFs').setAttribute('aria-pressed',document.fullscreenElement?'true':'false');$('bslAuto').setAttribute('aria-pressed',auto?'true':'false')}}
 [].forEach.call(document.querySelectorAll('#bsl [data-back]'),function(b){b.onclick=function(){panel(null);draw()}});
 $('bslTMode').onclick=function(){panel('bslPMode')};$('bslTStore').onclick=function(){vib(8);osShow()};$('bslOnC').onclick=function(){vib(8);osShow()};$('bslTPaint').onclick=function(){panel('bslPPaint')};$('bslTTop').onclick=function(){panel('bslPTop')};$('bslTSync').onclick=function(){panel('bslPSync')};$('bslCoins').onclick=function(){panel('bslPSync')};
-$('bslTFr').onclick=function(){fdOpen()};$('bslSetB').onclick=function(){panel('bslPSet')};$('bslNameB').onclick=function(){vib(8);profOpen()};
+$('bslTFr').onclick=function(){panel('bslPFr')};$('bslSetB').onclick=function(){panel('bslPSet')};$('bslNameB').onclick=function(){vib(8);profOpen()};
 $('bslPrev').onclick=function(){step(-1)};$('bslNext').onclick=function(){step(1)};
 
 
@@ -10790,24 +10888,21 @@ $('bslTutAgain').onclick=function(){panel(null);draw();setTimeout(function(){tut
 // Christmas season (Dec 1 - Jan 6): snow over the neon city
 (function(){var d=new Date(),m=d.getUTCMonth(),dd=d.getUTCDate();if(m==11||(m==0&&dd<=6)){var c=$('bslCity');if(c)c.insertAdjacentHTML('beforeend','<div class="snow"></div><div class="snow s2"></div>')}})();$('bslBackPad').hidden=!PROF;
 // friends / online room
-function frMsg(t){$('bslFrMsg').textContent=t||''}
+var frMsgT=0,frMsgL='';function frMsg(t){t=t||'';$('bslFrMsg').textContent=t;clearTimeout(frMsgT);if(t)frMsgT=setTimeout(function(){$('bslFrMsg').textContent=''},5000)}
+function frPop(k){var p=$('frPop');p.hidden=!k;[].forEach.call(p.querySelectorAll('section'),function(x){x.hidden=x.dataset.p!==k});$('frMine').textContent=myCode();var i=k&&p.querySelector('section:not([hidden]) input');if(i)i.focus()}
 var TC=['ROOKIE','SPEEDY','TURBO','BRICK BOSS','DRIFT KING','NO BRAKES','BRICK LEGEND','CHAMPION'];
 function artFor(id){var i=padIdx(id);if(i>=0)return PADART.art(i);if(id==='skydrive')return skyArt();if(id==='chrono')return chronoArt();if(id==='x')return xArt();return ''}
 function teamDraw(){var el=$('bslTeam');if(!el)return;var n=NETo(),inr=inRoom(),L=chars(),h='',sl=[];
- if(inr)n.players.forEach(function(p){sl.push({name:p.name,char:p.char,me:p.pid===n.myPid,host:p.pid==='H',rd:p.rd})});else{var c=cur();sl.push({name:myName(),char:c&&c.id,me:true,host:false,rd:true,solo:true})}
- sl.forEach(function(p){h+='<div class="bfs-slot'+(p.me?' me':'')+'">'+(p.host?'<span class="crown">👑</span>':'')+(p.me&&window.BSIconHtml?'<span class="myic2">'+window.BSIconHtml(window.BSMyIcon(),26)+'</span>':'')+'<span class="art">'+artFor(p.char)+'</span><b>'+esc(p.name||'PLAYER')+'</b><small class="'+(p.host?'h':p.rd?'y':'')+'">'+(p.solo?'YOU':p.host?'HOST':p.rd?'READY':'NOT READY')+'</small></div>'});
- for(var k=sl.length;k<6;k++)h+='<div class="bfs-slot empty" data-inv="1"><span class="pl">+</span><b>'+(inr?'INVITE':'TEAM UP')+'</b></div>';
+ if(inr)n.players.forEach(function(p){sl.push({name:p.name,char:p.char,me:p.pid===n.myPid,host:p.pid==='H',rd:p.rd,fc:p.fc&&p.fc!==myCode()?p.fc:''})});else{var c=cur();sl.push({name:myName(),char:c&&c.id,me:true,host:false,rd:true,solo:true})}
+ sl.forEach(function(p){h+='<div class="bfs-slot'+(p.me?' me':'')+'">'+(p.host?'<span class="crown">👑</span>':'')+(p.me&&window.BSIconHtml?'<span class="myic2">'+window.BSIconHtml(window.BSMyIcon(),26)+'</span>':'')+'<span class="art">'+artFor(p.char)+'</span><b>'+esc(p.name||'PLAYER')+'</b><small class="'+(p.host?'h':p.rd?'y':'')+'">'+(p.solo?'YOU':p.host?'HOST':p.rd?'READY':'NOT READY')+'</small>'+(p.fc&&!p.me&&!isFriend(p.fc)?'<button class="af" type="button" data-af="'+esc(p.fc)+'" data-an="'+esc(p.name)+'">+ FRIEND</button>':'')+'</div>'});
+ for(var k=sl.length;k<6;k++)h+=n&&n.qm?'<div class="bfs-slot empty"><b>FREE SPOT</b></div>':'<div class="bfs-slot empty" data-inv="1"><span class="pl">+</span><b>INVITE</b></div>';
  if(el.__h!==h){el.__h=h;el.innerHTML=h}}
-function frDraw(){try{teamDraw()}catch(e){}var n=NETo(),inr=inRoom();$('bslFrOut').hidden=inr;$('bslFindBox').hidden=inr;$('bslFriends').hidden=inr;$('bslFrIn').hidden=!inr;$('bslInvite').hidden=!!(n&&n.qm);
+function frDraw(){try{teamDraw()}catch(e){}var n=NETo(),inr=inRoom();$('frSide').hidden=inr;$('bslTeam').hidden=!inr;$('bslFriends').hidden=inr;if(inr&&!frDraw.r)frPop(null);frDraw.r=inr;$('bslFrIn').hidden=!inr;$('bslInvite').hidden=!!(n&&n.qm);
  if(!inr)flDraw();else if(/^(Creating|Joining)/.test($('bslFrMsg').textContent))frMsg('');
  else{var rb=$('bslRdy');if(isHost()){var nr=n.players.filter(function(p){return p.pid!=='H'&&p.rd}).length,no=n.players.length-1;var allR=n.qm||nr>=no;rb.className='bsl-btn bsl-rdyb '+(allR?'y':'n');rb.textContent=n.qm?'START NOW':allR?'START RACE'+(no?' · ALL READY':''):'WAITING · '+nr+'/'+no+' READY'}else{var rd=rdSync();rb.className='bsl-btn bsl-rdyb '+(rd?'y':'n');rb.textContent=rd?'READY ✓ · TAP TO CANCEL':'READY?'}}
- var m=window.BSMP&&window.BSMP.msg();if(m)frMsg(m);
+ var m=(window.BSMP&&window.BSMP.msg())||'';if(m!==frMsgL){frMsgL=m;if(m)frMsg(m)}
  if(!inr)return;$('bslCodeB').textContent=n.qm?'QUICK RACE':n.code;$('bslCodeL').textContent=n.qm?'FIND RACE':'ROOM CODE';$('bslPCount').textContent=n.players.length+'/6';
- $('bslHostNote').textContent=n.qm?'Quick race with players from anywhere. It starts by itself.':n.host?'You are the host: pick the mode and track in the lobby, then press START.':'The host picks the game. Pick your driver and wait for START.';
- var h='',L=chars();n.players.forEach(function(p){var c=null;L.forEach(function(x){if(x.id===p.char)c=x});var pcol=(p.kk&&SKN[p.kk-1]?'#'+('00000'+SKN[p.kk-1][2].toString(16)).slice(-6):'')||(p.sk&&PAINTS[p.sk]&&PAINTS[p.sk].c)||(c?c.col:'#334');
-  h+='<li class="'+(p.pid===n.myPid?'me':'')+'" style="--pc:'+pcol+'"><span class="c"></span><span style="min-width:0"><b>'+(p.pid==='H'?'👑 ':'')+esc(p.name)+(p.pid===n.myPid?' (YOU)':'')+'</b><small>'+(p.ti?esc(TC[p.ti]||'')+' · ':'')+(c?esc(p.kk&&SKN[p.kk-1]?SKN[p.kk-1][0]:c.name)+' LV '+(p.lv||1):'')+'</small></span>'+(p.pid!==n.myPid&&p.fc&&p.fc!==myCode()?'<button class="af'+(isFriend(p.fc)?' on':'')+'" type="button" data-af="'+esc(p.fc)+'" data-an="'+esc(p.name)+'">'+(isFriend(p.fc)?'★ FRIEND':'+ FRIEND')+'</button>':'')+'<span class="bsl-rd '+(p.pid==='H'?'h':p.rd?'y':'n')+'">'+(p.pid==='H'?'HOST':p.rd?'✓ READY':'NOT READY')+'</span></li>'});
- for(var k=n.players.length;k<6;k++)h+='<li class="empty">Free spot · a bot drives</li>';
- var pl=$('bslPl');if(pl.__h!==h){pl.__h=h;pl.innerHTML=h}}
+ $('bslHostNote').textContent=n.qm?'Quick race with players from anywhere. It starts by itself.':n.host?'You are the host. Pick the mode on the HOME screen, then press START here.':'The host picks the game. Pick your driver and wait for START.';}
 setInterval(function(){if($('bslPFr').classList.contains('on')&&inRoom())frDraw()},500);
 $('bslFind').onclick=function(){if(!window.BSMP||!window.BSMP.find){frMsg('Online rooms are still loading. Try again in a second.');return}vib(15);window.BSMP.find(myName());frMsg('Looking for a race…')};
 $('bslCreate').onclick=function(){if(!window.BSMP){frMsg('Online rooms are still loading. Try again in a second.');return}if(window.BSMP.createMine)window.BSMP.createMine(myName(),myCode());else window.BSMP.create(myName());frMsg('Creating a room…')};
@@ -10825,30 +10920,37 @@ var fstP=0;function fstRun(){var a=friends();if(!a.length||!window.BSFriend||fst
 function fstLive(){var a=friends();if(!a.length)return;var ch=false;a.forEach(function(f){window.BSFriend.watch(f.c);var r=window.BSFriend.live(f.c);if(r===undefined){if(!FST[f.c])FST[f.c]={s:'?'};return}var n=r===null?{s:'off'}:r.room?{s:r.race?'race':'room',room:r.room,full:r.full,act:r.act,ic:r.ic}:{s:'on',act:r.act,ic:r.ic};if(JSON.stringify(n)!==JSON.stringify(FST[f.c]||{})){FST[f.c]=n;ch=true}});if(ch){try{flDraw(1)}catch(e){}try{fdDraw()}catch(e){}}}
 setInterval(function(){var op=$('bslPFr').classList.contains('on')||(typeof FD!=='undefined'&&FD.el&&FD.el.classList.contains('on'));if(window.BSFriend&&window.BSFriend.watch){if(op||document.visibilityState==='visible')fstLive();return}if(op&&!inRoom()&&Date.now()-fstT>5000)fstRun()},1000);
 function fstAct(a){var M={lobby:'ONLINE · IN THE LOBBY',story:'PLAYING STORY MODE',race:'RACING (SOLO)',battle:'IN A 1V1 BATTLE',tag:'PLAYING TAG',dozer:'PLAYING DOZER',bomb:'PLAYING BOMB',potato:'PLAYING HOT POTATO',koth:'PLAYING KING OF THE HILL',lava:'PLAYING LAVA FLOOR'};return M[a]||(a?'PLAYING '+a.toUpperCase():'ONLINE · NOT IN A ROOM')}
-function fstTxt(f){var q=FST[f.c]||{s:'?'};return q.s==='room'?'<em class="fs on">● IN A ROOM'+(q.full?' (FULL)':'')+'</em>':q.s==='race'?'<em class="fs on">● RACING NOW</em>':q.s==='on'?'<em class="fs on">● '+fstAct(q.act)+'</em>':q.s==='off'?'<em class="fs">○ OFFLINE</em>':'<em class="fs">CHECKING…</em>'}
-function flDraw(noProbe){$('bslMyCode').textContent=myCode();var a=friends(),h='';
+function frSt(q){var s=(q&&q.s)||'?';return s==='room'?'In room '+(q.room||'')+(q.full?' (full)':''):s==='race'?'In a race':s==='on'?(q.act&&q.act!=='lobby'?'Playing '+({story:'story mode',race:'a solo race',battle:'1v1 battle',tag:'tag',dozer:'bulldozer',bomb:'bomb rush',potato:'hot potato',koth:'king of the hill',lava:'floor is lava'}[q.act]||q.act):'Online'):s==='off'?'Offline':'Checking…'}
+function flDraw(noProbe){$('bslMyCode').textContent=myCode();var a=friends(),h='',FIC=jget('bs-fric')||{},fch=0,on=0;
  if(!noProbe&&Date.now()-fstT>5000)setTimeout(fstRun,0);
- var ORD={room:0,race:1,on:2,'?':3,off:4};a=a.slice().sort(function(x,y){var qx=(FST[x.c]||{}).s||'?',qy=(FST[y.c]||{}).s||'?';return (ORD[qx]==null?3:ORD[qx])-(ORD[qy]==null?3:ORD[qy])});
- a.forEach(function(f){var q=FST[f.c]||{};var hu=0;for(var z=0;z<f.n.length;z++)hu=(hu*31+f.n.charCodeAt(z))%360;h+='<li class="st-'+(q.s||'off')+'"><i class="av" style="--h:'+hu+'">'+esc((f.n||'?').charAt(0).toUpperCase())+'</i><span><b>'+esc(f.n)+'</b><small>CODE '+esc(f.c)+'</small>'+fstTxt(f)+'</span><button class="bsl-btn '+(q.s==='room'||q.s==='on'?'':'dark')+'" type="button" data-j="'+esc(f.c)+'">'+(q.s==='race'?'BUSY':q.s==='off'?'TRY':'JOIN')+'</button><button class="x" type="button" data-x="'+esc(f.c)+'" aria-label="Remove '+esc(f.n)+'">✕</button></li>'});
- if(fch)jset('bs-fric',FIC);
- if(!a.length)h='<li class="none">No friends yet. Add one with their code, or press + FRIEND next to a player in a room.</li>';
+ var ORD={room:0,on:1,race:2,'?':3,off:4},o=function(f){var k=ORD[(FST[f.c]||{}).s||'?'];return k==null?3:k};a=a.slice().sort(function(x,y){return o(x)-o(y)});
+ a.forEach(function(f){var q=FST[f.c]||{},s=q.s||'?',n=f.n||'FRIEND',hu=0;for(var z=0;z<n.length;z++)hu=(hu*31+n.charCodeAt(z))%360;if(q.ic&&FIC[f.c]!==q.ic){FIC[f.c]=q.ic;fch=1}var ic=q.ic||FIC[f.c];if(o(f)<3)on++;
+  h+='<li class="st-'+s+'">'+(ic&&window.BSIconHtml?'<i class="av ic">'+window.BSIconHtml(ic,46)+'</i>':'<i class="av" style="--h:'+hu+'">'+esc(n.charAt(0).toUpperCase())+'</i>')+'<span><b>'+esc(n)+'</b><em class="st" style="font-style:normal">'+esc(frSt(q))+'</em></span>'+
+   (s==='room'&&!q.full?'<button class="bsl-btn go" type="button" data-j="'+esc(f.c)+'">JOIN</button>':s==='on'?'<button class="bsl-btn blue" type="button" data-iv="'+esc(f.c)+'" data-n="'+esc(n)+'">INVITE</button>':'')+
+   '<button class="x" type="button" data-x="'+esc(f.c)+'" data-n="'+esc(n)+'" aria-label="Remove '+esc(n)+'">✕</button></li>'});
+ if(fch)jset('bs-fric',FIC);$('bslFrOn').textContent=a.length?on+' online':'';
+ if(!a.length)h='<li class="none">No friends here yet. Swap codes with a friend and you can race together.<button class="bsl-btn go" type="button" data-add="1">＋ ADD FRIEND</button></li>';
  var fl=$('bslFl');if(fl.__h!==h){fl.__h=h;fl.innerHTML=h}}
-$('bslFl').onclick=function(e){var j=e.target.closest('[data-j]'),x=e.target.closest('[data-x]');
+$('bslFl').onclick=function(e){if(e.target.closest('[data-add]')){frPop('add');return}var iv=e.target.closest('[data-iv]');if(iv){vib(10);fdInvite(iv.dataset.iv,iv.dataset.n,null);return}
+ var j=e.target.closest('[data-j]'),x=e.target.closest('[data-x]');
  if(j){var f=friends().filter(function(q){return q.c===j.dataset.j})[0],fn=f?f.n:'your friend',fc=j.dataset.j;
    if(!window.BSFriend){doJoin(fc);return}frMsg('Looking for '+fn+'…');
    window.BSFriend.probe(fc,function(st){FST[fc]=!st?{s:'off'}:st.room?{s:st.race?'race':'room',room:st.room,full:st.full,act:st.act}:{s:'on',act:st.act};flDraw(1);
      if(st&&st.room){if(st.race)frMsg(fn+' is racing right now. Press JOIN again when the race ends.');else if(st.full)frMsg(fn+"'s room is full (6 players).");else{doJoin(st.room);frMsg('Joining '+fn+' in room '+st.room+'…')}}
      else if(st)frMsg(fn+' is online but not in a room. Ask them to create one, then press JOIN.');
      else{doJoin(fc);frMsg(fn+' did not answer. Trying their own room code '+fc+'… (they need the game open)')}})}
- if(x){saveFriends(friends().filter(function(f){return f.c!==x.dataset.x}));flDraw()}};
+ if(x){$('frDelT').textContent='Remove '+x.dataset.n+'?';$('frDel').dataset.x=x.dataset.x;frPop('del')}};
+$('frAdd').onclick=function(){vib(8);frPop('add')};$('frJoin').onclick=function(){vib(8);frPop('join')};$('frKeep').onclick=function(){frPop(null)};
+$('frDel').onclick=function(){var c=this.dataset.x;saveFriends(friends().filter(function(f){return f.c!==c}));frPop(null);flDraw(1)};
+$('frPop').addEventListener('click',function(e){if(e.target===this||e.target.closest('.cl'))frPop(null)});
+[['bslFAddC','bslFAdd'],['bslFAddN','bslFAdd']].forEach(function(q){$(q[0]).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$(q[1]).click()}})});
 $('bslFAdd').onclick=function(){var n=$('bslFAddN').value,c=String($('bslFAddC').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  if(c.length!==4){frMsg("Type your friend's 4-letter code.");return}if(c===myCode()){frMsg('That is your own code.');return}
- addFriend(n,c);$('bslFAddN').value='';$('bslFAddC').value='';frMsg('Friend saved!');vib(15);flDraw()};
+ addFriend(n,c);$('bslFAddN').value='';$('bslFAddC').value='';frPop(null);frMsg((cleanName(n)||'Friend')+' added!');vib(15);fstT=0;flDraw()};
 $('bslMyShare').onclick=function(){var c=myCode(),url=location.origin+location.pathname+'?room='+c+'#lobby',txt='Add me on BrickSpeed! My code: '+c;
  if(navigator.share){navigator.share({title:'BrickSpeed',text:txt,url:url}).catch(function(){});return}
  try{navigator.clipboard.writeText(txt+' · '+url).then(function(){toast('Your code is copied. Send it to your friends!')},function(){toast('Your code: '+c)})}catch(e){toast('Your code: '+c)}};
-$('bslTeam').addEventListener('click',function(e){var b=e.target.closest('[data-inv]');if(!b)return;vib(10);fdOpen()});
-$('bslPl').addEventListener('click',function(e){var b=e.target.closest('[data-af]');if(!b||b.classList.contains('on'))return;if(addFriend(b.dataset.an,b.dataset.af)){toast(b.dataset.an+' is now your friend!');vib(15);$('bslPl').__h='';frDraw()}});
+$('bslTeam').addEventListener('click',function(e){var af=e.target.closest('[data-af]');if(af){if(addFriend(af.dataset.an,af.dataset.af)){toast(af.dataset.an+' is now your friend!');vib(15);frDraw()}return}var b=e.target.closest('[data-inv]');if(!b)return;vib(10);fdOpen()});
 function doJoin(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(code.length!==4){frMsg('Type the 4-letter room code.');return}if(!window.BSMP){frMsg('Online rooms are still loading. Try again in a second.');return}window.BSMP.join(myName(),code);frMsg('Joining room '+code+'…')}
 $('bslJoin').onclick=function(){doJoin($('bslCode').value)};$('bslCode').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doJoin($('bslCode').value)}});
 $('bslLeave').onclick=function(){if(window.BSMP)window.BSMP.leave();frMsg('You left the room.');draw()};
@@ -11032,7 +11134,7 @@ sync();draw();
 
 /* ===== FRIENDS POP-UP (slides in from the right): icon, name, what they're doing, INVITE / JOIN ===== */
 var FD={el:null,pend:null};
-function fdBuild(){if(FD.el)return FD.el;var d=document.createElement('div');d.id='bfd';d.innerHTML='<div class="sh"></div><aside><header><b>FRIENDS</b><span id="bfdOn">0 ONLINE</span><button type="button" class="x" aria-label="Close">✕</button></header>'+
+function fdBuild(){if(FD.el)return FD.el;var d=document.createElement('div');d.id='bfd';d.innerHTML='<div class="sh"></div><aside><header><b>INVITE FRIENDS</b><span id="bfdOn">0 ONLINE</span><button type="button" class="x" aria-label="Close">✕</button></header>'+
  '<div class="acts"><button type="button" class="cr" id="bfdCreate">＋ CREATE ROOM</button><button type="button" class="more" id="bfdMore">ROOMS · FIND RACE</button></div><div class="room" id="bfdRoom" hidden></div>'+
  '<ul id="bfdList"></ul><div class="add"><input id="bfdN" maxlength="12" placeholder="NAME" autocomplete="off"><input id="bfdC" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off"><button type="button" id="bfdAdd">ADD</button></div><div class="me">YOUR CODE <b id="bfdMe">----</b></div></aside>';
  document.getElementById('bsl').appendChild(d);FD.el=d;
@@ -11451,8 +11553,8 @@ function wtChips(){var top=document.querySelector('#bsl .bsl-top');if(!top)retur
   if(!a){a=document.createElement('button');a.type='button';a.id='bslAdv';a.className='bsl-chip wt-chip';a.onclick=function(){vib(10);advOpen()};var rc=$('bslRoomChip');top.insertBefore(a,rc?rc.nextSibling:top.children[2]);
     p=document.createElement('button');p.type='button';p.id='bslPassB';p.className='bsl-chip wt-chip ps';p.onclick=function(){vib(10);passOpen()};top.insertBefore(p,a.nextSibling)}
   var on=wtOn();a.hidden=!on||wtNow().getMonth()===0&&!WT_TEST;p.hidden=!on;var P=passData(),n=passClaimable(P);
-  p.hidden=true;var pt=$('bslPassT');if(!pt){var col=document.querySelector('#bsl .bsl-col');if(col){pt=document.createElement('button');pt.type='button';pt.id='bslPassT';pt.onclick=function(){vib(10);passOpen()};col.appendChild(pt)}}
-  if(pt){pt.hidden=!passOn();var lv=passLv(P),into=lv>=PASS_LV?PASS_XP:P.xp-lv*PASS_XP;pt.innerHTML='<span class="tk">'+passTicket()+'</span><span class="tx"><b>BRICKSPEED PASS</b><span class="pr"><em>LV '+lv+'</em><span class="bar"><i style="width:'+(into/PASS_XP*100)+'%"></i><u>'+into+' / '+PASS_XP+'</u></span></span></span><i class="chev">›</i>'+(n?'<i class="dot">'+n+'</i>':'')}
+  p.hidden=true;var pt=$('bslPassT');if(!pt){var col=$('bslBot');if(col){pt=document.createElement('button');pt.type='button';pt.id='bslPassT';pt.onclick=function(){vib(10);passOpen()};col.insertBefore(pt,col.firstChild)}}
+  if(pt){pt.hidden=!passOn();var lv=passLv(P),into=lv>=PASS_LV?PASS_XP:P.xp-lv*PASS_XP;pt.innerHTML='<span class="tk">'+passTicket()+'</span><span class="tx"><b>PASS</b><span class="pr"><em>LV '+lv+'</em><span class="bar"><i style="width:'+(into/PASS_XP*100)+'%"></i><u>'+into+' / '+PASS_XP+'</u></span></span></span><i class="chev">›</i>'+(n?'<i class="dot">'+n+'</i>':'')}
   a.innerHTML='🎄<span>CALENDAR</span>'+(advDue()?'<i class="dot"></i>':'');p.innerHTML='🎟<span>PASS <b>'+passLv(P)+'</b></span>'+(n?'<i class="dot">'+n+'</i>':'')}
 setInterval(wtChips,3000);setTimeout(wtChips,800);
 /* first visit of the day in December: show the calendar */
@@ -11518,7 +11620,7 @@ function trClaimable(d){d=d||trData();return TR_ROAD.filter(function(m){return d
 function trShowDelta(g){var rt=document.getElementById('rtime');if(!rt)return;var e=document.getElementById('rTroph');if(!e){e=document.createElement('div');e.id='rTroph';rt.parentNode.insertBefore(e,rt.nextSibling)}
   e.className='rtr '+(g>0?'up':g<0?'dn':'');e.innerHTML=IC('troph',30)+' '+(g>0?'+':'')+g+' <span>· '+trData().n+'</span>'}
 /* lobby chip */
-function trChip(){var top=document.querySelector('#bsl .bsl-top');if(!top)return;var c=document.getElementById('bslTroph');if(!c){c=document.createElement('button');c.type='button';c.id='bslTroph';c.className='bsl-cur';c.onclick=function(){try{vib(10)}catch(e){}trOpen()};var co=document.getElementById('bslCoins');top.insertBefore(c,co||null)}
+function trChip(){var top=document.querySelector('#bsl .bsl-top');if(!top)return;var c=document.getElementById('bslTroph');if(!c){c=document.createElement('button');c.type='button';c.id='bslTroph';c.className='bsl-cur';c.onclick=function(){try{vib(10)}catch(e){}trOpen()};var co=document.getElementById('bslNameB');top.insertBefore(c,co?co.nextSibling:null)}
   var d=trData(),n=trClaimable(d);c.innerHTML='<span class="ti">'+IC('troph',30)+'</span><b>'+d.n.toLocaleString()+'</b>'+(n?'<i class="dot">'+n+'</i>':'')}
 setInterval(function(){trChip()},3000);setTimeout(function(){trChip()},900);
 /* trophy road */
@@ -12559,6 +12661,38 @@ setInterval(gemChip,1500);
 
 (function(){var st=document.createElement('style');st.textContent='#oshop #osRow .gpk .gst{position:relative!important;display:block;width:96px;height:70px}#oshop #osRow .gpk .gst .ico{position:absolute!important;width:56px!important;height:56px!important}#oshop #osRow .gst.g0 .ico{left:20px;top:7px}#oshop #osRow .gst.g1 .ico:nth-child(1){left:4px;top:12px}#oshop #osRow .gst.g1 .ico:nth-child(2){left:36px;top:2px}#oshop #osRow .gst.g2 .ico:nth-child(1){left:0;top:14px}#oshop #osRow .gst.g2 .ico:nth-child(2){left:40px;top:14px}#oshop #osRow .gst.g2 .ico:nth-child(3){left:20px;top:0}#oshop .shh .ico{width:30px!important;height:30px!important;vertical-align:-6px}';document.head.appendChild(st);
  var t=setInterval(function(){var b=document.querySelector('#osTabs [data-s=gems]');if(b&&typeof IC==='function'&&b.innerHTML.indexOf('<img')<0){b.innerHTML=IC('gem',20)+' GEMS';b.querySelector('.ico').style.cssText='width:20px;height:20px;vertical-align:-4px'}},1000)})();
+/* ===== EASY MENUS: shortcuts on every screen, phone back button, friends badge ===== */
+function navClose(){                                            /* closes the top-most open thing, true if there was one */
+ var c=function(q){return document.querySelector(q)},e;
+ if((e=c('#bsProf'))){e.remove();return true}
+ if(c('#osOpen.on'))return true;                                /* a box is being opened: wait for it */
+ if((e=c('#sh2Ov.on .x,.sh2-ov.on .x'))){e.click();return true}
+ if((e=c('#wtPass.on .x,#wtAdv.on .x,#trRoad.on .x'))){e.click();return true}
+ if(c('#oshop.on')){$('osBack').click();return true}
+ if(c('#bfd.on')){fdClose();return true}
+ if(!$('bslDrvPop').hidden){drvPop(false);return true}
+ if(!$('frPop').hidden){frPop(null);return true}
+ if(c('.bslp.on')){panel(null);draw();return true}
+ return false}
+function navGo(k){for(var i=0;i<6&&navClose();i++);vib(8);
+ if(k==='shop')osShow();else if(k==='drivers')panel('bslPDrv');else if(k==='friends')panel('bslPFr')}
+function navStrip(on){var d=document.createElement('div');d.className='nvs';
+ [['home','🏠','HOME'],['shop','🛒','SHOP'],['drivers','🏎️','DRIVERS'],['friends','👥','FRIENDS']].forEach(function(x){var b=document.createElement('button');b.type='button';b.innerHTML='<i aria-hidden="true">'+x[1]+'</i><b>'+x[2]+'</b>';
+  if(x[0]===on){b.className='on';b.setAttribute('aria-current','page')}else b.onclick=function(){navGo(x[0])};d.appendChild(b)});return d}
+[['bslPDrv','drivers'],['bslPMode',''],['bslPPaint',''],['bslPTop',''],['bslPSync',''],['bslPFr','friends'],['bslPSet','']].forEach(function(x){var h=$(x[0]).querySelector('.bslp-h'),done=h.querySelector('.bsl-btn[data-back]');
+ if(done&&x[0]!=='bslPMode'){done.remove();done=null}h.insertBefore(navStrip(x[1]),done)});
+osShow=(function(f){return function(){f.apply(this,arguments);var w=document.querySelector('#oshop .oh .wal');if(w&&!document.querySelector('#oshop .nvs'))w.parentNode.insertBefore(navStrip('shop'),w)}})(osShow);
+$('bslTDrv').onclick=function(){panel('bslPDrv')};document.querySelector('.bsl-bot .bsl-plate').onclick=function(){panel('bslPDrv')};
+/* the phone's back button closes a menu instead of leaving the game */
+(function(){var armed=false;
+ setInterval(function(){var R=document.body.classList.contains('racing'),open=R||document.querySelector('.bslp.on,#oshop.on,#wtPass.on,#wtAdv.on,#trRoad.on,#bfd.on,#bsProf');
+  if(open&&!armed)try{history.pushState({bsNav:1},'');armed=true}catch(e){}},250);
+ window.addEventListener('popstate',function(){if(!armed)return;armed=false;
+  if(document.body.classList.contains('racing')){toast('Tap EXIT RACE to leave the race');return}navClose()})})();
+/* how many friends are online, on the FRIENDS button */
+setInterval(function(){var b=$('bslFrB'),n=friends().filter(function(f){return /^(on|room|race)$/.test((FST[f.c]||{}).s||'')}).length;b.hidden=!n;b.textContent=n},1000);
+/* sound switch lives in Settings now */
+(function(){var b=$('bslSnd'),S=window.BSSnd;if(!b||!S)return;var d=function(){b.setAttribute('aria-pressed',S.isMuted()?'false':'true')};d();b.onclick=function(){var o=$('bsSndB');if(o)o.click();else S.setMuted(!S.isMuted());d()};$('bslSetB').addEventListener('click',d)})();
 /* ===== Tutorial: dims the screen, lights up one thing, you tap it.
    Part 1 (first visit): driver -> Race -> first track -> laps -> DONE -> PLAY.
    Part 2 (after that first race): what the pad is and how coins get to it. ===== */
@@ -12568,7 +12702,7 @@ function tutSet(n){try{localStorage.setItem('bsTut',String(n))}catch(e){}}
 var TPART=[[
  {id:null,h:'Welcome to BrickSpeed! 🏁',p:'Quick tour, 30 seconds. Tap the glowing things.',btn:'START',skip:1},
  {id:'bslNext',h:'Pick your driver',p:'Tap the arrow to see the next driver. Each one has their own power.',tap:1},
- {id:'bslTMode',h:'Choose what you play',p:'Tap MODE to open the game modes.',tap:1},
+ {id:'bslTMode',h:'Choose what you play',p:'Tap MODE, next to PLAY.',tap:1},
  {sel:'#bslModes [data-m="race"]',h:'Pick Race',p:'Tap RACE: laps on a track against other drivers.',tap:1,scroll:1},
  {sel:'#bslMaps > button:first-child',h:'Pick a track',p:'Tap the first track.',tap:1,scroll:1},
  {id:'bslLaps',h:'How many laps?',p:'Tap how many laps you want to drive.',tap:1,scroll:1},
@@ -12581,7 +12715,7 @@ var TPART=[[
  {sel:'#bslPSync .bsl-box:nth-child(2)',h:'Send them to your pad',p:"Join your pad's Wi-Fi (BrickSpeed-Pad-…) and tap OPEN PAD. The pad adds the coins, and you spend them on boxes, drivers and skins.",btn:'NEXT',scroll:1},
  {sel:'#bslPSync .bsl-ib[data-back]',h:'Back',p:'Tap ‹ to go back.',tap:1},
  {id:'bslBackPad',h:'Drive your real car',p:'‹ PAD takes you to the pad: pick your car, drive, honk 📯 and race at the station.',btn:'NEXT'},
- {id:'bslTFr',h:'Play with friends',p:'Find an online race, make a room or join a friend.',btn:'NEXT'},
+ {id:'bslTFr',h:'Play with friends',p:'Add friends, make a room or find an online race.',btn:'NEXT'},
  {id:null,h:"You're ready! 🎉",p:'Have fun! You can watch this tour again in Settings.',btn:"LET'S GO",end:1}
 ]];
 function tutEl(s){var e=s.sel?document.querySelector(s.sel):s.id?$(s.id):null;if(!e)return null;var r=e.getBoundingClientRect();if(r.width<4||r.height<4||getComputedStyle(e).visibility==='hidden')return null;return e}
@@ -12614,7 +12748,7 @@ function tutEnd(skipAll){if(!TUT)return;var part=TUT.part;tutSet(skipAll||part==
  window.removeEventListener('resize',tutPlace);document.removeEventListener('scroll',tutPlace,true);TUT.o.remove();TUT=null}
 setInterval(function(){var B=document.body.classList;if(B.contains('racing'))tutRaced=true;
  if(TUT){tutPlace();return}
- var st=tutStage(),ok=B.contains('bsl-on')&&!B.contains('racing')&&!inRoom()&&!document.querySelector('.bslp.on');
+ var st=tutStage(),ok=B.contains('bsl-on')&&!B.contains('racing')&&!inRoom()&&!document.querySelector('.bslp.on,#oshop.on')&&!matchMedia('(orientation:portrait)').matches;
  if(ok&&(st===0||(st===1&&tutRaced))){tutStart.w=(tutStart.w||0)+1;if(tutStart.w>=3){tutStart.w=0;tutStart(st===0?0:1)}}else tutStart.w=0},500);
 })();
 </script>
@@ -12622,7 +12756,7 @@ setInterval(function(){var B=document.body.classList;if(B.contains('racing'))tut
 <script>
 /* TESTER ONLY: jump straight into Story Part 3 on a separate test save (your real story save is not touched) */
 (function(){var b=document.createElement('button');b.type='button';b.textContent='🧪 TRY PART 3';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:max(58px,env(safe-area-inset-top));z-index:90;padding:9px 14px;border-radius:14px;border:2px solid #ffd23c;background:linear-gradient(90deg,#3a1a10,#2a1450);color:#ffd23c;font:900 13px system-ui;letter-spacing:.06em;box-shadow:0 8px 24px rgba(0,0,0,.5)';
- document.body.appendChild(b);setInterval(function(){b.style.display=document.body.classList.contains('bsl-on')&&!document.body.classList.contains('racing')&&!window.BSRacing?'block':'none'},500);
+ document.body.appendChild(b);setInterval(function(){b.style.display=!document.querySelector('.bslp.on,#oshop.on,#bfd.on')&&document.body.classList.contains('bsl-on')&&!document.body.classList.contains('racing')&&!window.BSRacing?'block':'none'},500);
  b.onclick=function(){var all=['blaze','techno','drifter','hunter','ghost','bomber','rewind','final','vans','tail','fuel','drift','defuse','glitch'];window.BSStoryKey='bsStoryP3test';
   try{localStorage.setItem('bsStoryP3test',JSON.stringify({escaped:true,part1:true,part2:true,p2i:true,p3i:false,done:all,clock:21.5,coins:500}))}catch(e){}
   try{Object.assign(window.BSRaceOpts,{mode:'story'})}catch(e){}var p=document.getElementById('bslPlay');if(p)p.click();
@@ -12637,7 +12771,7 @@ function el(t,css,txt){var e=document.createElement(t);if(css)e.style.cssText=cs
 var st=el('style');st.textContent=
  "body.bsFC *{visibility:hidden!important}body.bsFC .fcKeep,body.bsFC #bsFC,body.bsFC #bsFC *{visibility:visible!important}"+
  "#bsFCb{position:fixed;left:max(8px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:100000;padding:8px 11px;border-radius:12px;border:2px solid #ffd23c;background:#241446;color:#ffd23c;font:900 12px system-ui;letter-spacing:.05em;box-shadow:0 6px 18px rgba(0,0,0,.5)}"+
- "#bsFCb.lob{top:auto;bottom:max(62px,calc(env(safe-area-inset-bottom) + 52px));transform:none}"+
+ "#bsFCb.lob{top:max(58px,env(safe-area-inset-top));left:calc(50% + 78px);transform:none}body:has(.bslp.on,#oshop.on,#bfd.on) #bsFCb.lob{display:none!important}"+
  "#bsFC{position:fixed;inset:0;z-index:99999;display:none;touch-action:none;user-select:none;-webkit-user-select:none}"+
  "#bsFC .fb{position:absolute;border:2px solid rgba(255,255,255,.7);background:rgba(20,14,50,.55);color:#fff;font:900 13px system-ui;border-radius:14px;padding:9px 13px}"+
  "#bsFC .rec{right:max(12px,env(safe-area-inset-right));top:12px;background:#d8203a;border-color:#fff}"+
