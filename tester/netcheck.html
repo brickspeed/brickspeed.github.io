@@ -1,7 +1,0 @@
-<!doctype html><meta name=viewport content="width=device-width"><meta name=robots content=noindex><title>net check</title><pre id=o style="white-space:pre-wrap">start</pre><script>
-var o=document.getElementById('o');function L(x){o.textContent+='\n'+x}
-var N='projects/brickspeed-web/databases/(default)/documents',DB='https://firestore.googleapis.com/v1/'+N,K='AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',s=v=>({stringValue:v}),b=v=>({booleanValue:v});
-function P(u,q){return fetch(DB+u+'?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)}).then(r=>r.text().then(t=>r.status+' '+t.replace(/\s+/g,' ').slice(0,700))).catch(e=>'ERR '+e)}
-var w=(ic,act)=>P(':commit',{writes:[{update:{name:N+'/presence/ZZ22',fields:{room:s('ABCD'),race:b(false),full:b(false),qm:b(false),act:s(act),ic:s(ic)}},updateTransforms:[{fieldPath:'ts',setToServerValue:'REQUEST_TIME'}]}]}),
-f=(op,v)=>({fieldFilter:{field:{fieldPath:'ic'},op:op,value:s(v)}}),q=()=>P(':runQuery',{structuredQuery:{from:[{collectionId:'presence'}],where:{compositeFilter:{op:'AND',filters:[f('GREATER_THAN_OR_EQUAL','iZZ33'),f('LESS_THAN','iZZ33~')]}},limit:5}});
-(async()=>{L('write '+(await w('iZZ33ABCDf','lobby')).slice(0,40));L('query '+await q());L('clear '+(await w('flag','off')).slice(0,20));L('query2 '+await q());L('END')})()</script>

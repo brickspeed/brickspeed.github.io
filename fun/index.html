@@ -7339,7 +7339,7 @@ function fbProber(cb){ /* a separate anonymous peer that only asks other beacons
   var PC=peerCtor();if(!PC){cb(null);return}
   if(!FB.pp||FB.pp.destroyed){var p;try{p=new PC(peerOpts())}catch(e){cb(null);return}FB.pp=p;FB.ppOk=false;FB.ppWait=[];
     p.on('open',function(){FB.ppOk=true;var w=FB.ppWait;FB.ppWait=[];w.forEach(function(f){f(p)})});
-    p.on('error',function(e){var ty=e&&e.type;if(ty==='peer-unavailable'){var m=String(e.message||'').match(/brickspeed-friend-([a-z0-9]{4})/i);if(m){var cu=m[1].toUpperCase();if(FB.cur&&FB.cur.code===cu)FB.cur.done(null);var Lv=FB.live[cu];if(Lv){Lv.c=null;Lv.connecting=false;Lv.st=null;Lv.at=Date.now();Lv.off=true}}return}
+    p.on('error',function(e){var ty=e&&e.type;if(ty==='peer-unavailable'){var m=String(e.message||'').match(/brickspeed-t?friend-([a-z0-9]{4})/i);if(m){var cu=m[1].toUpperCase();if(FB.cur&&FB.cur.code===cu)FB.cur.done(null);var Lv=FB.live[cu];if(Lv){Lv.c=null;Lv.connecting=false;Lv.st=null;Lv.at=Date.now();Lv.off=true}}return}
       FB.ppOk=false;try{p.destroy()}catch(x){}FB.pp=null;var w=FB.ppWait||[];FB.ppWait=[];w.forEach(function(f){f(null)})});
     p.on('disconnected',function(){try{if(!p.destroyed)p.reconnect()}catch(x){}})}
   FB.ppWait.push(cb);setTimeout(function(){if(!FB.ppOk){var i=FB.ppWait.indexOf(cb);if(i>=0){FB.ppWait.splice(i,1);cb(null)}}},9000);
@@ -7376,25 +7376,35 @@ function fbGift(code,tok,cb){code=String(code||'').toUpperCase();var fin=false,d
 window.BSFriend={gift:fbGift,watch:fbWatch,live:fbLive,start:function(){if(!FB.started)fbStart()},probe:fbProbe,invite:fbInviteFast,online:function(){return FB.ok}};
 /* ===== FAST FRIEND STATUS through Firebase: every open game writes a tiny "presence" note; friends read all notes at once =====
    This is quick and works on every network. The peer beacon above stays for invites and gifts. */
-var FPZ={db:'https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents',key:'AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',ok:true,fail:0,last:'',lastW:0,watch:{},st:{},readAt:0,reading:false};
+var FPZ={db:'https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents',key:'AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',ok:true,fail:0,last:'',lastW:0,watch:{},st:{},readAt:0,reading:false,nBlocked:true};   /* names are not allowed in the notes, friends ask for them directly */
 function fpDoc(c){return 'projects/brickspeed-web/databases/(default)/documents/presence/'+c}
 function fpWrite(force,off){var code=window.BSMyCode&&window.BSMyCode();if(!code||!FPZ.ok)return;code=String(code).toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code))return;
-  var s=fbStatus(),f={room:{stringValue:s.room||''},race:{booleanValue:!!s.race},full:{booleanValue:!!s.full},qm:{booleanValue:!!s.qm},act:{stringValue:off?'off':String(s.act||'lobby').slice(0,10)},ic:{stringValue:String(s.ic||'').slice(0,10)}};if(!FPZ.nBlocked&&s.n)f.n={stringValue:String(s.n).slice(0,16)};if(FPZ.inv&&!FPZ.invBlocked&&Date.now()-FPZ.inv.t<60000){f.iv={stringValue:FPZ.inv.to};f.ivr={stringValue:FPZ.inv.room};f.ivn={stringValue:String(FPZ.inv.n||'').slice(0,12)};f.ivt={integerValue:String(FPZ.inv.t)}}var hasInv=!!f.iv,hasN=!!f.n,js=JSON.stringify(f);
+  var s=fbStatus(),f={room:{stringValue:s.room||''},race:{booleanValue:!!s.race},full:{booleanValue:!!s.full},qm:{booleanValue:!!s.qm},act:{stringValue:off?'off':String(s.act||'lobby').slice(0,10)},ic:{stringValue:String(s.ic||'').slice(0,10)}};if(!FPZ.nBlocked&&s.n)f.n={stringValue:String(s.n).slice(0,16)};if(FPZ.inv&&Date.now()-FPZ.inv.t<40000&&!off)f.ic={stringValue:'i'+FPZ.inv.to+FPZ.inv.room+(/\/fun\//.test(location.pathname)?'f':'t')};var hasInv=!!(FPZ.inv&&!off&&Date.now()-FPZ.inv.t<40000),hasN=!!f.n,js=JSON.stringify(f);
   if(!force&&js===FPZ.last&&Date.now()-FPZ.lastW<25000)return;FPZ.last=js;FPZ.lastW=Date.now();
   var body={writes:[{update:{name:fpDoc(code),fields:f},updateTransforms:[{fieldPath:'ts',setToServerValue:'REQUEST_TIME'}]}]};
   try{if(off&&navigator.sendBeacon){navigator.sendBeacon(FPZ.db+':commit?key='+FPZ.key,new Blob([JSON.stringify(body)],{type:'application/json'}));return}}catch(e){}
-  fetch(FPZ.db+':commit?key='+FPZ.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:!!off}).then(function(r){if((r.status===403||r.status===400)&&hasN){FPZ.nBlocked=true;FPZ.last='';return}if((r.status===403||r.status===400)&&hasInv){FPZ.invBlocked=true;FPZ.last='';return}if(r.status===403||r.status===404){FPZ.fail++;FPZ.last='';if(FPZ.fail>=3)FPZ.ok=false}else if(r.ok)FPZ.fail=0}).catch(function(){})}
+  fetch(FPZ.db+':commit?key='+FPZ.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:!!off}).then(function(r){if((r.status===403||r.status===400)&&hasN){FPZ.nBlocked=true;FPZ.last='';return}if(r.ok&&hasInv&&FPZ.inv&&FPZ.inv.cb){var cb9=FPZ.inv.cb;FPZ.inv.cb=null;cb9()}if(r.status===403||r.status===404){FPZ.fail++;FPZ.last='';if(FPZ.fail>=3)FPZ.ok=false}else if(r.ok)FPZ.fail=0}).catch(function(){if(hasInv)FPZ.last=''})}
 /* write when something changes (checked every second), and a heartbeat every 25 s */
 setInterval(function(){if(document.visibilityState==='visible')fpWrite(false)},1000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')fpWrite(true,true);else fpWrite(true)});
 window.addEventListener('pagehide',function(){fpWrite(true,true)});
+function invOf(v){var m=/^i([A-Z0-9]{4})([A-Z0-9]{4})([ft])$/.exec(String(v||''));return m&&{to:m[1],room:m[2],site:m[3]}}
+var INVS={};
+/* c's note carries an invite: show it once, and again only after it was gone (= a new invite) */
+function fpInv(c,v){var q=invOf(v),me=String(window.BSMyCode&&window.BSMyCode()||'').toUpperCase();if(c===me)return;if(!q||q.to!==me){delete INVS[c];return}if(INVS[c]===q.room)return;INVS[c]=q.room;if(NET.on&&NET.code===q.room)return;if(window.BSOnInvite)window.BSOnInvite('',c,q.room,q.site)}
+/* somebody can invite you before you added them: ask the database for notes that carry my code */
+function fpAsk(){var me=String(window.BSMyCode&&window.BSMyCode()||'').toUpperCase();if(!/^[A-Z0-9]{4}$/.test(me)||!FPZ.ok||FPZ.asking)return;FPZ.asking=true;
+  var fl=function(op,v){return {fieldFilter:{field:{fieldPath:'ic'},op:op,value:{stringValue:v}}}};
+  fetch(FPZ.db+':runQuery?key='+FPZ.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'presence'}],where:{compositeFilter:{op:'AND',filters:[fl('GREATER_THAN_OR_EQUAL','i'+me),fl('LESS_THAN','i'+me+'~')]}},limit:5}})})
+  .then(function(r){return r.ok?r.json():[]}).then(function(rows){(rows||[]).forEach(function(x){if(!x.document)return;var F=x.document.fields||{},ts=Date.parse(F.ts&&F.ts.timestampValue||'')||0,rt=Date.parse(x.readTime||'')||0;if(!(rt-ts<60000)||F.act&&F.act.stringValue==='off')return;fpInv(x.document.name.split('/').pop(),F.ic&&F.ic.stringValue)})}).catch(function(){}).then(function(){FPZ.asking=false})}
+setInterval(function(){if(document.visibilityState==='visible')fpAsk()},5000);
 function fpRead(){var codes=Object.keys(FPZ.watch).filter(function(c){return Date.now()-FPZ.watch[c]<15000});if(!codes.length||FPZ.reading||!FPZ.ok)return;FPZ.reading=true;
   fetch(FPZ.db+':batchGet?key='+FPZ.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({documents:codes.map(fpDoc)})})
   .then(function(r){if(r.status===403){FPZ.fail++;if(FPZ.fail>=3)FPZ.ok=false;throw 0}return r.json()}).then(function(rows){var now=Date.now();
     (rows||[]).forEach(function(x){var nm=(x.found&&x.found.name)||x.missing||'',c=nm.split('/').pop();if(!c)return;var rt=Date.parse(x.readTime||'')||0;
       if(!x.found){FPZ.st[c]={on:false,at:now};return}var F=x.found.fields||{},g=function(k){var v=F[k];return v?('stringValue' in v?v.stringValue:'booleanValue' in v?v.booleanValue:'timestampValue' in v?v.timestampValue:null):null};
       fbNamed(c,g('n'));var ts=Date.parse(g('ts')||'')||0,age=rt&&ts?rt-ts:1e9,on=age<65000&&g('act')!=='off';
-      FPZ.st[c]={on:on,at:now,s:on?fbParse({room:g('room'),race:g('race'),full:g('full'),qm:g('qm'),act:g('act'),ic:g('ic')}):null};try{var me=String(window.BSMyCode&&window.BSMyCode()||'').toUpperCase(),iv=g('iv'),ivr=String(g('ivr')||'').toUpperCase(),ivt=+((F.ivt&&F.ivt.integerValue)||0),key=c+ivr+ivt;FPZ.seenInv=FPZ.seenInv||{};if(on&&iv&&iv===me&&/^[A-Z0-9]{4}$/.test(ivr)&&age<60000&&Math.abs(Date.now()-ivt)<120000&&!FPZ.seenInv[key]){FPZ.seenInv[key]=1;if(window.BSOnInvite)window.BSOnInvite(String(g('ivn')||''),c,ivr)}}catch(e){}})})
+      FPZ.st[c]={on:on,at:now,s:on?fbParse({room:g('room'),race:g('race'),full:g('full'),qm:g('qm'),act:g('act'),ic:invOf(g('ic'))?'':g('ic')}):null};if(on)fpInv(c,g('ic'));})})
   .catch(function(){}).then(function(){FPZ.reading=false;FPZ.readAt=Date.now()})}
 setInterval(function(){if(document.visibilityState==='visible')fpRead()},2500);
 /* hook the old functions: Firebase answers first, the peer beacon only when Firebase isn't available */
@@ -7404,8 +7414,8 @@ setInterval(function(){if(document.visibilityState==='visible')fpRead()},2500);
   fbProbe=function(code,cb){code=String(code||'').toUpperCase();if(!FPZ.ok){oProbe(code,cb);return}FPZ.watch[code]=Date.now();var t0=Date.now(),wait=function(){var r=FPZ.st[code];if(r&&r.at>=t0){if(r.on)cb(r.s);else oProbe(code,cb);return}if(Date.now()-t0>4000){oProbe(code,cb);return}setTimeout(wait,150)};FPZ.reading=false;fpRead();wait()};
   window.BSFriend.watch=fbWatch;window.BSFriend.live=fbLive;window.BSFriend.probe=fbProbe;window.BSFriend.askName=function(c){oProbe(c,function(){})};window.BSFriend.noName=function(){return !!FPZ.nBlocked}})();
 /* invites also ride on my presence note, so they arrive even when the direct peer link can't connect (phone networks) */
-window.BSFriend.invite=function(code,room,name,cb){code=String(code||'').toUpperCase();FPZ.inv={to:code,room:String(room||'').toUpperCase(),n:name,t:Date.now()};FPZ.invBlocked=false;FPZ.last='';try{fpWrite(true)}catch(e){}
-  fbInviteFast(code,room,name,function(ok){if(ok){cb&&cb(true);return}cb&&cb(FPZ.ok&&!FPZ.invBlocked?'sent':false)})};
+window.BSFriend.invite=function(code,room,name,cb){code=String(code||'').toUpperCase();var sent=false;FPZ.inv={to:code,room:String(room||'').toUpperCase(),n:name,t:Date.now(),cb:function(){sent=true;cb&&cb('sent')}};FPZ.last='';try{fpWrite(true)}catch(e){}
+  fbInviteFast(code,room,name,function(ok){if(ok)cb&&cb(true);else if(!sent)setTimeout(function(){if(!sent)cb&&cb(false)},1500)})};
 
 function roomId(code){return 'brickspeed-fun-'+code.toLowerCase()}
 function send(conn,m){try{if(conn&&conn.open)conn.send(m)}catch(e){}}
@@ -9963,7 +9973,7 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
 .bfinv .av{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 italic 20px var(--display,system-ui);font-style:normal;background:linear-gradient(150deg,#ff5fd2,#7a5cff)}
 .bfinv span{flex:1;min-width:0}.bfinv b{display:block;font:800 italic 17px/1.1 var(--display,system-ui)}.bfinv em{display:block;font:700 11px system-ui;font-style:normal;color:#cfe0ff}
 .bfinv button{flex:none;height:40px;padding:0 18px;border-radius:12px;border:0;font:900 italic 17px var(--display,system-ui);color:#2a1400;background:linear-gradient(135deg,#ffe066,#ff9f43);box-shadow:0 6px 16px rgba(255,150,60,.45);cursor:pointer}
-.bfinv .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#3dffb0,#00d4ff);transform-origin:left;animation:bfinvBar 5s linear forwards}
+.bfinv .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#3dffb0,#00d4ff);transform-origin:left;animation:bfinvBar 15s linear forwards}
 @keyframes bfinvBar{to{transform:scaleX(0)}}
 
 #bslOnC{display:none!important}
@@ -11433,16 +11443,21 @@ function fdDraw(){if(!FD.el||!FD.el.classList.contains('on'))return;$('bfdMe').t
 function fdInvite(code,name,btn){if(!window.BSFriend||!window.BSFriend.invite){toast('Invites need the online game');return}
  if(!inRoom()){FD.pend={c:code,n:name};$('bslCreate').click();toast('Making your room…');return}
  var n=NETo();if(!n||!n.code||n.qm){toast('Make your own room first');return}if(btn){btn.textContent='SENT ✓';btn.disabled=true}
- toast('Sending invite to '+name+'…');window.BSFriend.invite(code,n.code,myName(),function(ok){toast(ok===true?name+' got your invite! ✓':ok==='sent'?'Invite sent to '+name+' ✓':name+' could not be reached. Are they online with BrickSpeed open?');if(btn&&!ok){btn.textContent='INVITE';btn.disabled=false}})}
+ toast('Sending invite to '+name+'…');window.BSFriend.invite(code,n.code,myName(),function(ok){var off9=(FST[code]||{}).s==='off';toast(ok===true?name+' got your invite! ✓':ok==='sent'?(off9?name+' is offline. Tell them to open BrickSpeed now!':'Invite sent to '+name+' ✓'):name+' could not be reached. Are they online with BrickSpeed open?');if(btn&&!ok){btn.textContent='INVITE';btn.disabled=false}})}
 setInterval(function(){try{if(FD.pend&&inRoom()){var n=NETo();if(n&&n.code&&!n.qm){var p=FD.pend;FD.pend=null;fdInvite(p.c,p.n,null)}}fdDraw()}catch(e){}},1000);
 /* someone invited you: a 5 s banner drops from the top, wherever you are (lobby or in a race) */
-window.BSOnInvite=function(name,fc,room){if(fc&&fc===myCode())return;if(window.__lastInv&&window.__lastInv.r===room&&Date.now()-window.__lastInv.t<4000)return;window.__lastInv={r:room,t:Date.now()};var b=document.createElement('div');b.className='bfinv';
+window.BSOnInvite=function(name,fc,room,site){if(fc&&fc===myCode())return;var here=(/\/fun\//.test(location.pathname)?'f':'t');site=site||here;
+ /* the same invite can come two ways: show it once */if(window.__lastInv&&window.__lastInv.r===room&&Date.now()-window.__lastInv.t<(window.__lastInv.s===(name?1:2)?4000:30000))return;var src=name?1:2,fr9=friends().filter(function(q){return q.c===fc})[0];name=name||(fr9&&fr9.n!==fr9.c?fr9.n:'')||(fc?'Player '+fc:'');[].forEach.call(document.querySelectorAll('.bfinv'),function(q){q.remove()});window.__lastInv={r:room,t:Date.now(),s:src};try{BSSnd.pling(3)}catch(e){}var b=document.createElement('div');b.className='bfinv';
  b.innerHTML='<i class="av">'+esc((name||'?').charAt(0).toUpperCase())+'</i><span><b>'+esc(name||'A friend')+'</b><em>invites you to play · room '+esc(room)+'</em></span><button type="button">JOIN</button><i class="bar"></i>';
  document.body.appendChild(b);requestAnimationFrame(function(){b.classList.add('on')});try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}
- var gone=function(){b.classList.remove('on');setTimeout(function(){b.remove()},400)},tm=setTimeout(gone,5000);
- b.querySelector('button').onclick=function(){clearTimeout(tm);gone();var ex=document.getElementById('rexit');if(document.body.classList.contains('racing')&&ex)ex.click();toast('Joining '+(name||'your friend')+'…');
-  var tries=0,go=function(){if(document.body.classList.contains('racing')&&tries++<20){setTimeout(go,250);return}try{panel('bslPFr')}catch(e){}doJoin(room);
-   /* check it worked; try once more if not */setTimeout(function(){var n=NETo();if(n&&n.on&&n.code===room)return;doJoin(room);setTimeout(function(){var n2=NETo();if(!(n2&&n2.on))toast('Could not join '+(name||'the room')+'. Is their room still open?')},7000)},7000)};go()}};
+ var gone=function(){b.classList.remove('on');setTimeout(function(){b.remove()},400)},tm=setTimeout(gone,15000);
+ b.querySelector('button').onclick=function(){clearTimeout(tm);gone();
+  /* they play on the other version of the game: go there, the link joins the room */if(site!==here){location.href=(site==='f'?'/fun/':'/tester/')+'?room='+room+'#lobby';return}
+  var ex=document.getElementById('rexit');if(document.body.classList.contains('racing')&&ex)ex.click();try{if(CD.net.on())CD.net.back();else if(document.body.classList.contains('cdOn')){CD.back();if(document.body.classList.contains('cdOn'))CD.back()}}catch(e){}
+  ['trRoad','wtPass','oshop','qDay','bfd','wtAdv'].forEach(function(q){var e=$(q);if(e)e.classList.remove('on')});toast('Joining '+(name||'your friend')+'…');
+  var tries=0,n0=0,go=function(){if((document.body.classList.contains('racing')||document.body.classList.contains('cdOn'))&&tries++<20){setTimeout(go,250);return}doJoin(room);
+   /* watch it: three tries, then say what is wrong; when it worked you stand in the room */
+   var w=0,iv=setInterval(function(){var n=NETo();if(n&&n.on&&n.code===room&&!n.host){clearInterval(iv);try{panel(null);draw()}catch(e){}toast('You are in! Press READY');return}if(++w%14===0){if(++n0>=3){clearInterval(iv);toast('Could not join '+(name||'the room')+'. Is their room still open?')}else doJoin(room)}},500)};go()}};
 window.panel=panel;window.toast=window.toast||toast;
 /* HANGAR (Story): pick a driver without leaving the game */
 window.BSHangarPick=function(cb){var L=chars(),c0=cur(),d=document.createElement('div');d.id='hangPick';
