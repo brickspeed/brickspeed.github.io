@@ -7320,7 +7320,9 @@ function genCode(){var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<4;
    the room it is in right now (any room: its own, a random one or a FIND RACE room), so JOIN always finds it. */
 var FB={peer:null,ok:false,tries:0,pp:null,ppOk:false,q:[],busy:false,started:false,live:{}};
 function fbId(code){return 'brickspeed-tfriend-'+String(code).toLowerCase()}
-function fbStatus(){return {t:'fs',room:NET.on&&NET.code?NET.code:'',race:!!NET.racing,full:!!(NET.on&&NET.players&&NET.players.length>=6),qm:!!NET.qm,n:NET.name||'',ic:(window.BSMyIcon?window.BSMyIcon():''),act:(function(){try{return window.BSDropOn?'drop':race.on?String(race.mode||'race'):'lobby'}catch(e){return ''}})()}}
+function fbName(){try{return cleanName((window.BSMyName&&window.BSMyName())||NET.name||'')}catch(e){return ''}}
+function fbNamed(code,n){n=String(n||'').trim();if(n&&window.BSOnFriendName)try{window.BSOnFriendName(String(code).toUpperCase(),cleanName(n))}catch(e){}}
+function fbStatus(){return {t:'fs',room:NET.on&&NET.code?NET.code:'',race:!!NET.racing,full:!!(NET.on&&NET.players&&NET.players.length>=6),qm:!!NET.qm,n:fbName(),ic:(window.BSMyIcon?window.BSMyIcon():''),act:(function(){try{return window.BSDropOn?'drop':race.on?String(race.mode||'race'):'lobby'}catch(e){return ''}})()}}
 function fbStart(){
   FB.started=true;var PC=peerCtor(),code=window.BSMyCode&&window.BSMyCode();if(!PC||!code){setTimeout(fbStart,3000);return}
   if(FB.peer&&!FB.peer.destroyed)return;
@@ -7347,7 +7349,7 @@ function fbPump(){if(FB.busy||!FB.q.length)return;FB.busy=true;var job=FB.q.shif
   FB.cur={code:job.code,done:done};
   fbProber(function(p){if(!p){done(null);return}var c;try{c=p.connect(fbId(job.code),{reliable:true})}catch(e){done(null);return}
     var tm=setTimeout(function(){try{c.close()}catch(e){}done(null)},4000);
-    c.on('data',function(d){clearTimeout(tm);try{c.close()}catch(e){}done(d&&d.t==='fs'?{room:String(d.room||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4),race:!!d.race,full:!!d.full,qm:!!d.qm,act:String(d.act||'').replace(/[^a-z]/g,'').slice(0,10),ic:String(d.ic||'').replace(/[^a-z0-9]/g,'').slice(0,10)}:null)});
+    c.on('data',function(d){clearTimeout(tm);try{c.close()}catch(e){}if(d&&d.t==='fs')fbNamed(job.code,d.n);done(d&&d.t==='fs'?{room:String(d.room||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4),race:!!d.race,full:!!d.full,qm:!!d.qm,act:String(d.act||'').replace(/[^a-z]/g,'').slice(0,10),ic:String(d.ic||'').replace(/[^a-z0-9]/g,'').slice(0,10)}:null)});
     c.on('error',function(){clearTimeout(tm);done(null)})})}
 function fbInvite(code,room,name,cb,tries){code=String(code||'').toUpperCase();tries=tries||0;var fin=false,done=function(ok){if(fin)return;fin=true;if(!ok&&tries<2){setTimeout(function(){fbInvite(code,room,name,cb,tries+1)},800);return}cb&&cb(ok)};
   fbProber(function(p){if(!p){done(false);return}var c;try{c=p.connect(fbId(code),{reliable:true})}catch(e){done(false);return}var tm=setTimeout(function(){try{c.close()}catch(e){}done(false)},5000);
@@ -7361,7 +7363,7 @@ function fbWatch(code){code=String(code||'').toUpperCase();if(!/^[A-Z0-9]{4}$/.t
   fbProber(function(p){if(!p){L.connecting=false;return}var c;try{c=p.connect(fbId(code),{reliable:true,metadata:{live:1}})}catch(e){L.connecting=false;return}L.c=c;
     var to=setTimeout(function(){if(!c.open){try{c.close()}catch(e){}if(L.c===c)L.c=null;L.connecting=false;L.off=true;L.st=null;L.at=Date.now()}},6000);
     c.on('open',function(){clearTimeout(to);L.connecting=false});
-    c.on('data',function(d){if(d&&d.t==='fs'){L.st=fbParse(d);L.at=Date.now();L.off=false}else if(d&&d.t==='invok'&&L.inv){var f=L.inv;L.inv=null;f(true)}});
+    c.on('data',function(d){if(d&&d.t==='fs'){fbNamed(code,d.n);L.st=fbParse(d);L.at=Date.now();L.off=false}else if(d&&d.t==='invok'&&L.inv){var f=L.inv;L.inv=null;f(true)}});
     var gone=function(){clearTimeout(to);if(L.c===c)L.c=null;L.connecting=false};c.on('close',gone);c.on('error',gone)})}
 function fbLive(code){var L=FB.live[String(code||'').toUpperCase()];if(!L)return undefined;if(L.st&&Date.now()-L.at<4000)return L.st;if(L.off||(L.at&&Date.now()-L.at>=4000))return null;return undefined}
 function fbInviteFast(code,room,name,cb){var L=FB.live[String(code||'').toUpperCase()];if(L&&L.c&&L.c.open){var fin=false,tm=setTimeout(function(){if(fin)return;fin=true;L.inv=null;fbInvite(code,room,name,cb)},2500);L.inv=function(ok){if(fin)return;fin=true;clearTimeout(tm);cb&&cb(ok)};try{L.c.send({t:'inv',room:room,n:name,f:window.BSMyCode&&window.BSMyCode()})}catch(e){clearTimeout(tm);fin=true;fbInvite(code,room,name,cb)}return}fbInvite(code,room,name,cb)}
@@ -7376,11 +7378,11 @@ window.BSFriend={gift:fbGift,watch:fbWatch,live:fbLive,start:function(){if(!FB.s
 var FPZ={db:'https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents',key:'AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',ok:true,fail:0,last:'',lastW:0,watch:{},st:{},readAt:0,reading:false};
 function fpDoc(c){return 'projects/brickspeed-web/databases/(default)/documents/presence/'+c}
 function fpWrite(force,off){var code=window.BSMyCode&&window.BSMyCode();if(!code||!FPZ.ok)return;code=String(code).toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code))return;
-  var s=fbStatus(),f={room:{stringValue:s.room||''},race:{booleanValue:!!s.race},full:{booleanValue:!!s.full},qm:{booleanValue:!!s.qm},act:{stringValue:off?'off':String(s.act||'lobby').slice(0,10)},ic:{stringValue:String(s.ic||'').slice(0,10)}};if(FPZ.inv&&!FPZ.invBlocked&&Date.now()-FPZ.inv.t<60000){f.iv={stringValue:FPZ.inv.to};f.ivr={stringValue:FPZ.inv.room};f.ivn={stringValue:String(FPZ.inv.n||'').slice(0,12)};f.ivt={integerValue:String(FPZ.inv.t)}}var hasInv=!!f.iv,js=JSON.stringify(f);
+  var s=fbStatus(),f={room:{stringValue:s.room||''},race:{booleanValue:!!s.race},full:{booleanValue:!!s.full},qm:{booleanValue:!!s.qm},act:{stringValue:off?'off':String(s.act||'lobby').slice(0,10)},ic:{stringValue:String(s.ic||'').slice(0,10)}};if(!FPZ.nBlocked&&s.n)f.n={stringValue:String(s.n).slice(0,16)};if(FPZ.inv&&!FPZ.invBlocked&&Date.now()-FPZ.inv.t<60000){f.iv={stringValue:FPZ.inv.to};f.ivr={stringValue:FPZ.inv.room};f.ivn={stringValue:String(FPZ.inv.n||'').slice(0,12)};f.ivt={integerValue:String(FPZ.inv.t)}}var hasInv=!!f.iv,hasN=!!f.n,js=JSON.stringify(f);
   if(!force&&js===FPZ.last&&Date.now()-FPZ.lastW<25000)return;FPZ.last=js;FPZ.lastW=Date.now();
   var body={writes:[{update:{name:fpDoc(code),fields:f},updateTransforms:[{fieldPath:'ts',setToServerValue:'REQUEST_TIME'}]}]};
   try{if(off&&navigator.sendBeacon){navigator.sendBeacon(FPZ.db+':commit?key='+FPZ.key,new Blob([JSON.stringify(body)],{type:'application/json'}));return}}catch(e){}
-  fetch(FPZ.db+':commit?key='+FPZ.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:!!off}).then(function(r){if((r.status===403||r.status===400)&&hasInv){FPZ.invBlocked=true;FPZ.last='';return}if(r.status===403||r.status===404){FPZ.fail++;if(FPZ.fail>=3)FPZ.ok=false}else if(r.ok)FPZ.fail=0}).catch(function(){})}
+  fetch(FPZ.db+':commit?key='+FPZ.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:!!off}).then(function(r){if((r.status===403||r.status===400)&&hasN){FPZ.nBlocked=true;FPZ.last='';return}if((r.status===403||r.status===400)&&hasInv){FPZ.invBlocked=true;FPZ.last='';return}if(r.status===403||r.status===404){FPZ.fail++;if(FPZ.fail>=3)FPZ.ok=false}else if(r.ok)FPZ.fail=0}).catch(function(){})}
 /* write when something changes (checked every second), and a heartbeat every 25 s */
 setInterval(function(){if(document.visibilityState==='visible')fpWrite(false)},1000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')fpWrite(true,true);else fpWrite(true)});
@@ -7390,7 +7392,7 @@ function fpRead(){var codes=Object.keys(FPZ.watch).filter(function(c){return Dat
   .then(function(r){if(r.status===403){FPZ.fail++;if(FPZ.fail>=3)FPZ.ok=false;throw 0}return r.json()}).then(function(rows){var now=Date.now();
     (rows||[]).forEach(function(x){var nm=(x.found&&x.found.name)||x.missing||'',c=nm.split('/').pop();if(!c)return;var rt=Date.parse(x.readTime||'')||0;
       if(!x.found){FPZ.st[c]={on:false,at:now};return}var F=x.found.fields||{},g=function(k){var v=F[k];return v?('stringValue' in v?v.stringValue:'booleanValue' in v?v.booleanValue:'timestampValue' in v?v.timestampValue:null):null};
-      var ts=Date.parse(g('ts')||'')||0,age=rt&&ts?rt-ts:1e9,on=age<65000&&g('act')!=='off';
+      fbNamed(c,g('n'));var ts=Date.parse(g('ts')||'')||0,age=rt&&ts?rt-ts:1e9,on=age<65000&&g('act')!=='off';
       FPZ.st[c]={on:on,at:now,s:on?fbParse({room:g('room'),race:g('race'),full:g('full'),qm:g('qm'),act:g('act'),ic:g('ic')}):null};try{var me=String(window.BSMyCode&&window.BSMyCode()||'').toUpperCase(),iv=g('iv'),ivr=String(g('ivr')||'').toUpperCase(),ivt=+((F.ivt&&F.ivt.integerValue)||0),key=c+ivr+ivt;FPZ.seenInv=FPZ.seenInv||{};if(on&&iv&&iv===me&&/^[A-Z0-9]{4}$/.test(ivr)&&age<60000&&Math.abs(Date.now()-ivt)<120000&&!FPZ.seenInv[key]){FPZ.seenInv[key]=1;if(window.BSOnInvite)window.BSOnInvite(String(g('ivn')||''),c,ivr)}}catch(e){}})})
   .catch(function(){}).then(function(){FPZ.reading=false;FPZ.readAt=Date.now()})}
 setInterval(function(){if(document.visibilityState==='visible')fpRead()},2500);
@@ -7399,7 +7401,7 @@ setInterval(function(){if(document.visibilityState==='visible')fpRead()},2500);
   fbWatch=function(code){code=String(code||'').toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code))return;var first=!FPZ.watch[code];FPZ.watch[code]=Date.now();if(first)setTimeout(fpRead,50);if(!FPZ.ok)oWatch(code)};
   fbLive=function(code){code=String(code||'').toUpperCase();var r=FPZ.st[code];if(FPZ.ok&&r&&Date.now()-r.at<12000)return r.on?r.s:null;if(!FPZ.ok)return oLive(code);return undefined};
   fbProbe=function(code,cb){code=String(code||'').toUpperCase();if(!FPZ.ok){oProbe(code,cb);return}FPZ.watch[code]=Date.now();var t0=Date.now(),wait=function(){var r=FPZ.st[code];if(r&&r.at>=t0){if(r.on)cb(r.s);else oProbe(code,cb);return}if(Date.now()-t0>4000){oProbe(code,cb);return}setTimeout(wait,150)};FPZ.reading=false;fpRead();wait()};
-  window.BSFriend.watch=fbWatch;window.BSFriend.live=fbLive;window.BSFriend.probe=fbProbe})();
+  window.BSFriend.watch=fbWatch;window.BSFriend.live=fbLive;window.BSFriend.probe=fbProbe;window.BSFriend.askName=function(c){oProbe(c,function(){})}})();
 /* invites also ride on my presence note, so they arrive even when the direct peer link can't connect (phone networks) */
 window.BSFriend.invite=function(code,room,name,cb){code=String(code||'').toUpperCase();FPZ.inv={to:code,room:String(room||'').toUpperCase(),n:name,t:Date.now()};FPZ.invBlocked=false;FPZ.last='';try{fpWrite(true)}catch(e){}
   fbInviteFast(code,room,name,function(ok){if(ok){cb&&cb(true);return}cb&&cb(FPZ.ok&&!FPZ.invBlocked?'sent':false)})};
@@ -10246,7 +10248,7 @@ body.cdOn #bsFCb,body.cdOn #bsSndB{display:none!important}
    </div>
    <div class="frpop" id="frPop" hidden>
     <section data-p="add" hidden><button class="cl" type="button" aria-label="Close">✕</button><h3>Add a friend</h3><p>Type the friend code from their Friends screen.</p>
-     <div class="ln"><input class="bsl-in code" id="bslFAddC" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Friend's code"><input class="bsl-in" id="bslFAddN" maxlength="12" placeholder="Their name" autocomplete="off" aria-label="Friend's name"><button class="bsl-btn go" id="bslFAdd" type="button">ADD</button></div>
+     <div class="ln"><input class="bsl-in code" id="bslFAddC" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Friend's code"><button class="bsl-btn go" id="bslFAdd" type="button">ADD</button></div>
      <p>Give them your code too, so you are on their list: <b id="frMine" style="color:#ffcf00;letter-spacing:.1em"></b></p></section>
     <section data-p="join" hidden><button class="cl" type="button" aria-label="Close">✕</button><h3>Join a room</h3><p>Type the 4-letter room code your friend sent you.</p>
      <div class="ln"><input class="bsl-in code" id="bslCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button class="bsl-btn go" id="bslJoin" type="button">JOIN</button></div></section>
@@ -11043,14 +11045,19 @@ setTimeout(function(){if(window.BSFriend)window.BSFriend.start()},1500);
 $('bslRdy').onclick=function(){vib(20);if(!inRoom())return;if(isHost()){var n=NETo(),wait=n.qm?[]:n.players.filter(function(p){return p.pid!=='H'&&!p.rd});if(wait.length){toast('Waiting for '+wait.map(function(p){return p.name||'a player'}).join(', ')+' to press READY');return}window.BSMP.start();return}toggleReady()};
 // ---------- friends (saved on this phone) ----------
 function myCode(){var FCA='ABCDEFGHJKMNPQRSTUVWXYZ23456789',c=store('bs-my-room');if(!c||!/^[A-HJ-NP-Z2-9]{4}$/.test(c)){c='';for(var i=0;i<4;i++)c+=FCA[Math.floor(Math.random()*FCA.length)];store('bs-my-room',c)}return c}
-window.BSMyCode=myCode;
-function friends(){try{var a=JSON.parse(store('bs-friends')||'[]');return Array.isArray(a)?a.filter(function(f){return f&&/^[A-Z0-9]{4}$/.test(f.c)}):[]}catch(e){return []}}
+window.BSMyCode=myCode;window.BSMyName=function(){return myBase()};
+/* a friend's name always comes from the friend's own game */
+window.BSOnFriendName=function(code,n){n=cleanName(n);if(!n)return;var a=friends(),f=a.filter(function(q){return q.c===code})[0];if(!f)return;var fresh=f.n===f.c;if(f.n!==n){f.n=n;saveFriends(a);try{flDraw(1)}catch(e){}try{fdDraw()}catch(e){}}if(FNEW[code]){delete FNEW[code];if(fresh)toast(n+' is now your friend!')}};
+var FNEW={},FASK={};
+function addByCode(v,say){var c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==4){say("Type your friend's 4-letter code.");return false}if(c===myCode()){say('That is your own code.');return false}if(isFriend(c)){say('You already have this friend.');return false}
+ FNEW[c]=1;addFriend('',c);say('Friend '+c+' added!');vib(15);fstT=0;if(window.BSFriend){window.BSFriend.watch(c);window.BSFriend.probe(c,function(){setTimeout(function(){if(FNEW[c]){delete FNEW[c];say('Added! Their name shows up when their game is open.')}},300)})}return true}
+function friends(){try{var a=JSON.parse(store('bs-friends')||'[]');return Array.isArray(a)?a.filter(function(f){return f&&/^[A-Z0-9]{4}$/.test(f.c)}).map(function(f){if(!f.n||f.n==='FRIEND')f.n=f.c;return f}):[]}catch(e){return []}}
 function saveFriends(a){store('bs-friends',JSON.stringify(a.slice(0,30)))}
 function isFriend(code){return friends().some(function(f){return f.c===code})}
-function addFriend(name,code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(code.length!==4||code===myCode())return false;var a=friends().filter(function(f){return f.c!==code});a.unshift({n:cleanName(name)||'FRIEND',c:code,t:Date.now()});saveFriends(a);return true}
+function addFriend(name,code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(code.length!==4||code===myCode())return false;var a=friends().filter(function(f){return f.c!==code});a.unshift({n:cleanName(name)||code,c:code,t:Date.now()});saveFriends(a);return true}
 var FST={},fstT=0;   /* friends' status: code -> {s:'room'|'race'|'on'|'off', room} */
 var fstP=0;function fstRun(){var a=friends();if(!a.length||!window.BSFriend||fstP>0)return;fstT=Date.now();fstP=a.length;a.forEach(function(f){if(!FST[f.c])FST[f.c]={s:'?'};window.BSFriend.probe(f.c,function(st){fstP=Math.max(0,fstP-1);FST[f.c]=!st?{s:'off'}:st.room?{s:st.race?'race':'room',room:st.room,full:st.full,act:st.act,ic:st.ic}:{s:'on',act:st.act,ic:st.ic};flDraw(1)})})}
-function fstLive(){var a=friends();if(!a.length)return;var ch=false;a.forEach(function(f){window.BSFriend.watch(f.c);var r=window.BSFriend.live(f.c);if(r===undefined){if(!FST[f.c])FST[f.c]={s:'?'};return}var n=r===null?{s:'off'}:r.room?{s:r.race?'race':'room',room:r.room,full:r.full,act:r.act,ic:r.ic}:{s:'on',act:r.act,ic:r.ic};if(JSON.stringify(n)!==JSON.stringify(FST[f.c]||{})){FST[f.c]=n;ch=true}});if(ch){try{flDraw(1)}catch(e){}try{fdDraw()}catch(e){}}}
+function fstLive(){var a=friends();if(!a.length)return;var ch=false;a.forEach(function(f){window.BSFriend.watch(f.c);var r=window.BSFriend.live(f.c);if(r&&f.n===f.c&&window.BSFriend.askName&&!(FASK[f.c]>Date.now())){FASK[f.c]=Date.now()+15000;window.BSFriend.askName(f.c)}if(r===undefined){if(!FST[f.c])FST[f.c]={s:'?'};return}var n=r===null?{s:'off'}:r.room?{s:r.race?'race':'room',room:r.room,full:r.full,act:r.act,ic:r.ic}:{s:'on',act:r.act,ic:r.ic};if(JSON.stringify(n)!==JSON.stringify(FST[f.c]||{})){FST[f.c]=n;ch=true}});if(ch){try{flDraw(1)}catch(e){}try{fdDraw()}catch(e){}}}
 setInterval(function(){var op=$('bslPFr').classList.contains('on')||(typeof FD!=='undefined'&&FD.el&&FD.el.classList.contains('on'));if(window.BSFriend&&window.BSFriend.watch){if(op||document.visibilityState==='visible')fstLive();return}if(op&&!inRoom()&&Date.now()-fstT>5000)fstRun()},1000);
 function fstAct(a){var M={lobby:'ONLINE · IN THE LOBBY',story:'PLAYING STORY MODE',race:'RACING (SOLO)',battle:'IN A 1V1 BATTLE',tag:'PLAYING TAG',dozer:'PLAYING DOZER',bomb:'PLAYING BOMB',potato:'PLAYING HOT POTATO',koth:'PLAYING KING OF THE HILL',lava:'PLAYING LAVA FLOOR'};return M[a]||(a?'PLAYING '+a.toUpperCase():'ONLINE · NOT IN A ROOM')}
 function frSt(q){var s=(q&&q.s)||'?';return s==='room'?'In room '+(q.room||'')+(q.full?' (full)':''):s==='race'?'In a race':s==='on'?(q.act&&q.act!=='lobby'?'Playing '+({story:'story mode',race:'a solo race',battle:'1v1 battle',tag:'tag',dozer:'bulldozer',bomb:'bomb rush',potato:'hot potato',koth:'king of the hill',lava:'floor is lava',drop:'car dropper'}[q.act]||q.act):'Online'):s==='off'?'Offline':'Checking…'}
@@ -11076,10 +11083,8 @@ $('bslFl').onclick=function(e){if(e.target.closest('[data-add]')){frPop('add');r
 $('frAdd').onclick=function(){vib(8);frPop('add')};$('frJoin').onclick=function(){vib(8);frPop('join')};$('frKeep').onclick=function(){frPop(null)};
 $('frDel').onclick=function(){var c=this.dataset.x;saveFriends(friends().filter(function(f){return f.c!==c}));frPop(null);flDraw(1)};
 $('frPop').addEventListener('click',function(e){if(e.target===this||e.target.closest('.cl'))frPop(null)});
-[['bslFAddC','bslFAdd'],['bslFAddN','bslFAdd']].forEach(function(q){$(q[0]).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$(q[1]).click()}})});
-$('bslFAdd').onclick=function(){var n=$('bslFAddN').value,c=String($('bslFAddC').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
- if(c.length!==4){frMsg("Type your friend's 4-letter code.");return}if(c===myCode()){frMsg('That is your own code.');return}
- addFriend(n,c);$('bslFAddN').value='';$('bslFAddC').value='';frPop(null);frMsg((cleanName(n)||'Friend')+' added!');vib(15);fstT=0;flDraw()};
+[['bslFAddC','bslFAdd']].forEach(function(q){$(q[0]).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$(q[1]).click()}})});
+$('bslFAdd').onclick=function(){if(addByCode($('bslFAddC').value,frMsg)){$('bslFAddC').value='';frPop(null);flDraw()}};
 $('bslMyShare').onclick=function(){var c=myCode(),url=location.origin+location.pathname+'?room='+c+'#lobby',txt='Add me on BrickSpeed! My code: '+c;
  if(navigator.share){navigator.share({title:'BrickSpeed',text:txt,url:url}).catch(function(){});return}
  try{navigator.clipboard.writeText(txt+' · '+url).then(function(){toast('Your code is copied. Send it to your friends!')},function(){toast('Your code: '+c)})}catch(e){toast('Your code: '+c)}};
@@ -11269,12 +11274,13 @@ sync();draw();
 var FD={el:null,pend:null};
 function fdBuild(){if(FD.el)return FD.el;var d=document.createElement('div');d.id='bfd';d.innerHTML='<div class="sh"></div><aside><header><b>INVITE FRIENDS</b><span id="bfdOn">0 ONLINE</span><button type="button" class="x" aria-label="Close">✕</button></header>'+
  '<div class="acts"><button type="button" class="cr" id="bfdCreate">＋ CREATE ROOM</button><button type="button" class="more" id="bfdMore">ROOMS · FIND RACE</button></div><div class="room" id="bfdRoom" hidden></div>'+
- '<ul id="bfdList"></ul><div class="add"><input id="bfdN" maxlength="12" placeholder="NAME" autocomplete="off"><input id="bfdC" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off"><button type="button" id="bfdAdd">ADD</button></div><div class="me">YOUR CODE <b id="bfdMe">----</b></div></aside>';
+ '<ul id="bfdList"></ul><div class="add"><input id="bfdC" maxlength="4" placeholder="FRIEND CODE" aria-label="Friend code" autocapitalize="characters" autocomplete="off"><button type="button" id="bfdAdd">ADD</button></div><div class="me">YOUR CODE <b id="bfdMe">----</b></div></aside>';
  document.getElementById('bsl').appendChild(d);FD.el=d;
  d.querySelector('.sh').onclick=fdClose;d.querySelector('.x').onclick=fdClose;
  $('bfdCreate').onclick=function(){vib(10);if(inRoom()){shareRoom();return}$('bslCreate').click();setTimeout(fdDraw,800)};
  $('bfdMore').onclick=function(){fdClose();panel('bslPFr')};
- $('bfdAdd').onclick=function(){var n=$('bfdN').value.trim()||'FRIEND',c=$('bfdC').value.trim();if(addFriend(n,c)){$('bfdN').value='';$('bfdC').value='';toast(n.toUpperCase()+' added!');fstT=0;fdDraw()}else toast('Check the 4-letter code')};
+ $('bfdC').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('bfdAdd').click()}});
+ $('bfdAdd').onclick=function(){if(addByCode($('bfdC').value,toast)){$('bfdC').value='';fdDraw()}};
  $('bfdList').onclick=function(e){var j=e.target.closest('[data-j]'),iv=e.target.closest('[data-iv]');
   if(j){vib(10);fdClose();panel('bslPFr');setTimeout(function(){var b=document.querySelector('#bslFl [data-j="'+j.dataset.j+'"]');if(b)b.click();else doJoin(j.dataset.j)},150)}
   if(iv){vib(10);fdInvite(iv.dataset.iv,iv.dataset.n,iv)}};
