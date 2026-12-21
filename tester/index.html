@@ -10147,7 +10147,7 @@ body.cdOn #bsFCb,body.cdOn #bsSndB{display:none!important}
 #cdrop #cdCtl{position:absolute!important;inset:0!important;height:auto!important;background:none!important;pointer-events:none;overflow:visible;z-index:2}
 #cdrop #cdCtl[hidden]{display:none!important}
 #cdCtl>*{pointer-events:auto}#cdCtl .pads,#cdCtl .abar{visibility:visible!important;pointer-events:none}#cdCtl .pads>*,#cdCtl .abar>*{pointer-events:auto}
-#cdCtl #boost,#cdCtl:not(.gr5) #gearbox,#cdCtl #rgb{display:none!important}#cdrop .afx{z-index:7;left:23%;top:76%;font-size:clamp(1.2rem,5.4vh,1.7rem)!important}#cdrop .afx small{font-size:.72rem!important;white-space:normal;max-width:34vw;margin:4px auto 0}#cdrop .comic{z-index:8;top:27%;font-size:clamp(1.7rem,9vh,2.6rem)!important;white-space:nowrap}#cdrop .sfx{z-index:3}#cdMsg .rt{font-size:1.25em;letter-spacing:.02em}
+#cdCtl #boost,#cdCtl:not(.gr5) #gearbox,#cdCtl #rgb{display:none!important}#cdrop .afx{z-index:7;left:23%;top:76%;font-size:clamp(1.2rem,5.4vh,1.7rem)!important}#cdrop .afx small{font-size:.72rem!important;white-space:normal;max-width:34vw;margin:4px auto 0}#cdrop .comic{z-index:8;top:27%;font-size:clamp(1.7rem,9vh,2.6rem)!important;white-space:nowrap}#cdrop .sfx{z-index:3}#cdrop.rew #cdView canvas{filter:saturate(.35) contrast(1.15) hue-rotate(200deg)}#cdrop.rew #cdView::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(190,120,255,.16) 0 2px,rgba(0,0,0,0) 2px 6px)}#cdrop.rew::after{content:"◀◀ REWIND";position:absolute;left:50%;top:44%;transform:translateX(-50%);z-index:9;font:900 italic clamp(1.6rem,9vh,2.6rem)/1 var(--display);color:#fff;letter-spacing:.06em;text-shadow:0 0 18px #be78ff,0 3px 0 #2a0a4a;pointer-events:none}#cdMsg .rt{font-size:1.25em;letter-spacing:.02em}
 #cdCtl #stkM{top:calc(max(10px,env(safe-area-inset-top)) + 92px)!important;bottom:auto!important;left:max(14px,env(safe-area-inset-left))!important}
 #cdSel,#cdRes{z-index:5}#cdHud{z-index:3}
 #cdAlt u{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid #fff}
@@ -13150,9 +13150,10 @@ function carOf(pid){return NT&&NT.R[pid]&&NT.R[pid].C}
 /* an ability of mine hits a friend: tell that phone */
 function send1(pid,k,v,d,more){var L=link();S.hits=(S.hits||0)+1;if(L&&L.on())L.fx(Object.assign({to:pid,k:k,v:v,d:d,ab:cur().ab,name:(NT.pl.filter(function(p){return p.pid===NT.me})[0]||{}).name||'A friend'},more||{}))}
 function onHit(c,k,v,d){if(S&&S.mp&&NT&&NT.R[c.pid])send1(c.pid,k,v,d)}
-function ability(){if(!S||S.end||!ME||!FX().on())return;var c=cur(),id=c.id,X=S.fx,now=S.ct,p=S.p,v=S.v,R=FX().race(),l,r,col=c.col,n;
+function rwLast(){return cur().id==='rewind'&&S.end&&S.end!=='win'&&S.end!=='late'&&S.et<3.2&&S.cd<=0&&!(NT&&NT.over)}
+function ability(){if(!S||S.end&&!rwLast()||S.rw||!ME||!FX().on())return;var c=cur(),id=c.id,X=S.fx,now=S.ct,p=S.p,v=S.v,R=FX().race(),l,r,col=c.col,n;
  if(id==='starter'){if(R.launched)return;syncAll();R.startT=FX().now()-Math.max(0,S.t);FX().use(S.t<0?'count':'go');S.cd=S.cdM=999;vib(20);return}
- if(S.t<0||X.prep>now||X.cb)return;if(S.dead&&!(id==='rewind'&&S.dead==='fall'&&!S.mp))return;if(id!=='shifter'&&id!=='glider'&&S.cd>0){vib(8);return}
+ if(S.t<0||X.prep>now||X.cb)return;if(S.dead&&id!=='rewind')return;if(id!=='shifter'&&id!=='glider'&&S.cd>0){vib(8);return}
  l=syncAll();S.hits=0;S.abN=((S.abN||0)+1)%1000;var alone=l.length<2,cd=FX().CD(id),ahead=l.filter(function(q){return q!==ME&&q.prog>ME.prog}).sort(function(a,b){return a.prog-b.prog})[0];vib(20);
  var own={bomber:1,rewind:1,swap:1,skydrive:1,x:1}[id];
  if(!own){r=FX().use('go');S.cd=r.cd;S.cdM=Math.max(1,r.max);if(id==='snowman'){FX().ball();X.ball=now+9;X.bd=0;X.inv=now+9}if(id==='santa'){X.fly=now+4;X.fs=1.1;X.fh=5;X.sl=now+4}
@@ -13162,12 +13163,13 @@ function ability(){if(!S||S.end||!ME||!FX().on())return;var c=cur(),id=c.id,X=S.
    else if(id==='techno'){n=nextObs(3,300);n.forEach(wake);S.cd=S.cdM=cd;FX().say('FLIP',n.length?n.length+' obstacle'+(n.length>1?'s':'')+' flipped away':'Nothing in the way')}
    else if(id==='reindeer'){X.fly=now+1.1;X.fs=1.05;X.fh=5.5;S.hop=1;FX().say('HOP','You hop over things')}
    else if(id==='chase'&&!R.chase){X.sm=now+4;R.selfMul=1.15;R.selfUntil=FX().now()+4;S.cd=S.cdM=cd;FX().say('TRACTOR','Pulled to the next ramp')}}
-  if(id==='chrono')X.slow=now+3;return}
+  if(id==='chrono'){S.slo=S.rt+3;FX().say('SLOW TIME',alone?'Everything runs slow, you too':'Everything runs slow. Your friends are even slower')}return}
  S.cd=S.cdM=cd;
  if(id==='bomber'){FX().show(ME,id,c.ab,col);if(alone){n=nextObs(4,150);n.forEach(wake);FX().shock(p.x,p.y,p.z-14,0xff6a1a,26);S.shake=1;FX().say('BOOM!',n.length?'The way is free':'')}
    else{var b=[p.x-S.f.x*3.4,p.y,p.z-S.f.z*3.4],s0=surf(b[0],b[2]);if(s0)b[1]=s0.y;FX().bomb(b[0],b[1],b[2],NT.me,col);l.forEach(function(q){if(q!==ME)send1(q.pid,'bomb',0,0,{s:b.map(function(x){return +x.toFixed(2)}),col:col})});FX().say('TRAP SET','The next car to pass gets hit')}}
- else if(id==='rewind'){if(alone){var h=S.hist[Math.max(0,S.hist.length-21)];if(!h||S.hist.length<8){S.cd=1;FX().say('TIME BACK','Too early, try again in a second');return}goBack(h,true);FX().say('TIME BACK','You go back 2 s')}
-   else{l.forEach(function(q){if(q!==ME){send1(q.pid,'rew',0,0);FX().tag(q,'TIME BACK',col,1.6)}});FX().say('TIME BACK','Everyone else goes back 2 s')}FX().show(ME,id,c.ab,col)}
+ else if(id==='rewind'){if(!rwStart()){S.cd=S.end?0:1;FX().say('TIME BACK','Too early, try again in a second');return}
+   if(S.mp)NT.pl.forEach(function(q){var o=NT.R[q.pid];if(q.pid!==NT.me&&o&&!o.left&&o.s&&o.s[11]!==1){send1(q.pid,'rew',0,0);if(o.C)FX().tag(o.C,'TIME BACK',col,1.6)}});
+   FX().show(ME,id,c.ab,col,true);FX().flash('rgba(190,120,255,.35)');FX().say('TIME BACK',S.mp?'Everything goes 3 s back, your friends too':'Everything goes 3 s back')}
  else if(id==='swap'){if(ahead){var a=NT.R[ahead.pid].s,m0=[p.x,p.y,p.z,v.x,v.y,v.z];send1(ahead.pid,'swap',0,0,{s:m0.map(function(x){return +x.toFixed(2)}),k2:S.k});FX().show(ME,id,c.ab,col,true,[ahead]);p.set(a[0],a[1]+.2,a[2]);v.set(a[7],a[8],a[9]);S.k=Math.max(S.k,a[13]);S.lr=Math.max(S.lr,S.k);S.safe=Math.max(S.safe,.5);FX().tag(ahead,'SWAPPED',col,2);FX().say('SWAP!','You swapped with '+esc(ahead.d.name))}
    else if(!alone){S.cd=1;FX().say('SWAP','You are first: nobody to swap with');return}
    else{var s=null,z=p.z-75;for(n=0;n<SEC.length;n++){if(z<=SEC[n].z0-6&&z>SEC[n].z0-SEC[n].len+12){s=SEC[n];break}if(z>SEC[n].z0-6&&SEC[n].z0<p.z){s=SEC[n];z=s.z0-9;break}}if(!s){S.cd=2;FX().say('SWAP','Not here');return}FX().show(ME,id,c.ab,col,true);place(s,z,Math.max(18,v.length()));FX().say('SWAP!','75 m further')}
@@ -13175,21 +13177,36 @@ function ability(){if(!S||S.end||!ME||!FX().on())return;var c=cur(),id=c.id,X=S.
  else if(id==='skydrive'){X.fly=now+4.2;X.fs=1.08;X.fh=20;X.wg=1;FX().show(ME,id,c.ab,col);FX().tag(ME,'SKY LAUNCH',col,2);FX().say('SKY LAUNCH!','Glide down with your wings')}
  else if(id==='x'){X.prep=now+1.2;X.rk=1;snd('launch');FX().tag(ME,'3… 2… 1…',col,1.3);FX().comic('3… 2… 1…',col);FX().say('🚀 LAUNCH SEQUENCE','3… 2… 1… hold on!');FX().kick(.15,1.1)}}
 function place(s,z,w){var q=Math.max(1,Math.min(s.len-1,Math.round(s.z0-z)));S.p.set(s.cx[q]+s.dx,s.y[q]+.1,z);S.v.set(0,-Math.sin(s.a[q])*w,-Math.cos(s.a[q])*w);S.f.copy(S.v).normalize();S.k=Math.max(S.k,s.i);S.lr=Math.max(S.lr,S.k);S.gr=1;S.at=0;S.fell=0;S.safe=Math.max(S.safe,.8)}
-function goBack(h,heart){S.p.set(h[0],h[1],h[2]);S.v.set(h[3],h[4],h[5]);S.gr=h[6];if(heart&&h[7]>S.life){S.life=h[7];S.falls=Math.max(0,S.falls-1);hearts()}S.dead=0;S.fell=0;S.safe=1;S.at=0;S.f.copy(S.v).normalize();S.hist=[];hold.visible=true;S.cp.copy(S.p).addScaledVector(S.f,-10);S.cp.y+=5;snd('whoosh',1)}
+/* ---------- TIME BACK: everything of the last seconds is recorded and really plays backwards ----------
+   your car, speed, hearts, deaths, broken obstacles, the clock. It stops 3 s ago, or a little earlier if you were in the air or dead then. */
+function rwRec(dt){S.tp=(S.tp||0)+dt;if((S.tpN=(S.tpN||0)-dt)>0)return;S.tpN=.05;var T2=S.tape||(S.tape=[]),q=S.q,v=S.v,p=S.p;
+ T2.push({r:S.tp,p:[p.x,p.y,p.z],v:[v.x,v.y,v.z],q:[q.x,q.y,q.z,q.w],n:S.n.toArray(),f:S.f.toArray(),w:S.w.toArray(),gr:S.gr,gs:S.gs,gx:S.gs?S.gs.dx||0:0,at:S.at,k:S.k,lr:S.lr,life:S.life,falls:S.falls,dead:S.dead,dt:S.dt||0,fell:S.fell,tum:S.tum,t:S.t,ot:S.t-(S.off||0),pf:S.perf||0,cb:S.combo||0,rn:(S.rates||[]).length,
+  o:LAY.map(function(o){return o.hit?[o.g.position.x,o.g.position.y,o.g.position.z,o.g.rotation.x,o.g.rotation.z,o.fv]:o.taken?1:0})});while(T2.length>150)T2.shift()}
+function rwStart(){var T2=S.tape;if(S.rw||!T2||T2.length<12)return false;var i=T2.length-1,to=T2[i].r-3;while(i>0&&T2[i].r>to)i--;while(i>0&&(T2[i].dead||!T2[i].gr||T2[i].life<1))i--;
+ S.rw={c:T2[T2.length-1].r,i:T2.length-1,to:i};S.end=0;S.et=0;S.fx={};S.slo=0;joyOff();$q('#cdRes').hidden=true;$q('#cdHud').hidden=false;$q('#cdCtl').hidden=false;el.classList.add('rew');$q('#cdMsg').classList.remove('on');msgT=0;snd('whoosh',1);vib([20,30,20,30,20]);return true}
+function rwSet(a,b,u,last){var j=Math.abs(a.p[2]-b.p[2])>14||Math.abs(a.p[1]-b.p[1])>14,m=j?(u<.5?a:b):null,L3=function(x,y){return m===a?x:m===b?y:x+(y-x)*u},s=u<.5?a:b,p=S.p;
+ if(!S.mp)S.t=L3(a.t,b.t);S.off=S.t-L3(a.ot,b.ot);SEC.forEach(function(ms){if(ms.mov){ms.dx=Math.sin(S.t*ms.mov.w+ms.mov.p)*ms.mov.a;ms.g.position.x=ms.dx}});
+ p.set(L3(a.p[0],b.p[0]),L3(a.p[1],b.p[1]),L3(a.p[2],b.p[2]));if(s.gr&&s.gs)p.x+=(s.gs.dx||0)-s.gx;S.v.fromArray(s.v);S.q.fromArray(a.q);if(!j){if(!Q9)Q9=new T.Quaternion();S.q.slerp(Q9.fromArray(b.q),u)}else S.q.fromArray(s.q);S.n.fromArray(s.n);S.f.fromArray(s.f);S.w.fromArray(s.w);
+ S.gr=s.gr;S.gs=s.gs;S.at=s.at;S.k=s.k;S.lr=s.lr;S.falls=s.falls;S.dead=s.dead;S.dt=s.dt;S.fell=s.fell;S.tum=s.tum;S.perf=s.pf;S.combo=s.cb;if(S.rates)S.rates.length=Math.min(S.rates.length,s.rn);if(s.life!==S.life){if(s.life>S.life){snd('pling',3);vib(25)}S.life=s.life;hearts()}
+ s.o.forEach(function(v,i){var o=LAY[i],g=o.g;if(v&&v.length){o.hit=1;o.fv=v[5];g.visible=true;g.position.set(v[0],v[1],v[2]);g.rotation.x=v[3];g.rotation.z=v[4]}else{if(o.hit||o.taken){o.hit=0;o.smash=0;o.cd2=0;g.visible=true;g.position.set(o.sec.cx[o.j],o.sec.y[o.j],o.sec.z0-o.j);g.quaternion.copy(o.q)}o.taken=v===1?1:0}});
+ if(j){S.cp.copy(p).addScaledVector(S.f,-10);S.cp.y+=5}}
+function rwTick(dt){var R=S.rw,T2=S.tape,g=T2[R.to];R.c-=dt*3;S.ts=0;S.safe=.6;while(R.i>R.to&&T2[R.i-1].r>=R.c)R.i--;var done=R.c<=g.r||R.i<=R.to;
+ if(done){rwSet(g,g,0);T2.length=R.to+1;S.tp=g.r;S.rw=null;S.safe=1.1;S.dead=0;S.fell=0;S.ts=1;S.hist=[];S.at=0;hold.visible=true;el.classList.remove('rew');acc=0;FX().shock(S.p.x,S.p.y+.3,S.p.z,0xbe78ff,14);FX().comic('GO!','#be78ff');snd('beep',true)}
+ else{var b=T2[R.i],a=T2[R.i-1];rwSet(a,b,Math.max(0,Math.min(1,(R.c-a.r)/Math.max(.001,b.r-a.r))));var sp=S.v.length();(ME.wb||[]).forEach(function(W){var c=W.w.children[1];if(c)c.rotation.x+=sp*dt*3/W.r})}}
 /* something a friend did to you: the same rules as in a race. Slower = your whole car runs slower, so it never makes you miss a ramp */
-function netFx(m){if(!NT||!S||!S.mp||S.end||S.t<0||!FX().on())return;var k=String(m.k),d=Math.max(0,Math.min(4,+m.d||0)),v=+m.v||0,X=S.fx,A=Array.isArray(m.s)&&m.s.every(function(x){return isFinite(+x)})?m.s.map(Number):null,who=esc(m.name||'A friend'),ab=esc(m.ab||'');
+function netFx(m){if(NT&&S&&S.mp&&m.k==='rew'){if(S.t<1||NT.over||S.end==='win'||S.end==='late'||S.end&&S.et>3||!FX().on())return;if(rwStart()){FX().say('◀◀ TIME BACK',esc(m.name||'A friend')+' used TIME BACK');FX().flash('rgba(190,120,255,.35)')}return}
+ if(!NT||!S||!S.mp||S.rw||S.end||S.t<0||!FX().on())return;var k=String(m.k),d=Math.max(0,Math.min(4,+m.d||0)),v=+m.v||0,X=S.fx,A=Array.isArray(m.s)&&m.s.every(function(x){return isFinite(+x)})?m.s.map(Number):null,who=esc(m.name||'A friend'),ab=esc(m.ab||'');
  if(k==='bomb'){if(A&&A.length===3)FX().bomb(A[0],A[1],A[2],String(m.from),/^#[0-9a-f]{6}$/i.test(m.col)?m.col:'#e11d2e');return}
  if(k==='gift'){var gc=carOf(String(m.from));if(A&&A.length===3&&gc)FX().gift(gc,A);return}
  if(S.dead||S.safe>0||X.inv>S.ct||X.cb)return;
  if(k==='mul'){if(v>=1){if(v>1){X.gm=S.rt+d;X.gv=Math.min(1.3,v)}else X.su=0;if(v<=1)return}else{X.su=S.rt+d;X.sv=Math.max(.25,v)}}
  else if(k==='stop'){X.su=S.rt+Math.min(1.5,d);X.sv=0}else if(k==='hop')X.hu=S.rt+d;
  else if(k==='lock'){X.lk=S.ct+Math.min(2,d);X.ld=Math.max(-.4,Math.min(.4,v*.5))}else if(k==='inv')X.fl=S.ct+d;
- else if(k==='rew'){var h=S.hist[Math.max(0,S.hist.length-21)];if(!h||S.k===S.L.N-1&&!S.gr)return;goBack(h);FX().say('◀◀ TIME BACK',who+' used REWIND');FX().flash('rgba(190,120,255,.35)');FX().move(ME,'spinBack',.7);return}
  else if(k==='push'){S.v.x+=Math.max(-12,Math.min(12,(A||[0])[0]));S.v.z+=Math.max(-14,Math.min(10,(A||[0,0])[1]));if(S.v.z>-6)S.v.z=-6;S.shake=1;FX().comic((A||[0,0])[1]<0?'LAUNCHED!':'SHOCKWAVE!','#ff5a1f');vib(60);return}
  else if(k==='swap'&&A&&A.length===6&&S.k<S.L.N-1){S.p.set(A[0],A[1]+.2,A[2]);S.v.set(A[3],A[4],A[5]);S.k=Math.max(0,Math.min(S.L.N-1,m.k2|0));S.fell=0;S.safe=.6;snd('whoosh',1);FX().say('SWAP',who+' swapped places with you');FX().comic('SWAP!','#00b4ff');return}else return;
  vib([30,30,30]);FX().took(k,who,ab)}
 /* bombs on the road, the snowball that rolled over you, rocket landing */
-function abTick(dt){var X=S.fx,ct=S.ct,R=FX().race(),nw=FX().now(),p=S.p;if(!R)return;S.rt=(S.rt||0)+dt;
+function abTick(dt){var X=S.fx,ct=S.ct,R=FX().race(),nw=FX().now(),p=S.p;if(!R)return;S.rt=(S.rt||0)+dt;if(S.slo>S.rt){S.cd-=dt*.6;if(S.mp)S.off=(S.off||0)+dt*.6}
  if(R.selfUntil>nw&&!S.dead){X.mul=ct+.06;X.mv=R.selfMul}if(X.gm>S.rt){X.mul=ct+.06;X.mv=Math.max(X.mv||1,X.gv)}
  if(R.falseStart&&S.t>=0){R.falseStart=false;X.su=S.rt+1;X.sv=0}
  R.bombs.slice().forEach(function(b){if(nw<b.armed)return;var mine=NT&&b.owner===NT.me;if(!mine&&!S.dead&&!S.end&&!(S.safe>0)&&!(X.fly>ct)&&Math.hypot(p.x-b.x,p.z-b.z)<2.6&&Math.abs(p.y-b.y)<2.5){FX().unbomb(b);if(X.inv>ct)return;X.su=S.rt+1.2;X.sv=.45;S.v.y+=3;S.shake=1.4;S.tum=0;FX().move(ME,'spin',.9);FX().comic('BOOM!','#ff6a1a');FX().say('BOOM!','You drove over a trap');vib([60,40,60]);return}
@@ -13199,7 +13216,7 @@ function abTick(dt){var X=S.fx,ct=S.ct,R=FX().race(),nw=FX().now(),p=S.p;if(!R)r
  if(X.wg&&!(X.fly>ct)&&S.gr)X.wg=0;if(X.rk&&!X.prep&&X.fly-ct<.7)X.rk=0;
  if(X.xl&&!(X.fly>ct)&&S.gr){X.xl=0;FX().shock(p.x,p.y+.2,p.z,0xff5a1f,26);FX().shock(p.x,p.y+.4,p.z,0xffd23c,34);FX().kick(.6,1.4);S.shake=1.2;var n=0;syncAll().forEach(function(q){if(q===ME)return;var dz=ME.z-q.z,d=Math.hypot(q.x-ME.x,dz);if(d>16)return;var f=1-d/16;n++;send1(q.pid,'push',0,0,{s:[+(Math.sign(q.x-ME.x||1)*5*f).toFixed(2),dz>0?-(9*f+3):8*f]});FX().tag(q,dz>0?'LAUNCHED!':'SHOCKWAVE!',cur().col,1.4)});FX().comic(n?'SHOCKWAVE x'+n+'!':'TOUCHDOWN!',cur().col)}}
 /* how fast your own time runs (slowed by a friend) */
-function tScale(){var X=S.fx,m=1;if(X.su>S.rt)m*=X.sv;if(X.hu>S.rt)m*=.9+Math.sin(S.rt*14)*.1;return m}
+function tScale(){var X=S.fx,m=1;if(S.slo>S.rt)m*=.4;if(X.su>S.rt)m*=X.sv;if(X.hu>S.rt)m*=.9+Math.sin(S.rt*14)*.1;return m}
 /* rolled up by a friend's snowball: you ride along, then come out behind it */
 function caught(dt){var X=S.fx,o=NT&&NT.R[X.cb],a=o&&o.s;X.cbT=(X.cbT||0)+dt;if(a&&a[21]===2&&!a[11]&&!a[15]&&!o.left&&X.cbT<9.5&&a[13]<S.L.N-1){S.p.set(o.g.position.x,o.g.position.y-.8,o.g.position.z);S.v.set(a[7],a[8],a[9]);S.k=Math.max(S.k,a[13]);S.lr=Math.max(S.lr,S.k);S.safe=.3;S.at=0;S.gr=0;S.hist=[];return}
  var z=S.p.z+8,s=null;for(var i=SEC.length-1;i>=0;i--)if(z>SEC[i].z0-SEC[i].len+6){s=SEC[i];z=Math.min(z,s.z0-7);break}X.cb=0;X.cbT=0;place(s||SEC[0],z,S.L.v*.8);S.safe=1.2;FX().comic('SPLAT!','#bfe6ff')}
@@ -13228,7 +13245,7 @@ function spawn(k){var s=SEC[k],j=k?7:4;S.p.set(s.cx[j],s.y[j]+.05,s.z0-j);var v=
  LAY.forEach(function(o){if(o.sec.i>=k&&!o.taken){o.hit=0;o.smash=0;o.g.visible=true;o.g.position.set(o.sec.cx[o.j],o.sec.y[o.j],o.sec.z0-o.j);o.g.quaternion.copy(o.q)}});S.cp.copy(S.p).addScaledVector(S.f,-12);S.cp.y+=6;S.cl.copy(S.p)}
 function play(i){try{if(curI!==i||!world||world.who!==cur().id){make(i);world.who=cur().id}}catch(e){console.error(e);toast('This phone could not start the 3D for this mode');sel();return}
  var L=LV[i];S={L:L,i:i,t:0,p:new T.Vector3(),v:new T.Vector3(),q:new T.Quaternion(),w:new T.Vector3(),n:new T.Vector3(0,1,0),f:new T.Vector3(),tank:1,lock:false,sb:9,tum:0,end:0,life:3,falls:0,wx:0,fell:0,ct:0,cd:0,cdM:1,fx:{},hist:[],hT:0,lr:0,cp:new T.Vector3(),cl:new T.Vector3(),shake:0,air:0};
- chips.forEach(function(c){c.visible=false;c.u.t=0});smoke.forEach(function(s){s.visible=false;s.u.t=9});bag.scale.set(1,1,1);joyOff();keys={};LAY.forEach(function(o){o.taken=0});spawn(0);S.rt=0;S.off=0;if(window.BSGLB&&(cur().id==='x'||NT&&NT.pl.some(function(q){return q.char==='x'})))try{window.BSGLB.load('xr')}catch(e){}FX().reset(cur());ME.A=null;if(!NT&&cur().id==='starter'){S.t=-2.2;S.v.set(0,0,0);S.lit=9}
+ chips.forEach(function(c){c.visible=false;c.u.t=0});smoke.forEach(function(s){s.visible=false;s.u.t=9});bag.scale.set(1,1,1);joyOff();keys={};LAY.forEach(function(o){o.taken=0});spawn(0);S.rt=0;S.off=0;el.classList.remove('rew');if(window.BSGLB&&(cur().id==='x'||NT&&NT.pl.some(function(q){return q.char==='x'})))try{window.BSGLB.load('xr')}catch(e){}FX().reset(cur());ME.A=null;if(!NT&&cur().id==='starter'){S.t=-2.2;S.v.set(0,0,0);S.lit=9}
  $q('#cdSel').hidden=true;$q('#cdRes').hidden=true;$q('#cdSpec').hidden=true;$q('#cdHud').hidden=false;$q('#cdCtl').hidden=false;if(!NT)[].forEach.call(el.querySelectorAll('#cdAlt u'),function(e){e.remove()});ctlIn();abIn();ctlTick2();$q('#cdNm').textContent='LEVEL '+(i+1)+' · '+L.n.toUpperCase();$q('#cdWd').textContent='';$q('#cdRed').style.opacity=0;hearts();
  msg('GO!',i===0?'Land on the golden line for a PERFECT boost. Your ability: '+esc(cur().ab):i===1?'Dodge the containers. '+(cur().ab?'Your ability: '+esc(cur().ab):''):i===4?'No fences from here on. Don\'t ride over the edge!':L.tip?L.tip:L.w?'The wind pushes you in the air. Steer against it.':'Land on the airbag at the bottom',i===0?4:L.tip?3.4:2.4);
  if(!NT)try{BSSnd.beep(true)}catch(e){}wind();if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
@@ -13248,7 +13265,7 @@ var E3,V3,Q3,M3,X3,Y3,Z3;
 function glide(L,x,y,z,v,ix,h){var tl=(v.y+Math.sqrt(Math.max(0,v.y*v.y+2*GR*Math.max(0,y-5))))/GR+.05,mz=z+v.z*tl,mx=x+v.x*tl,B=L.bag,d;v.x+=(ix*27-v.x*(Math.abs(ix)>.1?.9:.3))*h;
  if(Math.abs(mz)>B*.06){d=mz/tl;v.z-=Math.sign(d)*Math.min(Math.abs(d)*2.6,20)*h}
  if(Math.abs(mx)>B*.6&&(Math.abs(ix)<.12||ix*mx<0)){d=(mx-Math.sign(mx)*B*.5)/tl;v.x-=Math.sign(d)*Math.min(Math.abs(d)*2.2,Math.abs(ix)<.12?9:16)*h}}
-function sim(dt,ix,iz,br,bo,df){var X=S.fx,ct=S.ct+=dt;S.cd-=dt;S.off=(S.off||0)+(X.fz>ct?dt:X.slow>ct?dt*.75:S.mp&&S.off>0?-Math.min(S.off,dt):0);if(X.cb){S.t+=dt;caught(dt);return}if(X.prep>ct){S.t+=dt;S.safe=.2;if(Math.random()<dt*40)puffs(1,V3.set(S.p.x,S.p.y+.3,S.p.z+2.4),0xdddddd,2.6,1);return}if(X.ball>ct)X.bd=(X.bd||0)+S.v.length()*dt;if(X.fl>ct)ix=-ix;if(X.lk>ct)ix=X.ld;var L=S.L,p=S.p,v=S.v,on=!S.end&&!S.dead;if(!E3){E3=new T.Euler();V3=V3||new T.Vector3();Q3=new T.Quaternion();M3=new T.Matrix4();X3=new T.Vector3();Y3=new T.Vector3();Z3=new T.Vector3()}
+function sim(dt,ix,iz,br,bo,df){var X=S.fx,ct=S.ct+=dt;S.cd-=dt;S.off=(S.off||0)+(X.fz>ct?dt:S.mp&&S.off>0&&!(S.slo>S.rt)?-Math.min(S.off,dt*.5):0);if(X.cb){S.t+=dt;caught(dt);return}if(X.prep>ct){S.t+=dt;S.safe=.2;if(Math.random()<dt*40)puffs(1,V3.set(S.p.x,S.p.y+.3,S.p.z+2.4),0xdddddd,2.6,1);return}if(X.ball>ct)X.bd=(X.bd||0)+S.v.length()*dt;if(X.fl>ct)ix=-ix;if(X.lk>ct)ix=X.ld;var L=S.L,p=S.p,v=S.v,on=!S.end&&!S.dead;if(!E3){E3=new T.Euler();V3=V3||new T.Vector3();Q3=new T.Quaternion();M3=new T.Matrix4();X3=new T.Vector3();Y3=new T.Vector3();Z3=new T.Vector3()}
  S.t+=dt;S.safe-=dt;br=br&&on;
  /* BOOST: the same tank as in a race (3 s full, fills up again in 9 s) */
  bo=!!bo&&on&&S.at<.12&&!S.lock&&S.tank>0;/* only on a ramp, never in the air */if(bo){S.tank=Math.max(0,S.tank-dt/3);S.sb=0;if(!S.tank)S.lock=true}else{S.sb+=dt;if(S.sb>.8)S.tank=Math.min(1,S.tank+dt/9);if(S.lock&&S.tank>=.3)S.lock=false}S.bo=bo;var sp=v.length(),k=L.kd;
@@ -13299,10 +13316,10 @@ function sim(dt,ix,iz,br,bo,df){var X=S.fx,ct=S.ct+=dt;S.cd-=dt;S.off=(S.off||0)
 /* the car and an obstacle can never be in the same place: head-on it breaks off and flies ahead, from the side it pushes you away */
 function block(o,d,head){var v=S.v,sp=v.length(),n=v.x*NN.x+v.y*NN.y+v.z*NN.z;if(head||d>1){o.hit=1;o.fv=new T.Vector3((Math.random()-.5)*16+NN.x*-6,9+Math.random()*5+Math.max(0,v.y*.3),-Math.max(24,sp*1.45));o.g.position.z-=.6;return}
  S.p.x+=NN.x*Math.min(d,.5);S.p.z+=NN.z*Math.min(d,.5);if(n<0){v.x-=NN.x*n*1.35;v.y-=NN.y*n;v.z-=NN.z*n*1.1}v.x+=NN.x*3}
-function over(w){if(S.end)return;S.end=w;S.et=0;S.fin=S.t;joyOff();$q('#cdCtl').hidden=true;
+function over(w){if(S.end)return;S.end=w;S.et=0;S.fin=S.t;joyOff();$q('#cdCtl').hidden=w==='win'||!rwLast();
  if(w==='win'){S.st=1+(S.falls?0:1)+(S.bull?1:0);snd('whoosh',1);snd('thud',1);vib([40,30,80]);msg(S.bull?'BULLSEYE!':'LANDED!','',1.6);
   var d=save(),o=d[S.i]||{s:0},got=S.st-o.s,first=!o.s,c=0;if(got>0){c=(first?30+S.i*8:0)+got*10;d[S.i]={s:S.st,t:Math.round(S.fin*10)/10};jset('bs-drop',d);try{S.coin=window.BSEarnStory(c)}catch(e){}}}
- else msg(w==='wreck'?'OUT OF HEARTS!':w==='miss'?'MISSED THE AIRBAG!':'YOU FELL!','',1.6)}
+ else msg(w==='wreck'?'OUT OF HEARTS!':w==='miss'?'MISSED THE AIRBAG!':'YOU FELL!',rwLast()?'Press TIME BACK now!':'',rwLast()?3:1.6)}
 function result(){if(NT){return}$q('#cdRes [data-g=sel]').textContent='LEVELS';$q('#cdRes [data-g=lv]').hidden=true;$q('#cdRes [data-g=re]').hidden=false;var w=S.end==='win',r=$q('#cdRes');r.hidden=false;$q('#cdHud').hidden=true;$q('#cdRes h3').textContent=w?(S.i===LV.length-1&&S.st===3?'Dropper master!':'Level '+(S.i+1)+' done!'):'Out of hearts';
  $q('#cdRes .st').innerHTML=w?'★★★'.slice(0,S.st)+'<u>'+'★★★'.slice(S.st)+'</u>':'<u>★★★</u>';
  $q('#cdRes .a').textContent=w?(S.falls?S.falls+(S.falls>1?' hearts':' heart')+' lost · ':'No hearts lost · ')+S.fin.toFixed(1)+' s · top speed '+Math.round(S.top*3.6)+' km/h'+(S.perf?' · '+S.perf+'x PERFECT':'')+(S.coin?' · '+S.coin:''):'You made it to ramp '+(S.k+1)+' of '+S.L.N+'.';
@@ -13313,8 +13330,10 @@ function loop(now){raf=requestAnimationFrame(loop);var dt=Math.min(S&&S.mp?.3:.0
 function frame(dt){var C=window.BSCtl?window.BSCtl.get():{s:0,b:false,d:false},ix=Math.max(-1,Math.min(1,C.s+joy.x+(keys.r?1:0)-(keys.l?1:0)));ctlTick2();
  if(S.mp){S.t=(Date.now()-NT.at)/1000;if(S.t<0){var c3=Math.ceil(-S.t);if(c3!==NT.n321){NT.n321=c3;msg(c3>3?'GET READY':String(c3),NT.pl.length+' players · Level '+(S.i+1)+' '+S.L.n,1.1);if(c3<=3)snd('beep',false)}abTick(dt);netTickD(dt);if(S)view(dt);return}if(NT.n321){NT.n321=0;S.v.set(0,0,-9);S.go=1;msg('GO!',S.L.tip||'Bump your friends off the ramp!',2.4);snd('beep',true)}}
  if(!S.mp&&S.lit){if(S.t<0){S.t+=dt;var c4=Math.ceil(-S.t/.73);if(c4!==S.lit&&c4>0){S.lit=c4;msg(String(c4),'Press LAUNCH at GO',.8);snd('beep',false)}if(S.t<0){abTick(dt);view(dt);return}}S.t=0;S.lit=0;S.v.set(0,0,-9);msg('GO!','',1);snd('beep',true)}
+ if(S.rw){rwTick(dt);if(S.mp){netTickD(dt);if(!S)return}view(dt);return}
+ if(!S.end)rwRec(dt*(S.ts==null?1:Math.max(.05,S.ts)));
  abTick(dt);var ts=!S.mp&&S.end==='win'&&S.et<1.1?.4:tScale();S.ts=ts;S.ix=ix;S.df=!!(C.d||keys.x);acc+=dt*ts;while(acc>1/120){acc-=1/120;sim(1/120,ix,0,keys.d,false,C.d||keys.x)}S.top=Math.max(S.top||0,S.v.length());
- if(S.end){S.et+=dt;if(S.et>2.3&&$q('#cdRes').hidden)result()}if(S.mp){netTickD(dt);if(!S)return}
+ if(S.end){S.et+=dt;var lc=S.cd<=0&&cur().id==='rewind'&&S.end!=='win';if(lc&&S.et>3.2)$q('#cdCtl').hidden=true;if(S.et>(lc?3.3:2.3)&&$q('#cdRes').hidden)result()}if(S.mp){netTickD(dt);if(!S)return}
  view(dt)}
 /* ---- watching your friends after you landed or ran out of hearts: own camera, stays on one friend, ‹ › switches ---- */
 function specList(){var now=performance.now();return NT.pl.filter(function(p){var o=NT.R[p.pid];return o&&o.g&&o.s&&!o.s[11]&&!o.left&&now-o.at<6000}).sort(function(a,b){return NT.R[a.pid].s[2]-NT.R[b.pid].s[2]})}
@@ -13336,7 +13355,7 @@ function view(dt){V3=V3||new T.Vector3();if(!Q9)Q9=new T.Quaternion();var SPC=sp
  if(camN===2&&!low&&!S.dead){Y3.copy(S.gr?S.n:V3.set(0,1,0));S.cp.copy(p).addScaledVector(Y3,1.7).addScaledVector(S.f,.6);S.cl.copy(S.cp).addScaledVector(S.f,20);if(fin)S.cl.y-=4;hold.visible=false}
  S.shake*=Math.exp(-4*dt);if(SPC){specCam(SPC,dt);$q('#cdCtl').hidden=true;hold.visible=S.end==='win'}else{cam.position.copy(S.cp);cam.position.x+=(Math.random()-.5)*S.shake*.8;cam.position.y+=(Math.random()-.5)*S.shake*.7;cam.up.set(0,1,0);cam.lookAt(S.cl);var fv=(64+Math.min(20,sp*.36))*(1+(FK||0)*.7);if(Math.abs(cam.fov-fv)>.2){cam.fov+=(fv-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}}
  sun.position.set(FP.x+14,FP.y+70,FP.z+4);sun.target.position.set(FP.x,FP.y-6,FP.z-8);sky.position.set(cam.position.x,0,cam.position.z);
- LAY.forEach(function(o){if(o.taken){o.g.visible=false;return}var d=o.g.position.z-FP.z;if(o.hit){if(o.fv){o.fv.y-=GR*dt;o.g.position.addScaledVector(o.fv,dt);o.g.rotation.x+=dt*4;o.g.rotation.z+=dt*3}if(o.g.position.y<FP.y-160)o.g.visible=false}else {o.g.visible=d<(o.k==='fan'?14:3)&&d>-520;if((d<-150||SPC||S.end)&&o.g.visible)move(o,S.t-(S.off||0))}});
+ LAY.forEach(function(o){if(o.taken){o.g.visible=false;return}var d=o.g.position.z-FP.z;if(o.hit){if(o.fv){var wd=dt*(S.ts==null?1:S.ts);o.fv.y-=GR*wd;o.g.position.addScaledVector(o.fv,wd);o.g.rotation.x+=wd*4;o.g.rotation.z+=wd*3}if(o.g.position.y<FP.y-160)o.g.visible=false}else {o.g.visible=d<(o.k==='fan'?14:3)&&d>-520;if((d<-150||SPC||S.end)&&o.g.visible)move(o,S.t-(S.off||0))}});
  /* in the air: the ring shows where you will come down (green = safe) */
  var show=!S.end&&!S.dead&&!S.gr&&S.at>.22;ring.visible=show;if(show){var x=p.x,y=p.y,z=p.z,a1=v.x,b1=v.y,c1=v.z,h=.05,ok=false,g=null,i,gv={};for(i=0;i<240;i++){var q=Math.hypot(a1,b1,c1)*L.kd;a1-=a1*(q+(fin?0:.7))*h;b1-=(GR+b1*q)*h;c1-=c1*q*h;if(fin){gv.x=a1;gv.y=b1;gv.z=c1;glide(L,x,y,z,gv,0,h);a1=gv.x;c1=gv.z}x+=a1*h;y+=b1*h;z+=c1*h;g=surf(x,z);if(g&&y<=g.y){ok=y>g.y-4;y=g.y;break}if(y<5.6){ok=Math.hypot(x,z)<L.bag;y=5.7;g=null;break}}
   ring.position.set(x,y+.3,z);if(g){V3.set(g.nx,g.ny,g.nz)}else V3.set(0,1,0);ring.quaternion.setFromUnitVectors(X3.set(0,0,1),V3);var rs=1+Math.min(2.2,(p.z-z)*.016);ring.scale.set(rs,rs,1);ring.material.color.setHex(!ok?0xff3b3b:g&&g.s.i>S.lr&&rateOf(g.u,a1,g.s.wf)===4||!g&&fin&&Math.hypot(x,z)<L.bag*.36?0xffd23c:0x3dff8a)}
