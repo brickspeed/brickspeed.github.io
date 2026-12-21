@@ -1,0 +1,17 @@
+<!doctype html><meta name=viewport content="width=device-width"><meta name=robots content=noindex><title>net check</title><pre id=o>start</pre>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>
+var o=document.getElementById('o'),T0=Date.now();function L(x){o.textContent+='\n'+((Date.now()-T0)/1000).toFixed(1)+'s '+x}
+var DB='https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents',K='AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I';
+function w(id,f,n){return fetch(DB+':commit?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name:'projects/brickspeed-web/databases/(default)/documents/presence/'+id,fields:f},updateTransforms:[{fieldPath:'ts',setToServerValue:'REQUEST_TIME'}]}]})}).then(function(r){return r.text().then(function(t){L('write '+n+' -> '+r.status+' '+(r.ok?'':t.replace(/\s+/g,' ').slice(0,160)))})}).catch(function(e){L('write '+n+' ERR '+e)})}
+function s(v){return {stringValue:v}}function b(v){return {booleanValue:v}}
+var base=function(){return {room:s(''),race:b(false),full:b(false),qm:b(false),act:s('lobby'),ic:s('flag')}};
+(async function(){await w('ZZ22',base(),'plain');await w('ZZ22',Object.assign(base(),{n:s('TESTY')}),'+name');
+await w('ZZ22',Object.assign(base(),{iv:s('ZZ33'),ivr:s('ABCD'),ivn:s('TESTY'),ivt:{integerValue:String(Date.now())}}),'+invite fields');
+await w('ZZ22',Object.assign(base(),{room:s('ABCD'),ic:s('ivZZ33ABCD')}),'invite in icon');
+await w('ZZ22',Object.assign(base(),{act:s('off')}),'off');
+await fetch(DB+':batchGet?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({documents:['projects/brickspeed-web/databases/(default)/documents/presence/ZZ22']})}).then(r=>r.text().then(t=>L('read '+r.status+' '+t.replace(/\s+/g,' ').slice(0,500)))).catch(e=>L('read ERR '+e));
+await fetch(DB+':runQuery?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'presence'}],where:{fieldFilter:{field:{fieldPath:'ic'},op:'EQUAL',value:{stringValue:'zzz'}}},limit:3}})}).then(r=>r.text().then(t=>L('query '+r.status+' '+t.replace(/\s+/g,' ').slice(0,200)))).catch(e=>L('query ERR '+e));
+var a=new Peer('brickspeed-friend-zz22'),c=new Peer();a.on('error',e=>L('A err '+e.type));c.on('error',e=>L('C err '+e.type+' '+e.message));a.on('open',()=>L('A open'));
+a.on('connection',k=>{k.on('data',d=>{L('A got '+JSON.stringify(d));k.send({t:'invok'})})});
+c.on('open',()=>{L('C open');var t=Date.now();setTimeout(()=>{var k=c.connect('brickspeed-friend-zz22',{reliable:true});k.on('open',()=>{L('link open '+(Date.now()-t));k.send({t:'inv'})});k.on('data',d=>L('C got '+JSON.stringify(d)))},1500);setTimeout(()=>c.connect('brickspeed-friend-zz99',{reliable:true}),6000);setTimeout(()=>L('END'),14000)});
+})()</script>
