@@ -12870,7 +12870,7 @@ function make(i){if(world)wipe();var L=LV[i],th=TH[L.th],r=rng(991+i*77),night=L
 function smooth(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 function path(L,r){SEC=[];var k=GR*.57/(L.v*L.v),z=0,y=0,v=10,a0=.12,cx=0,D=Math.PI/180;L.kd=k;
  for(var n=0;n<L.N;n++){var last=n===L.N-1,len=Math.round((n?128:140)+r()*30),a1=(n?35+r()*7:36)*D,ae=-(4+r()*4)*D,s={i:n,z0:z,len:len,y:[y],cx:[cx],a:[a0],wf:L.wf,R:8.5,rail:L.rail,v0:v,o:[]},b=n?(r()<.5?-1:1)*L.bend*(.5+r()*.5):0;if(Math.abs(cx+b)>30)b=-b;
-  for(var j=1;j<=len;j++){var t=j/len,a=t<.42?a0+(a1-a0)*smooth(t/.42):a1+(ae-a1)*smooth((t-.42)/.58);s.a.push(a);s.y.push(s.y[j-1]-Math.tan((a+s.a[j-1])/2));s.cx.push(cx+b*smooth(t));var ds=1/Math.cos(a);v=Math.sqrt(Math.max(64,v*v+2*ds*(GR*Math.sin(a)-k*v*v+(v<L.v*.6?10:0))))}
+  for(var j=1;j<=len;j++){var t=j/len,a=t<.42?a0+(a1-a0)*smooth(t/.42):a1+(ae-a1)*smooth((t-.42)/.58);(s.sv=s.sv||[v]);s.a.push(a);s.y.push(s.y[j-1]-Math.tan((a+s.a[j-1])/2));s.cx.push(cx+b*smooth(t));var ds=1/Math.cos(a);v=Math.sqrt(Math.max(64,v*v+2*ds*(GR*Math.sin(a)-k*v*v+(v<L.v*.6?10:0))));s.sv.push(v)}
   SEC.push(s);cx+=b;y=s.y[len];z-=len;
   /* the flight */
   var vy=-v*Math.sin(ae),vz=v*Math.cos(ae),f=[],T0=last?99:L.T*(.85+r()*.3),tt=0,h=1/120,yy=y,zz=z;s.fl=f;s.ve=v;
@@ -12953,12 +12953,12 @@ var E3,V3,Q3,M3,X3,Y3,Z3;
 function sim(dt,ix,iz,br,bo,df){var L=S.L,p=S.p,v=S.v,on=!S.end&&!S.dead;if(!E3){E3=new T.Euler();V3=new T.Vector3();Q3=new T.Quaternion();M3=new T.Matrix4();X3=new T.Vector3();Y3=new T.Vector3();Z3=new T.Vector3()}
  S.t+=dt;S.safe-=dt;br=br&&on;
  /* BOOST: the same tank as in a race (3 s full, fills up again in 9 s) */
- bo=!!bo&&on&&!S.lock&&S.tank>0;if(bo){S.tank=Math.max(0,S.tank-dt/3);S.sb=0;if(!S.tank)S.lock=true}else{S.sb+=dt;if(S.sb>.8)S.tank=Math.min(1,S.tank+dt/9);if(S.lock&&S.tank>=.3)S.lock=false}S.bo=bo;var sp=v.length(),k=L.kd;
+ bo=!!bo&&on&&S.at<.12&&S.k<L.N-1&&!S.lock&&S.tank>0;/* only on a ramp, never in the air, and not on the last ramp */if(bo){S.tank=Math.max(0,S.tank-dt/3);S.sb=0;if(!S.tank)S.lock=true}else{S.sb+=dt;if(S.sb>.8)S.tank=Math.min(1,S.tank+dt/9);if(S.lock&&S.tank>=.3)S.lock=false}S.bo=bo;var sp=v.length(),k=L.kd;
  /* gravity + air drag, always */
  v.y-=GR*dt;var dr=k*sp*(br&&!S.gr?2.6:1)*dt;v.x-=v.x*dr;v.y-=v.y*dr;v.z-=v.z*dr;
  S.wx=L.w&&!S.gr?Math.sin(S.t*.6+S.i)*L.w:0;v.x+=S.wx*dt;
  var fin=p.z<SEC[L.N-1].z0-SEC[L.N-1].len;
- if(on&&!S.gr){v.x+=(ix*19-v.x*.7)*dt;if(bo)v.z-=9*dt}
+ if(on&&!S.gr)v.x+=(ix*19-v.x*.7)*dt;
  p.addScaledVector(v,dt);var was=S.gr;S.gr=0;
  var f=S.dead==='fall'?null:surf(p.x,p.z);
  if(f&&p.y<=f.y+(was?.12:0)&&p.y>f.y-3.2){var n=S.n.set(f.nx,f.ny,f.nz),vn=v.dot(n);if(p.y<f.y)p.y=f.y;S.gr=1;S.k=Math.max(S.k,f.s.i);
@@ -12967,6 +12967,7 @@ function sim(dt,ix,iz,br,bo,df){var L=S.L,p=S.p,v=S.v,on=!S.end&&!S.dead;if(!E3)
   /* steering: sideways along the wood, so you climb the walls; tyres kill the slide when you let go */
   X3.set(1,-f.nx/f.ny,0).normalize();var lat=v.dot(X3);if(on)v.addScaledVector(X3,(ix*(df?50:34)-lat*(df?1.5:Math.abs(ix)>.1?1.7:2.6))*dt);
   if(on){if(br||df){var b=Math.min(sp-(br?13:L.v*.5),(br?26:15)*dt);if(b>0)v.multiplyScalar(1-b/sp);if(df&&sp>12&&Math.random()<dt*22)puffs(1,p,0xe8e4dc,2.2,1)}else if(bo&&sp<L.v*1.22)v.addScaledVector(S.f,17*dt);else if(sp<L.v*.6)v.addScaledVector(S.f,10*dt)}
+  /* last ramp: lose extra speed, so everybody can reach the airbag */if(on&&f.s.i===L.N-1&&f.q>f.s.len*.35){var ov=sp-f.s.sv[Math.min(f.s.len,Math.round(f.q))]-.2;if(ov>0)v.multiplyScalar(1-Math.min(ov,32*dt)/sp)}
   if(f.wall>.84&&f.s.rail){var s1=f.u>0?1:-1;p.x=f.cx+s1*(f.s.wf+f.s.R*.84);if(v.x*s1>0){if(v.x*s1>7)snd('thud',.3);v.x*=-.15}}}
  else S.at+=dt;
  /* the way the car points */
@@ -12994,7 +12995,7 @@ function over(w){if(S.end)return;S.end=w;S.et=0;joyOff();$q('#cdCtl').hidden=tru
 function result(){var w=S.end==='win',r=$q('#cdRes');r.hidden=false;$q('#cdHud').hidden=true;$q('#cdRes h3').textContent=w?(S.i===9&&S.st===3?'Dropper master!':'Level '+(S.i+1)+' done!'):'Out of hearts';
  $q('#cdRes .st').innerHTML=w?'★★★'.slice(0,S.st)+'<u>'+'★★★'.slice(S.st)+'</u>':'<u>★★★</u>';
  $q('#cdRes .a').textContent=w?(S.falls?S.falls+(S.falls>1?' hearts':' heart')+' lost · ':'No hearts lost · ')+S.t.toFixed(1)+' s · top speed '+Math.round(S.top*3.6)+' km/h'+(S.coin?' · '+S.coin:''):'You made it to ramp '+(S.k+1)+' of '+S.L.N+'.';
- $q('#cdRes .b').textContent=!w?(S.end==='wreck'?'Ride up the walls to get around things. DRIFT slows you down and turns harder.':S.end==='miss'?'Steer to the target in the air. BOOST before the last jump makes you fly too far.':'Be in the middle of the ramp when you jump.'):S.st===3?'All 3 stars!':'Missing: '+[S.falls?'keep all 3 hearts':'',S.bull?'':'land in the yellow middle'].filter(Boolean).join(' · ');
+ $q('#cdRes .b').textContent=!w?(S.end==='wreck'?'Ride up the walls to get around things. DRIFT slows you down and turns harder.':S.end==='miss'?'Steer to the target in the air. Start steering as soon as you jump.':'Be in the middle of the ramp when you jump.'):S.st===3?'All 3 stars!':'Missing: '+[S.falls?'keep all 3 hearts':'',S.bull?'':'land in the yellow middle'].filter(Boolean).join(' · ');
  var nx=$q('#cdRes [data-g=nx]'),can=w&&S.i<9&&open(S.i+1);nx.hidden=!can;$q('#cdRes [data-g=re]').className=can?'':'go';$q('#cdRes [data-g=re]').textContent=w?'AGAIN':'TRY AGAIN'}
 var acc=0;
 function loop(now){raf=requestAnimationFrame(loop);var dt=Math.min(.05,(now-last)/1000);last=now;if(!S||document.hidden)return;frame(dt);R.render(sc,cam)}
@@ -13024,7 +13025,7 @@ function view(dt){var p=S.p,v=S.v,sp=v.length(),L=S.L,low=S.end==='win',fin=p.z<
  if(L.th==='storm'){flash-=dt;if(flash<-3-Math.random()*5){flash=.22;if(!S.end)snd('boom',.35)}sun.intensity=flash>0?3:.9}
  /* numbers */
  $q('#cdSp').firstChild.nodeValue=Math.round(sp*3.6)+' ';var f=1-Math.max(0,p.z)/SEC[0].z0;$q('#cdAlt i').style.left=Math.max(0,f*100)+'%';$q('#cdAlt b').textContent=Math.max(0,Math.round(p.y))+' m';
-var bf=document.getElementById('bfill'),bb=document.getElementById('boost');if(bf){bf.style.height=Math.round(S.tank*100)+'%';bb.classList.toggle('empty',S.lock)}
+var bf=document.getElementById('bfill'),bb=document.getElementById('boost');if(bf){bf.style.height=Math.round(S.tank*100)+'%';bb.classList.toggle('empty',S.lock||S.at>.12||S.k===L.N-1)}
  $q('#cdWd').textContent='Ramp '+(S.k+1)+' of '+L.N+(L.w&&!S.gr&&Math.abs(S.wx)>1.5?' · Wind '+(S.wx>0?'→':'←'):'');
  var rd=$q('#cdRed'),ro=+rd.style.opacity;if(ro>0)rd.style.opacity=Math.max(0,ro-dt*1.8);if(msgT>0&&(msgT-=dt)<=0)$q('#cdMsg').classList.remove('on');
  if(air){var q=false;try{q=BSSnd.isMuted()}catch(e){}air.g.gain.value=q||S.end?0:Math.min(.16,sp*.003);air.f.frequency.value=280+sp*22}}
