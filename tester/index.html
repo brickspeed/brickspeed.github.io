@@ -10035,6 +10035,22 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
 #bslDaily.tst{top:clamp(100px,27vh,112px)}
 #bslDaily>i{font:normal 22px/1 system-ui}#bslDaily b{display:block;font:800 italic 14px/1 var(--display);text-align:left}#bslDaily small{display:block;margin-top:3px;font:700 11px/1 var(--body);color:#ffe28a;text-align:left}
 #bslDaily .dt{display:flex;gap:4px}#bslDaily .dt u{width:15px;height:15px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35)}#bslDaily .dt u.on{background:#3dff8a;box-shadow:0 0 8px #3dff8a}
+#bsl.inroom #bslDaily,#bsl.inroom #bslRoomChip{display:none!important}
+.bslp-h h2{padding-right:.18em}#bslPFr .bslp-h h2{padding-right:.22em!important}.bfs-slot b{padding-right:.14em}
+#bslRoomBar{position:absolute;left:12px;right:12px;top:clamp(50px,13.4vh,74px);z-index:2;display:flex;justify-content:center;align-items:stretch;gap:6px;pointer-events:none}#bslRoomBar>*,#bslRoomBar button{pointer-events:auto}#bslRoomBar[hidden]{display:none}
+#bslRoomBar button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bslRoomBar>*{height:clamp(36px,10vh,48px);border-radius:13px;border:2px solid rgba(140,190,255,.4);background:rgba(8,16,48,.9);color:#fff;display:flex;align-items:center;padding:0 9px;min-width:0;box-sizing:border-box}
+#bslRoomBar .rc{flex-direction:column;align-items:flex-start;justify-content:center;border-color:#ffd23c;flex:none}#bslRoomBar .rc small{font:700 9px/1 var(--body);letter-spacing:.06em;color:#cfdcff}#bslRoomBar .rc b{font:800 italic 19px/1 var(--display);letter-spacing:.08em;color:#ffd23c;margin-top:2px}
+#bslRoomBar .rp{gap:6px;position:relative;flex:0 1 auto;padding-left:4px}#bslRoomBar .rp.ok{border-color:#3dff8a;background:rgba(10,60,40,.92)}#bslRoomBar .rp>span{min-width:0}
+#bslRoomBar .ra{flex:none;width:30px;height:32px;display:grid;place-items:center;overflow:hidden}#bslRoomBar .ra svg{width:30px;height:32px;display:block}
+#bslRoomBar .rp b{display:block;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 13px/1.1 var(--body)}#bslRoomBar .rp small{display:block;margin-top:2px;font:800 10px/1 var(--body);color:#ffb0a0;white-space:nowrap}#bslRoomBar .rp.ok small{color:#7dffb0}
+#bslRoomBar .ad{position:absolute;right:-7px;top:-9px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#ffcf00;color:#140c00;font:900 15px/1 system-ui;padding:0}
+#bslRoomBar .ri{background:linear-gradient(180deg,#5cc8ff,#2a7bff);border-color:#bfe6ff;font:800 italic 15px/1 var(--display);flex:none;white-space:nowrap}#bslRoomBar .rl{background:linear-gradient(180deg,#ff6a7a,#d8303f);border-color:#ffc0c6;font:800 italic 15px/1 var(--display);flex:none}
+#bsl.inroom .bsl-play.go,#bsl.inroom .bsl-play.rdy{background:linear-gradient(180deg,#8dffb4,#1fc463)!important;border-color:#c8ffdc!important;color:#04240f!important}#bsl.inroom .bsl-play.wait{filter:saturate(.45) brightness(.86)}#bsl.inroom .bsl-play.ask{animation:rdask 1s ease-in-out infinite}@keyframes rdask{50%{filter:brightness(1.18)}}
+#bsl.inroom .bsl-play small{white-space:normal;line-height:1.1}
+@media (max-width:760px){#bslRoomBar .rp b{max-width:70px;font-size:12px}#bslRoomBar{gap:4px}#bslRoomBar>*{padding:0 6px}#bslRoomBar .ri,#bslRoomBar .rl{font-size:13px}}
+#bslRoomBar .rp.add{padding-right:20px}#bslRoomBar.many .ra{display:none}#bslRoomBar.many .rp{padding-left:8px}#bslRoomBar.many .rp b{max-width:64px}
+body:has(#bsl.inroom) #bsFCb.lob{display:none!important}
 #bslDaily.all{border-color:#3dff8a}#bslDaily.all small{color:#9dffc4}
 /* ---- game menu: groups left, choices right ---- */
 #bslPMode .bslp-b{display:grid;grid-template-columns:clamp(126px,20vw,210px) minmax(0,1fr);gap:12px;overflow:hidden;padding:2px 2px 4px}
@@ -10921,18 +10937,32 @@ function draw(){var c=cur(),o=gameOpts(),md=o.mode||'race',n=NETo();if(!c)return
  $('bslNameT').textContent=myName();$('bslTitleT').textContent=TITLES[PROF?PROF.ti:0];$('bslStageName').textContent=myName();
  var chip=$('bslRoomChip'),pb=$('bslPlay');
  if(inRoom()){var rn=n.qm?'QUICK RACE':'ROOM '+n.code;chip.classList.remove('off');$('bslRoomT').textContent=rn+' · '+n.players.length+'/6';$('bslVFr').textContent=rn+' · '+n.players.length+' PLAYER'+(n.players.length>1?'S':'');
-  if(isHost()){var nr=n.players.filter(function(p){return p.pid!=='H'&&p.rd}).length,no=n.players.length-1;pb.className='bsl-play';$('bslPlayB').textContent='ROOM';$('bslPlayS').textContent=(no?nr+'/'+no+' READY':'1 PLAYER + BOTS')+' · OPEN'}
-  else{var rd=rdSync();pb.className='bsl-play'+(rd?' rdy':' wait');$('bslPlayB').textContent='ROOM';$('bslPlayS').textContent=(rd?'YOU ARE READY ✓':'NOT READY YET')+' · OPEN'}}
+  roomDraw()}
  else{chip.classList.add('off');$('bslRoomT').textContent='OFFLINE';$('bslVFr').textContent='FIND RACE · OR MAKE A ROOM';pb.className='bsl-play';$('bslPlayB').textContent='PLAY';$('bslPlayS').textContent=(md==='race'?'RACE NOW':modeOf(md).n.toUpperCase()+' NOW')}
  if($('bslPDrv').classList.contains('on'))drvDraw();if($('bslPMode').classList.contains('on'))modeDraw();if($('bslPFr').classList.contains('on'))frDraw();if($('bslPSync').classList.contains('on'))syncDraw();
 }
 var CAMST={home:[.55,.2,1],bslPDrv:[2.5,.08,.62],bslPMode:[0,.28,1.55],bslPFr:[-1.3,.42,1.65],bslPStore:[1.35,.1,.78],bslPTop:[.25,.95,1.8],bslPPaint:[-.7,.06,.7],bslPSync:[3.6,.3,1.2],bslPSet:[.9,.6,1.4]};
+/* ---- in a room you stay in the lobby: players in a row, everybody's car in the middle, READY / START is the big button ---- */
+var rmMsg='';
+function roomDraw(){var n=NETo(),pb=$('bslPlay'),bar=$('bslRoomBar');if(!inRoom()||!n){if(bar)bar.hidden=true;$('bsl').classList.remove('inroom');return}
+ $('bsl').classList.add('inroom');if(!bar){bar=document.createElement('div');bar.id='bslRoomBar';document.querySelector('#bsl .bsl-app').appendChild(bar);
+  bar.onclick=function(e){var b=e.target.closest('button');if(!b)return;vib(10);if(b.dataset.a==='inv'){fdOpen();return}if(b.dataset.a==='code'){shareRoom();return}
+   if(b.dataset.a==='leave'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='LEAVE?';setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.textContent='LEAVE'}},2500);return}if(window.BSMP)window.BSMP.leave();toast('You left the room');draw();return}
+   if(b.dataset.af&&addFriend(b.dataset.an,b.dataset.af)){toast(b.dataset.an+' is now your friend!');roomDraw()}}}
+ bar.hidden=false;var h=n.qm?'<span class="rc"><small>FIND RACE</small><b>'+n.players.length+'/6</b></span>':'<button type="button" class="rc" data-a="code" aria-label="Share the room code"><small>ROOM CODE</small><b>'+esc(n.code)+'</b></button>',myr=isHost()||rdSync();
+ n.players.forEach(function(p){var me=p.pid===n.myPid,host=p.pid==='H',rd=host||(me?myr:p.rd),fc=p.fc&&!me&&p.fc!==myCode()&&!isFriend(p.fc)?p.fc:'';h+='<span class="rp'+(rd?' ok':'')+(me?' me':'')+(fc?' add':'')+'"><i class="ra">'+artFor(p.char)+'</i><span><b>'+(host?'👑 ':'')+esc(me?'YOU':p.name||'PLAYER')+'</b><small>'+(host?'HOST':rd?'READY ✓':'NOT READY')+'</small></span>'+(fc?'<button type="button" class="ad" data-af="'+esc(fc)+'" data-an="'+esc(p.name)+'" aria-label="Add '+esc(p.name)+' as a friend">＋</button>':'')+'</span>'});
+ if(!n.qm&&n.players.length<6)h+='<button type="button" class="ri" data-a="inv">＋ INVITE</button>';h+='<button type="button" class="rl" data-a="leave">LEAVE</button>';if(bar.__h!==h){bar.__h=h;bar.innerHTML=h;bar.classList.toggle('many',n.players.length>4||n.players.length>3&&innerWidth<800)}
+ var a,b,c;if(isHost()){var nr=n.players.filter(function(p){return p.pid!=='H'&&p.rd}).length,no=n.players.length-1,all=n.qm||nr>=no;a=all?'START':'WAITING';b=n.qm?'START NOW':!no?'YOU + BOTS':all?'EVERYBODY IS READY!':nr+' OF '+no+' READY';c=all?' go':' wait'}
+ else{var rd=rdSync();a=rd?'READY!':'READY?';b=rd?'TAP TO CANCEL':'TAP WHEN READY';c=rd?' rdy':' ask'}
+ pb.className='bsl-play'+c;if($('bslPlayB').textContent!==a)$('bslPlayB').textContent=a;if($('bslPlayS').textContent!==b)$('bslPlayS').textContent=b;
+ var m=(window.BSMP&&window.BSMP.msg())||'';if(m!==rmMsg){rmMsg=m;if(m&&!document.querySelector('.bslp.on'))toast(m)}}
+setInterval(function(){try{if(B.classList.contains('bsl-on')&&!B.classList.contains('racing')){if(inRoom()||$('bsl').classList.contains('inroom'))roomDraw()}}catch(e){}},400);
 function lobCam(id){if(!R3)return;var c=CAMST[id]||CAMST.home,y=R3.yaw;var ty=c[0];while(ty-y>Math.PI)ty-=Math.PI*2;while(ty-y<-Math.PI)ty+=Math.PI*2;R3.tgt={y:ty,p:c[1],z:c[2]};R3.idle=0}
-function panel(id){try{lobCam(id)}catch(e){}if($('bslDrvPop')){$('bslDrvPop').hidden=true;dvView=null}[].forEach.call(document.querySelectorAll('.bslp'),function(p){p.classList.toggle('on',p.id===id)});vib(8);
+function panel(id){if(id==='bslPFr'&&inRoom()){panel(null);fdOpen();return}try{lobCam(id)}catch(e){}if($('bslDrvPop')){$('bslDrvPop').hidden=true;dvView=null}[].forEach.call(document.querySelectorAll('.bslp'),function(p){p.classList.toggle('on',p.id===id)});vib(8);
  if(id==='bslPDrv')drvDraw();if(id==='bslPMode')modeDraw();if(id==='bslPPaint')paintDraw();if(id==='bslPTop')topLoad();if(id==='bslPFr')frDraw();if(id==='bslPSync')syncDraw();if(id==='bslPStore')storeDraw();
  if(id==='bslPSet'){$('bslNameIn').value=myName();$('bslFs').setAttribute('aria-pressed',document.fullscreenElement?'true':'false');$('bslAuto').setAttribute('aria-pressed',auto?'true':'false')}}
-[].forEach.call(document.querySelectorAll('#bsl [data-back]'),function(b){b.onclick=function(){var rm=inRoom()&&b.closest('#bslPMode');panel(rm?'bslPFr':null);draw()}});
-$('bslTMode').onclick=function(){panel('bslPMode')};$('bslGo').onclick=function(){vib(15);if(inRoom()){panel('bslPFr');draw();return}var md=gameOpts().mode||'race';panel(null);draw();if(md==='drop'&&!window.BSMaker){var c=cur();if(!owned(c.id))ensureOwned();CD.start(CD.next());return}$('bslPlay').click()};$('bslTStore').onclick=function(){vib(8);osShow()};$('bslOnC').onclick=function(){vib(8);osShow()};$('bslTPaint').onclick=function(){panel('bslPPaint')};$('bslTTop').onclick=function(){panel('bslPTop')};$('bslTSync').onclick=function(){panel('bslPSync')};$('bslCoins').onclick=function(){panel('bslPSync')};
+[].forEach.call(document.querySelectorAll('#bsl [data-back]'),function(b){b.onclick=function(){panel(null);draw()}});
+$('bslTMode').onclick=function(){if(inRoom()&&!isHost()){toast('The host picks the game');vib(20);return}panel('bslPMode')};$('bslGo').onclick=function(){vib(15);if(inRoom()){panel(null);draw();return}var md=gameOpts().mode||'race';panel(null);draw();if(md==='drop'&&!window.BSMaker){var c=cur();if(!owned(c.id))ensureOwned();CD.start(CD.next());return}$('bslPlay').click()};$('bslTStore').onclick=function(){vib(8);osShow()};$('bslOnC').onclick=function(){vib(8);osShow()};$('bslTPaint').onclick=function(){panel('bslPPaint')};$('bslTTop').onclick=function(){panel('bslPTop')};$('bslTSync').onclick=function(){panel('bslPSync')};$('bslCoins').onclick=function(){panel('bslPSync')};
 $('bslTFr').onclick=function(){panel('bslPFr')};$('bslSetB').onclick=function(){panel('bslPSet')};$('bslNameB').onclick=function(){vib(8);profOpen()};
 $('bslPrev').onclick=function(){step(-1)};$('bslNext').onclick=function(){step(1)};
 
@@ -11157,7 +11187,7 @@ $('bslAuto').onclick=function(){auto=!auto;store('bsl-auto',auto?'1':'0');this.s
 
 // PLAY
 $('bslPlay').onclick=function(){vib(20);
- if(inRoom()){panel('bslPFr');return}
+ if(inRoom()){$('bslRdy').click();roomDraw();return}
  if(!window.BSRace){toast('The game is still loading');return}
  window.BSMMTest=0;
  if(window.BSMaker&&window.BSMakerPlay){window.BSMakerPlay(window.BSMakerSel||'random');return}
@@ -11316,8 +11346,8 @@ requestAnimationFrame(loop);
 // ---------- keep everything fresh ----------
 var wasRacing=false,wasRoom=false,owned0=false;
 setInterval(function(){sync();var r=B.classList.contains('racing');if(!owned0&&chars().length){owned0=true;ensureOwned()}
- if(wasRacing&&!r&&inRoom()&&B.classList.contains('bsl-on'))panel('bslPFr');   // back from an online race: straight to the room
- if(!wasRoom&&inRoom()&&B.classList.contains('bsl-on'))panel('bslPFr');         // just joined or created a room
+ if(wasRacing&&!r&&inRoom()&&B.classList.contains('bsl-on'))panel(null);   // back from an online race: straight to the room
+ if(!wasRoom&&inRoom()&&B.classList.contains('bsl-on')){panel(null);roomDraw()}         // just joined or created a room
  wasRacing=r;wasRoom=inRoom();if(B.classList.contains('bsl-on')&&!r)draw()},400);
 // invite links: ?room=ABCD#lobby joins that room
 if(Q.get('room')){var code=Q.get('room');var tries=0;(function tj(){if(window.BSMP&&window.BSChars){panel('bslPFr');$('bslCode').value=String(code).toUpperCase().slice(0,4);doJoin(code)}else if(++tries<40)setTimeout(tj,250)})()}
@@ -11749,7 +11779,7 @@ function wtChips(){var top=document.querySelector('#bsl .bsl-top');if(!top)retur
     p=document.createElement('button');p.type='button';p.id='bslPassB';p.className='bsl-chip wt-chip ps';p.onclick=function(){vib(10);passOpen()};top.insertBefore(p,a.nextSibling)}
   var on=wtOn();a.hidden=!on||wtNow().getMonth()===0&&!WT_TEST;p.hidden=!on;var P=passData(),n=passClaimable(P);
   p.hidden=true;var pt=$('bslPassT');if(!pt){var col=$('bslBot');if(col){pt=document.createElement('button');pt.type='button';pt.id='bslPassT';pt.onclick=function(){vib(10);passOpen()};col.insertBefore(pt,col.firstChild)}}
-  if(pt){pt.hidden=!passOn();var lv=passLv(P),into=lv>=PASS_LV?PASS_XP:P.xp-lv*PASS_XP;pt.innerHTML='<span class="tk">'+passTicket()+'</span><span class="tx"><b>PASS</b><span class="pr"><em>LV '+lv+'</em><span class="bar"><i style="width:'+(into/PASS_XP*100)+'%"></i><u>'+into+' / '+PASS_XP+'</u></span></span></span><i class="chev">›</i>'+(n?'<i class="dot">'+n+'</i>':'')}
+  if(pt){pt.hidden=!passOn();var lv=passLv(P),into=lv>=PASS_LV?PASS_XP:P.xp-lv*PASS_XP;pt.innerHTML='<span class="tk">'+passTicket()+'</span><span class="tx"><b>PASS</b><span class="pr"><em>LV '+lv+'</em><span class="bar"><i style="width:'+(into/PASS_XP*100)+'%"></i><u>'+(lv>=PASS_LV?'MAX':into+' / '+PASS_XP)+'</u></span></span></span><i class="chev">›</i>'+(n?'<i class="dot">'+n+'</i>':'')}
   a.innerHTML='🎄<span>CALENDAR</span>'+(advDue()?'<i class="dot"></i>':'');p.innerHTML='🎟<span>PASS <b>'+passLv(P)+'</b></span>'+(n?'<i class="dot">'+n+'</i>':'')}
 setInterval(wtChips,3000);setTimeout(wtChips,800);
 /* first visit of the day in December: show the calendar */
@@ -13193,7 +13223,7 @@ function netResult(rows){if(!NT||!S)return;NT.over=true;$q('#cdSpec').hidden=tru
  var nx=$q('#cdRes [data-g=nx]'),re=$q('#cdRes [data-g=re]'),se=$q('#cdRes [data-g=sel]');se.textContent='ROOM';re.hidden=!host;$q('#cdRes [data-g=lv]').hidden=!host;re.textContent='AGAIN';nx.hidden=!host||S.i>=LV.length-1||!open(S.i+1);re.className=nx.hidden?'go':'';if(q.e===1&&me===0)snd('pling',4)}
 /* back to the room screen; the host takes everyone along */
 function netRoom(){var L=link();if(L&&L.on()&&L.host())L.back();netBye()}
-function netBye(){if(!el||!el.classList.contains('on'))return;netClear();NT=null;close();panel('bslPFr')}
+function netBye(){if(!el||!el.classList.contains('on'))return;netClear();NT=null;close();panel(null)}
 /* pick a level without playing it (for the room) */
 var pickF=null;
 function pick(f){if(!window.THREE){toast('The game is still loading');return}var was=el&&el.classList.contains('on')&&NT;if(!was)show();pickF=f;grid();$q('#cdSel').hidden=false;$q('#cdSel h2').textContent='Choose a level'}
@@ -13506,7 +13536,7 @@ setInterval(function(){var B=document.body.classList;if(B.contains('racing'))tut
 <script>
 /* TESTER ONLY: jump straight into Story Part 3 on a separate test save (your real story save is not touched) */
 (function(){var b=document.createElement('button');b.type='button';b.textContent='🧪 TRY PART 3';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:max(58px,env(safe-area-inset-top));z-index:90;padding:9px 14px;border-radius:14px;border:2px solid #ffd23c;background:linear-gradient(90deg,#3a1a10,#2a1450);color:#ffd23c;font:900 13px system-ui;letter-spacing:.06em;box-shadow:0 8px 24px rgba(0,0,0,.5)';
- document.body.appendChild(b);setInterval(function(){b.style.display=!document.querySelector('.bslp.on,#oshop.on,#bfd.on')&&document.body.classList.contains('bsl-on')&&!document.body.classList.contains('racing')&&!window.BSRacing?'block':'none'},500);
+ document.body.appendChild(b);setInterval(function(){b.style.display=!document.querySelector('.bslp.on,#oshop.on,#bfd.on,#bsl.inroom')&&document.body.classList.contains('bsl-on')&&!document.body.classList.contains('racing')&&!window.BSRacing?'block':'none'},500);
  b.onclick=function(){var all=['blaze','techno','drifter','hunter','ghost','bomber','rewind','final','vans','tail','fuel','drift','defuse','glitch'];window.BSStoryKey='bsStoryP3test';
   try{localStorage.setItem('bsStoryP3test',JSON.stringify({escaped:true,part1:true,part2:true,p2i:true,p3i:false,done:all,clock:21.5,coins:500}))}catch(e){}
   try{Object.assign(window.BSRaceOpts,{mode:'story'})}catch(e){}var p=document.getElementById('bslPlay');if(p)p.click();
