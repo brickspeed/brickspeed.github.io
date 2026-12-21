@@ -7562,6 +7562,11 @@ function dropFx(m,from){if(!m||typeof m!=='object')return;m.t='dfx';m.from=from;
    Runs the REAL race code (useAbility, its 3D effects, labels and cooldowns) in another scene with other cars.
    While it runs, the game's scene / cars / race are swapped for the ones of that mode, and put back right after. */
 window.BSRaceFx=(function(){var D=null;
+ /* a brick rocket for as long as the real rocket model is still loading */
+ function xStandIn(h){var g=new T.Group(),w=plastic(0xf4f6fa,.35),o=plastic(0xff5a1f,.4),k=plastic(0x1b1f2e,.4),add=function(ge,m,x,y,z,rx){var e=new T.Mesh(ge,m);e.position.set(x,y,z);if(rx)e.rotation.x=rx;e.castShadow=true;g.add(e);return e};
+  add(new T.CylinderGeometry(.75,.8,3.4,20),w,0,1.1,.2,-Math.PI/2);add(new T.ConeGeometry(.75,1.5,20),o,0,1.1,-2.25,-Math.PI/2);add(new T.CylinderGeometry(.82,.82,.35,20),o,0,1.1,-.7,-Math.PI/2);add(new T.CylinderGeometry(.5,.72,.5,16),k,0,1.1,2.1,-Math.PI/2);
+  for(var i=0;i<4;i++){var q=new T.Group();q.position.set(0,1.1,1.4);q.rotation.z=i*Math.PI/2+Math.PI/4;var f=new T.Mesh(new T.BoxGeometry(.14,1.1,1.2),o);f.position.y=1.15;f.castShadow=true;q.add(f);g.add(q)}add(new T.SphereGeometry(.34,14,10),k,0,1.72,-.9);
+  h.add(g);var n=0,iv=setInterval(function(){var real=h.children.some(function(c){return c!==g&&c.name!=='xflame'});if(real)h.remove(g);if(real||++n>80||!h.parent)clearInterval(iv)},100);if(h.children.some(function(c){return c!==g&&c.name!=='xflame'})){h.remove(g);clearInterval(iv)}}
  function inn(fn){if(!D)return;var d=D,o=[scene,me,cars,FXW,AFX2.aura,t,race,XM,comicEl,sfxEl,RUI.afx,hit,fovKT,speedlUntil],st=window.setTimeout;
   scene=d.sc;me=d.me||me;cars=d.cars;FXW=d.fxw;AFX2.aura=d.aura;t=d.t;race=d.race;XM=d.xm;comicEl=d.el.comic;sfxEl=d.el.sfx;RUI.afx=d.el.afx;hit=function(c,k,v,s){if(c&&c!==d.own)d.hit(c,k,v,s)};fovKT=d.k;
   window.setTimeout=function(f,ms){return st(function(){if(D===d)inn(f)},ms)};
@@ -7589,7 +7594,7 @@ window.BSRaceFx=(function(){var D=null;
  unbomb:function(b){if(!D)return;D.sc.remove(b.mesh);D.race.bombs=D.race.bombs.filter(function(q){return q!==b});inn(function(){shock(b.x,b.y,b.z,0xff6a1a,16);debris(b.x,b.y,b.z,[0x15161b,0xff8a1f,0xffd23c],16)})},
  /* what a car wears right now: 1 wings, 2 rocket, 4 sleigh, 8 snowball */
  gear:function(c,f,dt){inn(function(){c.model=c.car;var w=c.car.userData.wings;if(f&1&&!w)w=glideWings(c);if(w){var s=Math.max(.001,Math.min(1,w.scale.x+(f&1?dt*2.6:-dt*3)));w.scale.setScalar(s);w.visible=s>.002}
-   c.xr=f&2?(c.xr||{ph:'x'}):null;if(c.xr||c.xRk)xMorphTick(c,dt);c.spinZ=f&2?(c.spinZ||0)+dt*7.5:0;
+   c.xr=f&2?(c.xr||{ph:'x'}):null;if(c.xr&&!c.xRk){xRocket(c);xStandIn(c.xRk)}if(c.xr||c.xRk)xMorphTick(c,dt);c.spinZ=f&2?(c.spinZ||0)+dt*7.5:0;
    var sl=c.car.getObjectByName('sleigh');if(f&4&&!sl){var x0=XM,u=race.selfUntil,m=race.selfMul;XM={fx:[],balls:[]};santaSleigh(c);XM=x0;race.selfUntil=u;race.selfMul=m;c.sleighU=0}else if(!(f&4)&&sl&&!(c.sleighU>t))c.car.remove(sl);
    if(f&8&&!c.ballG){var u2=race.selfUntil,m2=race.selfMul;snowBall(c);if(!c.me){race.selfUntil=u2;race.selfMul=m2}c.ballG=c.ball.g;c.ballS=c.ball.sp;c.ball=null;XM.balls=[]}
    else if(!(f&8)&&c.ballG){scene.remove(c.ballG);c.ballG=null;debris(c.x,c.y+1,c.z,[0xffffff,0xdff4ff,0xbfe6ff],24);shock(c.x,c.y+.3,c.z,0xffffff,18);if(c.me)comic('SPLAT!','#bfe6ff')}
@@ -13222,7 +13227,7 @@ function spawn(k){var s=SEC[k],j=k?7:4;S.p.set(s.cx[j],s.y[j]+.05,s.z0-j);var v=
  LAY.forEach(function(o){if(o.sec.i>=k&&!o.taken){o.hit=0;o.smash=0;o.g.visible=true;o.g.position.set(o.sec.cx[o.j],o.sec.y[o.j],o.sec.z0-o.j);o.g.quaternion.copy(o.q)}});S.cp.copy(S.p).addScaledVector(S.f,-12);S.cp.y+=6;S.cl.copy(S.p)}
 function play(i){try{if(curI!==i||!world||world.who!==cur().id){make(i);world.who=cur().id}}catch(e){console.error(e);toast('This phone could not start the 3D for this mode');sel();return}
  var L=LV[i];S={L:L,i:i,t:0,p:new T.Vector3(),v:new T.Vector3(),q:new T.Quaternion(),w:new T.Vector3(),n:new T.Vector3(0,1,0),f:new T.Vector3(),tank:1,lock:false,sb:9,tum:0,end:0,life:3,falls:0,wx:0,fell:0,ct:0,cd:0,cdM:1,fx:{},hist:[],hT:0,lr:0,cp:new T.Vector3(),cl:new T.Vector3(),shake:0,air:0};
- chips.forEach(function(c){c.visible=false;c.u.t=0});smoke.forEach(function(s){s.visible=false;s.u.t=9});bag.scale.set(1,1,1);joyOff();keys={};LAY.forEach(function(o){o.taken=0});spawn(0);S.rt=0;S.off=0;FX().reset(cur());ME.A=null;if(!NT&&cur().id==='starter'){S.t=-2.2;S.v.set(0,0,0);S.lit=9}
+ chips.forEach(function(c){c.visible=false;c.u.t=0});smoke.forEach(function(s){s.visible=false;s.u.t=9});bag.scale.set(1,1,1);joyOff();keys={};LAY.forEach(function(o){o.taken=0});spawn(0);S.rt=0;S.off=0;if(window.BSGLB&&(cur().id==='x'||NT&&NT.pl.some(function(q){return q.char==='x'})))try{window.BSGLB.load('xr')}catch(e){}FX().reset(cur());ME.A=null;if(!NT&&cur().id==='starter'){S.t=-2.2;S.v.set(0,0,0);S.lit=9}
  $q('#cdSel').hidden=true;$q('#cdRes').hidden=true;$q('#cdSpec').hidden=true;$q('#cdHud').hidden=false;$q('#cdCtl').hidden=false;if(!NT)[].forEach.call(el.querySelectorAll('#cdAlt u'),function(e){e.remove()});ctlIn();abIn();ctlTick2();$q('#cdNm').textContent='LEVEL '+(i+1)+' · '+L.n.toUpperCase();$q('#cdWd').textContent='';$q('#cdRed').style.opacity=0;hearts();
  msg('GO!',i===0?'Land on the golden line for a PERFECT boost. Your ability: '+esc(cur().ab):i===1?'Dodge the containers. '+(cur().ab?'Your ability: '+esc(cur().ab):''):i===4?'No fences from here on. Don\'t ride over the edge!':L.tip?L.tip:L.w?'The wind pushes you in the air. Steer against it.':'Land on the airbag at the bottom',i===0?4:L.tip?3.4:2.4);
  if(!NT)try{BSSnd.beep(true)}catch(e){}wind();if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
