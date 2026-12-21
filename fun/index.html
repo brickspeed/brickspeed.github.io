@@ -7458,7 +7458,7 @@ function createRoom(retry,fixed,onTaken,mine){
   var PC=peerCtor();if(!PC){mpMsg('The online room service did not load. Check your internet.');return}
   saveName();mpLeave(true);mpMsg(fixed&&!mine?'Waiting for players…':'Creating a room…');
   var code=fixed||genCode(),peer=new PC(roomId(code),peerOpts());NET.peer=peer;
-  peer.on('open',function(){NET.on=true;NET.host=true;NET.code=code;NET.qm=!!fixed&&!mine;NET.myPid='H';NET.players=[Object.assign({pid:'H',name:NET.name,char:myChar().id},meCos(),{fc:window.BSMyCode?window.BSMyCode():''})];if(fixed&&!mine)qmHostTimer();renderLobby();mpMsg(fixed&&!mine?'Waiting for players…':'')});
+  peer.on('open',function(){NET.on=true;NET.host=true;NET.code=code;NET.qm=!!fixed&&!mine;NET.myPid='H';NET.players=[Object.assign({pid:'H',name:NET.name,char:myChar().id},meCos(),{fc:window.BSMyCode?window.BSMyCode():''})];if(!NET.qm)roomOpts();if(fixed&&!mine)qmHostTimer();renderOpts();renderLobby();mpMsg(fixed&&!mine?'Waiting for players…':'')});
   peer.on('error',function(e){if(e&&e.type==='unavailable-id'){if(onTaken){mpLeave(true);onTaken();return}if((retry||0)<3){createRoom((retry||0)+1);return}}mpMsg(errText(e));if(!NET.on)mpLeave(true)});
   peer.on('connection',function(conn){
     conn.on('data',function(m){hostData(conn,m)});
@@ -7566,6 +7566,8 @@ function clientData(m,code){
   if(m.t==='left'){if(window.BSDrop)window.BSDrop.net.left(String(m.pid));var c=carByPid(m.pid);if(c){c.left=true;c.model.visible=false;if(c.nameTag)c.nameTag.visible=false}return}
 }
 /* ---- Car Dropper with friends ---- */
+/* a new room starts with the game you had picked in the lobby (Story and 1v1 are solo only: those become a race) */
+function roomOpts(){var o=window.BSRaceOpts||{},ok=['race','tag','dozer','bomb','potato','koth','lava','drop'].indexOf(o.mode)>=0,n=NET.opts;n.mode=ok?o.mode:'race';n.du=0;if(MAPS[o.map])n.map=o.map;n.laps=Math.max(1,Math.min(99,Math.round(+o.laps)||1));n.real=!!o.real;n.teams=+o.teams?1:0;n.arena=o.arena==='city'?'city':'fun'}
 function dropPl(){return NET.players.slice(0,6).map(function(p){return {pid:p.pid,name:p.name,char:p.char,sk:p.sk|0,kk:p.kk|0}})}
 function dropStart(lv){if(!NET.host||!window.BSDrop)return;var rk=!NET.opts.du,pl=dropPl(),K=window.BSDrop.room,med=rk?K.med(NET.players):0;NET.opts.dl=rk?K.lv(med):Math.max(0,Math.min(19,lv|0));
  /* ranked: the match is for the middle rank of the room, bots fill the empty places */if(rk)pl=pl.concat(K.bots(med,6-pl.length));var at=Date.now()+(rk?12500:5500);NET.players.forEach(function(p){p.rd=false});NET.racing=true;broadcast({t:'dstart',lv:NET.opts.dl,at:at,pl:pl,rk:rk?1:0,med:med});mpClose();window.BSDrop.net.start({lv:NET.opts.dl,at:at,pl:pl,me:'H',host:true,rk:rk?1:0,med:med})}
