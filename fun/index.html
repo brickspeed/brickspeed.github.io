@@ -10107,6 +10107,11 @@ body.cdOn #bsFCb,body.cdOn #bsSndB{display:none!important}
 @media (max-width:620px){#bslTeam{grid-auto-rows:132px!important}}
 @media (max-height:360px){#bslFrIn .bsl-box{gap:6px!important;padding:8px 10px!important}#bslFrIn .bsl-code b{font-size:28px!important}#bslFrIn .bsl-note{display:none}#bslFrIn .bsl-rdyb{min-height:46px!important}#bslRoomGame{height:40px!important;font-size:14px!important;padding:0 10px!important;letter-spacing:0!important}}
 #bslRoomGame{white-space:nowrap;justify-content:space-between!important;height:46px;font-size:16px!important;padding:0 14px!important;overflow:hidden;text-overflow:ellipsis}#bslRoomGame[disabled]{filter:none!important;opacity:.95}
+#bslDropRow{margin:0 0 10px!important}#bslDropB{height:48px;font-size:20px!important;width:100%;max-width:460px}#bslDropRow>span{display:none}
+.rmg{display:flex;gap:8px}.rmg #bslRoomGame{flex:1 1 auto;min-width:0}.rmg #bslRoomLv{flex:none;height:46px;padding:0 12px!important;font-size:16px!important}#bslRoomLv[hidden]{display:none!important}#bslRoomLv[disabled]{filter:none!important}
+@media (max-height:360px){.rmg #bslRoomLv{height:40px;font-size:14px!important;padding:0 9px!important}}
+#cdRes .ln button{padding:0 6px;font-size:17px}
+#cdSel .tot,#cdSel h2{white-space:nowrap}#cdSel .cdAll{white-space:nowrap}@media (max-width:760px){#cdSel h2{font-size:20px}#cdSel .tot{font-size:16px}#cdSel .cdAll{font-size:9px!important;padding:0 6px}}
 </style>
 <button id="bslOpen" type="button">🏁 LOBBY</button>
 <div id="bsl" role="dialog" aria-label="BrickSpeed player lobby">
@@ -10185,7 +10190,7 @@ body.cdOn #bsFCb,body.cdOn #bsSndB{display:none!important}
     <div id="bslFrIn" hidden>
      <div class="bsl-box"><div class="frtop"><span id="bslCodeL">ROOM CODE</span> · <span id="bslPCount">1/6</span> players</div><div class="bsl-code"><b id="bslCodeB">----</b></div>
       <p class="bsl-note" id="bslHostNote" style="margin:0"></p>
-      <button class="bsl-btn dark" id="bslRoomGame" type="button"></button>
+      <div class="rmg"><button class="bsl-btn dark" id="bslRoomGame" type="button"></button><button class="bsl-btn" id="bslRoomLv" type="button" hidden></button></div>
       <button class="bsl-btn bsl-rdyb n" id="bslRdy" type="button">READY?</button>
       <div class="bsl-row" style="margin:0"><button class="bsl-btn blue" id="bslInvite" type="button">INVITE</button><button class="bsl-btn red" id="bslLeave" type="button">LEAVE</button></div></div>
     </div>
@@ -10911,10 +10916,10 @@ function modeDraw(){var o=gameOpts(),md=o.mode||'race',lock=inRoom()&&!isHost(),
  $('bslArenaRow').hidden=!tag;
  var th='';[['0','Everyone'],['1','Red vs Blue']].forEach(function(t){th+='<button type="button" data-t="'+t[0]+'" aria-pressed="'+(String(+o.teams||0)===t[0])+'"'+(lock?' disabled':'')+'>'+t[1]+'</button>'});$('bslTeams').innerHTML=th;[].forEach.call($('bslTeams').children,function(b){b.onclick=function(){setOpt('teams',+b.dataset.t)}});
  $('bslTeamsRow').hidden=md==='race'||md==='battle'||free;
- var dr=$('bslDropRow');if(!dr){dr=document.createElement('div');dr.id='bslDropRow';dr.className='bsl-row';dr.innerHTML='<span>LEVEL</span><div class="bsl-seg"></div>';$('bslTeamsRow').parentNode.insertBefore(dr,$('bslTeamsRow'))}dr.hidden=!(md==='drop'&&inRoom());
- if(!dr.hidden){var dh='';CD.net.LV.forEach(function(l,i){var op=CD.net.open(i);dh+='<button type="button" data-dl="'+i+'" aria-pressed="'+((o.dl|0)===i)+'"'+(lock||!op?' disabled':'')+'>'+(op||lock?'':'🔒 ')+(i+1)+' · '+l.n+'</button>'});var ds=dr.querySelector('.bsl-seg');if(ds.__h!==dh){ds.__h=dh;ds.innerHTML=dh;ds.onclick=function(e){var b=e.target.closest('[data-dl]');if(b&&!b.disabled){vib(10);setOpt('dl',+b.dataset.dl)}}}}
+ var dr=$('bslDropRow');if(!dr){dr=document.createElement('div');dr.id='bslDropRow';dr.className='bsl-row';dr.innerHTML='<button type="button" class="bsl-btn" id="bslDropB"></button>';$('bslModes').parentNode.insertBefore(dr,$('bslModes'));$('bslDropB').onclick=function(){vib(10);if(inRoom()){if(isHost())CD.pick(function(i){setOpt('dl',i)});else toast('Only the host can change the level')}else{var c=cur();if(!owned(c.id))ensureOwned();CD.show()}}}
+ dr.hidden=md!=='drop'||MK;var dt=inRoom()?'LEVEL '+((o.dl|0)+1)+' · '+CD.net.LV[o.dl|0].n+(lock?'':'  ›'):'CHOOSE A LEVEL  ›';if($('bslDropB').textContent!==dt)$('bslDropB').textContent=dt;
  $('bslMapSub').textContent=inRoom()?(isHost()?'YOU ARE THE HOST':'THE HOST PICKS'):md==='drop'?'20 LEVELS':'SOLO AGAINST 5 BOTS';
- $('bslModeNote').textContent=lock?'Only the host can change the game.':md==='drop'?(inRoom()?'Tap DONE, then START in your room.':'Tap DONE, then PLAY to pick a level.'):''}
+ $('bslModeNote').textContent=lock?'Only the host can change the game.':md==='drop'?(inRoom()?'Tap DONE, then START in your room.':''):''}
 // paints (bought on the pad)
 function glowSvg(c,body){var s=carSvg(body);if(!c)return s;return s.replace('<ellipse cx="60" cy="62" rx="50" ry="5" fill="#000" opacity=".45"/>','<ellipse cx="60" cy="61" rx="56" ry="8" fill="'+c+'" opacity=".55" style="filter:blur(3px)"/><ellipse cx="60" cy="61" rx="40" ry="3.5" fill="'+c+'"/><path d="M2 36h16M0 44h20M4 52h12" stroke="'+c+'" stroke-width="4" stroke-linecap="round" opacity=".9"/>')}
 function carSvg(c){return '<svg viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="62" rx="50" ry="5" fill="#000" opacity=".45"/><path d="M10 46c0-8 6-12 14-13l14-13c4-4 9-5 15-5h18c6 0 10 2 14 6l11 12c8 1 14 5 14 13v4H10z" fill="'+c+'" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M42 31l9-9h18l10 9z" fill="#9fe3ff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="52" r="10" fill="#111"/><circle cx="32" cy="52" r="4" fill="#9aa4b2"/><circle cx="90" cy="52" r="10" fill="#111"/><circle cx="90" cy="52" r="4" fill="#9aa4b2"/></svg>'}
@@ -10978,9 +10983,10 @@ function frDraw(){try{teamDraw()}catch(e){}var n=NETo(),inr=inRoom();$('frSide')
  if(!inr)flDraw();else if(/^(Creating|Joining)/.test($('bslFrMsg').textContent))frMsg('');
  else{var rb=$('bslRdy');if(isHost()){var nr=n.players.filter(function(p){return p.pid!=='H'&&p.rd}).length,no=n.players.length-1;var allR=n.qm||nr>=no;rb.className='bsl-btn bsl-rdyb '+(allR?'y':'n');rb.textContent=n.qm?'START NOW':allR?'START RACE'+(no?' · ALL READY':''):'WAITING · '+nr+'/'+no+' READY'}else{var rd=rdSync();rb.className='bsl-btn bsl-rdyb '+(rd?'y':'n');rb.textContent=rd?'READY ✓ · TAP TO CANCEL':'READY?'}}
  var m=(window.BSMP&&window.BSMP.msg())||'';if(m!==frMsgL){frMsgL=m;if(m)frMsg(m)}
- if(!inr)return;(function(){var g=$('bslRoomGame'),o=gameOpts(),md=o.mode||'race',M=modeOf(md),h=M.i+' '+M.n+(md==='drop'?' · Level '+((o.dl|0)+1):md==='race'?' · '+mapName(o.map)+' · '+o.laps+(o.laps>1?' laps':' lap'):'');g.disabled=!isHost();h+=isHost()?'  ›':'';if(g.textContent!==h)g.textContent=h})();$('bslCodeB').textContent=n.qm?'QUICK RACE':n.code;$('bslCodeL').textContent=n.qm?'FIND RACE':'ROOM CODE';$('bslPCount').textContent=n.players.length+'/6';
+ if(!inr)return;(function(){var g=$('bslRoomGame'),o=gameOpts(),md=o.mode||'race',M=modeOf(md),h=M.i+' '+M.n+(md==='drop'?'':md==='race'?' · '+mapName(o.map)+' · '+o.laps+(o.laps>1?' laps':' lap'):'');g.disabled=!isHost();h+=isHost()?'  ›':'';if(g.textContent!==h)g.textContent=h;var lb=$('bslRoomLv');lb.hidden=md!=='drop';if(md==='drop'){var lh='LEVEL '+((o.dl|0)+1)+(isHost()?'  ›':'');lb.disabled=!isHost();if(lb.textContent!==lh)lb.textContent=lh}})();$('bslCodeB').textContent=n.qm?'QUICK RACE':n.code;$('bslCodeL').textContent=n.qm?'FIND RACE':'ROOM CODE';$('bslPCount').textContent=n.players.length+'/6';
  $('bslHostNote').textContent=n.qm?'Quick race with players from anywhere. It starts by itself.':n.host?'You are the host. Pick a game, then press START.':'The host picks the game. Pick your driver and wait for START.';}
 setInterval(function(){if($('bslPFr').classList.contains('on')&&inRoom())frDraw()},500);
+$('bslRoomLv').onclick=function(){vib(8);if(isHost())CD.pick(function(i){setOpt('dl',i);frDraw()})};
 $('bslRoomGame').onclick=function(){vib(8);if(isHost())panel('bslPMode')};
 $('bslFind').onclick=function(){if(!window.BSMP||!window.BSMP.find){frMsg('Online rooms are still loading. Try again in a second.');return}vib(15);window.BSMP.find(myName());frMsg('Looking for a race…')};
 $('bslCreate').onclick=function(){if(!window.BSMP){frMsg('Online rooms are still loading. Try again in a second.');return}if(window.BSMP.createMine)window.BSMP.createMine(myName(),myCode());else window.BSMP.create(myName());frMsg('Creating a room…')};
@@ -12817,12 +12823,12 @@ function open(i){return i===0||stars(i-1)>0||total()>=i*2||(!!save().all&&/\/tes
 function $q(s){return el.querySelector(s)}
 /* ---------- screens ---------- */
 function build(){if(el)return;el=document.createElement('div');el.id='cdrop';el.innerHTML='<div id="cdView"></div><div id="cdHud" hidden><div id="cdRed"></div><div class="l"><div id="cdSp">0 <small>km/h</small></div><span class="hl" id="cdLf"></span></div><div class="t"><span id="cdNm"></span><small id="cdWd"></small></div><button id="cdX" type="button" aria-label="Leave this level">✕</button><div id="cdAlt"><i></i><b></b></div><div id="cdMsg"></div></div><div id="cdCtl" class="hero racing"></div>'
-  +'<div id="cdRes" hidden><div><h3></h3><div class="st"></div><p class="a"></p><p class="b"></p><div class="ln"><button type="button" data-g="sel">LEVELS</button><button type="button" data-g="re">AGAIN</button><button type="button" class="go" data-g="nx">NEXT LEVEL</button></div></div></div>'
+  +'<div id="cdRes" hidden><div><h3></h3><div class="st"></div><p class="a"></p><p class="b"></p><div class="ln"><button type="button" data-g="sel">LEVELS</button><button type="button" data-g="lv" hidden>LEVELS</button><button type="button" data-g="re">AGAIN</button><button type="button" class="go" data-g="nx">NEXT LEVEL</button></div></div></div>'
   +'<div id="cdSel"><header><button class="cdB" type="button" aria-label="Back">‹</button><h2>Car Dropper</h2><span class="tot"></span></header><div id="cdGrid"></div></div>';
  document.body.appendChild(el);if(/\/tester\//.test(location.pathname)){var ub=document.createElement('button');ub.type='button';ub.className='cdAll';ub.textContent='OPEN ALL · TEST';ub.onclick=function(){var d=save();d.all=!d.all;jset('bs-drop',d);grid()};$q('#cdSel header').appendChild(ub)}$q('#cdSel header').appendChild(navStrip(''));
- $q('.cdB').onclick=close;$q('#cdX').onclick=function(){vib(8);if(NT)netQuit();else sel()};
- $q('#cdGrid').onclick=function(e){var b=e.target.closest('[data-i]');if(!b)return;var i=+b.dataset.i;if(!open(i)){toast('Finish level '+i+' first, or get '+i*2+' stars');vib(30);return}vib(12);play(i)};
- $q('#cdRes').onclick=function(e){var b=e.target.closest('[data-g]');if(!b)return;vib(10);if(NT){if(b.dataset.g==='sel')netRoom();else{var L=link(),lv=b.dataset.g==='nx'?Math.min(LV.length-1,S.i+1):S.i;if(L&&L.on()&&L.host())L.start(lv);else{NT=null;play(lv)}}return}if(b.dataset.g==='sel')sel();else play(b.dataset.g==='nx'?Math.min(LV.length-1,curI+1):curI)};
+ $q('.cdB').onclick=function(){if(pickF)pickEnd();else close()};$q('#cdX').onclick=function(){vib(8);if(NT)netQuit();else sel()};
+ $q('#cdGrid').onclick=function(e){var b=e.target.closest('[data-i]');if(!b)return;var i=+b.dataset.i;if(!open(i)){toast('Finish level '+i+' first, or get '+i*2+' stars');vib(30);return}vib(12);if(pickF){var pf=pickF;pickEnd();pf(i);return}play(i)};
+ $q('#cdRes').onclick=function(e){var b=e.target.closest('[data-g]');if(!b)return;vib(10);if(NT){if(b.dataset.g==='lv'){pick(function(i){var L=link();if(L&&L.on()&&L.host())L.start(i);else{NT=null;play(i)}});return}if(b.dataset.g==='sel')netRoom();else{var L=link(),lv=b.dataset.g==='nx'?Math.min(LV.length-1,S.i+1):S.i;if(L&&L.on()&&L.host())L.start(lv);else{NT=null;play(lv)}}return}if(b.dataset.g==='sel')sel();else play(b.dataset.g==='nx'?Math.min(LV.length-1,curI+1):curI)};
  /* drag on the picture steers too, like in a race */
  var vw=$q('#cdView');vw.addEventListener('pointerdown',function(e){if(!S||S.end||joy.id!=null)return;joy.id=e.pointerId;joy.ox=e.clientX;joy.x=0;try{vw.setPointerCapture(e.pointerId)}catch(x){}});
  vw.addEventListener('pointermove',function(e){if(e.pointerId===joy.id)joy.x=Math.max(-1,Math.min(1,(e.clientX-joy.ox)/(innerWidth*.2)))});['pointerup','pointercancel','lostpointercapture'].forEach(function(n){vw.addEventListener(n,function(e){if(e.pointerId===joy.id)joyOff()})});
@@ -12842,8 +12848,8 @@ function ctlTick2(){var h=document.getElementById('hero'),w=$q('#cdCtl');['st-wh
 function grid(){var h='',tot=0;LV.forEach(function(l,i){var s=stars(i),o=open(i),t=TH[l.th];tot+=s;h+='<button type="button" class="cdL'+(o?s?'':' nx':' lk')+'" data-i="'+i+'" style="--a:'+t.a+';--b:'+t.b+'" aria-label="Level '+(i+1)+', '+l.n+(o?'':', locked')+'"><i>'+(i+1)+'</i><span class="s">'+(o?'★★★'.slice(0,s)+'<u>'+'★★★'.slice(s)+'</u>':'🔒')+'</span><b>'+l.n+'</b><small>'+l.N+' mega ramps</small></button>'});$q('#cdGrid').innerHTML=h;var nxt=$q('.cdL.nx');if(nxt)nxt.scrollIntoView({block:'nearest'});$q('.tot').textContent='★ '+tot+' / '+LV.length*3}
 function sel(){stop();S=null;joyOff();ctlOut();$q('#cdCtl').hidden=true;grid();$q('#cdSel').hidden=false;$q('#cdHud').hidden=true;$q('#cdRes').hidden=true}
 function show(net){if(!window.THREE){toast('The game is still loading');return}T=window.THREE;build();el.classList.add('on');document.body.classList.add('cdOn');if(!window.BSDropOn)wasC=!!window.BSCINE;window.BSCINE=true;window.BSDropOn=true;if(!net){NT=null;sel()}}
-function close(){stop();netClear();NT=null;S=null;ctlOut();if(world)wipe();if(R){R.dispose();try{R.forceContextLoss()}catch(e){}R.domElement.remove();R=null}tex={};if(air){try{air.c.close()}catch(e){}air=null}curI=-1;el.classList.remove('on');document.body.classList.remove('cdOn');window.BSCINE=wasC;window.BSDropOn=false;draw()}
-function back(){if(!el||!el.classList.contains('on'))return false;if(NT){if(NT.over)netRoom();else netQuit();return true}if($q('#cdSel').hidden)sel();else close();return true}
+function close(){pickF=null;if(el)$q('#cdSel h2').textContent='Car Dropper';stop();netClear();NT=null;S=null;ctlOut();if(world)wipe();if(R){R.dispose();try{R.forceContextLoss()}catch(e){}R.domElement.remove();R=null}tex={};if(air){try{air.c.close()}catch(e){}air=null}curI=-1;el.classList.remove('on');document.body.classList.remove('cdOn');window.BSCINE=wasC;window.BSDropOn=false;draw()}
+function back(){if(!el||!el.classList.contains('on'))return false;if(pickF){pickEnd();return true}if(NT){if(NT.over)netRoom();else netQuit();return true}if($q('#cdSel').hidden)sel();else close();return true}
 function stop(){cancelAnimationFrame(raf);raf=0;if(air)air.g.gain.value=0}
 function size(){if(!R)return;var w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 function msg(a,b,t){var m=$q('#cdMsg');m.innerHTML=a+(b?'<small>'+b+'</small>':'');m.classList.add('on');msgT=t||1.4}
@@ -13010,7 +13016,7 @@ function netCars(){netClear();NT.pl.forEach(function(p){if(p.pid===NT.me)return;
   o.tag=new T.Sprite(new T.SpriteMaterial({map:tagTex(p.name,o.col),transparent:true,depthTest:false,fog:false,toneMapped:false}));o.tag.scale.set(6,1.5,1);o.tag.position.y=3;o.tag.renderOrder=8;o.g.add(o.tag)});
  var b=$q('#cdAlt');[].forEach.call(b.querySelectorAll('u'),function(e){e.remove()});NT.pl.forEach(function(p){if(p.pid===NT.me)return;var u=document.createElement('u');u.style.background=NT.R[p.pid].col;b.insertBefore(u,b.firstChild);NT.R[p.pid].dot=u})}
 /* everybody starts here: lv level, at start time on this phone's clock */
-function netStart(m){if(!window.THREE){return}stop();show(true);NT={lv:m.lv,at:m.at,pl:m.pl,me:m.me,R:{},host:m.host,sent:0,over:false,n321:9};play(m.lv);if(!S){NT=null;close();return}netCars();
+function netStart(m){if(!window.THREE){return}pickF=null;stop();show(true);NT={lv:m.lv,at:m.at,pl:m.pl,me:m.me,R:{},host:m.host,sent:0,over:false,n321:9};play(m.lv);if(!S){NT=null;close();return}netCars();
  var ix=0;NT.pl.forEach(function(p,i){if(p.pid===NT.me)ix=i});S.mp=true;S.slot=ix;var s0=SEC[0],row=Math.floor(ix/2),j=4+(2-row)*5;S.p.set(s0.cx[j]+(NT.pl.length>1?(ix%2?2.2:-2.2):0),s0.y[j]+.05,s0.z0-j);S.v.set(0,0,0);S.t=(Date.now()-NT.at)/1000}
 function netState(){var p=S.p,q=S.q,v=S.v,f=function(x){return Math.round(x*100)/100};return [f(p.x),f(p.y),f(p.z),f(q.x),f(q.y),f(q.z),f(q.w),f(v.x),f(v.y),f(v.z),S.life,S.end==='win'?1:S.end?2:0,f(S.fin||0),S.k,S.st||0,S.dead?1:0].concat(S.bg||[-1,0,0,0],[S.safe>0?1:0])}
 function netGot(pid,a){if(!NT||pid===NT.me||!Array.isArray(a)||a.length<16)return;var o=NT.R[pid];if(!o)return;a=a.slice(0,21);for(var i=0;i<a.length;i++){a[i]=+a[i];if(!isFinite(a[i]))return}o.s=a;o.at=performance.now();
@@ -13042,10 +13048,14 @@ function netResult(rows){if(!NT||!S)return;NT.over=true;var L=link(),host=!L||!L
  r.hidden=false;$q('#cdHud').hidden=true;$q('#cdCtl').hidden=true;$q('#cdRes h3').textContent=q.e!==1?(rows.some(function(x){return x.e===1})?'You did not make it':'Nobody made it!'):me===0?'You won! 🏆':['','2nd place!','3rd place!','4th place','5th place','6th place'][me];
  $q('#cdRes .st').innerHTML='<ol class="rk">'+rows.map(function(x,i){return '<li class="'+(x.pid===NT.me?'me':'')+'"><i>'+(x.e===1?['🥇','🥈','🥉'][i]||(i+1)+'.':'✖')+'</i><b>'+esc(x.name)+'</b><span>'+(x.e===1?x.t.toFixed(1)+' s':x.left?'left':'ramp '+(x.k+1)+' of '+S.L.N)+'</span></li>'}).join('')+'</ol>';
  $q('#cdRes .a').textContent='Level '+(S.i+1)+' · '+S.L.n+(q.e===1?' · '+'★★★'.slice(0,q.st)+'☆☆☆'.slice(q.st):'')+(S.coin?' · '+S.coin:'');$q('#cdRes .b').textContent=host?'':'Waiting for the host to start the next one…';
- var nx=$q('#cdRes [data-g=nx]'),re=$q('#cdRes [data-g=re]'),se=$q('#cdRes [data-g=sel]');se.textContent='ROOM';re.hidden=!host;re.textContent='AGAIN';nx.hidden=!host||S.i>=LV.length-1||!open(S.i+1);re.className=nx.hidden?'go':'';if(q.e===1&&me===0)snd('pling',4)}
+ var nx=$q('#cdRes [data-g=nx]'),re=$q('#cdRes [data-g=re]'),se=$q('#cdRes [data-g=sel]');se.textContent='ROOM';re.hidden=!host;$q('#cdRes [data-g=lv]').hidden=!host;re.textContent='AGAIN';nx.hidden=!host||S.i>=LV.length-1||!open(S.i+1);re.className=nx.hidden?'go':'';if(q.e===1&&me===0)snd('pling',4)}
 /* back to the room screen; the host takes everyone along */
 function netRoom(){var L=link();if(L&&L.on()&&L.host())L.back();netBye()}
 function netBye(){if(!el||!el.classList.contains('on'))return;netClear();NT=null;close();panel('bslPFr')}
+/* pick a level without playing it (for the room) */
+var pickF=null;
+function pick(f){if(!window.THREE){toast('The game is still loading');return}var was=el&&el.classList.contains('on')&&NT;if(!was)show();pickF=f;grid();$q('#cdSel').hidden=false;$q('#cdSel h2').textContent='Choose a level'}
+function pickEnd(){pickF=null;$q('#cdSel h2').textContent='Car Dropper';if(NT)$q('#cdSel').hidden=true;else close()}
 var askT=0;
 function netQuit(){var L=link();if(L&&L.on()&&L.host()&&NT&&!NT.over&&Date.now()-askT>2600){askT=Date.now();msg('TAP ✕ AGAIN','You are the host: this stops the game for everyone',2.4);return}if(L&&L.on()&&!L.host()&&S){S.end=S.end||'left';if(S.fin==null)S.fin=S.t;L.state(netState())}netRoom()}
 var NETAPI={start:netStart,got:netGot,all:function(o){Object.keys(o||{}).forEach(function(k){netGot(k,o[k])})},end:function(rows){if(!NT||!S||!S.mp||!Array.isArray(rows))return;netResult(rows.slice(0,6).map(function(q){return {pid:String(q.pid),name:cleanName(q.name)||'PLAYER',e:+q.e||0,t:+q.t||0,k:+q.k||0,st:Math.max(0,Math.min(3,+q.st||0)),left:!!q.left}}))},back:netBye,left:function(pid){if(NT&&NT.R[pid]){NT.R[pid].left=true;if(NT.R[pid].g)NT.R[pid].g.visible=false}},on:function(){return !!NT},open:open,LV:LV,dbgR:function(){return NT&&Object.keys(NT.R).map(function(k){var o=NT.R[k];return [o.p.name,o.g&&Math.round(o.g.position.z),o.g&&o.g.visible]})}};
@@ -13070,15 +13080,20 @@ function hit(vn){S.life--;S.falls++;S.safe=1.6;hearts();S.shake=Math.min(1.5,.6+
 function lose(w){if(S.dead||S.end)return;S.dead=w;S.dt=0;S.life--;S.falls++;hearts();joyOff();if(w!=='fall'){snd('boom',1);puffs(20,S.p,0xff8a2a,8,4);puffs(8,S.p,0x2a2624,10,8);bits(20,S.p,S.v);S.shake=1.5}else snd('whoosh',1);vib(160);
  if(S.life<=0)over(w);else msg(w==='wreck'?'OUT OF HEARTS!':w==='miss'?'MISSED THE AIRBAG!':'YOU FELL!',S.life+(S.life===1?' heart':' hearts')+' left',1.5)}
 var E3,V3,Q3,M3,X3,Y3,Z3;
+/* the big last jump: strong steering, and the glide takes care of the distance (also after a BOOST or a slow ramp).
+   Left and right is your job; it only helps a little when you would miss and don't steer. */
+function glide(L,x,y,z,v,ix,h){var tl=(v.y+Math.sqrt(Math.max(0,v.y*v.y+2*GR*Math.max(0,y-5))))/GR+.05,mz=z+v.z*tl,mx=x+v.x*tl,B=L.bag,d;v.x+=(ix*27-v.x*(Math.abs(ix)>.1?.9:.3))*h;
+ if(Math.abs(mz)>B*.06){d=mz/tl;v.z-=Math.sign(d)*Math.min(Math.abs(d)*2.6,20)*h}
+ if(Math.abs(mx)>B*.6&&(Math.abs(ix)<.12||ix*mx<0)){d=(mx-Math.sign(mx)*B*.5)/tl;v.x-=Math.sign(d)*Math.min(Math.abs(d)*2.2,Math.abs(ix)<.12?9:16)*h}}
 function sim(dt,ix,iz,br,bo,df){var L=S.L,p=S.p,v=S.v,on=!S.end&&!S.dead;if(!E3){E3=new T.Euler();V3=new T.Vector3();Q3=new T.Quaternion();M3=new T.Matrix4();X3=new T.Vector3();Y3=new T.Vector3();Z3=new T.Vector3()}
  S.t+=dt;S.safe-=dt;br=br&&on;
  /* BOOST: the same tank as in a race (3 s full, fills up again in 9 s) */
- bo=!!bo&&on&&S.at<.12&&S.k<L.N-1&&!S.lock&&S.tank>0;/* only on a ramp, never in the air, and not on the last ramp */if(bo){S.tank=Math.max(0,S.tank-dt/3);S.sb=0;if(!S.tank)S.lock=true}else{S.sb+=dt;if(S.sb>.8)S.tank=Math.min(1,S.tank+dt/9);if(S.lock&&S.tank>=.3)S.lock=false}S.bo=bo;var sp=v.length(),k=L.kd;
+ bo=!!bo&&on&&S.at<.12&&!S.lock&&S.tank>0;/* only on a ramp, never in the air */if(bo){S.tank=Math.max(0,S.tank-dt/3);S.sb=0;if(!S.tank)S.lock=true}else{S.sb+=dt;if(S.sb>.8)S.tank=Math.min(1,S.tank+dt/9);if(S.lock&&S.tank>=.3)S.lock=false}S.bo=bo;var sp=v.length(),k=L.kd;
  /* gravity + air drag, always */
  v.y-=GR*dt;var dr=k*sp*(br&&!S.gr?2.6:1)*dt;v.x-=v.x*dr;v.y-=v.y*dr;v.z-=v.z*dr;
  S.wx=L.w&&!S.gr?Math.sin(S.t*.6+S.i)*L.w:0;v.x+=S.wx*dt;
  var fin=p.z<SEC[L.N-1].z0-SEC[L.N-1].len;
- if(on&&!S.gr)v.x+=(ix*19-v.x*.7)*dt;
+ if(on&&!S.gr){if(fin)glide(L,p.x,p.y,p.z,v,ix,dt);else v.x+=(ix*19-v.x*.7)*dt}
  p.addScaledVector(v,dt);var was=S.gr;S.gr=0;
  for(var mi=0;mi<SEC.length;mi++){var ms=SEC[mi];if(!ms.mov)continue;var od=ms.dx;ms.dx=Math.sin(S.t*ms.mov.w+ms.mov.p)*ms.mov.a;ms.g.position.x=ms.dx;if(was&&S.gs===ms)p.x+=ms.dx-od}
  var f=S.dead==='fall'||S.fell?null:surf(p.x,p.z);
@@ -13089,7 +13104,6 @@ function sim(dt,ix,iz,br,bo,df){var L=S.L,p=S.p,v=S.v,on=!S.end&&!S.dead;if(!E3)
   /* steering: sideways along the wood, so you climb the walls; tyres kill the slide when you let go */
   X3.set(1,-f.nx/f.ny,0).normalize();var lat=v.dot(X3);if(on)v.addScaledVector(X3,(f.s.ice?ix*(df?26:20)-lat*.45:ix*(df?50:34)-lat*(df?1.5:Math.abs(ix)>.1?1.7:2.6))*dt);
   if(on){if(br||df){var b=Math.min(sp-(br?13:L.v*.5),(br?26:15)*dt);if(b>0)v.multiplyScalar(1-b/sp);if(df&&sp>12&&Math.random()<dt*22)puffs(1,p,0xe8e4dc,2.2,1)}else if(bo&&sp<L.v*1.22)v.addScaledVector(S.f,17*dt);else if(sp<L.v*.6)v.addScaledVector(S.f,10*dt)}
-  /* last ramp: lose extra speed, so everybody can reach the airbag */if(on&&f.s.i===L.N-1&&f.q>f.s.len*.35){var ov=sp-f.s.sv[Math.min(f.s.len,Math.round(f.q))]-.2;if(ov>0)v.multiplyScalar(1-Math.min(ov,32*dt)/sp)}
   if(f.wall>.84&&f.s.rail){var s1=f.u>0?1:-1;p.x=f.cx+s1*(f.s.wf+f.s.R*.84);if(v.x*s1>0){if(v.x*s1>7)snd('thud',.3);v.x*=-.15}}}
  else S.at+=dt;
  /* the way the car points */
@@ -13117,10 +13131,10 @@ function over(w){if(S.end)return;S.end=w;S.et=0;S.fin=S.t;joyOff();$q('#cdCtl').
  if(w==='win'){S.st=1+(S.falls?0:1)+(S.bull?1:0);snd('whoosh',1);snd('thud',1);vib([40,30,80]);msg(S.bull?'BULLSEYE!':'LANDED!','',1.6);
   var d=save(),o=d[S.i]||{s:0},got=S.st-o.s,first=!o.s,c=0;if(got>0){c=(first?30+S.i*8:0)+got*10;d[S.i]={s:S.st,t:Math.round(S.fin*10)/10};jset('bs-drop',d);try{S.coin=window.BSEarnStory(c)}catch(e){}}}
  else msg(w==='wreck'?'OUT OF HEARTS!':w==='miss'?'MISSED THE AIRBAG!':'YOU FELL!','',1.6)}
-function result(){if(NT){return}$q('#cdRes [data-g=sel]').textContent='LEVELS';$q('#cdRes [data-g=re]').hidden=false;var w=S.end==='win',r=$q('#cdRes');r.hidden=false;$q('#cdHud').hidden=true;$q('#cdRes h3').textContent=w?(S.i===LV.length-1&&S.st===3?'Dropper master!':'Level '+(S.i+1)+' done!'):'Out of hearts';
+function result(){if(NT){return}$q('#cdRes [data-g=sel]').textContent='LEVELS';$q('#cdRes [data-g=lv]').hidden=true;$q('#cdRes [data-g=re]').hidden=false;var w=S.end==='win',r=$q('#cdRes');r.hidden=false;$q('#cdHud').hidden=true;$q('#cdRes h3').textContent=w?(S.i===LV.length-1&&S.st===3?'Dropper master!':'Level '+(S.i+1)+' done!'):'Out of hearts';
  $q('#cdRes .st').innerHTML=w?'★★★'.slice(0,S.st)+'<u>'+'★★★'.slice(S.st)+'</u>':'<u>★★★</u>';
  $q('#cdRes .a').textContent=w?(S.falls?S.falls+(S.falls>1?' hearts':' heart')+' lost · ':'No hearts lost · ')+S.fin.toFixed(1)+' s · top speed '+Math.round(S.top*3.6)+' km/h'+(S.coin?' · '+S.coin:''):'You made it to ramp '+(S.k+1)+' of '+S.L.N+'.';
- $q('#cdRes .b').textContent=!w?(S.end==='wreck'?'Ride up the walls to get around things. DRIFT slows you down and turns harder.':S.end==='miss'?'Steer to the target in the air. Start steering as soon as you jump.':'Be in the middle of the ramp when you jump.'):S.st===3?'All 3 stars!':'Missing: '+[S.falls?'keep all 3 hearts':'',S.bull?'':'land in the yellow middle'].filter(Boolean).join(' · ');
+ $q('#cdRes .b').textContent=!w?(S.end==='wreck'?'Ride up the walls to get around things. DRIFT slows you down and turns harder.':S.end==='miss'?'Steer to the target in the air: the ring shows where you land.':'Be in the middle of the ramp when you jump.'):S.st===3?'All 3 stars!':'Missing: '+[S.falls?'keep all 3 hearts':'',S.bull?'':'land in the yellow middle'].filter(Boolean).join(' · ');
  var nx=$q('#cdRes [data-g=nx]'),can=w&&S.i<LV.length-1&&open(S.i+1);nx.hidden=!can;$q('#cdRes [data-g=re]').className=can?'':'go';$q('#cdRes [data-g=re]').textContent=w?'AGAIN':'TRY AGAIN'}
 var acc=0;
 function loop(now){raf=requestAnimationFrame(loop);var dt=Math.min(S&&S.mp?.3:.05,(now-last)/1000);last=now;if(!S||document.hidden)return;frame(dt);R.render(sc,cam)}
@@ -13143,7 +13157,7 @@ function view(dt){if(!Q9)Q9=new T.Quaternion();var SPC=specOf(),p=S.p,FP=SPC?SPC
  sun.position.set(FP.x+14,FP.y+70,FP.z+4);sun.target.position.set(FP.x,FP.y-6,FP.z-8);sky.position.set(cam.position.x,0,cam.position.z);
  LAY.forEach(function(o){if(o.taken){o.g.visible=false;return}var d=o.g.position.z-FP.z;if(o.hit){if(o.fv){o.fv.y-=GR*dt;o.g.position.addScaledVector(o.fv,dt);o.g.rotation.x+=dt*4;o.g.rotation.z+=dt*3}if(o.g.position.y<FP.y-160)o.g.visible=false}else {o.g.visible=d<(o.k==='fan'?14:3)&&d>-520;if(d<-150&&o.g.visible)move(o,S.t)}});
  /* in the air: the ring shows where you will come down (green = safe) */
- var show=!S.end&&!S.dead&&!S.gr&&S.at>.22;ring.visible=show;if(show){var x=p.x,y=p.y,z=p.z,a1=v.x,b1=v.y,c1=v.z,h=.05,ok=false,g=null,i;for(i=0;i<200;i++){var q=Math.hypot(a1,b1,c1)*L.kd;a1-=a1*(q+.7)*h;b1-=(GR+b1*q)*h;c1-=c1*q*h;x+=a1*h;y+=b1*h;z+=c1*h;g=surf(x,z);if(g&&y<=g.y){ok=y>g.y-4;y=g.y;break}if(y<5.6){ok=Math.hypot(x,z)<L.bag;y=5.7;g=null;break}}
+ var show=!S.end&&!S.dead&&!S.gr&&S.at>.22;ring.visible=show;if(show){var x=p.x,y=p.y,z=p.z,a1=v.x,b1=v.y,c1=v.z,h=.05,ok=false,g=null,i,gv={};for(i=0;i<240;i++){var q=Math.hypot(a1,b1,c1)*L.kd;a1-=a1*(q+(fin?0:.7))*h;b1-=(GR+b1*q)*h;c1-=c1*q*h;if(fin){gv.x=a1;gv.y=b1;gv.z=c1;glide(L,x,y,z,gv,0,h);a1=gv.x;c1=gv.z}x+=a1*h;y+=b1*h;z+=c1*h;g=surf(x,z);if(g&&y<=g.y){ok=y>g.y-4;y=g.y;break}if(y<5.6){ok=Math.hypot(x,z)<L.bag;y=5.7;g=null;break}}
   ring.position.set(x,y+.3,z);if(g){V3.set(g.nx,g.ny,g.nz)}else V3.set(0,1,0);ring.quaternion.setFromUnitVectors(X3.set(0,0,1),V3);var rs=1+Math.min(2.2,(p.z-z)*.016);ring.scale.set(rs,rs,1);ring.material.color.setHex(ok?0x3dff8a:0xff3b3b)}
  streak.position.copy(p);var a=streak.geometry.attributes.position,ar=a.array,ln=1+sp*.075,i;for(i=0;i<ar.length;i+=6){var y=ar[i+2]+sp*dt*.6;if(y>14){y=-60;ar[i]=ar[i+3]=(Math.random()-.5)*50;ar[i+1]=ar[i+4]=(Math.random()-.35)*34}ar[i+2]=y;ar[i+5]=y+ln}a.needsUpdate=true;streak.material.opacity=S.end?0:Math.max(0,Math.min(.4,(sp-20)*.012));
  if(S.life===1&&!S.end&&!S.dead&&Math.random()<dt*10)puffs(1,p,0x55555a,3,4);
@@ -13153,11 +13167,11 @@ function view(dt){if(!Q9)Q9=new T.Quaternion();var SPC=specOf(),p=S.p,FP=SPC?SPC
  if(L.th==='storm'){flash-=dt;if(flash<-3-Math.random()*5){flash=.22;if(!S.end)snd('boom',.35)}sun.intensity=flash>0?3:.9}
  /* numbers */
  $q('#cdSp').firstChild.nodeValue=Math.round(sp*3.6)+' ';var f=1-Math.max(0,p.z)/SEC[0].z0;$q('#cdAlt i').style.left=Math.max(0,f*100)+'%';$q('#cdAlt b').textContent=Math.max(0,Math.round(p.y))+' m';
-var bf=document.getElementById('bfill'),bb=document.getElementById('boost');if(bf){bf.style.height=Math.round(S.tank*100)+'%';bb.classList.toggle('empty',S.lock||S.at>.12||S.k===L.N-1)}
+var bf=document.getElementById('bfill'),bb=document.getElementById('boost');if(bf){bf.style.height=Math.round(S.tank*100)+'%';bb.classList.toggle('empty',S.lock||S.at>.12)}
  $q('#cdWd').textContent='Ramp '+(S.k+1)+' of '+L.N+(L.w&&!S.gr&&Math.abs(S.wx)>1.5?' · Wind '+(S.wx>0?'→':'←'):'');
  var rd=$q('#cdRed'),ro=+rd.style.opacity;if(ro>0)rd.style.opacity=Math.max(0,ro-dt*1.8);if(msgT>0&&(msgT-=dt)<=0)$q('#cdMsg').classList.remove('on');
  if(air){var q=false;try{q=BSSnd.isMuted()}catch(e){}air.g.gain.value=q||S.end?0:Math.min(.16,sp*.003);air.f.frequency.value=280+sp*22}}
-return {net:NETAPI,show:show,back:back,stars:stars,LV:LV,dbg:{SEC:function(){return SEC},surf:surf,frame:frame,play:function(i){play(i);cancelAnimationFrame(raf);raf=0},sim:function(dt,x,z,b,o,d){sim(dt,x,z,b,o,d)},S:function(){return S},LAY:function(){return LAY},touch:touch,move:move,bag:function(){return bag},view:view,render:function(){R.render(sc,cam)},over:over,result:result,info:function(){return R.info.render}}}})();
+return {net:NETAPI,pick:pick,show:show,back:back,stars:stars,LV:LV,dbg:{SEC:function(){return SEC},surf:surf,frame:frame,play:function(i){play(i);cancelAnimationFrame(raf);raf=0},sim:function(dt,x,z,b,o,d){sim(dt,x,z,b,o,d)},S:function(){return S},LAY:function(){return LAY},touch:touch,move:move,bag:function(){return bag},view:view,render:function(){R.render(sc,cam)},over:over,result:result,info:function(){return R.info.render}}}})();
 window.BSDrop=CD;
 /* ===== Tutorial: dims the screen, lights up one thing, you tap it.
    Part 1 (first visit): driver -> Race -> first track -> laps -> DONE -> PLAY.
