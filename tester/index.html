@@ -13013,8 +13013,19 @@ function netCars(){netClear();NT.pl.forEach(function(p){if(p.pid===NT.me)return;
 /* everybody starts here: lv level, at start time on this phone's clock */
 function netStart(m){if(!window.THREE){return}stop();show(true);NT={lv:m.lv,at:m.at,pl:m.pl,me:m.me,R:{},host:m.host,sent:0,over:false,n321:9};play(m.lv);if(!S){NT=null;close();return}netCars();
  var ix=0;NT.pl.forEach(function(p,i){if(p.pid===NT.me)ix=i});S.mp=true;S.slot=ix;var s0=SEC[0],row=Math.floor(ix/2),j=4+(2-row)*5;S.p.set(s0.cx[j]+(NT.pl.length>1?(ix%2?2.2:-2.2):0),s0.y[j]+.05,s0.z0-j);S.v.set(0,0,0);S.t=(Date.now()-NT.at)/1000}
-function netState(){var p=S.p,q=S.q,v=S.v,f=function(x){return Math.round(x*100)/100};return [f(p.x),f(p.y),f(p.z),f(q.x),f(q.y),f(q.z),f(q.w),f(v.x),f(v.y),f(v.z),S.life,S.end==='win'?1:S.end?2:0,f(S.fin||0),S.k,S.st||0,S.dead?1:0]}
-function netGot(pid,a){if(!NT||pid===NT.me||!Array.isArray(a)||a.length<16)return;var o=NT.R[pid];if(!o)return;for(var i=0;i<16;i++){a[i]=+a[i];if(!isFinite(a[i]))return}o.s=a;o.at=performance.now()}
+function netState(){var p=S.p,q=S.q,v=S.v,f=function(x){return Math.round(x*100)/100};return [f(p.x),f(p.y),f(p.z),f(q.x),f(q.y),f(q.z),f(q.w),f(v.x),f(v.y),f(v.z),S.life,S.end==='win'?1:S.end?2:0,f(S.fin||0),S.k,S.st||0,S.dead?1:0].concat(S.bg||[-1,0,0,0],[S.safe>0?1:0])}
+function netGot(pid,a){if(!NT||pid===NT.me||!Array.isArray(a)||a.length<16)return;var o=NT.R[pid];if(!o)return;a=a.slice(0,21);for(var i=0;i<a.length;i++){a[i]=+a[i];if(!isFinite(a[i]))return}o.s=a;o.at=performance.now();
+ /* a friend's phone saw the crash and mine did not (slow internet): take the push anyway */
+ if(a.length>=20&&S&&S.mp&&a[19]!==(o.bn||0)){o.bn=a[19];var ix=NT.pl.findIndex(function(p){return p.pid===NT.me});if(a[16]===ix&&!S.end&&!S.dead&&S.safe<=0&&S.t>0&&!(o.bcd>S.t)&&S.k<S.L.N-1)pushed(o,Math.max(-16,Math.min(16,a[17])),Math.max(-14,Math.min(14,a[18])))}}
+/* ---- cars bump into each other: every phone pushes its own car away, a bump never costs a heart ---- */
+function pushed(o,ix,iz){var v=S.v,f=Math.hypot(ix,iz);o.bcd=S.t+.35;v.x+=ix;v.z+=iz;if(v.z>-6)v.z=-6;S.shake=Math.min(1.2,S.shake+.12+f*.035);S.bumps=(S.bumps||0)+1;snd('thud',Math.min(1,.35+f*.05));vib(Math.min(60,15+f*3));puffs(4,S.p,0xffe9b0,2.2,2)}
+function bumpCars(dt){if(S.safe>0||S.t<0)return;var p=S.p,v=S.v;Object.keys(NT.R).forEach(function(k){var o=NT.R[k],a=o.s;if(!a||o.left||a[11]||a[15]||a[20]===1)return;var age=Math.min(.35,(performance.now()-o.at)/1000)+.03,dx=p.x-(a[0]+a[7]*age),dy=p.y-(a[1]+a[8]*age),dz=p.z-(a[2]+a[9]*age),W=2.25,Z=4.4;
+  if(Math.abs(dx)>=W||Math.abs(dz)>=Z||Math.abs(dy)>2.6)return;var ox=W-Math.abs(dx),oz=Z-Math.abs(dz),sx=dx===0?(NT.me<k?1:-1):Math.sign(dx),sz=Math.sign(dz)||1,ix=0,iz=0;
+  if(ox/W<oz/Z*1.15){p.x+=sx*Math.min(ox*.5,7*dt);var cl=Math.max(0,-(v.x-a[7])*sx);ix=sx*Math.min(16,5+cl*.75)}                 /* side by side: shove each other sideways */
+  else{p.z+=sz*Math.min(oz*.5,7*dt);var cz=Math.max(0,-(v.z-a[9])*sz);iz=sz*Math.min(14,2.5+cz*.7);ix=sx*Math.min(4,Math.abs(dx)*2.4)}   /* from behind: the front car shoots away, the other one slows down */
+  /* last ramp and last jump: only soft pushes to the side, so everybody can still reach the airbag */
+  if(S.k===S.L.N-1){iz=0;ix*=.45}
+  if(o.bcd>S.t)return;pushed(o,ix,iz);S.bg=[NT.pl.findIndex(function(q){return q.pid===k}),Math.round(-ix*100)/100,Math.round(-iz*100)/100,((S.bg||[0,0,0,0])[3]+1)%1000]})}
 function netTickD(dt){if(!NT||!S||!S.mp)return;var L=link();NT.sent-=dt;
  if(NT.sent<=0&&L&&L.on()){NT.sent=.08;var a=netState();if(L.host()){var all={};all[NT.me]=a;Object.keys(NT.R).forEach(function(k){if(NT.R[k].s)all[k]=NT.R[k].s});L.all(all)}else L.state(a)}
  Object.keys(NT.R).forEach(function(k){var o=NT.R[k],a=o.s;if(!o.g||!a)return;var age=Math.min(.35,(performance.now()-o.at)/1000)+.04,x=a[0]+a[7]*age,y=a[1]+a[8]*age,z=a[2]+a[9]*age,g=o.g;if(a[11]===1){x=a[0];y=a[1];z=a[2]}
@@ -13086,6 +13097,7 @@ function sim(dt,ix,iz,br,bo,df){var L=S.L,p=S.p,v=S.v,on=!S.end&&!S.dead;if(!E3)
  if(sp>3&&!S.dead){Z3.copy(v).normalize();S.f.lerp(Z3,1-Math.exp(-dt*(S.gr?16:5))).normalize()}
  if(S.dead||S.tum>0){S.tum-=dt;Q3.set(S.w.x*dt*.5,S.w.y*dt*.5,S.w.z*dt*.5,0).multiply(S.q);S.q.x+=Q3.x;S.q.y+=Q3.y;S.q.z+=Q3.z;S.q.w+=Q3.w;S.q.normalize()}
  if(!S.dead){Y3.copy(S.gr?S.n:V3.set(-ix*.25,1,0));Z3.copy(S.f).multiplyScalar(-1);X3.crossVectors(Y3,Z3).normalize();Y3.crossVectors(Z3,X3);M3.makeBasis(X3,Y3,Z3);Q3.setFromRotationMatrix(M3);S.q.slerp(Q3,1-Math.exp(-dt*(S.gr?14:3.5)))}
+ if(S.mp&&on)bumpCars(dt);
  /* obstacles near you */
  if(on)for(var i=0;i<LAY.length;i++){var o=LAY[i],dz=o.g.position.z-p.z;if(dz>16||dz<-160){continue}move(o,S.t);if(o.hit||o.taken||dz<(o.k==='fan'?-16:-9))continue;
   if(o.k==='pad'){if(S.gr&&Math.abs(dz)<4.5&&Math.abs(p.x-o.g.position.x)<o.w2&&!(o.cd>S.t)){o.cd=S.t+1;v.multiplyScalar(1.16);snd('whoosh',1);vib(20);msg('BOOST!','',.7)}continue}
@@ -13114,7 +13126,7 @@ function result(){if(NT){return}$q('#cdRes [data-g=sel]').textContent='LEVELS';$
 var acc=0;
 function loop(now){raf=requestAnimationFrame(loop);var dt=Math.min(S&&S.mp?.3:.05,(now-last)/1000);last=now;if(!S||document.hidden)return;frame(dt);R.render(sc,cam)}
 function frame(dt){var C=window.BSCtl?window.BSCtl.get():{s:0,b:false,d:false},ix=Math.max(-1,Math.min(1,C.s+joy.x+(keys.r?1:0)-(keys.l?1:0)));ctlTick2();
- if(S.mp){S.t=(Date.now()-NT.at)/1000;if(S.t<0){var c3=Math.ceil(-S.t);if(c3!==NT.n321){NT.n321=c3;msg(c3>3?'GET READY':String(c3),NT.pl.length+' players · Level '+(S.i+1)+' '+S.L.n,1.1);if(c3<=3)snd('beep',false)}netTickD(dt);if(S)view(dt);return}if(NT.n321){NT.n321=0;S.v.set(0,0,-9);msg('GO!',S.L.tip||'First one on the airbag wins',2.4);snd('beep',true)}}
+ if(S.mp){S.t=(Date.now()-NT.at)/1000;if(S.t<0){var c3=Math.ceil(-S.t);if(c3!==NT.n321){NT.n321=c3;msg(c3>3?'GET READY':String(c3),NT.pl.length+' players · Level '+(S.i+1)+' '+S.L.n,1.1);if(c3<=3)snd('beep',false)}netTickD(dt);if(S)view(dt);return}if(NT.n321){NT.n321=0;S.v.set(0,0,-9);msg('GO!',S.L.tip||'Bump your friends off the ramp!',2.4);snd('beep',true)}}
  var ts=!S.mp&&S.end==='win'&&S.et<1.1?.4:1;acc+=dt*ts;while(acc>1/120){acc-=1/120;sim(1/120,ix,0,keys.d,C.b||keys.u,C.d||keys.x)}S.top=Math.max(S.top||0,S.v.length());
  if(S.end){S.et+=dt;if(S.et>2.3&&$q('#cdRes').hidden)result()}if(S.mp){netTickD(dt);if(!S)return}
  view(dt)}
