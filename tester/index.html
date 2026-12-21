@@ -12814,7 +12814,7 @@ var GR=14,SEC=[],T,el,R,sc,cam,sun,S=null,raf=0,last=0,car,hold,keys={},joy={id:
 function save(){return jget('bs-drop')||{}}
 function stars(i){return (save()[i]||{}).s||0}
 function total(){var n=0,d=save();LV.forEach(function(l,i){n+=(d[i]||{}).s||0});return n}
-function open(i){return i===0||stars(i-1)>0||total()>=i*2||!!save().all}   /* finish the level before it, or have enough stars */
+function open(i){return i===0||stars(i-1)>0||total()>=i*2||(!!save().all&&/\/tester\//.test(location.pathname))}   /* finish the level before it, or have enough stars */
 function $q(s){return el.querySelector(s)}
 /* ---------- screens ---------- */
 function build(){if(el)return;el=document.createElement('div');el.id='cdrop';el.innerHTML='<div id="cdView"></div><div id="cdHud" hidden><div id="cdRed"></div><div class="l"><div id="cdSp">0 <small>km/h</small></div><span class="hl" id="cdLf"></span></div><div class="t"><span id="cdNm"></span><small id="cdWd"></small></div><button id="cdX" type="button" aria-label="Leave this level">✕</button><div id="cdAlt"><i></i><b></b></div><div id="cdMsg"></div></div><div id="cdCtl" class="hero racing"></div>'
