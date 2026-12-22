@@ -20,7 +20,7 @@
 <meta name="description" content="BrickSpeed: a 4WD USB-C RC chassis for your brick cars, a controller and a starter set. Build it, drive it, race it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Saira+Extra+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Saira:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Saira+Extra+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Saira:wght@400;500;600;700&family=Lilita+One&display=swap">
 <style>
 /* Layout: full-bleed playable cockpit hero, then a two-column shop that follows the paper sketch
    (left: chassis + controller rows, right: big set photo + "OR -> Starter set"). Single dark look. */
@@ -10221,6 +10221,8 @@ body.bsl-on:not(.racing) #bsSndB{display:none!important}
 #cdBos em{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);font-style:normal;font-size:21px;line-height:1;padding:5px 16px 6px;border-radius:10px;opacity:0;transition:opacity .12s}#cdBos em.tired{opacity:1;background:#ffd23c;color:#3a1a00;animation:bsS .45s infinite}#cdBos em.charge{opacity:1;background:#f0184f;color:#fff;animation:bsS .22s infinite}@keyframes bsS{50%{transform:translateX(-50%) scale(1.09)}}
 #cdHud .bsP{position:absolute;transform:translate(-50%,-50%) rotate(-8deg);font:400 44px "Lilita One",system-ui;white-space:nowrap;text-shadow:0 3px 0 #0b1030,3px 0 0 #0b1030,-3px 0 0 #0b1030,0 -3px 0 #0b1030,0 6px 0 #0b1030;animation:bsQ .85s cubic-bezier(.2,1.6,.4,1) both;z-index:3}#cdHud .bsP.b{font-size:82px}@keyframes bsQ{0%{transform:translate(-50%,-50%) rotate(-26deg) scale(.2);opacity:0}28%{transform:translate(-50%,-50%) rotate(-8deg) scale(1.15);opacity:1}72%{opacity:1}100%{transform:translate(-50%,-120%) rotate(-8deg) scale(1);opacity:0}}
 #cdrop.mm.boss #cdMsg{display:none}
+/* the power word stays below RAM HIM! / GET AWAY! */
+#cdrop.boss .comic{top:41%}#cdrop.boss:has(.bsP) .comic{visibility:hidden}
 /* the middle of the picture belongs to the boss: messages go to the corner */
 #cdrop.boss:not(.kod) #cdMsg,#cdrop.boss:not(.kod) #cdMsg:has(.rt){left:auto;right:calc(max(14px,env(safe-area-inset-right)) + 54px);top:max(6px,env(safe-area-inset-top));transform:scale(.68);transform-origin:100% 0}@media(max-width:740px){#cdrop.boss:not(.kod) #cdMsg small{display:none}#cdrop.boss:not(.kod) #cdMsg,#cdrop.boss:not(.kod) #cdMsg:has(.rt){transform:scale(.6)}}
 /* knocked out: only the picture */
