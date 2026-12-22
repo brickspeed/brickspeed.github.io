@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1796198157">
+<meta name="bs-build" content="1797958969">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -8540,14 +8540,30 @@ document.addEventListener('visibilitychange',function(){setRun(vis&&!document.hi
 })();
 </script>
 
-<script>(function(){var cur=(document.querySelector('meta[name=bs-build]')||{}).content,shown=false;if(!cur)return;
-  function racing(){var h=document.getElementById('hero');return !!(h&&h.classList.contains('racing'))}
-  function chk(){if(document.hidden)return;fetch(location.pathname+'?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/name="bs-build" content="(\d+)"/);if(!m||m[1]===cur||+m[1]<+cur)return;
-    var tried=false;try{tried=sessionStorage.getItem('bs-upd')===m[1];sessionStorage.setItem('bs-upd',m[1])}catch(_){}
-    if(!racing()&&!tried){location.replace(location.pathname+'?v='+m[1]+location.hash);return}
-    if(shown)return;shown=true;var b=document.createElement('button');b.type='button';b.textContent='🔄 New version ready · tap to update';b.style.cssText='position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99999;padding:10px 16px;border-radius:99px;border:2px solid #fff;background:#2a7bff;color:#fff;font:800 13px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.5)';
-    b.onclick=function(){location.replace(location.pathname+'?v='+m[1]+location.hash)};document.body.appendChild(b)}).catch(function(){})}
-  setTimeout(chk,4000);setInterval(chk,90000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(){chk()})})();</script>
+<script>
+/* AUTO UPDATE: v.txt holds the number of the newest version (a few bytes). While the game starts, or while you just stand in the lobby, a newer version loads by itself. It never interrupts a race, the dropper, a room or an open window */
+(function(){var d=document,cur=+((d.querySelector('meta[name=bs-build]')||{}).content||0),nv=0,on=false;if(!cur)return;
+function q(s){return d.querySelector(s)}
+function sg(){try{return sessionStorage.getItem('bs-upd')}catch(e){return null}}
+function starting(){return !!d.getElementById('bsPre')&&!q('body.racing')}
+/* true when nothing but the lobby is on the screen */
+function free(){var b=d.body,h=d.getElementById('hero'),L=d.getElementById('bsl'),a=d.activeElement;
+ if(!b||d.hidden||window.BSRacing||b.classList.contains('racing')||b.classList.contains('cdOn')||(h&&h.classList.contains('racing')))return false;
+ if(!L||!b.classList.contains('bsl-on')||L.classList.contains('inroom')||q('.bslp.on,#oshop.on,#bfd.on'))return false;
+ if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;
+ return [[.5,.5],[.12,.5],[.88,.5],[.5,.12],[.5,.9]].every(function(p){var e=d.elementFromPoint(innerWidth*p[0],innerHeight*p[1]);return !e||e===b||e===d.documentElement||L.contains(e)})}
+function note(t,s){var e=d.createElement('div');e.textContent=t;e.style.cssText='position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:99999;padding:11px 22px 12px;border-radius:14px;border:3px solid #0b1030;background:linear-gradient(180deg,#ffe04a,#ff9d00);color:#0b1030;font:400 19px "Lilita One",system-ui;letter-spacing:.02em;white-space:nowrap;box-shadow:0 5px 0 #0b1030,0 12px 30px rgba(0,0,0,.4);pointer-events:none';d.body.appendChild(e);if(s)setTimeout(function(){e.remove()},s);return e}
+/* tried already and still the old copy (the web was slow): try again after 3 minutes, three times at most */
+function tries(){var a=String(sg()||'').split(':');return a[0]===String(nv)?{k:+a[1]||1,t:+a[2]||0}:{k:0,t:0}}
+function go(){var k=tries().k+1;try{sessionStorage.setItem('bs-upd',nv+':'+k+':'+Date.now())}catch(e){return}var u=new URL(location.href);u.searchParams.delete('u');u.searchParams.set('v',nv+(k>1?'-'+k:''));location.replace(u.href)}
+function step(){var a=tries();if(nv<=cur||a.k>2||(a.k&&Date.now()-a.t<18e4)){on=false;return}
+ if(starting()){go();return}
+ if(free()){note('NEW UPDATE! LOADING…',4000);setTimeout(function(){if(free())go();else setTimeout(step,1500)},1100);return}
+ setTimeout(step,1500)}
+function chk(){if(d.hidden)return;fetch('v.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(!/^\d{9,12}$/.test(t)||+t<=cur)return;nv=+t;if(!on){on=true;step()}}).catch(function(){})}
+if(String(sg()||'').split(':')[0]===String(cur)){try{sessionStorage.removeItem('bs-upd')}catch(e){}var w=setInterval(function(){if(!starting()&&free()){clearInterval(w);note('UPDATED! 🎉',2600)}},700)}
+chk();setInterval(chk,60000);d.addEventListener('visibilitychange',function(){if(!d.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('online',chk)})();
+</script>
 <script>
 /* BrickSpeed Driver Garage: 16 drivers x 2 skins, built from bricks (from the Driver Garage design file) */
 (function(){
