@@ -1,0 +1,157 @@
+{
+ "dir": "/tmp/claude-0/-home-claude-brickspeed-github-io/dc276abb-bc3c-58e8-9a79-5ca7c861537c/scratchpad/ep9V",
+ "dur": 47.6,
+ "talk_dur": 47.6,
+ "seed": 9,
+ "voices": [
+  "x",
+  "b",
+  "s",
+  "h",
+  "c",
+  "r"
+ ],
+ "talk_js": "/home/claude/brickspeed.github.io/tools/episode/ep9_talk.js",
+ "lines": [
+  {
+   "who": "c",
+   "a": 0.1,
+   "b": 3.45,
+   "at": 0.4,
+   "exact": true,
+   "room": "lair",
+   "breath": false
+  },
+  {
+   "who": "c",
+   "a": 5.0,
+   "b": 7.0,
+   "at": 4.9,
+   "exact": true,
+   "room": "lair",
+   "breath": false
+  },
+  {
+   "who": "h",
+   "a": 0.05,
+   "b": 2.3,
+   "at": 7.45,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "x",
+   "a": 0.05,
+   "b": 1.95,
+   "at": 9.75,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "b",
+   "a": 0.15,
+   "b": 3.62,
+   "at": 11.2,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "s",
+   "a": 0.2,
+   "b": 2.6,
+   "at": 14.2,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "s",
+   "a": 3.58,
+   "b": 5.56,
+   "at": 16.9,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "h",
+   "a": 3.4,
+   "b": 5.3,
+   "at": 18.6,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "x",
+   "a": 2.88,
+   "b": 4.1,
+   "at": 20.3,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "h",
+   "a": 6.05,
+   "b": 7.25,
+   "at": 24.1,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "r",
+   "a": 0.1,
+   "b": 2.0,
+   "at": 29.0,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "x",
+   "a": 5.1,
+   "b": 6.7,
+   "at": 30.8,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "r",
+   "a": 3.2,
+   "b": 5.5,
+   "at": 32.5,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "c",
+   "a": 7.95,
+   "b": 10.5,
+   "at": 36.0,
+   "exact": true,
+   "room": "lair",
+   "breath": false
+  },
+  {
+   "who": "c",
+   "a": 11.1,
+   "b": 13.1,
+   "at": 38.8,
+   "exact": true,
+   "room": "lair",
+   "breath": false
+  },
+  {
+   "who": "x",
+   "a": 7.72,
+   "b": 10.1,
+   "at": 41.5,
+   "exact": true,
+   "room": "lair"
+  },
+  {
+   "who": "b",
+   "a": 5.05,
+   "b": 6.0,
+   "at": 44.7,
+   "exact": true,
+   "room": "lair"
+  }
+ ]
+}
