@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1797971660">
+<meta name="bs-build" content="1797971819">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -8555,33 +8555,33 @@ function iceMat(m){var T=THREE,n=new T.MeshStandardMaterial({map:m.map,roughness
   'float iN(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(iH(i),iH(i+vec3(1,0,0)),f.x),mix(iH(i+vec3(0,1,0)),iH(i+vec3(1,1,0)),f.x),f.y),mix(mix(iH(i+vec3(0,0,1)),iH(i+vec3(1,0,1)),f.x),mix(iH(i+vec3(0,1,1)),iH(i+vec3(1,1,1)),f.x),f.y),f.z);}\n'+
   /* tongues of fire, standing still: wide at the floor, thin at the top */
   'float iF(vec3 p){float h=(p.y-.12)/1.05;vec3 q=vec3(p.x*2.1+sin(p.y*5.0+p.z*2.0)*.16,p.y*1.15,p.z*1.55-p.y*.75);float n=iN(q*1.5)*.62+iN(q*3.3+7.0)*.38;return smoothstep(.06,.42,n*1.12-h*.72-.12)*smoothstep(1.32,.7,abs(p.x)*1.15);}\n'+
-  s.fragmentShader.replace('#include <map_fragment>','vec4 iTx=mapTexelToLinear(texture2D(map,vUv));float iL=dot(iTx.rgb,vec3(.3,.59,.11));float iDk=1.0-smoothstep(.02,.13,iL);float iTop=smoothstep(.52,.93,normalize(vIn).y+(iN(vIp*5.5)-.5)*.7);\n'+
-   'vec3 iC=mix(vec3(.10,.42,.80),vec3(.55,.86,1.0),clamp(iL*1.5,0.0,1.0));iC=mix(iC,vec3(.03,.13,.34),iDk*.86);iC=mix(iC,vec3(.93,.98,1.0),iTop*.72*(1.0-iDk*.55));diffuseColor=vec4(iC*.72,1.0);')
-  .replace('#include <emissivemap_fragment>','vec3 iR=normalize(-vIv),iNo=normalize(vIn);iR=normalize(mix(iR,-iNo,.38));vec3 iE=vec3(0.0);float iW=1.0;for(int i=0;i<6;i++){vec3 q=vIp+iR*(.05+float(i)*.17);float d=iF(q);iE+=mix(vec3(1.0,.16,.02),vec3(1.0,.72,.16),clamp(d*1.15-.1,0.0,1.0))*d*iW;iW*=.80;}\n'+
-   'float iFr=pow(1.0-clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0),2.2);float iFl=.88+.12*sin(uT9*3.1+vIp.z*2.0);\n'+
-   'vec3 iK=vIp+iR*.10;float r1=abs(iN(vIp*2.6+3.0)-.5),r2=abs(iN(iK*4.6+11.0)-.5);float iCr=smoothstep(.022,.0,r1)*.8+smoothstep(.020,.0,r2)*.45;\n'+
+  s.fragmentShader.replace('#include <map_fragment>','vec4 iTx=mapTexelToLinear(texture2D(map,vUv));float iL=dot(iTx.rgb,vec3(.3,.59,.11));float iDk=1.0-smoothstep(.02,.13,iL);vec3 iNo=normalize(vIn);float iTop=smoothstep(.62,.97,iNo.y+(iN(vIp*5.5)-.5)*.62);\n'+
+   'vec3 iR=normalize(-vIv);iR=normalize(mix(iR,-iNo,.38));vec3 iE=vec3(0.0);float iW=1.0,iA=0.0;for(int i=0;i<6;i++){vec3 q=vIp+iR*(.05+float(i)*.17);float d=iF(q);iE+=mix(vec3(1.0,.10,.008),vec3(1.0,.55,.07),clamp(d*1.2-.15,0.0,1.0))*d*iW;iA+=d*iW;iW*=.80;}iA=clamp(iA*.75,0.0,1.0)*(1.0-iDk*.4);\n'+
+   'vec3 iC=mix(vec3(.015,.15,.42),vec3(.13,.50,.86),clamp(iL*1.35,0.0,1.0));iC=mix(iC,vec3(.008,.055,.18),iDk*.88);iC*=1.0-iA*.82;iC=mix(iC,vec3(.80,.92,1.0),iTop*.62*(1.0-iDk*.6));diffuseColor=vec4(iC,1.0);')
+  .replace('#include <emissivemap_fragment>','float iFr=pow(1.0-clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0),2.6);float iFl=.86+.14*sin(uT9*3.1+vIp.z*2.0);\n'+
+   'vec3 iK=vIp+iR*.10;float r1=abs(iN(vIp*2.6+3.0)-.5),r2=abs(iN(iK*4.6+11.0)-.5);float iCr=smoothstep(.020,.0,r1)*.8+smoothstep(.018,.0,r2)*.4;\n'+
    'float iSp=step(.984,iH(floor(vIp*24.0)))*pow(max(0.0,sin(uT9*2.6+iH(floor(vIp*24.0)+5.0)*40.0)),10.0);\n'+
-   'totalEmissiveRadiance+=iE*.52*iFl*(1.0-iTop*.78)*(1.0-iDk*.45)+vec3(.04,.17,.32)*(1.0-iDk*.5)+vec3(.50,.86,1.0)*iFr*.72+vec3(.75,.94,1.0)*iCr*(1.0-iTop*.5)*.55+vec3(1.0)*iSp*1.1;')};
+   'totalEmissiveRadiance+=iE*.95*iFl*(1.0-iTop*.7)*(1.0-iDk*.5)+vec3(.0,.055,.16)*(1.0-iDk*.6)*(1.0-iA)+vec3(.26,.66,1.0)*iFr*.62+vec3(.55,.85,1.0)*iCr*(1.0-iTop*.5)*.38+vec3(1.0)*iSp*1.0;')};
  n.customProgramCacheKey=function(){return 'ice9'};return n}
 /* 🏆 GOLD FROSTBITE: polished gold with ivory tusks. A drawn reflection instead of real mirrors, so it shines in every map and costs nothing */
 var GTX=null;function goldTex(){if(GTX)return GTX;var c=document.createElement('canvas');c.width=c.height=256;var g=c.getContext('2d'),r=g.createLinearGradient(0,0,0,256);
- [[0,'#fff6c8'],[.16,'#ffe07a'],[.36,'#f7b52a'],[.49,'#b86a08'],[.54,'#5a2c04'],[.60,'#a35a0a'],[.76,'#f2aa28'],[.9,'#ffd978'],[1,'#8a4a08']].forEach(function(q){r.addColorStop(q[0],q[1])});g.fillStyle=r;g.fillRect(0,0,256,256);
+ [[0,'#fff1b0'],[.13,'#ffd45c'],[.32,'#eb9c18'],[.46,'#a85a06'],[.525,'#3d1c02'],[.58,'#7a3e06'],[.72,'#d98d18'],[.86,'#ffc858'],[1,'#6a3404']].forEach(function(q){r.addColorStop(q[0],q[1])});g.fillStyle=r;g.fillRect(0,0,256,256);
  /* the lamps of a studio in the paint */g.globalCompositeOperation='screen';[[88,62,60,26,-.35,.95],[178,96,30,12,-.35,.7],[128,214,74,12,0,.35]].forEach(function(q){g.save();g.translate(q[0],q[1]);g.rotate(q[4]);g.scale(q[2],q[3]);var w=g.createRadialGradient(0,0,0,0,0,1);w.addColorStop(0,'rgba(255,252,226,'+q[5]+')');w.addColorStop(.5,'rgba(255,240,180,'+q[5]*.55+')');w.addColorStop(1,'rgba(255,230,140,0)');g.fillStyle=w;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore()});
  GTX=new THREE.CanvasTexture(c);GTX.encoding=THREE.sRGBEncoding;return GTX}
 function goldMat(m){var T=THREE,n=new T.MeshStandardMaterial({map:m.map,roughness:.3,metalness:0}),tx={value:goldTex()};
  n.onBeforeCompile=function(s){s.uniforms.uT9=UT;s.uniforms.uMc=tx;s.vertexShader='varying vec3 vIp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vIp=position;');
-  s.fragmentShader='varying vec3 vIp;uniform float uT9;uniform sampler2D uMc;\n'+s.fragmentShader.replace('#include <map_fragment>','vec4 gTx=mapTexelToLinear(texture2D(map,vUv));float gL=dot(gTx.rgb,vec3(.3,.59,.11));float gDk=1.0-smoothstep(.028,.12,gL);float gIv=smoothstep(.015,.10,gTx.r-gTx.b)*smoothstep(.2,.4,gL);float gW=smoothstep(.55,.85,gL)*(1.0-gIv);diffuseColor=vec4(mix(mix(vec3(.42,.22,.03),vec3(.018,.015,.02),gDk),vec3(.86,.78,.62),gIv),1.0);')
+  s.fragmentShader='varying vec3 vIp;uniform float uT9;uniform sampler2D uMc;\n'+s.fragmentShader.replace('#include <map_fragment>','vec4 gTx=mapTexelToLinear(texture2D(map,vUv));float gL=dot(gTx.rgb,vec3(.3,.59,.11));float gDk=1.0-smoothstep(.028,.12,gL);float gIv=smoothstep(.015,.10,gTx.r-gTx.b)*smoothstep(.2,.4,gL);float gW=smoothstep(.55,.85,gL)*(1.0-gIv);diffuseColor=vec4(mix(mix(vec3(.26,.12,.012),vec3(.016,.013,.016),gDk),vec3(.86,.78,.62),gIv),1.0);')
   .replace('#include <emissivemap_fragment>','vec3 gN=normalize(normal),gV=normalize(vViewPosition),gx=normalize(vec3(gV.z,0.0,-gV.x)),gy=cross(gV,gx);vec2 gU=vec2(dot(gx,gN),dot(gy,gN))*.495+.5;vec3 gM=texture2D(uMc,gU).rgb;gM=pow(gM,vec3(2.2));\n'+
    'float gF=pow(1.0-clamp(dot(gN,gV),0.0,1.0),3.0);float gB=smoothstep(.10,.0,abs(fract((vIp.z+vIp.y*.55)*.16-uT9*.26)-.5));\n'+
-   'vec3 gE=gM*(.52+gL*.62)+vec3(.30,.24,.12)*gW;gE+=vec3(1.0,.86,.46)*gB*.42+vec3(1.0,.78,.32)*gF*.5;totalEmissiveRadiance+=gE*(1.0-gDk*.88)*(1.0-gIv*.86);')};
+   'float gT=.30+smoothstep(.10,.62,gL)*.62;vec3 gE=gM*gT+gM*gM*.35+vec3(.16,.13,.07)*gW;gE+=vec3(1.0,.80,.36)*gB*.34*(.35+gM.r)+vec3(1.0,.62,.16)*gF*.30;totalEmissiveRadiance+=gE*(1.0-gDk*.88)*(1.0-gIv*.86);')};
  n.customProgramCacheKey=function(){return 'gold9'};return n}
 /* ✨ small effects that belong to a car wherever you see it: glints on the metal, snow, cold flames out of the exhaust. One set of points per car */
 var FX9={
- sk32:{gl:[26,0xffe08a,.62],sn:[16,0xffffff,.17],at:[[-.62,1.12,.2,0xffb347,.95],[.62,1.12,.2,0xffb347,.95]],lk:.42},
- sk33:{sn:[26,0xffffff,.2],gl:[10,0xdff4ff,.5]},
- sk34:{gl:[22,0xe6fbff,.62],sn:[14,0xcff3ff,.16],ex:[[-.42,.52,2.2],[.42,.52,2.2]],ec:[0x7fe6ff,0x2a7bff,0xffb25a],en:26},
- frost:{sn:[24,0xffffff,.19],gl:[12,0xbff0ff,.5]},
- sk35:{gl:[34,0xfff0b0,.72],du:[18,0xffd23c,.15]}};
+ sk32:{gl:[20,0xffe08a,.55],sn:[16,0xffffff,.13],du:[10,0xffd23c,.12]},
+ sk33:{sn:[26,0xffffff,.15],gl:[8,0xdff4ff,.42]},
+ sk34:{gl:[16,0xe6fbff,.5],sn:[12,0xcff3ff,.13],ex:[[-.42,.52,2.2],[.42,.52,2.2]],ec:[0x7fe6ff,0x2a7bff,0xffb25a],en:26},
+ frost:{sn:[24,0xffffff,.15],gl:[8,0xbff0ff,.42]},
+ sk35:{gl:[24,0xfff0b0,.6],du:[16,0xffd23c,.13]}};
 var FXG={},FXM=null;
 function fxMat(){if(FXM)return FXM;var T=THREE;FXM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{uT:UT,uP:{value:300}},
  vertexShader:'attribute vec4 aS;attribute vec3 aC;varying vec3 vC;varying float vA,vK;uniform float uT,uP;void main(){vec3 p=position;float k=fract(uT*aS.y+aS.x),a=1.0,z=aS.z;vK=aS.w;vC=aC;'+
@@ -8601,8 +8601,8 @@ function fxFor(id,tpl){var T=THREE,F=FX9[id];if(!F)return null;var geo=FXG[id];i
   if(F.du)for(i=0;i<F.du[0];i++)put([(rn()*2-1)*1.3,.4+rn()*.5,(rn()*2-1)*2.1],.22+rn()*.3,F.du[2]*(.6+rn()*.8),3,F.du[1]);
   if(F.at)F.at.forEach(function(q){put(q,0,q[4],4,q[3])});
   geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('aS',new T.Float32BufferAttribute(S,4));geo.setAttribute('aC',new T.Float32BufferAttribute(K,3));FXG[id]=geo}
- var q=new T.Points(geo,fxMat()),sz=new T.Vector2();q.name='skfx';q.frustumCulled=false;q.renderOrder=6;q.raycast=function(){};
- q.onBeforeRender=function(r,sc,cam){UT.value=(performance.now()/1000)%1000;r.getDrawingBufferSize(sz);var rt=r.getRenderTarget&&r.getRenderTarget();FXM.uniforms.uP.value=(rt?rt.height:sz.y)*.5*cam.projectionMatrix.elements[5]};return q}
+ var q=new T.Points(geo,fxMat()),sz=new T.Vector4();q.name='skfx';q.frustumCulled=false;q.renderOrder=6;q.raycast=function(){};
+ q.onBeforeRender=function(r,sc,cam){UT.value=(performance.now()/1000)%1000;r.getCurrentViewport(sz);FXM.uniforms.uP.value=sz.w*.5*cam.projectionMatrix.elements[5]};return q}
 
 function load(id,cb){if(cache[id]){cb(cache[id]);return}if(DER[id]&&U[id]){load(DER[id][0],function(t){if(!cache[id])cache[id]=derive(t,DER[id][1]);cb(cache[id])});return}if(wait[id]){wait[id].push(cb);return}var l=L();if(!l||!U[id])return;
  wait[id]=[cb];l.load(U[id].indexOf('http')===0?U[id]:B+U[id]+'.glb',function(g){try{if(window.glbShrink)window.glbShrink(g.scene,512,true);cache[id]=prep(id,g.scene)}catch(e){console.error(e)}var q=wait[id];wait[id]=null;if(cache[id])q.forEach(function(f){f(cache[id])})},
