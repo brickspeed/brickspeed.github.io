@@ -172,7 +172,7 @@ def piece(src, f0, f1, s0=0., g=1., flt=None, fi=.004, fo=.01):
     a, b = int(t_(f0) * SR), min(N, int(t_(f1) * SR)); s = int(s0 * SR); x = src[s:s + b - a].copy(); x = x if flt is None else flt(x); n = len(x); i, o = max(1, int(fi * SR)), max(1, int(fo * SR)); x[:i] *= np.linspace(0, 1, i)[:, None]; x[-o:] *= np.linspace(1, 0, o)[:, None]; music[a:a + n] += (x * g).astype(F32)
 MU = dec(['-i', M + 'm1.mp3'], 2); MU /= np.sqrt((MU[:int(30 * SR)] ** 2).mean()) / .2; low = lambda hi: (lambda x: filt(x, None, hi, 3)); Q = lambda f: t_(f - 180)
 piece(MU, 180, 478, 0); piece(MU, 492, 888, Q(492)); piece(MU, 888, 912, Q(888), .55, low(240), .01, .01); piece(MU, 912, 1092, Q(912)); piece(MU, 1092, 1128, Q(1092), .75, low(420), .02, .02); piece(MU, 1128, 1262, Q(1128), 1, None, .004, .5)
-MU = dec(['-i', M + os.environ.get('FIN', 'f1.mp3')], 2); MU /= np.sqrt((MU[:int(6 * SR)] ** 2).mean()) / .2; piece(MU, 1368, 1572, 0, 1.02, None, .003, .25); del MU; gc.collect()
+MU = dec(['-i', M + os.environ.get('FIN', 'f2.mp3')], 2); MU /= np.sqrt((MU[:int(6 * SR)] ** 2).mean()) / .2; piece(MU, 1368, 1572, 0, 1.02, None, .003, .25); del MU; gc.collect()
 
 # ------------------------------------------------------------------ everything makes room for the voices
 e = np.abs(voice).max(1); k = int(.01 * SR); q = e[:N // k * k].reshape(-1, k).max(1); act = (q > .02).astype(float); g = np.zeros(len(q)); v = 0.
