@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1797995331">
+<meta name="bs-build" content="1797995685">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -8573,19 +8573,24 @@ function glbSplit(root,id){var T=THREE,H4=WH[id];if(H4==='float'){root.children.
  var est=[];if(!H4)C.forEach(function(c){parts.forEach(function(p){var a=p.g.attributes.position;for(var i=0;i<a.count;i++){var x=a.getX(i);if((x-cx)*c.x<hw-band)continue;var dz=a.getZ(i)-c.z,h=a.getY(i)-y0;
    if(Math.abs(dz)>r*.95||h>r*.6||h<H*.01)continue;var e=(dz*dz+h*h)/(2*h);if(e<r*2)est.push(e)}})});
  if(est.length>=8){est.sort(function(p,q){return p-q});var rm=est[Math.floor(est.length*.75)];r=Math.max(r*.6,Math.min(r*1.6,rm));C.forEach(function(c){c.y=y0+r})}
- function inWheel(x,y,z,c){if((x-cx)*c.x<hw-band)return false;var dy=y-c.y,dz=z-c.z;if(H4)return c.a>0&&dy*dy/(c.a*c.a)+dz*dz/(c.b*c.b)<(c.e||1.06);return dy*dy+dz*dz<r*r*1.04}
+ function inWheel(x,y,z,c){if((x-cx)*c.x<hw-(c.w||band))return false;var dy=y-c.y,dz=z-c.z;if(H4)return c.a>0&&dy*dy/(c.a*c.a)+dz*dz/(c.b*c.b)<(c.e||1.06);return dy*dy+dz*dz<r*r*1.04}
  /* some tyres are a bit bigger than my ellipse, their edge stayed on the car and the wheel looked torn: find the gap between tyre and car and cut there */
  if(H4)C.forEach(function(c){if(!c.a)return;var h=[0,0,0,0,0,0,0,0,0,0,0],T9=0,i,q=[0,0,0,0,0,0,0,0,0];
    parts.forEach(function(p){var a=p.g.attributes.position,idx=p.g.index?p.g.index.array:null,n=idx?idx.length:a.count;
      for(var t=0;t<n;t+=3){var m=0,e;for(e=0;e<3;e++){var o=idx?idx[t+e]:t+e,x=a.getX(o);if((x-cx)*c.x<hw-band)break;var y=a.getY(o)-c.y,z=a.getZ(o)-c.z,d=y*y/(c.a*c.a)+z*z/(c.b*c.b);if(d>1.55)break;if(d>m)m=d;q[e*3]=x;q[e*3+1]=y;q[e*3+2]=z}
        if(e<3)continue;var ax=q[3]-q[0],ay=q[4]-q[1],az=q[5]-q[2],bx=q[6]-q[0],by=q[7]-q[1],bz=q[8]-q[2],A=Math.hypot(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx);if(m<1.06)T9+=A;else h[Math.min(10,Math.floor((Math.sqrt(m)-1.0296)/.02))]+=A}});
    for(i=0;i<5;i++)if(h[i]<T9*.012&&h[i+1]<T9*.012){c.e=i?Math.pow(1.03+.02*i,2):1.06;break}});
- function near9(I,a,c){for(var e=0;e<3;e++){if((a.getX(I[e])-cx)*c.x<hw-band*1.4||Math.pow((a.getY(I[e])-c.y)/c.a,2)+Math.pow((a.getZ(I[e])-c.z)/c.b,2)>1.7)return false}return true}
+ /* and how wide is it? What lies further inside belongs to the car, it must not turn with the wheel */
+ if(H4)C.forEach(function(c){if(!c.a)return;var h=[],i,m9=0,top=0,E9=c.e||1.06;for(i=0;i<25;i++)h.push(0);
+   parts.forEach(function(p){var a=p.g.attributes.position,idx=p.g.index?p.g.index.array:null,n=idx?idx.length:a.count,q=[0,0,0,0,0,0,0,0,0];
+     for(var t=0;t<n;t+=3){var d9=0,r9=0,e;for(e=0;e<3;e++){var o=idx?idx[t+e]:t+e,x=a.getX(o),d=hw-(x-cx)*c.x;if(d>band)break;var y=a.getY(o)-c.y,z=a.getZ(o)-c.z,r2=y*y/(c.a*c.a)+z*z/(c.b*c.b);if(r2>E9)break;r9+=r2/3;d9+=d/3;q[e*3]=x;q[e*3+1]=y;q[e*3+2]=z}
+       if(e<3||r9<.74)continue;var ax=q[3]-q[0],ay=q[4]-q[1],az=q[5]-q[2],bx=q[6]-q[0],by=q[7]-q[1],bz=q[8]-q[2];h[Math.max(0,Math.min(24,Math.floor(d9/band*24)))]+=Math.hypot(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx)}});
+   for(i=0;i<24;i++)if(h[i]>m9){m9=h[i];top=i}for(i=top;i<24&&(h[i]>m9*.09||h[i+1]>m9*.09);i++);if(i>=11&&i<23)c.w=band*(i+1.1)/24});
  var wheelGeo=C.map(function(){return []}),moved=0;
  parts.forEach(function(p){var g=p.g,a=g.attributes.position,idx=g.index?g.index.array:null,n=idx?idx.length:a.count,keep=[];var per=C.map(function(){return []});
-   for(var t3=0;t3<n;t3+=3){var I=idx?[idx[t3],idx[t3+1],idx[t3+2]]:[t3,t3+1,t3+2],w=-1,rag=0;
-     for(var k=0;k<4;k++){var c=C[k],n9=0,o9=0;for(var e9=0;e9<3;e9++){var X9=a.getX(I[e9]),Y9=a.getY(I[e9]),Z9=a.getZ(I[e9]);if(inWheel(X9,Y9,Z9,c)){n9++;if(c.e&&Math.pow((Y9-c.y)/c.a,2)+Math.pow((Z9-c.z)/c.b,2)>.6)o9=1}}if(n9===3){w=k;break}if(o9&&near9(I,a,c))rag=1}
-     if(w<0){if(!rag)keep.push(I[0],I[1],I[2])}else{per[w].push(I[0],I[1],I[2]);moved++}}
+   for(var t3=0;t3<n;t3+=3){var I=idx?[idx[t3],idx[t3+1],idx[t3+2]]:[t3,t3+1,t3+2],w=-1;
+     for(var k=0;k<4;k++){var c=C[k];if(inWheel(a.getX(I[0]),a.getY(I[0]),a.getZ(I[0]),c)&&inWheel(a.getX(I[1]),a.getY(I[1]),a.getZ(I[1]),c)&&inWheel(a.getX(I[2]),a.getY(I[2]),a.getZ(I[2]),c)){w=k;break}}
+     if(w<0)keep.push(I[0],I[1],I[2]);else{per[w].push(I[0],I[1],I[2]);moved++}}
    var src=g.index?g:g;function sub(list){var ng=new T.BufferGeometry();for(var nm in g.attributes)ng.setAttribute(nm,g.attributes[nm]);ng.setIndex(list);return ng}
    p.body=sub(keep);per.forEach(function(list,k){if(list.length)wheelGeo[k].push({g:sub(list),m:p.m})})});
  if(moved<60)return false;
