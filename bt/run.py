@@ -4,6 +4,8 @@ sys.path.insert(0,os.environ.get('RP','/home/user/claude/work'));sys.path.insert
 from playwright.async_api import async_playwright
 from PIL import Image,ImageDraw
 import road,tl;P=road.P;B=P+'bt/'
+from parts import *
+REAL='b2 b3 b4 b5 c2 c3'.split()
 async def main():
   names=sys.argv[5].split(',');out=sys.argv[6];w,h=map(int,sys.argv[7].split('x'));mode=sys.argv[8]
   js=[f for f in os.environ.get('SC','sc1.js').split(',')]
@@ -16,19 +18,27 @@ async def main():
     await g.evaluate(open(B+'stage.js').read())
     for f in js: await g.evaluate(open(B+f).read())
     await g.evaluate(open(B+'run.js').read());await g.evaluate("()=>__RUN.boot([])");print('ready %.0fs'%(time.time()-t0),flush=True)
-    ims=[]
+    ims=[];spf=5.
     for n in names:
-      t0=time.time();k=await g.evaluate("n=>__RUN.begin(n)",n);per=int(mode.split(':')[1]) if mode.startswith('test') else k;pick={round(i*(k-1)/max(1,per-1)) for i in range(per)} if per<k else set(range(k));ff=None
-      if mode=='all': os.makedirs(out,exist_ok=True);tmp='%s/%s.tmp.mp4'%(out,n);ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-r','30','-i','-','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',tmp],stdin=subprocess.PIPE)
+      t0=time.time();N9=tl.N[n];rl=n in REAL
+      if mode=='all':
+        os.makedirs(out,exist_ok=True)
+        if left()<40: break
+        if os.path.exists('%s/%s.mp4'%(out,n)) or parts(out,n)[1]>=N9 or not claim(out,n): continue
+        a0=parts(out,n)[1]
+        if rl and left()<N9*spf*1.25+20: free(out,n);continue
+      k=await g.evaluate("n=>__RUN.begin(n)",n);per=int(mode.split(':')[1]) if mode.startswith('test') else k;pick={round(i*(k-1)/max(1,per-1)) for i in range(per)} if per<k else set(range(k));ff=None;q9=0
+      if mode=='all': pick=set(range(a0,k));ff=Film(out,n,a0)
       for i in range(k):
+        if ff and not rl and i>a0 and left()<12: break
         u=await g.evaluate("([i,d,w,h])=>__RUN.step(i,d,w,h)",[i,i in pick,w,h])
         if not u: continue
         raw=base64.b64decode(u.split(',')[1])
-        if ff: ff.stdin.write(raw)
+        if ff: ff.add(raw);q9+=1
         else: im=Image.open(io.BytesIO(raw)).convert('RGB');ImageDraw.Draw(im).text((4,2),'%s %d'%(n,i),fill=(255,255,0));ims.append(im)
       if ff:
-        ff.stdin.close();ff.wait();
-        if ff.returncode==0: os.rename(tmp,'%s/%s.mp4'%(out,n))
+        ff.close();free(out,n)
+        if q9: spf=max(1.,(time.time()-t0)/q9)
       print(n,k,'%.1fs'%(time.time()-t0),flush=True)
     await b.close()
   if ims:

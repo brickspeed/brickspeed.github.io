@@ -2,6 +2,7 @@
 import sys, os, math, functools, subprocess, glob
 import numpy as np, cv2
 BT = os.path.dirname(os.path.abspath(__file__)) + '/'; sys.path.insert(0, BT); import tl
+from parts import parts
 sys.path.insert(1, BT + '../reel'); from spr import *
 cv2.setNumThreads(1)
 W, H = 1080, 1920
@@ -35,13 +36,14 @@ def shot(s, i):
     """picture i of a scene"""
     q = _cap.get(s)
     if q is None:
-        f = SRC + s + '.mp4'
-        if not os.path.exists(f): a = np.zeros((H, W, 3), np.uint8); a[:] = (90, 60, 50); cv2.putText(a, s, (300, 1000), 0, 4, (255, 255, 255), 6); return a
-        c = cv2.VideoCapture(f); q = _cap[s] = [c, int(c.get(cv2.CAP_PROP_FRAME_COUNT)), -1, None]
+        f = SRC + s + '.mp4'; P = [(0, tl.N[s], f)] if os.path.exists(f) else parts(SRC.rstrip('/'), s)[0]
+        if not P: a = np.zeros((H, W, 3), np.uint8); a[:] = (90, 60, 50); cv2.putText(a, s, (300, 1000), 0, 4, (255, 255, 255), 6); return a
+        q = _cap[s] = [[cv2.VideoCapture(p[2]) for p in P], P[-1][1], -1, None, P]
     i = max(0, min(q[1] - 1, i))
     if i == q[2]: return q[3].copy()
-    if i != q[2] + 1: q[0].set(cv2.CAP_PROP_POS_FRAMES, i)
-    ok, a = q[0].read(); assert ok, (s, i); q[2] = i; q[3] = cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC) if a.shape[1] != W else a; return q[3].copy()
+    n = next(k for k, p in enumerate(q[4]) if i < p[1]); c = q[0][n]; j = i - q[4][n][0]
+    if i != q[2] + 1 or j == 0: c.set(cv2.CAP_PROP_POS_FRAMES, j)
+    ok, a = c.read(); assert ok, (s, i); q[2] = i; q[3] = cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC) if a.shape[1] != W else a; return q[3].copy()
 
 
 def zblur(im, amt, cx=W / 2, cy=H / 2, n=4):

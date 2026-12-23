@@ -4,6 +4,8 @@ sys.path.insert(0,os.environ.get('RP','/home/user/claude/work'));sys.path.insert
 from playwright.async_api import async_playwright
 from PIL import Image,ImageDraw
 import road,tl;P=road.P;B=P+'bt/'
+from parts import *
+REAL='d1 d2 d5'.split()
 async def main():
   names=sys.argv[5].split(',');out=sys.argv[6];w,h=map(int,sys.argv[7].split('x'));mode=sys.argv[8]
   async with async_playwright() as p:
@@ -18,19 +20,27 @@ async def main():
      const run=f=>{let n=0;while(D.S()&&!D.S().end&&!f()&&n++<6000){D.S().life=4;__go2(1,1/60)}};
      window.__DR={begin(n){o=__SCN[n];S.clean();c={n:o.n,f0:o.f0};S.t=0;if(o.when)run(o.when);o.init(c);return [o.n,+D.S().t.toFixed(2),D.S().fin1||0,Math.round(D.S().p.y)]},
       step(i,draw){S.t+=1/30;const u=i/Math.max(1,o.n-1);if(o.real){D.S().life=4;__go2(1,o.dt)}else{const p=D.S().t}const cam=o.go(i,u,c);S.fx(1/30);if(!draw)return null;const C=D.cam();window.__noR=0;D.sc().visible=true;C.up.set(Math.sin(cam[7]||0),Math.cos(cam[7]||0),0);C.position.set(cam[0],cam[1],cam[2]);C.fov=cam[6]||50;C.lookAt(cam[3],cam[4],cam[5]);if(C.view)C.view=null;C.updateProjectionMatrix();C.updateMatrixWorld(true);D.render();window.__noR=1;return __cv.toDataURL('image/jpeg',.93)}}}""",[w,h]);print('ready %.0fs'%(time.time()-t0),flush=True)
-    ims=[]
+    ims=[];spf=5.
     for n in names:
-      t0=time.time();r=await g.evaluate("n=>__DR.begin(n)",n);k=r[0];per=int(mode.split(':')[1]) if mode.startswith('test') else k;pick={round(i*(k-1)/max(1,per-1)) for i in range(per)} if per<k else set(range(k));ff=None
-      if mode=='all': os.makedirs(out,exist_ok=True);tmp='%s/%s.tmp.mp4'%(out,n);ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-r','30','-i','-','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',tmp],stdin=subprocess.PIPE)
+      t0=time.time();N9=tl.N[n];rl=n in REAL
+      if mode=='all':
+        os.makedirs(out,exist_ok=True)
+        if left()<40: break
+        if os.path.exists('%s/%s.mp4'%(out,n)) or parts(out,n)[1]>=N9 or not claim(out,n): continue
+        a0=parts(out,n)[1]
+        if rl and left()<N9*spf*1.25+20: free(out,n);continue
+      r=await g.evaluate("n=>__DR.begin(n)",n);k=r[0];per=int(mode.split(':')[1]) if mode.startswith('test') else k;pick={round(i*(k-1)/max(1,per-1)) for i in range(per)} if per<k else set(range(k));ff=None;q9=0
+      if mode=='all': pick=set(range(a0,k));ff=Film(out,n,a0)
       for i in range(k):
+        if ff and not rl and i>a0 and left()<12: break
         u=await g.evaluate("([i,d])=>__DR.step(i,d)",[i,i in pick])
         if not u: continue
         raw=base64.b64decode(u.split(',')[1])
-        if ff: ff.stdin.write(raw)
+        if ff: ff.add(raw);q9+=1
         else: im=Image.open(io.BytesIO(raw)).convert('RGB');ImageDraw.Draw(im).text((4,2),'%s %d'%(n,i),fill=(255,255,0));ims.append(im)
       if ff:
-        ff.stdin.close();ff.wait()
-        if ff.returncode==0: os.rename(tmp,'%s/%s.mp4'%(out,n))
+        ff.close();free(out,n)
+        if q9: spf=max(1.,(time.time()-t0)/q9)
       print(n,r,'%.1fs'%(time.time()-t0),flush=True)
     await b.close()
   if ims:
