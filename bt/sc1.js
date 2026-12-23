@@ -106,7 +106,7 @@ add('g2',{init(c){S.seed(151);c.cr=S.crush(1.85);c.bd=board(-3.0,10.2,9.0,.16,6)
 add('g4',{init(c){S.seed(161);c.f=S.car('santa');c.f.g.scale.setScalar(1.35);c.sk=HB.lights([[0,1.4,3.2,0xffd27a,3],[0,.7,-3,0xff5a6a,1.6]],7,.6);c.f.g.add(c.sk);pile(10,-7,9,3,1.4,1.2);pile(10,9,9,3,1.4,1.2)},
  go(i,u,c){const g=c.f0+i,t=i/30,out=eo(k(i,0,12)),z=mix(33.5,20.2,out),y=mix(3.6,1.35,out)+.26*Math.sin(t*3.6)*out,sp=E(k(i,3,24));c.f.at(.55+.3*Math.sin(t*2.2),y,z,.50+PI*2*(1-Math.pow(1-sp,2)),-.03+.05*Math.sin(t*3.1),.08*Math.sin(t*2.6)-.3*Math.sin(sp*PI));
   if(i===1)S.boom(1,4,27,30,{sp:13,up:12,w:3,h:2,gold:4,s:1.2});if(i%5===0&&i>8)S.gift({k:i%6,x:rnd(-7,9),y:19,z:rnd(9,19),vy:-6,wx:rnd(-5,5),wy:rnd(-5,5),wz:rnd(-5,5),s:rnd(.9,1.3),fr:1});if(i%2===0)S.puff(1+rnd(-2,2),y-.6,z-1,2,{sp:2,up:1,s:.32,g:4});
-  const a=[mix(-.2,-1.5,E(u)),mix(3.6,5.0,out)-.5*E(u),mix(31.5,30.2,E(u)),mix(.9,.7,out),mix(4.1,3.0,out),16,mix(58,54,E(u)),.03*Math.sin(t*1.4)];const b=S.hand(a,.09,18);return i<9?S.shake(b,.5*(1-i/9)):b}});
+  const a=[mix(-.2,-1.5,E(u)),mix(3.6,5.0,out)-.5*E(u),mix(31.5,30.2,E(u)),mix(.9,1.35,out),mix(4.1,3.0,out),16,mix(59,56,E(u)),.03*Math.sin(t*1.4)];const b=S.hand(a,.09,18);return i<9?S.shake(b,.5*(1-i/9)):b}});
 /* 15 · NOOOO */
 add('g5',{init(c){S.seed(171);c.cr=S.crush(1.85);for(let j=0;j<44;j++)S.gift({k:j%6===2?5:j%5,x:1.6+rnd(-6.5,6.5),y:rnd(9,46),z:rnd(13,21),vy:-12,wx:rnd(-6,6),wy:rnd(-6,6),wz:rnd(-6,6),s:rnd(1.0,1.5),fr:1})},
  go(i,u,c){const g=c.f0+i,j=S.say(g),t=i/30;c.cr.pose({x:1.6+.12*Math.sin(t*50),z:15.6,ry:.14*Math.sin(t*13),jaw:Math.max(j,.75),wide:1.0,bounce:1,nod:.30+.05*Math.sin(t*30),tilt:.12*Math.sin(t*15),a:.2,look:[0,.8],lid:0,big:.3,brow:-1,brUp:1.4,t:S.t});
