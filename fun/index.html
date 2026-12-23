@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="bs-build" content="1798055551">
+<meta name="bs-build" content="1798056178">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preload" href="../season/bse.woff2?2" as="font" type="font/woff2" crossorigin>
@@ -12890,7 +12890,7 @@ function lobMapFor(o){var md=o.mode||'race';if(md==='tag')return o.arena==='city
 var LMB={want:null,t:0};
 function lobMapTick(){var LC=window.BSLobCam;if(!LC||!window.BSSetMap||!window.BSCurMap)return false;var on=B.classList.contains('bsl-on')&&!B.classList.contains('racing');LC.on=on;if(!on)return true;
  var o=gameOpts()||{},id=lobMapFor(o),now=performance.now();
- if(o.mode==='drop'){if(CD.lob(inRoom()?(o.du?o.dl|0:CD.room.lv(CD.room.med(NETo().players))):CD.rkLv()))return true}else CD.lobOff(true);if(o.mode==='goal'){if(window.BSBall&&BSBall.lob())return true}else if(window.BSBall)BSBall.lobOff(true);if(id!==LMB.want){LMB.want=id;LMB.t=now+500}
+ if(o.mode!=='goal'&&window.BSBall&&BSBall.lobIs())BSBall.lobOff(true);if(o.mode==='drop'){if(CD.lob(inRoom()?(o.du?o.dl|0:CD.room.lv(CD.room.med(NETo().players))):CD.rkLv()))return true}else CD.lobOff(true);if(o.mode==='goal'){if(window.BSBall&&BSBall.lob())return true}else if(window.BSBall)BSBall.lobOff(true);if(id!==LMB.want){LMB.want=id;LMB.t=now+500}
  if(LMB.t&&now>LMB.t){LMB.t=0;var story=(o.mode==='story');try{if(id==='city'&&!!window.BS_STORYCITY!==story){window.BS_STORYCITY=story;if(window.BSCurMap()==='city')window.BSSetMap('ring')}window.BS_STORYCITY=story;if(window.BSCurMap()!==id)window.BSSetMap(id)}catch(e){console.warn('lobmap',e)}}
  return true}
 /* the garage changes with the game mode you picked: race stadium, desert bomb range, snowy peak, lava, farm, city, lab... */
