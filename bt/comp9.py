@@ -96,7 +96,7 @@ def caps():
     c(436, 448, 'BUT', WH, 150); c(448, 464, 'NOBODY', YE, 210, 1500, 1); c(464, 480, 'STEALS FROM—', WH, 150)
     c(505, 519, 'HEY!', RE, 260, 1500, 1); c(520, 552, 'THOSE ARE MINE!', WH, 160, 1500, 1)
     c(555, 568, 'THIS IS', WH, 150, 380)
-    c(602, 624, 'HE FREEZES', WH, 160, 420); c(625, 648, 'THE ROAD!', IC, 200, 420)
+    c(602, 624, 'HE FREEZES', WH, 170, 1500); c(625, 648, 'THE ROAD!', IC, 215, 1500)
     c(686, 703, 'HE WORKS', WH, 170, 250); c(704, 743, 'FOR ME.', YE, 230, 260)
     c(744, 780, 'WOAAAAH!', RE, 220, 1530, 2)
     c(787, 815, 'ME HARBOUR.', WH, 170, 1500); c(818, 851, 'ME CANNONS!', YE, 180, 1530, 1)
@@ -167,8 +167,8 @@ def draw(f):
         if i < 5: im = flash(im, .9 - .19 * i)
         tag(im, 'SANTA IS FREE', i - 44, 235, YE, sz=150); tag(im, 'UNTIL DECEMBER 26', i - 49, 370, WH, sz=112)
     if s == 'h1':
-        put(im, word('SEASON 1', WH, 110, 700), W / 2, 215, pop(i - 12), -2); put(im, word('FROZEN HEIST', IC, 184, 950), W / 2, 365, pop(i - 15), 1.3); put(im, word('STARTS DECEMBER 24', YE, 128, 980), W / 2, 525, pop(i - 24), -1)
-        put(im, word('PLAY FREE IN YOUR BROWSER', WH, 96, 960), W / 2, 1400, pop(i - 36), -1); put(im, word('LINK IN BIO', YE, 150, 900), W / 2, 1520, pop(i - 42), 1.2)
+        put(im, word('SEASON 1', WH, 104, 700), W / 2, 190, pop(i - 12), -2); put(im, word('FROZEN HEIST', IC, 184, 950), W / 2, 325, pop(i - 15), 1.3); put(im, word('STARTS DECEMBER 24', YE, 128, 980), W / 2, 1330, pop(i - 24), -1)
+        put(im, word('PLAY FREE IN YOUR BROWSER', WH, 96, 960), W / 2, 1443, pop(i - 36), -1); put(im, word('LINK IN BIO', YE, 150, 900), W / 2, 1562, pop(i - 42), 1.2)
     words(im, f)
     return cv2.addWeighted(im, 1, GRAIN[f % 5], .022, -2.8)
 
