@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="bs-build" content="1798033603">
+<meta name="bs-build" content="1798036099">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preload" href="../season/bse.woff2?1" as="font" type="font/woff2" crossorigin>
@@ -17593,7 +17593,7 @@ function play(i){finClear();var W9=NT&&NT.bs?bsHard(LV0[i],NT.bs):NT&&NT.rk?rkHa
  var L=LV[i];S={L:L,i:i,t:0,p:new T.Vector3(),v:new T.Vector3(),q:new T.Quaternion(),w:new T.Vector3(),n:new T.Vector3(0,1,0),f:new T.Vector3(),tank:1,lock:false,sb:9,tum:0,end:0,life:HMAX,falls:0,wx:0,fell:0,ct:0,cd:0,cdM:1,fx:{},hist:[],hT:0,lr:0,cp:new T.Vector3(),cl:new T.Vector3(),shake:0,air:0,cw:0,ck:0,crw:0,crk:0};
  chips.forEach(function(c){c.visible=false;c.u.t=0});smoke.forEach(function(s){s.visible=false;s.u.t=9});bag.scale.set(1,1,1);joyOff();keys={};LAY.forEach(function(o){o.taken=0});spawn(0);S.rt=0;S.off=0;el.classList.remove('rew');if(window.BSGLB&&(cur().id==='x'||NT&&NT.pl.some(function(q){return q.char==='x'})))try{window.BSGLB.load('xr')}catch(e){}FX().reset(cur());ME.A=null;if(!NT&&cur().id==='starter'){S.t=-2.2;S.v.set(0,0,0);S.lit=9}
  $q('#cdSel').hidden=true;$q('#cdRes').hidden=true;$q('#cdSpec').hidden=true;$q('#cdHud').hidden=false;$q('#cdCtl').hidden=false;if(!NT)[].forEach.call(el.querySelectorAll('#cdAlt u'),function(e){e.remove()});ctlIn();abIn();ctlTick2();$q('#cdNm').textContent=(L.s9?'❄ ':'LEVEL '+(i+1)+' · ')+L.n.toUpperCase();$q('#cdWd').textContent='';$q('#cdRed').style.opacity=0;hearts();
- msg('GO!',i===0?'▲▼ lifts the nose: land on all 4 wheels! Your ability: '+esc(cur().ab):i===1?'Dodge the containers. '+(cur().ab?'Your ability: '+esc(cur().ab):''):i===4?'No fences from here on. Don\'t ride over the edge!':L.tip?L.tip:L.w?'The wind pushes you in the air. Steer against it.':'Land on the airbag at the bottom',i===0?4:L.tip?3.4:2.4);if(window.BSChal&&window.BSChal.i===i&&!NT)msg('GO!','Beat '+window.BSChal.n+': '+window.BSChal.t.toFixed(1)+' s',3);
+ msg('GO!',i===0?(matchMedia('(pointer:coarse)').matches?'▲▼ lifts the nose: land on all 4 wheels! Your ability: '+esc(cur().ab):'← → steer · ↑ ↓ nose · SPACE '+esc(cur().ab)+' · land on all 4 wheels!'):i===1?'Dodge the containers. '+(cur().ab?'Your ability: '+esc(cur().ab):''):i===4?'No fences from here on. Don\'t ride over the edge!':L.tip?L.tip:L.w?'The wind pushes you in the air. Steer against it.':'Land on the airbag at the bottom',i===0?4:L.tip?3.4:2.4);if(window.BSChal&&window.BSChal.i===i&&!NT)msg('GO!','Beat '+window.BSChal.n+': '+window.BSChal.t.toFixed(1)+' s',3);
  if(!NT)try{BSSnd.beep(true)}catch(e){}if(!NT){S.in8=S.in9=IN9===i||window.BSIab?.9:2.3;IN9=i}wind();if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
 var IN9=-1;
 function wind(){if(air)return;try{var AC=window.AudioContext||window.webkitAudioContext,c=new AC(),n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;var s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;s.loop=true;f.type='bandpass';f.Q.value=.7;g.gain.value=0;s.connect(f);f.connect(g);g.connect(c.destination);s.start();air={c:c,f:f,g:g}}catch(e){air=null}}
