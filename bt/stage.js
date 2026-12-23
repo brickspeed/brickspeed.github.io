@@ -39,7 +39,7 @@ S.car=function(id,sk){let ch=BSChars.filter(c=>c.id===id)[0];if(sk!=null)ch=BSSk
  C.tower=function(ks,y0,s){C.st=ks.map((k,i)=>S.gift({k:k,s:(s||.8)*(1-.02*i)}));C.ty=y0||1.35;C.ts=s||.8};
  C.tow=function(t,w){let y=C.ty,x=0,z=-.2;C.st.forEach((q,i)=>{if(q.fr)return;const h=1.2*q.s;const v=new T.Vector3(x+Math.sin(t*3.1+i*.5)*(w||.05)*i,y+h*.5,z+Math.cos(t*2.3+i*.4)*(w||.05)*i*.6);g.updateMatrixWorld();v.applyMatrix4(g.matrixWorld);q.x=v.x;q.y=v.y;q.z=v.z;q.ry=g.rotation.y+i*.45;q.rx=g.rotation.x;q.rz=g.rotation.z+Math.sin(t*3.1+i*.5)*.03*i;y+=h*.97})};return C};
 /* ---- Frostbite's ice, a sign for the show */
-S.trail=function(w){const q=new window.BSFrostTrail(S.sc,{w:w||2.35,life:99});S.tr.push(q);return q};
+S.trail=function(w){const q=new window.BSFrostTrail(S.G,{w:w||2.35,life:99});S.tr.push(q);return q};
 S.sign=function(w,h,fn){const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const x=c.getContext('2d');fn(x,c.width,c.height);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));return m};
 S.hand=function(c,k,s){const t=S.t;return [c[0]+nz(t*1.1,1+(s||0))*k,c[1]+nz(t*1.2,2+(s||0))*k*.8,c[2]+nz(t,3+(s||0))*k*.6,c[3]+nz(t*1.3,4+(s||0))*k*.8,c[4]+nz(t*1.15,5+(s||0))*k*.8,c[5],c[6]||50,(c[7]||0)+nz(t*.9,6+(s||0))*k*.02]};
 S.shake=function(c,k){return [c[0]+rnd(-1,1)*k,c[1]+rnd(-1,1)*k,c[2],c[3]+rnd(-1,1)*k*.7,c[4]+rnd(-1,1)*k*.7,c[5],c[6],(c[7]||0)+rnd(-1,1)*k*.05]};
