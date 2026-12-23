@@ -15,7 +15,7 @@ async def main():
     b,g=await road.boot(p,540,960,"localStorage.setItem('bs-season-seen','1');")
     await g.evaluate("()=>{window.__noR=1;const st=document.createElement('style');st.textContent='html,body{background:transparent!important}body>*:not(#bsPC){visibility:hidden!important}body>*:not(#bsPC) *{visibility:hidden!important}#bsPC .sd{display:none}#bsPC .bk i{width:130%!important}#bsPC .bk i:nth-child(1){left:-78%!important}#bsPC .bk i:nth-child(2){right:-78%!important}#bsPC .gr{margin-top:-70px}';document.head.appendChild(st);window.__st=new Map()}")
     await g.evaluate("([L,d])=>{BSCards.pre(L);return new Promise(r=>setTimeout(r,1800))}",[L,dur])
-    await g.evaluate("([L,d])=>{const q=Math.random;let x=7;Math.random=()=>{x=(x*16807+11)%2147483647;return (x%1000003)/1000003};BSCards.show({el:document.body,list:L,dur:d,cols:2,s:206});const w=[...document.querySelectorAll('#bsPC img')];return Promise.all(w.map(i=>i.decode?i.decode().catch(()=>0):0))}",[L,dur])
+    await g.evaluate("([L,d])=>{const q=Math.random;let x=7;Math.random=()=>{x=(x*16807+11)%2147483647;return (x%1000003)/1000003};const D9=Date.now();Date.now=()=>D9;BSCards.show({el:document.body,list:L,dur:d,cols:2,s:206});const w=[...document.querySelectorAll('#bsPC img')];return Promise.all(w.map(i=>i.decode?i.decode().catch(()=>0):0))}",[L,dur])
     for i in range(n):
       await g.evaluate("u=>{BSCards.tick(u);document.getAnimations().forEach(a=>{if(!__st.has(a)){__st.set(a,u);a.pause()}a.currentTime=(u-__st.get(a))*1000})}",i/30)
       if i in pick: await g.screenshot(path='%s/%04d.png'%(out,i),omit_background=True)

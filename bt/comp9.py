@@ -61,6 +61,7 @@ def eio(t): t = min(1, max(0, t)); return t * t * (3 - 2 * t)
 @functools.lru_cache(6)
 def _png(i):
     p = CF + '%04d.png' % i
+    if not os.path.exists(p): p = CF + '%04d.webp' % i
     if not os.path.exists(p): return None
     a = cv2.imread(p, cv2.IMREAD_UNCHANGED); al = cv2.merge([a[..., 3]] * 3); return np.dstack([cv2.multiply(a[..., :3], al, scale=1 / 255.), a[..., 3]])
 
@@ -131,7 +132,7 @@ def tag(im, t, i, y, col=YE, x=W / 2, sz=70):
 
 def draw(f):
     s, a, b = next(q for q in tl.SC if q[1] <= f < q[2]); i = f - a; n = b - a; t = i / max(1, n - 1); pz = 1 + .06 * (1 - eo(i / 5))
-    if s == 'bc': im = cards(cv2.convertScaleAbs(cover(grade(shot('b1', 99)), 1.05), alpha=.7), i)
+    if s == 'bc': im = cards(cv2.convertScaleAbs(cover(grade(shot('b1', 99)), 1.05), alpha=.7) if i < 40 else grade(shot('b2', 0)), i)
     elif s == 'f1': im = grade(passroad(i, n), .1, 1.05)
     else:
         im = shot(s, i); im = cover(im, pz) if pz > 1.003 else im; im = grade(im)
