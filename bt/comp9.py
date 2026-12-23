@@ -6,7 +6,7 @@ from parts import parts
 sys.path.insert(1, BT + '../reel'); from spr import *
 cv2.setNumThreads(1)
 W, H = 1080, 1920
-SRC = os.environ.get('SRC', BT + 'v/'); OUT = os.environ.get('OUT', BT + 'o/'); CF = os.environ.get('CF', BT + 'cards/')
+SRC = os.environ.get('SRC', BT + '../v/'); OUT = os.environ.get('OUT', BT + 'o/'); CF = os.environ.get('CF', BT + 'cards/')
 WH, YE, RE, GR, IC = '#ffffff', '#ffd23c', '#ff4a5a', '#6dff9a', '#9fe6ff'
 AT = {s: a for s, a, b in tl.SC}
 
@@ -77,8 +77,8 @@ def passroad(i, n):
     global _strip
     if _strip is None:
         a = cv2.imread(BT + 'pass.jpg'); _strip = a
-    s = _strip; h, w = s.shape[:2]; k = 1500 / h; t = eio(i / (n - 7)); x0, x1 = 760 * k / k, w - 250; cx = x0 + (x1 - x0) * t; v = (x1 - x0) / (n - 7) * (6 * (i / (n - 7)) * (1 - i / (n - 7)) if 0 < i < n - 7 else 0) * k
-    z = k * (1.0 + .10 * eio((i - n + 12) / 11)); r = math.radians(-5 + 3 * t); co, si = math.cos(r) * z, math.sin(r) * z; M = np.array([[co, -si, W / 2 - (cx * co - h / 2 * si)], [si, co, H * .485 - (cx * si + h / 2 * co)]], np.float32)
+    s = _strip; h, w = s.shape[:2]; k = 1390 / h; t = eio(i / (n - 7)); x0, x1 = 760, w - 280; cx = x0 + (x1 - x0) * t; v = (x1 - x0) / (n - 7) * (6 * (i / (n - 7)) * (1 - i / (n - 7)) if 0 < i < n - 7 else 0) * k
+    z = k * (1.0 + .10 * eio((i - n + 12) / 11)); r = math.radians(-5 + 3 * t); co, si = math.cos(r) * z, math.sin(r) * z; M = np.array([[co, -si, W / 2 - (cx * co - h / 2 * si)], [si, co, H * .555 - (cx * si + h / 2 * co)]], np.float32)
     im = cv2.warpAffine(s, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     if v > 20: b = int(min(150, v * .42)) | 1; im = cv2.blur(im, (b, 1))
     return im
@@ -102,7 +102,7 @@ def caps():
     c(854, 874, 'AND NOBODY', WH, 160, 1590); c(875, 906, 'JUMPS OVER ME SH—', YE, 150, 1590)
     c(974, 987, 'OH,', WH, 160, 1590); c(988, 1020, 'COME ON.', WH, 180, 1590)
     c(1095, 1106, 'WAIT...', WH, 150, 1530); c(1107, 1128, 'IS THAT ME HAT?!', YE, 160, 1530, 1)
-    c(1129, 1164, '30 REWARDS!', YE, 200, 300, 0)
+    c(1129, 1164, '30 REWARDS!', YE, 200, 285, 0)
     c(1188, 1202, 'WHY IS HE', WH, 160, 1530); c(1203, 1236, 'GOLD?!', YE, 250, 1530, 2)
     c(1243, 1264, 'OKAY.', WH, 150, 1530); c(1265, 1287, "THAT'S IT.", WH, 150, 1530); c(1288, 1309, 'GO AWAY.', WH, 150, 1530)
     c(1327, 1340, 'WHAT...', WH, 140, 1540); c(1341, 1368, 'IS THAT NOISE?', WH, 140, 1540)
@@ -118,7 +118,7 @@ def words(im, f):
     for a, b, t, c, sz, y, sh in CAPS:
         if a <= f < b:
             k = f - a; s = pop(k); w = word(t, c, sz, 980); q = (math.sin(f * 9.1) * 7, math.cos(f * 7.3) * 6) if sh == 1 and k < 12 else (math.sin(f * 9.1) * 9, math.cos(f * 7.3) * 8) if sh == 2 else (0, 0)
-            rot = (-2.2, 1.6, -.6)[(a // 3) % 3]; put(im, w, W / 2 + q[0], y + q[1], s * (1 + .0025 * k), rot)
+            rot = (-2.2, 1.6, -.6)[(a // 3) % 3]; put(im, w, W / 2 + q[0], y + q[1], s * (1 + .0025 * min(k, 22)), rot)
 
 
 PL = {'c1': ('FROSTBITE', 'NEW DRIVER', '../car/frost.webp', '#59c8ff', '#0a59c4', 15), 'e1': ('CAPTAIN CLAUS', 'NEW SKIN', '../car/s32.webp', '#ff3b52', '#a0001e', 3), 'e2': ('ICE BLAZE', 'NEW SKIN', '../car/s34.webp', '#59c8ff', '#0a59c4', 3),
