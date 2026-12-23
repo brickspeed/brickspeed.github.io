@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1798024261">
+<meta name="bs-build" content="1798024885">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -7857,7 +7857,7 @@ function startRace(ch,makeCar,roster,opts){
   if(!NET.on&&o.mode==='battle'){ /* 1v1 touge battle against the fastest bot */
     var rv=allCars[5];allCars.forEach(function(c){if(!c.me)c.model.visible=c===rv});cars=[me,rv];rv.vmax=27.6;race.battle=true;race.rival=rv;grid=[rv,me];
   }
-  race.earned=0;race.earnTxt='';try{botDiff()}catch(e){}race.chase=null;race.on=true;race.ch=ch;race.phase='intro';race.t=-(race.pre||0);race.pcs=0;race.syncAt=0;introFrom=null;RUI.count.textContent='';race.finish=[];race.cd=0;race.cdMax=Math.max(1,AB[ch.id]);race.gear=3;race.glide=false;race.selfUntil=0;race.immuneUntil=0;race.rew=null;race.hist=[];hero.classList.remove('rewinding');race.lbInit=false;race.lbSent=false;race.thist=[];race.launched=false;race.falseStart=false;race.launchPct=null;me.flyUntil=0;
+  race.earned=0;race.earnTxt='';try{botDiff()}catch(e){}race.chase=null;race.on=true;race.ch=ch;race.phase='intro';race.t=-(race.pre||0);race.pcs=0;race.syncAt=0;introFrom=null;RUI.count.textContent='';race.finish=[];race.cd=0;race.cdMax=Math.max(1,AB[ch.id]);race.gear=3;race.glide=false;race.selfUntil=0;race.immuneUntil=0;race.rew=null;race.hist=[];hero.classList.remove('rewinding');race.lbInit=false;race.lbSent=false;race.thist=[];race.launched=false;race.falseStart=false;race.launchPct=null;try{carClean(me)}catch(e){}me.flyUntil=0;
   race.bombs.forEach(function(b){scene.remove(b.mesh)});race.bombs=[];frostClear();humClear();
   window.BSRacing=true;
   scene.remove(me.model);me.model=makeCarExt?makeCarExt(ch):defaultModel;scene.add(me.model);
