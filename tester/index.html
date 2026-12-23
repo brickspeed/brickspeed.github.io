@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1798030429">
+<meta name="bs-build" content="1798031449">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preload" href="../season/bse.woff2?1" as="font" type="font/woff2" crossorigin>
@@ -10889,7 +10889,7 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
  var iv=setInterval(function(){n++;var p=Math.min(92,6+n*4*(1-n/60));bar.style.width=p+'%';tp.textContent=st[Math.min(st.length-1,Math.floor(n/6))]},200);
  try{var lm=document.querySelector('.brand .lm'),lw=document.querySelector('.brand .lw'),lg=document.getElementById('bsBootLg');if(lm&&lw&&lg){lg.innerHTML='';var a1=lm.cloneNode();a1.className='m';a1.removeAttribute('width');a1.removeAttribute('height');var a2=lw.cloneNode();a2.className='w';a2.removeAttribute('width');a2.removeAttribute('height');lg.appendChild(a1);lg.appendChild(a2)}}catch(e){}
  var t0=Date.now();window.bsBootDone=function(){if(done)return;var w=2400-(Date.now()-t0);if(w>0){setTimeout(window.bsBootDone,w);return}done=true;clearInterval(iv);bar.style.width='100%';tp.textContent='GO!';setTimeout(function(){B.classList.add('out');setTimeout(function(){B.remove()},700)},350)};
- setTimeout(window.bsBootDone,16000);
+ setTimeout(window.bsBootDone,10000);
  if(!/#lobby|\/tester\/|\/fun\//.test(location.href))setTimeout(window.bsBootDone,1200)})();</script>
 <style id="navCss">
 /* ===== EASY MENUS: every place is one tap from home; same header and shortcuts on every screen ===== */
@@ -18420,7 +18420,7 @@ setInterval(function(){var B=document.body.classList;if(B.contains('racing'))tut
  if(TUT){tutPlace();return}
  var st=tutStage(),ok=B.contains('bsl-on')&&!B.contains('racing')&&!inRoom()&&!document.querySelector('.bslp.on,#oshop.on,#cdrop.on')&&!matchMedia('(orientation:portrait)').matches;
  if(ok&&CHQ&&CD&&CD.chal&&window.BSRace&&!window.BSRacing&&!$('bsBoot')){var c0=CHQ;CHQ=null;nwShow(c0);return}
- if($('nwW'))return;
+ if($('nwW')||CHQ&&(CHQ.w=(CHQ.w||0)+1)<24)return;
  if(ok&&(st===0||(st===1&&tutRaced&&PROF))){tutStart.w=(tutStart.w||0)+1;if(tutStart.w>=3){tutStart.w=0;if(st===0){if(!$('bsBoot'))nwShow(null)}else tutStart(1)}}else tutStart.w=0},500);
 })();
 </script>
