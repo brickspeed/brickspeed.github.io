@@ -1,4 +1,4 @@
-const F=__HF,out={};await F.clock();await F.wait(['blaze','frost','sk34']);
+const F=__HF,out={};window.BSNoCards=1;await F.clock();await F.wait(['blaze','frost','sk34']);
 for(const sd of [3,7,12]){
  F.start('blaze',{seed:sd});const D=F.D();F.to(4);const st={},ev=[];let n=0;const v=c=>D.val(c.lt);
  for(let s=4;s<120;s+=1/30){F.to(s);const L=F.cars();L.forEach(c=>{const p=st[c.pid]||(st[c.pid]={n:0,pk:[]});const k=(c.lt||[]).length;if(k>p.n){p.pk.push(s);p.pk=p.pk.filter(q=>q>s-1.3);if(p.pk.length>=3&&!(p.m>s)){p.m=s+2;ev.push(['PICK',+s.toFixed(1),c.me?'ME':c.d.name,p.pk.length,k,Math.round(c.x),Math.round(c.z),c.ltCh?c.ltCh.id:''])}}else if(k<p.n-2){const o=L.filter(q=>q!==c).sort((a,b)=>Math.hypot(a.x-c.x,a.z-c.z)-Math.hypot(b.x-c.x,b.z-c.z))[0];ev.push(['ROB',+s.toFixed(1),c.me?'ME':c.d.name,p.n-k,p.n,Math.round(c.x),Math.round(c.z),(c.ltCh?c.ltCh.id:'blaze')+' by '+(o.me?'ME':o.ltCh?o.ltCh.id:'?'),+Math.hypot(o.x-c.x,o.z-c.z).toFixed(1)])}p.n=k});const C=D.race().m2.cr;if(C&&!st.cr){st.cr=1;ev.push(['CRUSH',+s.toFixed(1),Math.round(C.x),Math.round(C.z)])}if(C&&C.hp<(st.hp||6)){st.hp=C.hp;ev.push(['BONK',+s.toFixed(1),C.hp,Math.round(C.x),Math.round(C.z)])}}

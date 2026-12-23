@@ -2,7 +2,7 @@
 window.__HF=(function(){var F={};
 F.clock=async function(){if(F.on)return;F.on=1;var raf=window.requestAnimationFrame;window.__cb=null;window.requestAnimationFrame=function(f){if(f.name==='frame'&&/sb<sub/.test(f.toString())){window.__cb=f;return 1}return raf(f)};await new Promise(function(r){setTimeout(r,700)});var T0=performance.now(),D0=Date.now();window.__vt=T0;window.__pn=performance.now.bind(performance);performance.now=function(){return window.__vt};Date.now=function(){return Math.round(D0+(window.__vt-T0))}};
 F.seed=function(s){var x=s||1;Math.random=function(){x=(x*16807+11)%2147483647;return (x%1000003)/1000003}};
-F.start=function(char,o){o=o||{};try{BSDrop.lobOff(true)}catch(e){}window.BSCINE=false;window.BSRaceOpts=Object.assign(window.BSRaceOpts||{},{mode:o.mode||'loot'},o.opts||{});window.BSAuto=o.auto!==false;if(o.seed)F.seed(o.seed);var ch=Object.assign({},BSChars.filter(function(c){return c.id===char})[0]);if(o.skin!=null)ch=BSSkinOf(ch,o.skin);BSRace.start(ch,window.BSMakeCar);F.t0=window.__vt};
+F.start=function(char,o){o=o||{};try{BSDrop.lobOff(true)}catch(e){}window.BSCINE=false;window.BSNoCards=o.cards?0:1;window.BSRaceOpts=Object.assign(window.BSRaceOpts||{},{mode:o.mode||'loot'},o.opts||{});window.BSAuto=o.auto!==false;if(o.seed)F.seed(o.seed);var ch=Object.assign({},BSChars.filter(function(c){return c.id===char})[0]);if(o.skin!=null)ch=BSSkinOf(ch,o.skin);BSRace.start(ch,window.BSMakeCar);F.t0=window.__vt};
 F.step=function(n,dt,pre){window.__noR=true;for(var i=0;i<n;i++){window.__vt+=(dt||1/60)*1000;if(pre)pre();window.__cb&&window.__cb(window.__vt)}window.__noR=false};
 F.now=function(){return (window.__vt-F.t0)/1000};
 F.to=function(s,pre){F.step(Math.max(0,Math.round((F.t0+s*1000-window.__vt)/(1000/60))),1/60,pre)};
