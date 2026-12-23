@@ -177,7 +177,7 @@ MU = dec(['-i', M + os.environ.get('FIN', 'f1.mp3')], 2); MU /= np.sqrt((MU[:int
 # ------------------------------------------------------------------ everything makes room for the voices
 e = np.abs(voice).max(1); k = int(.01 * SR); q = e[:N // k * k].reshape(-1, k).max(1); act = (q > .02).astype(float); g = np.zeros(len(q)); v = 0.
 for i, z in enumerate(act): v = v + (z - v) * (.55 if z > v else .07); g[i] = v
-g = np.interp(np.arange(N), np.arange(len(q)) * k, g)[:, None].astype(F32); MG, MD, SG, SD = db(-5.5), 6.5, db(-3.0), 4.5
+g = np.interp(np.arange(N), np.arange(len(q)) * k, g)[:, None].astype(F32); MG, MD, SG, SD = db(-3.0), 8.5, db(-3.0), 4.5
 mb = music * MG * 10 ** (-MD * g / 20); mid = filt(music, 900, 4200) * MG * 10 ** (-MD * g / 20); mb = mb - mid * .35 * g; del mid, music; sb = sfx * SG * 10 ** (-SD * g / 20); del sfx; vb = voice * db(5.); del voice; gc.collect()
 def lv(x, s, e): return 20 * np.log10(np.sqrt((x[s:e] ** 2).mean()) + 1e-9)
 for nm, s, e in lines: print(nm, '%.0f-%.0f' % (s / SR * 30, e / SR * 30), 'voice %.1f music %.1f sounds %.1f gap %.1f' % (lv(vb, s, e), lv(mb, s, e), lv(sb, s, e), lv(vb, s, e) - lv(mb + sb, s, e)))
