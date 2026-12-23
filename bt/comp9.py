@@ -96,11 +96,11 @@ def caps():
     c(505, 519, 'HEY!', RE, 260, 1500, 1); c(520, 552, 'THOSE ARE MINE!', WH, 160, 1500, 1)
     c(555, 568, 'THIS IS', WH, 150, 380)
     c(602, 624, 'HE FREEZES', WH, 160, 420); c(625, 648, 'THE ROAD!', IC, 200, 420)
-    c(686, 703, 'HE WORKS', WH, 160, 1530); c(704, 743, 'FOR ME.', YE, 210, 1530)
+    c(686, 703, 'HE WORKS', WH, 170, 250); c(704, 743, 'FOR ME.', YE, 230, 260)
     c(744, 780, 'WOAAAAH!', RE, 220, 1530, 2)
     c(787, 815, 'ME HARBOUR.', WH, 170, 1500); c(818, 851, 'ME CANNONS!', YE, 180, 1530, 1)
-    c(854, 874, 'AND NOBODY', WH, 160, 1590); c(875, 906, 'JUMPS OVER ME SH—', YE, 150, 1590)
-    c(974, 987, 'OH,', WH, 160, 1590); c(988, 1020, 'COME ON.', WH, 180, 1590)
+    c(854, 874, 'AND NOBODY', WH, 170, 250); c(875, 906, 'JUMPS OVER ME SH—', YE, 160, 250)
+    c(974, 987, 'OH,', WH, 180, 250); c(988, 1020, 'COME ON.', WH, 200, 250)
     c(1095, 1106, 'WAIT...', WH, 150, 1530); c(1107, 1128, 'IS THAT ME HAT?!', YE, 160, 1530, 1)
     c(1129, 1164, '30 REWARDS!', YE, 200, 285, 0)
     c(1188, 1202, 'WHY IS HE', WH, 160, 1530); c(1203, 1236, 'GOLD?!', YE, 250, 1530, 2)
@@ -117,7 +117,7 @@ CAPS = caps()
 def words(im, f):
     for a, b, t, c, sz, y, sh in CAPS:
         if a <= f < b:
-            k = f - a; s = pop(k); w = word(t, c, sz, 980); q = (math.sin(f * 9.1) * 7, math.cos(f * 7.3) * 6) if sh == 1 and k < 12 else (math.sin(f * 9.1) * 9, math.cos(f * 7.3) * 8) if sh == 2 else (0, 0)
+            k = f - a; s = pop(k); w = word(t, c, sz, 935); q = (math.sin(f * 9.1) * 7, math.cos(f * 7.3) * 6) if sh == 1 and k < 12 else (math.sin(f * 9.1) * 9, math.cos(f * 7.3) * 8) if sh == 2 else (0, 0)
             rot = (-2.2, 1.6, -.6)[(a // 3) % 3]; put(im, w, W / 2 + q[0], y + q[1], s * (1 + .0025 * min(k, 22)), rot)
 
 
