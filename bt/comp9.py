@@ -150,7 +150,7 @@ def draw(f):
         if 0 <= k < 3: im = flash(im, .6 - .2 * k)
         if k >= 0: put(im, boom('BAM!'), 610, 1290, (.5, .9, 1.1, 1.)[min(3, k)] * .92, -9 + k * .5)
     if s == 'c1' and 7 <= i < 10: im = flash(im, .5 - .15 * (i - 7), (255, 245, 225))
-    if s == 'd1': tag(im, 'NEW DROP: FROZEN HARBOUR', i - 4, 300, YE, sz=92)
+    if s == 'd1': tag(im, 'NEW DROP', i - 3, 235, WH, sz=112); tag(im, 'FROZEN HARBOUR', i - 6, 365, IC, sz=150)
     if s == 'd4':
         k = i - 6
         if k == 0: im = zblur(im, .14, W / 2, 800)
@@ -164,10 +164,10 @@ def draw(f):
     if s == 'f2' and i < 4: im = flash(im, .7 - .18 * i, (150, 225, 255))
     if s == 'g4':
         if i < 5: im = flash(im, .9 - .19 * i)
-        tag(im, 'SANTA IS FREE UNTIL DECEMBER 26', i - 46, 300, WH, sz=84)
+        tag(im, 'SANTA IS FREE', i - 44, 235, YE, sz=150); tag(im, 'UNTIL DECEMBER 26', i - 49, 370, WH, sz=112)
     if s == 'h1':
         put(im, word('SEASON 1', WH, 110, 700), W / 2, 215, pop(i - 12), -2); put(im, word('FROZEN HEIST', IC, 184, 1000), W / 2, 365, pop(i - 15), 1.3); put(im, word('STARTS DECEMBER 24', YE, 128, 980), W / 2, 525, pop(i - 24), -1)
-        put(im, word('PLAY FREE IN YOUR BROWSER', WH, 96, 960), W / 2, 1500, pop(i - 36), -1); put(im, word('LINK IN BIO', YE, 150, 900), W / 2, 1625, pop(i - 42), 1.2)
+        put(im, word('PLAY FREE IN YOUR BROWSER', WH, 96, 960), W / 2, 1400, pop(i - 36), -1); put(im, word('LINK IN BIO', YE, 150, 900), W / 2, 1520, pop(i - 42), 1.2)
     words(im, f)
     return cv2.addWeighted(im, 1, GRAIN[f % 5], .022, -2.8)
 

@@ -29,9 +29,9 @@ const onT=(c,m,lat,v)=>{const t=TK,q=((Math.round(t.k0+m/t.ds))%t.N+t.N)%t.N,p=t
 const road=(c)=>{F.start('frost',{mode:'race',seed:5,opts:{map:'frost',laps:3}});F.to(10);track();const L=F.cars().filter(q=>!q.me);c.L=L;onT(F.me(),0,-.4,27);[[-9,-.6],[-13.5,.9],[-18.5,-1.2],[-24,.6],[40,1]].forEach((p,n)=>L[n]&&onT(L[n],p[0],p[1],27))};
 const key=()=>{F.D().race().cd=0;F.key(' ',true);F.key(' ',false)};
 add('c2',{start(c){road(c);F.step(4);key()},go(i,u,c){const m=F.me(),p=at(m,mix(.42,.16,E(u)),mix(7.6,10.5,E(u)),mix(1.5,3.9,E(u))),l=at(m,PI,mix(.2,8,E(u)),1.1),P=gl(c,'p',p,.8),L=gl(c,'l',l,.8);return S.hand([P[0],P[1],P[2],L[0],L[1],L[2],mix(56,60,u),mix(.08,-.03,u)],.04,53)}});
-/* c3: he comes at us, behind him everybody spins */
-add('c3',{start(c){road(c);const L=c.L;[[-7,1.6],[-11.5,-2.6],[-15.5,.6],[-20.5,3.0]].forEach((p,n)=>L[n]&&onT(L[n],p[0],p[1],27));F.step(4);key();F.step(50);c.sp=L.slice(0,4).map((q,n)=>({c:q,w:[8.5,-7.5,6.8,-9][n]}))},
- pre(i,c){const t=F.D().t();c.sp.forEach((q,n)=>{if(q.c.slip>t||q.on){q.on=1;q.c.va+=q.w*(1-.55*i/36)/30;q.c.slip=Math.max(q.c.slip,t+.3);q.c.slipType='ice'}})},
- go(i,u,c){const T9=TK,g=(m,lat,y)=>{const q=((Math.round(T9.k0+m/T9.ds))%T9.N+T9.N)%T9.N,p=T9.A[q];return[p[0]+Math.cos(p[2])*lat,y,p[1]-Math.sin(p[2])*lat]};if(c.m0==null){c.m0=(F.me().k-T9.k0)*T9.ds;if(c.m0<-200)c.m0+=T9.N*T9.ds;console.warn('SEEK c3 he is at '+c.m0.toFixed(1))}
-  const e=E(u),P=g(c.m0+mix(34,42,e),mix(4.4,3.4,e),mix(2.3,3.7,e)),L=g(c.m0+mix(6,16,e),mix(-.4,.3,e),mix(1.3,1.0,e));return S.hand([P[0],P[1],P[2],L[0],L[1],L[2],mix(54,58,u),mix(.05,-.04,u)],.08,54)}});
+/* c3: he races past us, behind him everybody spins */
+add('c3',{start(c){road(c);const L=c.L;[[-7,1.6],[-11.5,-2.6],[-15.5,.6],[-20.5,3.0]].forEach((p,n)=>L[n]&&onT(L[n],p[0],p[1],27));F.step(4);key();F.step(50);const M=c.m0=((F.me().k-TK.k0+TK.N)%TK.N)*TK.ds;[[-5.5,2.0],[-9.5,-2.5],[-14,.9],[-18.5,-1.6]].forEach((p,n)=>L[n]&&onT(L[n],M+p[0],p[1],26));if(L[4])onT(L[4],M-60,0,20);c.sp=L.slice(0,4).map((q,n)=>({c:q,w:[8.5,-7.5,6.8,-9][n]}));console.warn('SEEK c3 he is at '+M.toFixed(1))},
+ pre(i,c){const t=F.D().t();c.sp.forEach((q,n)=>{if(i>1+n*2){q.c.va+=q.w*(1-.5*i/36)/30;q.c.slip=t+.3;q.c.slipType='ice';q.c.v=Math.max(q.c.v,21)}})},
+ go(i,u,c){const T9=TK,g=(m,lat,y)=>{const q=((Math.round(T9.k0+m/T9.ds))%T9.N+T9.N)%T9.N,p=T9.A[q];return[p[0]+Math.cos(p[2])*lat,y,p[1]-Math.sin(p[2])*lat]};
+  const e=E(u),P=g(c.m0+mix(13,21,e),mix(4.6,4.0,e),mix(1.9,3.1,e)),L=g(c.m0+mix(1,9,e),mix(.4,.2,e),mix(1.2,.8,e));return S.hand([P[0],P[1],P[2],L[0],L[1],L[2],mix(60,56,u),mix(.06,-.04,u)],.08,54)}});
 })();
