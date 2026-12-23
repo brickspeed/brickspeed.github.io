@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1798031449">
+<meta name="bs-build" content="1798032062">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preload" href="../season/bse.woff2?1" as="font" type="font/woff2" crossorigin>
@@ -11366,6 +11366,7 @@ body.bsl-on:not(.racing) #bsSndB{display:none!important}
 @media(orientation:portrait){#nwW{display:none}}@media(prefers-reduced-motion:reduce){#nwW .go,#nwW .bg{animation:none}}
 #cdRes .chT{margin:6px 0 0;font:400 16px/1.2 "Lilita One",BSE,system-ui;color:#fff}#cdRes .chT.w{color:#5dffa0}#cdRes .chT[hidden]{display:none}
 #cdRes .ln .chB{flex:1 1 100%;order:9;background:linear-gradient(180deg,#ff6a9d,#e0186a)!important;color:#fff!important}#cdRes .ln .chB[hidden]{display:none}#cdRes .ln:has(.chB:not([hidden])){flex-wrap:wrap}
+#chN{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;background:rgba(5,8,34,.7);font-family:"Lilita One",BSE,system-ui;color:#fff}#chN>div{width:min(360px,88vw);padding:18px;border:4px solid #0b1030;border-radius:22px;background:linear-gradient(180deg,#4f86ff,#2348c4);text-align:center;box-shadow:0 8px 0 #060a24}#chN h3{margin:0;font:400 28px/1 inherit;font-size:28px;font-weight:400}#chN p{margin:6px 0 12px;font-size:15px}#chN input{width:100%;box-sizing:border-box;height:46px;border:3px solid #0b1030;border-radius:13px;background:#fff;color:#0b1030;font:400 22px "Lilita One",system-ui;text-align:center;text-transform:uppercase}#chN button{margin-top:12px;height:50px;width:100%;border:4px solid #0b1030;border-radius:15px;background:linear-gradient(180deg,#ffe866,#ffa900);color:#3a2200;font:400 24px "Lilita One",system-ui}
 </style>
 <style id="dropCss">
 #cdrop{position:fixed;inset:0;z-index:9600;display:none;background:#0a1433;color:#fff;font-family:"Lilita One",var(--body,BSE,system-ui),BSE,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;overflow:hidden}
@@ -18356,8 +18357,11 @@ function tutSet(n){try{localStorage.setItem('bsTut',String(n))}catch(e){}}
 var CHL=window.BSChal=null;
 function chRead(){var m=/[?&]c=(\d{1,2})-(\d{2,5})-([^&#]*)/.exec(location.search);if(!m||!CD)return null;var i=+m[1]-1,t=+m[2]/10,n='';try{n=decodeURIComponent(m[3])}catch(e){}n=cleanName(n);if(!CD.LV[i]||t<5||t>999)return null;return {i:i,t:t,n:n||'YOUR FRIEND'}}
 var CHQ=chRead();if(CHQ)try{var u9=new URL(location.href);u9.searchParams.delete('c');history.replaceState(null,'',u9.href)}catch(e){}
-function chLink(i,t){return location.origin+location.pathname+'?c='+(i+1)+'-'+Math.round(t*10)+'-'+encodeURIComponent(myName()||'PLAYER')}
-function chSend(i,t){var url=chLink(i,t),txt='I did "'+CD.LV[i].n+'" in '+t.toFixed(1)+' s on BrickSpeed. Beat me!';vib(15);
+function chLink(i,t,nm){return location.origin+location.pathname+'?c='+(i+1)+'-'+Math.round(t*10)+'-'+encodeURIComponent(nm||myName()||'PLAYER')}
+/* a challenge from PLAYER is no fun: ask for a nickname the first time */
+function chSend(i,t){if(myName()!=='PLAYER'||chSend.asked){chGo(i,t);return}chSend.asked=1;vib(10);var o=document.createElement('div');o.id='chN';o.innerHTML='<div><h3>WHO SENDS IT?</h3><p>Pick a nickname, not your real name.</p><input maxlength="11" placeholder="NICKNAME" aria-label="Nickname" autocomplete="off"><button type="button">SEND</button></div>';document.body.appendChild(o);var f=o.querySelector('input');
+ o.onclick=function(e){if(e.target===o){o.remove();return}if(!e.target.closest('button'))return;var v=cleanName(f.value).slice(0,11);if(v&&v!=='PLAYER')try{nmSet(v,function(){})}catch(x){}o.remove();chGo(i,t,v)}}
+function chGo(i,t,nm){var url=chLink(i,t,nm),txt='I did "'+CD.LV[i].n+'" in '+t.toFixed(1)+' s on BrickSpeed. Beat me!';vib(15);
  if(navigator.share){navigator.share({title:'BrickSpeed',text:txt,url:url}).catch(function(){});return}
  try{navigator.clipboard.writeText(txt+' '+url).then(function(){toast('Link copied. Send it to a friend!')},function(){toast(url)})}catch(e){toast(url)}}
 /* one screen, one button: you are falling a second later */
