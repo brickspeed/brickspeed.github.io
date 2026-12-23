@@ -33,7 +33,7 @@ def title(im, f):
 
 
 def more(k):
-    n = min(8, 1 + int(k / 2.6)); return 'M' + 'O' * n + 'RE!'
+    n = min(6, 1 + int(k / 3.2)); return 'M' + 'O' * n + 'RE!'
 
 
 def draw0(f):
@@ -50,9 +50,9 @@ def draw0(f):
             k = f - a; put(im, word('NEW', WH, 190, 600), W / 2 + math.sin(f * 9.1) * 4 * (k < 6), 250, pop(k) * (1 + .004 * k), -4); put(im, word(t, col, sz, 955), W / 2, 445, pop(k - 2) * (1 + .003 * k), 2.2)
     if 108 <= f < 118: k = f - 108; put(im, word('AND', WH, 300, 800), W / 2, 380, pop(k) * (1 + .02 * k), -4)
     if 119 <= f < 144:
-        k = f - 119; g = 1 + .012 * k; put(im, word(more(k), YE if k % 4 < 2 else '#ff9a2e', 330, 1010), W / 2 + math.sin(f * 9.1) * (4 + .5 * k), 330 + math.cos(f * 7.3) * (4 + .4 * k), pop(k) * g, 2.5 * math.sin(f * 1.7))
+        k = f - 119; g = 1 + .012 * k; put(im, word(more(k), YE if k % 4 < 2 else '#ff9a2e', 330, int(1010 / g)), W / 2 + math.sin(f * 9.1) * (4 + .3 * k), 330 + math.cos(f * 7.3) * (4 + .4 * k), pop(k) * g, 2.5 * math.sin(f * 1.7))
     if 136 <= f < 144:                                                    # his mouth closes around the camera
-        r = 1 - eio((f - 135) / 8.); m = np.zeros((H, W), np.uint8); cv2.ellipse(m, (W // 2, int(H * .56)), (max(1, int(1500 * r)), max(1, int(1750 * r))), 0, 0, 360, 255, -1, cv2.LINE_AA); im = cv2.multiply(im, cv2.merge([m] * 3), scale=1 / 255.)
+        r = 1 - eio((f - 135) / 8.); m = np.zeros((H, W), np.uint8); cv2.ellipse(m, (W // 2 - 30, int(H * (.47 - .0145 * (f - 136)))), (max(1, int(1500 * r)), max(1, int(1750 * r))), 0, 0, 360, 255, -1, cv2.LINE_AA); im = cv2.multiply(im, cv2.merge([m] * 3), scale=1 / 255.)
     if f >= 144:
         k = f - 144; put(im, boom('CHOMP!'), W / 2, H * .5, (.6, 1.12, 1.0, .98, .96, .94)[min(5, k)] * .9, -7)
     return cv2.addWeighted(im, 1, GRAIN[f % 5], .022, -2.8)
