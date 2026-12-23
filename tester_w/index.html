@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1797994546">
+<meta name="bs-build" content="1797995054">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -8582,9 +8582,9 @@ function glbSplit(root,id){var T=THREE,H4=WH[id];if(H4==='float'){root.children.
    for(i=0;i<5;i++)if(h[i]<T9*.012&&h[i+1]<T9*.012){c.e=i?Math.pow(1.03+.02*i,2):1.06;break}});
  var wheelGeo=C.map(function(){return []}),moved=0;
  parts.forEach(function(p){var g=p.g,a=g.attributes.position,idx=g.index?g.index.array:null,n=idx?idx.length:a.count,keep=[];var per=C.map(function(){return []});
-   for(var t3=0;t3<n;t3+=3){var I=idx?[idx[t3],idx[t3+1],idx[t3+2]]:[t3,t3+1,t3+2],w=-1;
-     for(var k=0;k<4;k++){var c=C[k];if(inWheel(a.getX(I[0]),a.getY(I[0]),a.getZ(I[0]),c)&&inWheel(a.getX(I[1]),a.getY(I[1]),a.getZ(I[1]),c)&&inWheel(a.getX(I[2]),a.getY(I[2]),a.getZ(I[2]),c)){w=k;break}}
-     if(w<0)keep.push(I[0],I[1],I[2]);else{per[w].push(I[0],I[1],I[2]);moved++}}
+   for(var t3=0;t3<n;t3+=3){var I=idx?[idx[t3],idx[t3+1],idx[t3+2]]:[t3,t3+1,t3+2],w=-1,rag=0;
+     for(var k=0;k<4;k++){var c=C[k],n9=0,o9=0;for(var e9=0;e9<3;e9++){var X9=a.getX(I[e9]),Y9=a.getY(I[e9]),Z9=a.getZ(I[e9]);if(inWheel(X9,Y9,Z9,c)){n9++;if(c.e&&Math.pow((Y9-c.y)/c.a,2)+Math.pow((Z9-c.z)/c.b,2)>.6)o9=1}}if(n9===3){w=k;break}if(o9)rag=1}
+     if(w<0){if(!rag)keep.push(I[0],I[1],I[2])}else{per[w].push(I[0],I[1],I[2]);moved++}}
    var src=g.index?g:g;function sub(list){var ng=new T.BufferGeometry();for(var nm in g.attributes)ng.setAttribute(nm,g.attributes[nm]);ng.setIndex(list);return ng}
    p.body=sub(keep);per.forEach(function(list,k){if(list.length)wheelGeo[k].push({g:sub(list),m:p.m})})});
  if(moved<60)return false;
