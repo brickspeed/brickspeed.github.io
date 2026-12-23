@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1797994375">
+<meta name="bs-build" content="1797994546">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -8579,7 +8579,7 @@ function glbSplit(root,id){var T=THREE,H4=WH[id];if(H4==='float'){root.children.
    parts.forEach(function(p){var a=p.g.attributes.position,idx=p.g.index?p.g.index.array:null,n=idx?idx.length:a.count;
      for(var t=0;t<n;t+=3){var m=0,e;for(e=0;e<3;e++){var o=idx?idx[t+e]:t+e,x=a.getX(o);if((x-cx)*c.x<hw-band)break;var y=a.getY(o)-c.y,z=a.getZ(o)-c.z,d=y*y/(c.a*c.a)+z*z/(c.b*c.b);if(d>1.55)break;if(d>m)m=d;q[e*3]=x;q[e*3+1]=y;q[e*3+2]=z}
        if(e<3)continue;var ax=q[3]-q[0],ay=q[4]-q[1],az=q[5]-q[2],bx=q[6]-q[0],by=q[7]-q[1],bz=q[8]-q[2],A=Math.hypot(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx);if(m<1.06)T9+=A;else h[Math.min(10,Math.floor((Math.sqrt(m)-1.0296)/.02))]+=A}});
-   for(i=0;i<7;i++)if(h[i]<T9*.012&&h[i+1]<T9*.012){c.e=i?Math.pow(1.03+.02*i,2):1.06;break}});
+   for(i=0;i<5;i++)if(h[i]<T9*.012&&h[i+1]<T9*.012){c.e=i?Math.pow(1.03+.02*i,2):1.06;break}});
  var wheelGeo=C.map(function(){return []}),moved=0;
  parts.forEach(function(p){var g=p.g,a=g.attributes.position,idx=g.index?g.index.array:null,n=idx?idx.length:a.count,keep=[];var per=C.map(function(){return []});
    for(var t3=0;t3<n;t3+=3){var I=idx?[idx[t3],idx[t3+1],idx[t3+2]]:[t3,t3+1,t3+2],w=-1;
@@ -8599,7 +8599,7 @@ function glbSplit(root,id){var T=THREE,H4=WH[id];if(H4==='float'){root.children.
   L9.forEach(function(e){var a=e.g.attributes.position,I=e.g.index.array;for(var t=0;t<I.length;t+=3){var A=I[t],B=I[t+1],D=I[t+2],x1=a.getX(A),y1=a.getY(A),z1=a.getZ(A),x2=a.getX(B),y2=a.getY(B),z2=a.getZ(B),x3=a.getX(D),y3=a.getY(D),z3=a.getZ(D),ym=(y1+y2+y3)/3-c.y,zm=(z1+z2+z3)/3-c.z;if(ym*ym/(c.a*c.a)+zm*zm/(c.b*c.b)<.68)continue;
     var ax=x2-x1,ay=y2-y1,az=z2-z1,bx=x3-x1,by=y3-y1,bz=z3-z1,ar=Math.hypot(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx),d=(hw-((x1+x2+x3)/3-cx)*c.x)/band;h[Math.max(0,Math.min(23,Math.floor(d*24)))]+=ar;T9+=ar}});
   if(!T9)return;var s9=0,d0=-1,d1=1;for(i=0;i<24;i++){s9+=h[i];if(d0<0&&s9>T9*.06)d0=i/24;if(s9>T9*.95){d1=(i+1)/24;break}}
-  var w=(d1-d0)*band;if(w<band*.15)return;var m=new T.Mesh(new T.CylinderGeometry(c.b*.9,c.b*.9,w*.52,18),glbSplit.cm||(glbSplit.cm=new T.MeshStandardMaterial({color:0x0e0f12,roughness:.95,metalness:0})));
+  var w=(d1-d0)*band;if(w<band*.15)return;var m=new T.Mesh(new T.CylinderGeometry(c.b*.9,c.b*.9,w*.52,18),glbSplit.cm||(glbSplit.cm=new T.MeshStandardMaterial({color:0x060608,roughness:.95,metalness:0})));
   m.rotation.z=Math.PI/2;m.position.x=cx+c.x*(hw-(d0*band+w*.72))-wg.position.x;m.userData.core=1;m.receiveShadow=true;spin.add(m)}
  root.userData.split=true;return true}
 
