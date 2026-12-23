@@ -136,7 +136,7 @@ for k, f in enumerate((1219.5, 1227, 1234)): put(slam(.62), f, (.5, .5, .4)[k])
 # ---- 9 okay, go away. Silence, then bells
 put(boom(1.5, 140, 34, 3), 1236, .6); put(swell(wind(4.4), .6, .4), 1238, .16)
 for f in (1250, 1281, 1296, 1316): put(cricket(), f, .09, .6 if f % 2 else -.5)
-fx('bells', 1304, .30, .5, .97, pan2=.1); fx('bells', 1315, .75, -.4, 1.12, skip=.35, pan2=0.); t = np.arange(int(.9 * SR)) / SR; put((filt(noise(.9), 60, 700) * np.linspace(0, 1, len(t)) ** 2 * 1.2).astype(F32), 1341, .5); put(riser(.75), 1368 - 22, .55)
+fx('bells', 1304, .30, .5, .97, pan2=.1); fx('bells', 1315, .6, -.4, 1.12, skip=.35, pan2=0.); t = np.arange(int(.9 * SR)) / SR; put((filt(noise(.9), 60, 700) * np.linspace(0, 1, len(t)) ** 2 * 1.2).astype(F32), 1341, .3); put(riser(.75), 1368 - 22, .38)
 # ---- 10 Santa
 fx('bam', 1367.6, 1.15); put(boom(1.5, 190, 36, 3), 1368, 1.05); put(glass(1.3), 1368, .6); put(crash(.8), 1368, .4); brickS(40, 1369, .35, .24); put(shimmer(1.5), 1370, .5); put(whoosh(.7, 300, 6000), 1372, .5, -.6, .6)
 fx('bells', 1376, .4, -.2, 1.1, 1.3, 1.25); fx('bells', 1408, .36, .3, 1.1, 1.3, 1.25); fx('crowd', 1410, .7, 0, .95)
@@ -153,7 +153,7 @@ L += fftconvolve(L, ir[:, 0])[:N].astype(F32) * .13; R += fftconvolve(R, ir[:, 1
 # ------------------------------------------------------------------ voices
 BOS = 'highpass=f=55,equalizer=f=150:t=q:w=1:g=4.5,equalizer=f=2700:t=q:w=1:g=3,acompressor=threshold=0.07:ratio=4:attack=3:release=80:makeup=2.2'
 SAN = 'highpass=f=70,equalizer=f=170:t=q:w=1:g=3.5,equalizer=f=3000:t=q:w=1:g=3,equalizer=f=8500:t=q:w=1:g=2,acompressor=threshold=0.06:ratio=3.5:attack=4:release=90:makeup=2.2'
-TK = {'c1': 'a1.mp3', 's1': 'b1.mp3'}; K = tl.K; LG = {'L16a': -2.5, 'L16b': -2, 'L17': 1., 'L10': .5, 'S1': .5, 'S2': .5, 'S3': .5}
+TK = {'c1': 'a1.mp3', 's1': 'b1.mp3'}; K = tl.K; LG = {'L16a': -2., 'L16b': -1, 'L17': 1., 'L10': .5, 'S1': .5, 'S2': .5, 'S3': .5}
 voice = np.zeros((N, 2), F32); lines = []
 def rms(x): k = int(.02 * SR); q = np.sqrt((x[:len(x) // k * k].reshape(-1, k) ** 2).mean(1) + 1e-12); return np.sqrt((q[q > q.max() * .12] ** 2).mean())
 for v in tl.VO:
@@ -177,12 +177,12 @@ MU = dec(['-i', M + os.environ.get('FIN', 'f1.mp3')], 2); MU /= np.sqrt((MU[:int
 # ------------------------------------------------------------------ everything makes room for the voices
 e = np.abs(voice).max(1); k = int(.01 * SR); q = e[:N // k * k].reshape(-1, k).max(1); act = (q > .02).astype(float); g = np.zeros(len(q)); v = 0.
 for i, z in enumerate(act): v = v + (z - v) * (.55 if z > v else .07); g[i] = v
-g = np.interp(np.arange(N), np.arange(len(q)) * k, g)[:, None].astype(F32); MG, MD, SG, SD = db(-6.5), 8., db(-3.0), 4.5
+g = np.interp(np.arange(N), np.arange(len(q)) * k, g)[:, None].astype(F32); MG, MD, SG, SD = db(-5.5), 6.5, db(-3.0), 4.5
 mb = music * MG * 10 ** (-MD * g / 20); mid = filt(music, 900, 4200) * MG * 10 ** (-MD * g / 20); mb = mb - mid * .35 * g; del mid, music; sb = sfx * SG * 10 ** (-SD * g / 20); del sfx; vb = voice * db(5.); del voice; gc.collect()
 def lv(x, s, e): return 20 * np.log10(np.sqrt((x[s:e] ** 2).mean()) + 1e-9)
 for nm, s, e in lines: print(nm, '%.0f-%.0f' % (s / SR * 30, e / SR * 30), 'voice %.1f music %.1f sounds %.1f gap %.1f' % (lv(vb, s, e), lv(mb, s, e), lv(sb, s, e), lv(vb, s, e) - lv(mb + sb, s, e)))
 mix = mb + sb + vb; del mb, sb, vb; gc.collect(); mix = np.tanh(mix * .9) / .9; mix[-int(.1 * SR):] *= np.linspace(1, 0, int(.1 * SR))[:, None]
 p = subprocess.Popen([FF, '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', M + 'raw.wav'], stdin=subprocess.PIPE); p.communicate(mix.astype(F32).tobytes())
-j = subprocess.run([FF, '-hide_banner', '-i', M + 'raw.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(j[j.rindex('{'):]); print({k: j[k] for k in ('input_i', 'input_tp', 'input_lra', 'input_thresh', 'target_offset')})
+j = subprocess.run([FF, '-hide_banner', '-i', M + 'raw.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(j[j.rindex('{'):j.rindex('}') + 1]); print({k: j[k] for k in ('input_i', 'input_tp', 'input_lra', 'input_thresh', 'target_offset')})
 subprocess.run([FF, '-y', '-v', 'error', '-i', M + 'raw.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9:linear=true:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s,alimiter=limit=0.87:attack=2:release=40:level=false,aresample=48000' % (j['input_i'], j['input_tp'], j['input_lra'], j['input_thresh'], j['target_offset']), '-ar', '48000', '-c:a', 'pcm_s16le', M + 'mix.wav'], check=True)
 r = subprocess.run([FF, '-hide_banner', '-i', M + 'mix.wav', '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr; print([l.strip() for l in r.splitlines() if 'I:' in l or 'Peak:' in l or 'LRA:' in l])
