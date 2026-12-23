@@ -31,6 +31,7 @@ async def main():
       if mode=='all': pick=set(range(a0,k));ff=Film(out,n,a0)
       for i in range(k):
         if ff and not rl and i>a0 and left()<12: break
+        if ff and i>=int(os.environ.get('UPTO','9999')): break
         u=await g.evaluate("([i,d,w,h])=>__RUN.step(i,d,w,h)",[i,i in pick,w,h])
         if not u: continue
         raw=base64.b64decode(u.split(',')[1])
