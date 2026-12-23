@@ -1,6 +1,6 @@
 # run.py V W H g scenes OUT WxH test:4|all : films the scenes on the stage. all = one mp4 per scene in the folder OUT, test = one sheet OUT
 import asyncio,sys,json,os,base64,io,time,subprocess
-sys.path.insert(0,'/home/user/claude/work');sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0,os.environ.get('RP','/home/user/claude/work'));sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from playwright.async_api import async_playwright
 from PIL import Image,ImageDraw
 import road,tl;P=road.P;B=P+'bt/'

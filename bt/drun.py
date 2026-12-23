@@ -16,7 +16,7 @@ async def main():
     await g.evaluate(open(P+'hf.js').read());await g.evaluate(open(B+'stage.js').read());await g.evaluate("()=>{__ST.open(BSDrop.dbg.sc())}");await g.evaluate(open(B+'sc3.js').read())
     await g.evaluate("""([w,h])=>{const D=BSDrop.dbg,S=__ST;window.__cv=D.film(w,h);let c=null,o=null;
      const run=f=>{let n=0;while(D.S()&&!D.S().end&&!f()&&n++<6000){D.S().life=4;__go2(1,1/60)}};
-     window.__DR={begin(n){o=__SCN[n];S.clean();c={n:o.n,f0:o.f0};S.t=0;if(o.t!=null)run(()=>D.S().t>=o.t);if(o.pre)run(()=>D.S().fin1&&D.S().p.y<o.pre);o.init(c);return [o.n,+D.S().t.toFixed(2),D.S().fin1||0,Math.round(D.S().p.y)]},
+     window.__DR={begin(n){o=__SCN[n];S.clean();c={n:o.n,f0:o.f0};S.t=0;if(o.when)run(o.when);o.init(c);return [o.n,+D.S().t.toFixed(2),D.S().fin1||0,Math.round(D.S().p.y)]},
       step(i,draw){S.t+=1/30;const u=i/Math.max(1,o.n-1);if(o.real){D.S().life=4;__go2(1,o.dt)}else{const p=D.S().t}const cam=o.go(i,u,c);S.fx(1/30);if(!draw)return null;const C=D.cam();window.__noR=0;D.sc().visible=true;C.up.set(Math.sin(cam[7]||0),Math.cos(cam[7]||0),0);C.position.set(cam[0],cam[1],cam[2]);C.fov=cam[6]||50;C.lookAt(cam[3],cam[4],cam[5]);if(C.view)C.view=null;C.updateProjectionMatrix();C.updateMatrixWorld(true);D.render();window.__noR=1;return __cv.toDataURL('image/jpeg',.93)}}}""",[w,h]);print('ready %.0fs'%(time.time()-t0),flush=True)
     ims=[]
     for n in names:
