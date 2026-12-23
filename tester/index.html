@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1797989818">
+<meta name="bs-build" content="1797995685">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -8573,7 +8573,19 @@ function glbSplit(root,id){var T=THREE,H4=WH[id];if(H4==='float'){root.children.
  var est=[];if(!H4)C.forEach(function(c){parts.forEach(function(p){var a=p.g.attributes.position;for(var i=0;i<a.count;i++){var x=a.getX(i);if((x-cx)*c.x<hw-band)continue;var dz=a.getZ(i)-c.z,h=a.getY(i)-y0;
    if(Math.abs(dz)>r*.95||h>r*.6||h<H*.01)continue;var e=(dz*dz+h*h)/(2*h);if(e<r*2)est.push(e)}})});
  if(est.length>=8){est.sort(function(p,q){return p-q});var rm=est[Math.floor(est.length*.75)];r=Math.max(r*.6,Math.min(r*1.6,rm));C.forEach(function(c){c.y=y0+r})}
- function inWheel(x,y,z,c){if((x-cx)*c.x<hw-band)return false;var dy=y-c.y,dz=z-c.z;if(H4)return c.a>0&&dy*dy/(c.a*c.a)+dz*dz/(c.b*c.b)<1.06;return dy*dy+dz*dz<r*r*1.04}
+ function inWheel(x,y,z,c){if((x-cx)*c.x<hw-(c.w||band))return false;var dy=y-c.y,dz=z-c.z;if(H4)return c.a>0&&dy*dy/(c.a*c.a)+dz*dz/(c.b*c.b)<(c.e||1.06);return dy*dy+dz*dz<r*r*1.04}
+ /* some tyres are a bit bigger than my ellipse, their edge stayed on the car and the wheel looked torn: find the gap between tyre and car and cut there */
+ if(H4)C.forEach(function(c){if(!c.a)return;var h=[0,0,0,0,0,0,0,0,0,0,0],T9=0,i,q=[0,0,0,0,0,0,0,0,0];
+   parts.forEach(function(p){var a=p.g.attributes.position,idx=p.g.index?p.g.index.array:null,n=idx?idx.length:a.count;
+     for(var t=0;t<n;t+=3){var m=0,e;for(e=0;e<3;e++){var o=idx?idx[t+e]:t+e,x=a.getX(o);if((x-cx)*c.x<hw-band)break;var y=a.getY(o)-c.y,z=a.getZ(o)-c.z,d=y*y/(c.a*c.a)+z*z/(c.b*c.b);if(d>1.55)break;if(d>m)m=d;q[e*3]=x;q[e*3+1]=y;q[e*3+2]=z}
+       if(e<3)continue;var ax=q[3]-q[0],ay=q[4]-q[1],az=q[5]-q[2],bx=q[6]-q[0],by=q[7]-q[1],bz=q[8]-q[2],A=Math.hypot(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx);if(m<1.06)T9+=A;else h[Math.min(10,Math.floor((Math.sqrt(m)-1.0296)/.02))]+=A}});
+   for(i=0;i<5;i++)if(h[i]<T9*.012&&h[i+1]<T9*.012){c.e=i?Math.pow(1.03+.02*i,2):1.06;break}});
+ /* and how wide is it? What lies further inside belongs to the car, it must not turn with the wheel */
+ if(H4)C.forEach(function(c){if(!c.a)return;var h=[],i,m9=0,top=0,E9=c.e||1.06;for(i=0;i<25;i++)h.push(0);
+   parts.forEach(function(p){var a=p.g.attributes.position,idx=p.g.index?p.g.index.array:null,n=idx?idx.length:a.count,q=[0,0,0,0,0,0,0,0,0];
+     for(var t=0;t<n;t+=3){var d9=0,r9=0,e;for(e=0;e<3;e++){var o=idx?idx[t+e]:t+e,x=a.getX(o),d=hw-(x-cx)*c.x;if(d>band)break;var y=a.getY(o)-c.y,z=a.getZ(o)-c.z,r2=y*y/(c.a*c.a)+z*z/(c.b*c.b);if(r2>E9)break;r9+=r2/3;d9+=d/3;q[e*3]=x;q[e*3+1]=y;q[e*3+2]=z}
+       if(e<3||r9<.74)continue;var ax=q[3]-q[0],ay=q[4]-q[1],az=q[5]-q[2],bx=q[6]-q[0],by=q[7]-q[1],bz=q[8]-q[2];h[Math.max(0,Math.min(24,Math.floor(d9/band*24)))]+=Math.hypot(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx)}});
+   for(i=0;i<24;i++)if(h[i]>m9){m9=h[i];top=i}for(i=top;i<24&&(h[i]>m9*.09||h[i+1]>m9*.09);i++);if(i>=11&&i<23)c.w=band*(i+1.1)/24});
  var wheelGeo=C.map(function(){return []}),moved=0;
  parts.forEach(function(p){var g=p.g,a=g.attributes.position,idx=g.index?g.index.array:null,n=idx?idx.length:a.count,keep=[];var per=C.map(function(){return []});
    for(var t3=0;t3<n;t3+=3){var I=idx?[idx[t3],idx[t3+1],idx[t3+2]]:[t3,t3+1,t3+2],w=-1;
@@ -8587,7 +8599,14 @@ function glbSplit(root,id){var T=THREE,H4=WH[id];if(H4==='float'){root.children.
  parts.forEach(function(p){var m=new T.Mesh(p.body,p.m);m.castShadow=m.receiveShadow=true;root.add(m)});
  C.forEach(function(c,k){var wg=new T.Group();wg.name='glbwheel';wg.position.set(cx+c.x*(hw-band/2),c.y,c.z);var hold=new T.Object3D(),spin=new T.Group();wg.add(hold);wg.add(spin);
    var off=new T.Vector3(-wg.position.x,-wg.position.y,-wg.position.z),el=H4&&c.a?c.a/c.b:1;off.y/=el;wg.scale.y=el;/* slightly oval tyres: they turn without wobbling */
-   wheelGeo[k].forEach(function(e){var m=new T.Mesh(e.g,e.m);m.position.copy(off);m.scale.y=1/el;m.castShadow=true;spin.add(m)});root.add(wg)});
+   wheelGeo[k].forEach(function(e){var m=new T.Mesh(e.g,e.m);m.position.copy(off);m.scale.y=1/el;m.castShadow=true;spin.add(m)});if(H4&&c.a)tyreCore(wheelGeo[k],c,wg,spin);root.add(wg)});
+ /* the models are hollow behind the wheels: a dark core inside every tyre, so you never look through a wheel */
+ function tyreCore(L9,c,wg,spin){var h=[],T9=0,i;for(i=0;i<24;i++)h.push(0);
+  L9.forEach(function(e){var a=e.g.attributes.position,I=e.g.index.array;for(var t=0;t<I.length;t+=3){var A=I[t],B=I[t+1],D=I[t+2],x1=a.getX(A),y1=a.getY(A),z1=a.getZ(A),x2=a.getX(B),y2=a.getY(B),z2=a.getZ(B),x3=a.getX(D),y3=a.getY(D),z3=a.getZ(D),ym=(y1+y2+y3)/3-c.y,zm=(z1+z2+z3)/3-c.z;if(ym*ym/(c.a*c.a)+zm*zm/(c.b*c.b)<.68)continue;
+    var ax=x2-x1,ay=y2-y1,az=z2-z1,bx=x3-x1,by=y3-y1,bz=z3-z1,ar=Math.hypot(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx),d=(hw-((x1+x2+x3)/3-cx)*c.x)/band;h[Math.max(0,Math.min(23,Math.floor(d*24)))]+=ar;T9+=ar}});
+  if(!T9)return;var s9=0,d0=-1,d1=1;for(i=0;i<24;i++){s9+=h[i];if(d0<0&&s9>T9*.06)d0=i/24;if(s9>T9*.95){d1=(i+1)/24;break}}
+  var w=(d1-d0)*band;if(w<band*.15)return;var m=new T.Mesh(new T.CylinderGeometry(c.b*.9,c.b*.9,w*.52,18),glbSplit.cm||(glbSplit.cm=new T.MeshStandardMaterial({color:0x060608,roughness:.95,metalness:0})));
+  m.rotation.z=Math.PI/2;m.position.x=cx+c.x*(hw-(d0*band+w*.72))-wg.position.x;m.userData.core=1;m.receiveShadow=true;spin.add(m)}
  root.userData.split=true;return true}
 
 /* ===================== ❄️ the cars of the Frozen Heist season: three skins, one new driver, one golden driver ===================== */
@@ -8598,7 +8617,7 @@ U.frost=C+'194445_347c248d-a3f5-4c25-aafa-d0c6d8577982.glb';WH.frost=[[-.90,.50,
 U.sk34=U.blaze;U.sk35=U.frost})();
 /* made from another car: same model, new material */
 var DER={sk34:['blaze',iceMat],sk35:['frost',goldMat]};
-function derive(t,fn){var c=t.clone(),M=new Map();c.userData.der=1;c.traverse(function(o){if(!o.isMesh)return;var f=function(m){if(!M.has(m))M.set(m,fn(m));return M.get(m)};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material);o.userData.noToon=1});return c}
+function derive(t,fn){var c=t.clone(),M=new Map();c.userData.der=1;c.traverse(function(o){if(!o.isMesh||o.userData.core)return;var f=function(m){if(!M.has(m))M.set(m,fn(m));return M.get(m)};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material);o.userData.noToon=1});return c}
 var UT={value:0};
 /* 🧊 ICE BLAZE: thick clear ice, the flames froze inside. The shader looks into the car along your line of sight and adds up the fire it meets */
 function iceMat(m){var T=THREE,n=new T.MeshStandardMaterial({map:m.map,roughness:.12,metalness:0});
