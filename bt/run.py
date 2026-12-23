@@ -12,7 +12,7 @@ async def main():
   async with async_playwright() as p:
     b,g=await road.boot(p,road.W,road.H,"localStorage.setItem('bs-season-seen','1');")
     g.on('console',lambda m:print('C',m.text[:600]) if m.type in('error','warning') and not any(q in m.text for q in('carDetail','GPU stall','useProgram','ERR_','Failed to load','hfTex')) else None)
-    await g.evaluate(open(P+'hf.js').read());await g.evaluate("t=>{window.__TL=t}",json.loads(json.dumps({'sc':{s:[a,b_-a] for s,a,b_ in tl.SC},'vo':{q[0]:[q[4],q[5]] for q in tl.VO if q[0][0]=='L'}})))
+    await g.evaluate(open(P+'hf.js').read());await g.evaluate("t=>{window.__TL=t}",json.loads(json.dumps({'sc':{s:[a,b_-a] for s,a,b_ in tl.SC+tl.XS},'vo':dict({q[0]:[q[4],q[5]] for q in tl.VO if q[0][0]=='L'},**{q[0]:[q[1],q[2]] for q in tl.XV})})))
     t0=time.time();await g.evaluate("()=>{window.BSNoCards=1}")
     await g.evaluate("async ids=>{for(const i of ids)await Promise.race([new Promise(k=>{try{BSGLB.get(i,k)}catch(e){k()}}),new Promise(r=>setTimeout(r,20000))]);return 1}",os.environ.get('CARS','blaze,frost,santa,sk32,sk33,sk34,sk35').split(','))
     await g.evaluate(open(B+'stage.js').read())
