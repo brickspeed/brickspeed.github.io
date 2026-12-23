@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1797995685">
+<meta name="bs-build" content="1798015103">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -281,6 +281,7 @@ body.racing{overflow:hidden}
 .hero.racing .feel,.hero.racing .hint,.hero.racing #rgb{display:none}
 .hero.rewinding #game{filter:saturate(.25) contrast(1.15) hue-rotate(200deg)}
 .hero.glitched #game{animation:glitch .18s steps(2) infinite}
+.hum9{position:absolute;inset:0;width:100%!important;height:100%!important;pointer-events:none;filter:none!important}.hum9[hidden]{display:none}
 .sfx{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0}
 .sfx.flash{animation:sflash .5s ease-out}@keyframes sflash{0%{opacity:.85}100%{opacity:0}}
 .comic{position:absolute;left:50%;top:34%;z-index:6;pointer-events:none;font:900 italic clamp(2.6rem,10vw,5.4rem)/1 var(--display);letter-spacing:.02em;color:#ffe14a;
@@ -2946,7 +2947,7 @@ function bombResult(){var B=race.bomb,res=race.modeRes&&race.modeRes.bomb,S=B.sh
 
 /* the season: when it runs, how long is left. In the tester it is always on */
 window.BSS9=(function(){var A=Date.UTC(2026,11,23,23),B=Date.UTC(2027,0,31,23),F=Date.UTC(2026,11,26,23),TS=/\/tester\//.test(location.pathname);function tx(ms){var q=Math.max(0,ms/1000),d=Math.floor(q/86400),h=Math.floor(q%86400/3600),m=Math.floor(q%3600/60);return d>1?d+' DAYS':d===1?'1 DAY '+h+' H':h?h+' H '+m+' MIN':m+' MIN'}
- return {a:A,b:B,on:function(){var n=Date.now();return (TS||n>=A)&&n<B},left:function(){return tx(B-Date.now())},free:function(){var n=Date.now();return (TS||n>=A)&&n<F},freeLeft:function(){return tx(F-Date.now())}}})();
+ return {a:A,b:B,on:function(){var n=Date.now();return (TS||n>=A)&&n<B},left:function(){return tx(B-Date.now())},free:function(){var n=Date.now();return (TS||n>=A)&&n<F},/* 🎩 Scrooge: from 27 December until New Year */sa:F,sb:Date.UTC(2026,11,31,23),scr:function(){var n=Date.now();return n<Date.UTC(2026,11,31,23)&&(TS||n>=F)},scrLeft:function(){return tx(Date.UTC(2026,11,31,23)-Date.now())},freeLeft:function(){return tx(F-Date.now())}}})();
 /* ================= THREE PARTY MODES on the open field: 🥔 HOT POTATO, 👑 KING OF THE HILL, 🌋 FLOOR IS LAVA =================
    All are "last one standing" or "most points" games. Online the host decides (who holds the potato, points, which tile falls)
    and tells everyone; every player only reports their own fall into the lava. */
@@ -3170,7 +3171,7 @@ function lootHit(A,B,n,g,L,why){var S=race.m2;if(!B)return;var q=B.lt.splice(Mat
  (L||[]).forEach(function(e,j){S.items.push({id:e[0],k:e[1],x:e[2],z:e[3],y:lootY(e[2],e[3]),t0:t,tl:t+.62+j*.04,pop:[B.x,y+1+j*.5,B.z],h:4.5,r:Math.random()*6,own:t+.35})});
  try{puff(B.x,(B.y||0)+1,B.z,0xffffff,7,.6)}catch(e){}
  if(!q.length)return;
- if(B.me){var by=why==='crush'?'CAPTAIN CRUSH':A?carName(A):'';comic('−'+q.length+(q.length>1?' PRESENTS!':' PRESENT!'),'#ff3b4e');flash('rgba(255,40,60,.26)');toast3(by?by+' GOT YOU':'OH NO!','Get them back!');vibe9([40,30,60]);try{SND.lose()}catch(e){}}
+ if(B.me){var by=why==='crush'?'CAPTAIN CRUSH':A?carName(A):'';if(why==='dark')toast3((by||'SCROOGE')+' GRABBED IT IN THE DARK','Get it back!');comic('−'+q.length+(q.length>1?' PRESENTS!':' PRESENT!'),'#ff3b4e');flash('rgba(255,40,60,.26)');toast3(by?by+' GOT YOU':'OH NO!','Get them back!');vibe9([40,30,60]);try{SND.lose()}catch(e){}}
  else if(A&&A.me){if(lootIs(A,'santa')){comic('HO HO HO! +'+Math.min(g,q.length),'#ff5a6a');try{SND.hoho()}catch(e){}}else comic('STOLEN! +'+Math.min(g,q.length),'#ffd23c');flash('rgba(255,210,60,.18)');toast3('YOU ROBBED '+carName(B),q.length>g?'Quick, grab the rest too!':'');vibe9([25,20,25]);try{SND.steal()}catch(e){}}
  else if(A&&q.length>3)toast3(carName(A)+' ROBBED '+carName(B),q.length+' presents flew off')}
 /* which driver sits in this car? */
@@ -3189,7 +3190,7 @@ var LTNM=['MIA','TOM','KAI','ZOJA','NIK','LENA','FINN','EMA','LUCA','JAN','TINA'
 function lootDress(c,id,sk,nm){if(!c||c.me||c.human)return;var ch=charById(id);if(!ch||ch.id!==id)return;if(!c.model0)c.model0=c.model;if(!c.d0)c.d0=c.d;var spec=sk>=0&&window.BSSkinOf?window.BSSkinOf(ch,sk):Object.assign({},ch);
  try{var m=makeCarExt?makeCarExt(spec):null;if(m){m.visible=c.model.visible;if(c.model!==c.model0)scene.remove(c.model);c.model0.visible=false;scene.remove(c.model0);c.model=m;scene.add(m)}}catch(e){}c.ltCh=ch;c.d=Object.assign({},c.d0,{name:nm,hex:ch.col,color:ch.body});c.ltA=5+Math.random()*7}
 function lootCast(){/* who plays: one always has the car of the season, two are from the Christmas set */
- var ok=(window.BSChars||[]).filter(function(h){return ['x','chrono','skydrive','starter'].indexOf(h.id)<0&&h.id!==race.ch.id}),sh=function(a){return a.slice().sort(function(){return Math.random()-.5})},xm=sh(ok.filter(function(h){return ['santa','elf','reindeer','snowman'].indexOf(h.id)>=0})),fr=ok.filter(function(h){return h.id==='frost'}),ot=sh(ok.filter(function(h){return ['santa','elf','reindeer','snowman','frost'].indexOf(h.id)<0})),L=fr.concat(xm.slice(0,2),ot),nm=sh(LTNM),B=cars.filter(function(c){return !c.me&&!c.human&&!c.left});
+ var ok=(window.BSChars||[]).filter(function(h){return ['x','chrono','skydrive','starter'].indexOf(h.id)<0&&h.id!==race.ch.id&&(h.id!=='scrooge'||window.BSS9&&BSS9.scr())}),sh=function(a){return a.slice().sort(function(){return Math.random()-.5})},xm=sh(ok.filter(function(h){return ['santa','elf','reindeer','snowman'].indexOf(h.id)>=0})),fr=ok.filter(function(h){return h.id==='frost'||h.id==='scrooge'}),ot=sh(ok.filter(function(h){return ['santa','elf','reindeer','snowman','frost','scrooge'].indexOf(h.id)<0})),L=fr.concat(xm.slice(0,2),ot),nm=sh(LTNM),B=cars.filter(function(c){return !c.me&&!c.human&&!c.left});
  B=sh(B);return B.map(function(c,i){var h=L[i%L.length];var K=(window.BSSkins?window.BSSkins(h.id):[]).filter(function(q){return window.BSGLB&&BSGLB.hasSkin(q)}),s9=K.filter(function(q){return q>=32&&q!==35});if(h.id==='frost')s9=[];return [c.pid,h.id,s9.length&&Math.random()<.6?s9[0]:K.length&&Math.random()<.35?K[Math.floor(Math.random()*K.length)]:-1,nm[i]]})}
 function lootBotAb(c,dt){if(!c.ltCh||c.fx.stop>t)return;c.ltA-=dt;if(c.ltA>0)return;c.ltA=.4+Math.random()*.6;var id=c.ltCh.id,col=c.ltCh.col,near=cars.filter(function(o){return o!==c&&!o.left&&dist(o,c)<15}),tg=c.ai&&c.ai.lk==='car'?c.ai.lc:null,used=false;
  function boost(k,d,tx){fxLocal(c,'mul',k,d);tag(c,tx,col,1.4);used=true}function zap(o,k,v,d,tx){hit(o,k,v,d);tag(o,tx,col,1.4);used=true;if(o.me)toast3(carName(c)+' · '+c.ltCh.ab,'')}
@@ -3198,6 +3199,7 @@ function lootBotAb(c,dt){if(!c.ltCh||c.fx.stop>t)return;c.ltA-=dt;if(c.ltA>0)ret
  else if(id==='elf'){if(near.length)zap(near[Math.floor(Math.random()*near.length)],'mul',.55,1.7,'TANGLED')}
  else if(id==='reindeer'){if(near.length)near.forEach(function(o){zap(o,'hop',0,1.6,'HOP')})}
  else if(id==='bomber'){if(near.some(function(o){return (o.x-c.x)*Math.sin(c.a)+(o.z-c.z)*Math.cos(c.a)<-3})){addBomb(c.x-Math.sin(c.a)*3.5,c.z-Math.cos(c.a)*3.5,c.pid,col);tag(c,'TRAP',col,1.4);used=true}}
+ else if(id==='scrooge'){if(near.some(function(o){return o.lt&&o.lt.length})){humGo(c);used=true}}
  else if(id==='frost'&&typeof frostGo==='function'){if(near.length){frostGo(c);used=true}}
  else if(tg&&dist(tg,c)<34||Math.random()<.2)boost(1.34,1.9,id==='hunter'?'LOCK ON':id==='santa'?'HO HO HO':id==='snowman'?'BRRR!':'TURBO');
  if(used)c.ltA=11+Math.random()*9}
@@ -5753,7 +5755,7 @@ var RUI={ui:document.getElementById('raceui'),count:document.getElementById('cou
   gearbox:document.getElementById('gearbox'),gearn:document.getElementById('gearn'),tiltb:document.getElementById('tiltb'),result:document.getElementById('result'),
   rpos:document.getElementById('rpos'),rtime:document.getElementById('rtime'),rlist:document.getElementById('rlist'),rsub:document.getElementById('rsub')};
 var AB={ /* cooldowns in seconds, same as the race station */
-  rally:16,swap:25,chase:18,shifter:0,blaze:8,hunter:18,police:15,techno:18,bomber:20,glider:0,rewind:30,ghost:22,vampire:16,witch:14,pumpkin:26,santa:20,elf:16,reindeer:14,snowman:22,skydrive:16,chrono:22,x:24,frost:14,starter:0,glitch:14,drifter:0,neon:16,samurai:12,ninja:20,magnet:14,sumo:18,balancer:0,dj:18,latchline:12,afterburn:14,brickquake:18,stormstud:16,rebound:20,noclip:18,blastoff:0};
+  rally:16,swap:25,chase:18,shifter:0,blaze:8,hunter:18,police:15,techno:18,bomber:20,glider:0,rewind:30,ghost:22,vampire:16,witch:14,pumpkin:26,santa:20,elf:16,reindeer:14,snowman:22,skydrive:16,chrono:22,x:24,frost:14,scrooge:16,starter:0,glitch:14,drifter:0,neon:16,samurai:12,ninja:20,magnet:14,sumo:18,balancer:0,dj:18,latchline:12,afterburn:14,brickquake:18,stormstud:16,rebound:20,noclip:18,blastoff:0};
 var GEARS=[.6,.72,.84,.95,1.08];
 var defaultModel=me.model,makeCarExt=null,hoodMat=cockpit.children[0].material,hoodStuds=cockpit.children[1].material,hoodDefault=hoodMat.color.getHex();
 
@@ -5771,6 +5773,25 @@ function dist(a,b){return Math.hypot(a.x-b.x,a.z-b.z)}
 function closest(max){var b=null,bd=max||1e9;rivals().forEach(function(c){var d=dist(c,me);if(d<bd){bd=d;b=c}});return b}
 function aheadOf(c0){var b=null,bd=1e9;cars.forEach(function(c){if(c===c0)return;var d=c.prog-c0.prog;if(d>0&&d<bd){bd=d;b=c}});return b}
 function slow(c,mul,dur){c.fx.mul=mul;c.fx.mulUntil=t+dur}
+
+/* ===================== 🎩 SCROOGE's power: BAH! HUMBUG! All the lights go out: everybody else only sees what is in their headlights. In Present Heist he also takes a present from every car near him ===================== */
+var HBT=3.2,HUMD=null,HF9=null;
+function humPal(a,b){return a===b||!!(race.teams&&a&&b&&a.team===b.team)}
+function humGo(c){if(!c)return 0;var n=humOn(c);if(race.mp){var m={t:'hum',p:c.pid};if(NET.host)broadcast(m);else if(c.me)send(NET.hostConn,m)}return n}
+function humOn(c){if(!c||!race.on)return 0;var gold='#ffc93c',y=c.y||0,n=0;race.hum={o:c,u:t+HBT};
+ try{SND.humbug(c.me?1:Math.max(.4,1-dist(c,me)/160))}catch(e){}shock(c.x,y,c.z,0xffc93c,22);shock(c.x,y,c.z,0x6a55b0,11);debris(c.x,y+.5,c.z,[0xffc21a,0xffe07a,0xd99a12],10);tag(c,'BAH! HUMBUG!',gold,2.6);
+ if(c.me)comic('BAH! HUMBUG!',gold);else if(!humPal(c,me)&&!me.finished){comic('LIGHTS OUT!',gold);toast3('🎩 '+carName(c)+' YELLS BAH! HUMBUG!','Follow your headlights!');try{navigator.vibrate&&navigator.vibrate([40,30,60])}catch(e){}}
+ /* the computer cars cannot see anything either: they drive slower */
+ cars.forEach(function(o){if(humPal(c,o)||!alive(o)||o.finished)return;n++;if(o.me)return;tag(o,"I CAN'T SEE!",'#cfd6ff',2.4);if(!o.remote)fxLocal(o,'mul',.8,HBT)});
+ if(race.m2&&race.m2.kind==='loot'&&m2Auth()){var g=0;cars.forEach(function(o){if(!humPal(c,o)&&alive(o)&&dist(o,c)<17&&lootRob(c,o,1,'dark'))g++});if(c.me&&g)comic('BAH! HUMBUG! +'+g,gold)}
+ return n}
+function humClear(){race.hum=null}
+/* every picture: the black, your headlights, and his lanterns coming closer */
+function humTick(dt){var H=race.hum;if(!HUMD){if(!H||!window.BSDark)return;HUMD=window.BSDark(renderer.domElement);HF9={p:new T.Vector3(),f:new T.Vector3(),r:new T.Vector3()}}
+ var on=!!(race.on&&H&&H.u>t&&H.o&&!me.finished),own=on&&humPal(H.o,me),L=null,m=me.model;if(!on&&!HUMD.lv())return;
+ if(m){m.updateWorldMatrix(true,false);var e=m.matrixWorld.elements;HF9.p.set(e[12],e[13],e[14]);HF9.r.set(e[0],e[1],e[2]).normalize();HF9.f.set(-e[8],-e[9],-e[10]).normalize()}
+ if(on&&H.o!==me){L=[[H.o.x,(H.o.y||0)+1.5,H.o.z,2.6,.8]];var q=H.o.model;if(q&&q.top&&q.top.anim)try{q.top.anim(t,Math.max(0,(H.u-t)/HBT))}catch(x){}}
+ HUMD.tick(dt,on?1:0,own,activeCam(),HF9.p,HF9.f,HF9.r,L)}
 
 /* ===================== 🧊 FROSTBITE's power: the road behind him freezes, everybody who drives on it slides off ===================== */
 function frostGo(c){if(!c||!window.BSFrostTrail)return;frostOn(c);if(race.mp){var m={t:'frz',p:c.pid};if(NET.host)broadcast(m);else if(c.me)send(NET.hostConn,m)}}
@@ -5855,6 +5876,7 @@ function useAbility(){
   case 'blastoff':race.selfMul=2;race.selfUntil=t+2.4;race.cd=999;race.cdMax=999;race.blastUntil=t+2.4;tag(me,'BLAST OFF',col,2.4);toast3('BLAST OFF!','+100% for 2.4 s');comic('KABLAM!',col);flash('rgba(255,106,26,.5)');kick(.4,2.4);me.hit=1.2;shock(me.x,me.y||0,me.z,0xff6a1a,20);break;
   case 'skydrive':if(ARENA){glideStart(me)}else{trackGlide(me)}break;
   case 'x':xLaunch(me);break;
+  case 'scrooge':(function(){var n=humGo(me);race.selfMul=1.1;race.selfUntil=t+HBT;flash('rgba(255,201,60,.32)');toast3('BAH! HUMBUG!',n?n+(n>1?' rivals drive':' rival drives')+' in the dark':'Nobody here to scare');kick(.14,1.3)})();break;
   case 'frost':frostGo(me);race.selfMul=1.12;race.selfUntil=t+4.2;comic('FREEZE!',col);flash('rgba(160,228,255,.38)');toast3('ICE TRAIL','Everybody behind you slides off');kick(.16,1.4);break;
   case 'chrono':race.chronoUntil=t+3;rivals().forEach(function(o){tag(o,'SLOW-MO',col,3);if(o.remote)hit(o,'mul',.25,3)});toast3('SLOW TIME','The whole world runs at 1/4 speed · only you keep going');comic('TIME STOP!',col);try{chronoFx(3)}catch(e){}break;
   }
@@ -5883,7 +5905,7 @@ function afxAura(o,colr,dur,kind){AFX2.aura.push({o:o,c:colr,until:t+dur,k:kind|
 function afxIcon(o,txt,colr){var tx=canvasTex(256,128,function(c){c.font='900 italic 64px Arial';var w9=c.measureText(txt).width+22;if(w9>256)c.font='900 italic '+Math.floor(64*256/w9)+'px Arial';c.textAlign='center';c.textBaseline='middle';c.lineWidth=10;c.strokeStyle='#000';c.strokeText(txt,128,64);c.fillStyle=colr;c.fillText(txt,128,64)});
   var s=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthTest:false,toneMapped:false}));s.renderOrder=9;scene.add(s);
   FXW.push({m:s,t:t,life:1.3,upd:function(u){s.position.set(o.x,(o.y||0)+3+u*2.5,o.z);var k=u<.15?u/.15:1;s.scale.set(5*k,2.5*k,1);s.material.opacity=u>.7?(1-u)/.3:1}})}
-var AFX_MOVE={frost:'slam',blaze:'squat',hunter:'hop',police:'hop',techno:'spin',bomber:'hop',rewind:'spinBack',ghost:'float',vampire:'hop',witch:'spin',pumpkin:'hop',santa:'hop',elf:'hop',reindeer:'hop',snowman:'hop',
+var AFX_MOVE={scrooge:'slam',frost:'slam',blaze:'squat',hunter:'hop',police:'hop',techno:'spin',bomber:'hop',rewind:'spinBack',ghost:'float',vampire:'hop',witch:'spin',pumpkin:'hop',santa:'hop',elf:'hop',reindeer:'hop',snowman:'hop',
   glitch:'shake',neon:'roll',samurai:'roll',ninja:'spin',magnet:'squat',sumo:'slam',dj:'bounce',latchline:'roll',afterburn:'squat',brickquake:'slam',stormstud:'hop',rebound:'bounce',noclip:'shake',blastoff:'squat',skydrive:'roll',drifter:'spin',glider:'float'};
 var AFX_AURA={blaze:'flame',hunter:'ring',ghost:'ghost',vampire:'ring',sumo:'ring',rebound:'bubble',noclip:'ghost',blastoff:'flame',afterburn:'flame',neon:'ring',magnet:'ring',dj:'notes',brickquake:'ring',samurai:'flame',drifter:'flame',skydrive:'ring',latchline:'ring'};
 function abilityFX2(id,c,list,col){var h=hexOf(col),L=(list||[]).slice();if(c&&L.indexOf(c)<0)L.push(c);
@@ -6058,7 +6080,7 @@ function lobTick(){var on=LOBC.on&&!race.on;if(LOBC.car){var cv=on&&!!LOBC.f;LOB
 /* swap your driver in the middle of Story (the hangar) */
 window.BSSwapChar=function(ch){if(!ch||!race.on)return;try{if(GL)glideEnd(false)}catch(e){}var vis=me.model.visible;scene.remove(me.model);me.model=makeCarExt?makeCarExt(ch):me.model;me.model.visible=vis;scene.add(me.model);
  race.ch=ch;race.cd=0;race.cdMax=Math.max(1,AB[ch.id]||10);race.glide=false;hoodMat.color.setHex(ch.body);hoodStuds.color.setHex(ch.body);hero.style.setProperty('--rc',ch.col);
- RUI.alab.innerHTML=(ch.id==='shifter'?'GEARS':ch.ab)+'<small>'+(ch.id==='shifter'?'Q / E':(ch.id==='glider'?'TOGGLE':'SPACE'))+'</small>';RUI.gearbox.classList.toggle('show',ch.id==='shifter');RUI.abil.classList.remove('on');
+ RUI.alab.innerHTML=(ch.id==='shifter'?'GEARS':ch.ab)+'<small>'+(ch.id==='shifter'?'Q / E':(ch.id==='glider'?'TOGGLE':'SPACE'))+'</small>';RUI.alab.classList.toggle('lg',/\S{7}/.test(ch.ab));RUI.gearbox.classList.toggle('show',ch.id==='shifter');RUI.abil.classList.remove('on');
  me.model.position.set(me.x,me.y||0,me.z);try{shock(me.x,(me.y||0)+.3,me.z,0x3fd0ff,10);comic(ch.name+'!',ch.col);flash('rgba(63,208,255,.3)')}catch(e){}};
 
 /* diving = gaining speed: wind streaks rush past the screen edges, the view widens and a SPEED + meter pops up */
@@ -6167,7 +6189,7 @@ var _rimT=0;function rimTick(day){var A=ARENA;if(!A||!A.rim)return;var nw=perfor
 var BOTPOOL=[];
 function botRaceOn(){return race.on&&!race.m2&&!race.mp&&(race.mode==='race'||!race.mode)}
 window.__bsBotAs=function(c,id){try{BOTPOOL=window.BSChars.filter(function(h){return h.id===id}).slice();botChar(c);return !!c.bch}catch(e){return false}};window.__bsXL=function(c){try{if(c.me)useAbility();else xLaunch(c)}catch(e){}};function botChar(c){if(c.me||c.remote||c.human||!botRaceOn()||!window.BSChars)return;
-  if(!BOTPOOL.length){BOTPOOL=window.BSChars.filter(function(ch){return ch.id!=='skydrive'&&ch.id!=='chrono'&&ch.id!=='x'&&(ch.id!=='frost'||window.BSS9&&BSS9.on())&&(!race.ch||ch.id!==race.ch.id)}).sort(function(){return Math.random()-.5})}
+  if(!BOTPOOL.length){BOTPOOL=window.BSChars.filter(function(ch){return ch.id!=='skydrive'&&ch.id!=='chrono'&&ch.id!=='x'&&(ch.id!=='frost'||window.BSS9&&BSS9.on())&&(ch.id!=='scrooge'||window.BSS9&&BSS9.scr())&&(!race.ch||ch.id!==race.ch.id)}).sort(function(){return Math.random()-.5})}
   var ch=BOTPOOL.pop();if(!ch)return;var K9=window.BSSkins&&window.BSGLB?window.BSSkins(ch.id).filter(function(q){return BSGLB.hasSkin(q)&&q!==35&&(q<32||window.BSS9&&BSS9.on())}):[],spec=K9.length&&Math.random()<.45?window.BSSkinOf(ch,K9[Math.floor(Math.random()*K9.length)]):Object.assign({},ch);
   if(!c.model0)c.model0=c.model;if(!c.d0)c.d0=c.d;
   try{var m=makeCarExt?makeCarExt(spec):null;if(m){if(c.model!==c.model0)scene.remove(c.model);c.model0.visible=false;scene.remove(c.model0);c.model=m;scene.add(m)}}catch(e){console.warn('botChar',e)}
@@ -6202,6 +6224,7 @@ function botAbil(c,dt){if(!c.bch||!botRaceOn()||c.finished||c.left)return;
     case 'swap':if(ahead&&dA<45&&dA>8&&typeof swapPlaces==='function'){swapPlaces(c,ahead);tag(ahead,'SWAPPED',col,2);used=true;if(ahead.me){toast3(c.d.name+' · SWAP','You swapped places');comic('SWAPPED!',col)}}break;
     case 'bomber':var behind=cars.some(function(o){return o!==c&&!o.left&&o.prog<c.prog&&dist(o,c)<35});if(behind&&typeof addBomb==='function'){var bx=c.x-Math.sin(c.a)*3.5,bz=c.z-Math.cos(c.a)*3.5;addBomb(bx,bz,c.pid,col);tag(c,'TRAP SET',col,2);used=true}break;
     case 'rewind':if(dA<25)boost(1.3,2.5,'TIME RUSH');break;
+    case 'scrooge':if(near.length&&dist(c,me)<70||dA<24){humGo(c);used=true}break;
     case 'frost':if(near.length||cars.some(function(o){return o!==c&&!o.left&&o.prog<c.prog&&dist(o,c)<40})){frostGo(c);used=true}break;
     case 'chrono':if(dA<40||near.length){cars.forEach(function(o){if(o!==c&&!o.left&&!o.finished)hitO(o,'mul',.25,3,'1/4 SPEED')})}break;
     default:if(Math.abs(c.steer)<.15)boost(1.2,2,c.bch.ab||'BOOST')}
@@ -7177,6 +7200,12 @@ var SND=(function(){
     lose:function(){[392,330,247].forEach(function(f,i){tone(f,.24,'sawtooth',.11,f*.9,i*.11)});noise(.3,1400,180,.3,'lowpass')},
     jingle:function(){for(var i=0;i<10;i++){var f=[2093,2637,2349,3136][i%4];tone(f,.11,'triangle',.07,null,i*.1);noise(.05,6000,8200,.07,'bandpass',i*.1)}},
     crush:function(){tone(74,1.1,'sawtooth',.3,44);tone(37,1.2,'square',.16,30);noise(1,700,90,.4,'lowpass');[0,.22,.42,.62].forEach(function(d,i){tone(170-i*14,.17,'sawtooth',.2,92,.75+d);noise(.12,900,260,.16,'lowpass',.75+d)})},
+    humbug:function(v){if(!ok())return;v=v==null?1:v;var T0=ac.currentTime+.02,o=ac.createOscillator(),o2=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),n=ac.createBufferSource(),ng=ac.createGain(),q=ac.createGain(),src=ac.createGain(),out=ac.createGain(),F=[],i;
+      o.type=o2.type='sawtooth';l.type='triangle';l.frequency.value=27;lg.gain.value=.2;src.gain.value=.8;l.connect(lg);lg.connect(src.gain);q.gain.value=.5;n.buffer=noiseBuf;n.loop=true;ng.gain.value=0;o.connect(src);o2.connect(q);q.connect(src);n.connect(ng);ng.connect(src);
+      for(i=0;i<4;i++){var b=ac.createBiquadFilter(),k=ac.createGain();b.type='bandpass';b.Q.value=[4.5,7,9,10][i];k.gain.value=[1,.8,.42,.2][i];src.connect(b);b.connect(k);k.connect(out);F.push(b)}F[3].frequency.value=3500;out.gain.value=0;out.connect(master);
+      /* [time, pitch, three sounds of the mouth, loudness, breath]: BAH! … HUM-BUG! */
+      [[0,150,320,800,2300,0,0],[.03,166,420,900,2350,.5,.4],[.07,176,760,1150,2500,1.3,.08],[.27,142,800,1200,2550,1.15,.08],[.42,104,720,1150,2450,.25,.35],[.52,96,620,1150,2400,0,.3],[.60,130,620,1200,2400,.12,.8],[.67,142,640,1200,2400,1.05,.1],[.80,136,620,1150,2350,.95,.05],[.86,128,280,950,2200,.5,0],[.98,126,270,900,2200,.42,0],[1.015,126,230,700,2200,.05,0],[1.05,150,400,900,2300,.8,.35],[1.09,160,640,1180,2400,1.3,.06],[1.28,118,630,1250,2350,1.0,.05],[1.35,86,320,1700,2300,.1,0],[1.39,82,300,1800,2300,.02,0],[1.405,80,300,1850,2300,.45,1],[1.47,78,300,1800,2300,0,0]].forEach(function(e,j){var w=T0+e[0],m=j?'linearRampToValueAtTime':'setValueAtTime';o.frequency[m](e[1],w);o2.frequency[m](e[1]*1.012,w);for(var x=0;x<3;x++)F[x].frequency[m](e[2+x],w);out.gain[m](e[5]*.95*v,w);ng.gain[m](e[6]*.9,w)});
+      [o,o2,l].forEach(function(e){e.start(T0);e.stop(T0+1.55)});n.start(T0,Math.random());n.stop(T0+1.55)},
     frost:function(){noise(.7,5200,900,.3,'bandpass');[2637,3136,2093,3520,2794].forEach(function(f,i){tone(f,.16,'triangle',.07,f*.94,i*.055)});tone(180,.5,'sine',.16,70)},
     slip:function(){noise(.5,3000,700,.22,'bandpass');tone(900,.42,'sine',.1,300)},
     hoho:function(){[0,.21,.42].forEach(function(d,i){var f=[156,142,126][i];tone(f,.17,'sawtooth',.2,f*.84,d);tone(f*2.1,.13,'triangle',.1,f*1.7,d);noise(.05,1000,320,.07,'lowpass',d)})},
@@ -7469,12 +7498,12 @@ function startRace(ch,makeCar,roster,opts){
     var rv=allCars[5];allCars.forEach(function(c){if(!c.me)c.model.visible=c===rv});cars=[me,rv];rv.vmax=27.6;race.battle=true;race.rival=rv;grid=[rv,me];
   }
   race.earned=0;race.earnTxt='';try{botDiff()}catch(e){}race.chase=null;race.on=true;race.ch=ch;race.phase='intro';race.t=-(race.pre||0);race.pcs=0;race.syncAt=0;introFrom=null;RUI.count.textContent='';race.finish=[];race.cd=0;race.cdMax=Math.max(1,AB[ch.id]);race.gear=3;race.glide=false;race.selfUntil=0;race.immuneUntil=0;race.rew=null;race.hist=[];hero.classList.remove('rewinding');race.lbInit=false;race.lbSent=false;race.thist=[];race.launched=false;race.falseStart=false;race.launchPct=null;me.flyUntil=0;
-  race.bombs.forEach(function(b){scene.remove(b.mesh)});race.bombs=[];frostClear();
+  race.bombs.forEach(function(b){scene.remove(b.mesh)});race.bombs=[];frostClear();humClear();
   window.BSRacing=true;
   scene.remove(me.model);me.model=makeCarExt?makeCarExt(ch):defaultModel;scene.add(me.model);
   hoodMat.color.setHex(ch.body);hoodStuds.color.setHex(ch.body);
   hero.style.setProperty('--rc',ch.col);
-  RUI.alab.innerHTML=(ch.id==='shifter'?'GEARS':ch.ab)+'<small>'+(ch.id==='shifter'?'Q / E':(ch.id==='glider'?'TOGGLE':'SPACE'))+'</small>';
+  RUI.alab.innerHTML=(ch.id==='shifter'?'GEARS':ch.ab)+'<small>'+(ch.id==='shifter'?'Q / E':(ch.id==='glider'?'TOGGLE':'SPACE'))+'</small>';RUI.alab.classList.toggle('lg',/\S{7}/.test(ch.ab));
   RUI.gearbox.classList.toggle('show',ch.id==='shifter');RUI.gearn.textContent='G3';
   RUI.abil.classList.remove('on');RUI.result.classList.remove('show');
   hero.classList.add('racing');document.body.classList.add('racing');
@@ -7493,7 +7522,7 @@ function endRace(keepRoom){
   if(race.mp){clearHumans();if(keepRoom!==true)mpLeave(true)}
   scene.remove(me.model);me.model=defaultModel;scene.add(me.model);
   hoodMat.color.setHex(hoodDefault);hoodStuds.color.setHex(hoodDefault);
-  race.bombs.forEach(function(b){scene.remove(b.mesh)});race.bombs=[];frostClear();
+  race.bombs.forEach(function(b){scene.remove(b.mesh)});race.bombs=[];frostClear();humClear();
   cars.forEach(function(c){c.tag.visible=false;c.fx={mul:1,mulUntil:0,stop:0,lock:0,lockDir:0,inv:0,hop:0}});try{botReset()}catch(e){}
   hero.classList.remove('racing');document.body.classList.remove('racing');RUI.result.classList.remove('show');RUI.count.textContent='';
   setView('cockpit');lastInput=-10;lastLap=me.lap;lapStart=t;resize();
@@ -7835,6 +7864,7 @@ function hostData(conn,m){
   if(m.t==='st'){var c2=carByPid(conn.peer);if(c2)applyState(c2,m.s);return}
   if(m.t==='fx'){routeFx(m,conn.peer);return}
   if(m.t==='bomb'){addBomb(m.x,m.z,conn.peer,m.col);broadcast(m,conn.peer);return}
+  if(m.t==='hum'){humOn(carByPid(conn.peer));broadcast({t:'hum',p:conn.peer},conn.peer);return}
   if(m.t==='frz'){frostOn(carByPid(conn.peer));broadcast({t:'frz',p:conn.peer},conn.peer);return}
   if(m.t==='char'){var cc=charById(m.char);NET.players.forEach(function(p){if(p.pid===conn.peer&&cc){p.char=cc.id;if(m.lv!=null)p.lv=Math.max(1,cosm(m.lv,10));if(m.sk!=null)p.sk=cosm(m.sk,7);if(m.kk!=null)p.kk=cosm(m.kk,63);if(m.rp!=null)p.rp=cosm(m.rp,4000);if(m.bc)p.bc=pcCl(m.bc)}});broadcast({t:'lobby',code:NET.code,players:NET.players,opts:NET.opts});if(!race.on)renderLobby();return}
   if(m.t==='rewind'){m.name=cleanName(m.name);broadcast(m,conn.peer);takeRewind(m);return}
@@ -7910,6 +7940,7 @@ function clientData(m,code){
   if(m.t==='all'){Object.keys(m.s||{}).forEach(function(pid){if(pid===NET.myPid)return;var c=carByPid(pid);if(c)applyState(c,m.s[pid])});return}
   if(m.t==='fx'){if(m.to===NET.myPid)takeFx(m);return}
   if(m.t==='bomb'){addBomb(m.x,m.z,m.from,m.col);return}
+  if(m.t==='hum'){if(String(m.p)!==NET.myPid)humOn(carByPid(String(m.p)));return}
   if(m.t==='frz'){if(String(m.p)!==NET.myPid)frostOn(carByPid(String(m.p)));return}
   if(m.t==='rewind'){takeRewind(m);return}
   if(m.t==='swap'){takeSwap(m);return}
@@ -8063,7 +8094,7 @@ function routeFx(m,fromPid){ /* host only */
   else if(String(m.to).charAt(0)==='B'){var c=carByPid(m.to);if(c&&!c.remote)fxLocal(c,m.k,+m.v,+m.d)}
   else send(NET.conns[m.to],m);
 }
-var FXNAME={mul:'SLOWED',lock:'LOCKED',inv:'FLIPPED',stop:'FROZEN',hop:'HOP HOP',lag:'GLITCHED'};
+var FXNAME={mul:'SLOWED',lock:'LOCKED',inv:'FLIPPED',stop:'FROZEN',hop:'HOP HOP',lag:'GLITCHED',dark:'LIGHTS OUT'};
 function takeFx(m){
   try{var fxc={mul:'rgba(255,80,80,.3)',lock:'rgba(40,90,255,.35)',inv:'rgba(0,220,200,.35)',stop:'rgba(191,230,255,.45)',hop:'rgba(201,138,75,.3)',lag:'rgba(255,47,180,.35)'}[String(m.k)];if(fxc&&!(race.immuneUntil>t))flash(fxc)}catch(e){}
   if(!race.on)return;
@@ -8087,7 +8118,7 @@ function frame(now){
   var reps=race.on&&race.dz&&race.phase==='go'&&!cars.some(function(c){return alive(c)&&(c.me||c.human)})?4:1;   /* every human is out: fast forward to the end */
   requestAnimationFrame(frame);   /* first, so one bad frame can never stop the game */
   for(var sb=0;sb<sub;sb++){try{for(var rp=0;rp<reps;rp++)step(dt)}catch(e){if(!window.__bsErr){window.__bsErr=1;console.error(e)}}try{afxTick(dt*reps)}catch(e){}try{propsTick(dt*reps)}catch(e){}try{if(ARENA&&me&&(me.xr||me.xRk))xTick(me,dt*reps)}catch(e){}try{glideTick(dt*reps);glidePost(dt*reps)}catch(e){console.warn(e)}}
-  try{ctlTick();lobTick()}catch(e){}try{snowTick(raw)}catch(e){if(!window.__snowErr){window.__snowErr=1;console.warn('snow',e)}}try{xmasTick(raw)}catch(e){}try{toonTick(raw);toonPropsTick(raw)}catch(e){}try{padsTick(raw);crowdTick()}catch(e){}try{skiTick(raw)}catch(e){}try{airTick()}catch(e){}try{uiTick()}catch(e){}try{hudFix()}catch(e){}try{specTick()}catch(e){}try{sndTick(raw)}catch(e){}renderer.render(scene,activeCam());
+  try{ctlTick();lobTick()}catch(e){}try{snowTick(raw)}catch(e){if(!window.__snowErr){window.__snowErr=1;console.warn('snow',e)}}try{xmasTick(raw)}catch(e){}try{toonTick(raw);toonPropsTick(raw)}catch(e){}try{padsTick(raw);crowdTick()}catch(e){}try{skiTick(raw)}catch(e){}try{airTick()}catch(e){}try{uiTick()}catch(e){}try{hudFix()}catch(e){}try{specTick()}catch(e){}try{sndTick(raw)}catch(e){}try{humTick(raw)}catch(e){if(!window.__huE){window.__huE=1;console.warn('humbug',e)}}renderer.render(scene,activeCam());
 }
 /* low FPS: draw fewer pixels (sharpness comes back when the computer keeps up) */
 var AR={n:0,sum:0,base:0,pr:0};
@@ -8170,7 +8201,8 @@ var CH=[
  {id:'skydrive',name:'SKY DRIVE',ab:'SKY LAUNCH',a2:'launch + glide',cd:'20 s',col:'#3fd0ff',body:0xdfe6f0,set:'Future',desc:'Rockets you up above the tallest building, then the wings open and you glide like an elytra: dive to gain speed, pull up to gain height, land anywhere.'},
  {id:'chrono',name:'CHRONO',ab:'SLOW TIME',a2:'slow the world',cd:'22 s',col:'#a46bff',body:0x5a2aa8,set:'Secret',desc:'Slows the whole game to 1/4 speed for 3 seconds. Only you keep full speed.'},
  {id:'x',name:'X',ab:'ROCKET',a2:'launch + fly',cd:'24 s',col:'#ff5a1f',body:0xeef1f6,set:'Legendary',desc:'Stops on the launch pad, counts down and BLASTS OFF. Fly like a rocket with a massive speed boost, spinning all the way (tilt to dive or climb). When you land: SHOCKWAVE. Cars ahead of you get flung forward, cars behind you get knocked back. Find X in legendary chests.'},
- {id:'frost',name:'FROSTBITE',ab:'ICE TRAIL',a2:'everybody slips',cd:'14 s',col:'#5fc3f5',body:0x3f8ff0,set:'Season',desc:'He works for Captain Crush. For 4 seconds the road behind him turns to ice: everybody who drives on it slides off. Only this winter!'}
+ {id:'frost',name:'FROSTBITE',ab:'ICE TRAIL',a2:'everybody slips',cd:'14 s',col:'#5fc3f5',body:0x3f8ff0,set:'Season',desc:'He works for Captain Crush. For 4 seconds the road behind him turns to ice: everybody who drives on it slides off. Only this winter!'},
+ {id:'scrooge',name:'SCROOGE',ab:'BAH! HUMBUG!',a2:'lights out',cd:'16 s',col:'#ffc93c',body:0x1b1e2a,set:'Season',desc:'The old miser. He yells BAH! HUMBUG! and all the lights go out: for 3 seconds everybody else only sees what is in their headlights. In Present Heist he also grabs a present from every car near him.'}
 ];
 var picked=-1;   /* last character the user chose; the garage demo never changes it */
 window.BSChars=CH;window.BSCurChar=function(){return CH[picked>=0?picked:1]};
@@ -8677,13 +8709,17 @@ function fxFor(id,tpl){var T=THREE,F=FX9[id];if(!F)return null;var geo=FXG[id];i
  var q=new T.Points(geo,fxMat()),sz=new T.Vector4();q.name='skfx';q.frustumCulled=false;q.renderOrder=6;q.raycast=function(){};
  q.onBeforeRender=function(r,sc,cam){UT.value=(performance.now()/1000)%1000;r.getCurrentViewport(sz);FXM.uniforms.uP.value=sz.w*.5*cam.projectionMatrix.elements[5]};return q}
 
-function load(id,cb){if(cache[id]){cb(cache[id]);return}if(DER[id]&&U[id]){load(DER[id][0],function(t){if(!cache[id])cache[id]=derive(t,DER[id][1]);cb(cache[id])});return}if(wait[id]){wait[id].push(cb);return}var l=L();if(!l||!U[id])return;
+/* 🎩 SCROOGE is not a file: he is built from chunky parts right here, so his face, his hat and his lanterns can move */
+U.scrooge='code';var CODE={scrooge:function(){var T=THREE,g=window.BSBoss.make(8,5),root=new T.Group(),k=.55,an=g.userData.anim;g.scale.setScalar(k);root.add(g);
+ g.wheels.slice().forEach(function(q){g.remove(q);q.name='glbwheel';q.position.multiplyScalar(k);q.children[1].scale.setScalar(k);root.add(q)});root.traverse(function(o){if(o.isMesh)o.castShadow=o.receiveShadow=true});
+ root.userData.anim9=function(t,h){h=Math.max(0,Math.min(1,h||0));an(t,{a:0,h:0,sh:h})};an(0,{a:0,h:0,sh:0});return root}};
+function load(id,cb){if(cache[id]){cb(cache[id]);return}if(CODE[id]){try{cache[id]=CODE[id]()}catch(e){console.error(e);return}cb(cache[id]);return}if(DER[id]&&U[id]){load(DER[id][0],function(t){if(!cache[id])cache[id]=derive(t,DER[id][1]);cb(cache[id])});return}if(wait[id]){wait[id].push(cb);return}var l=L();if(!l||!U[id])return;
  wait[id]=[cb];l.load(U[id].indexOf('http')===0?U[id]:B+U[id]+'.glb',function(g){try{if(window.glbShrink)window.glbShrink(g.scene,512,true);cache[id]=prep(id,g.scene)}catch(e){console.error(e)}var q=wait[id];wait[id]=null;if(cache[id])q.forEach(function(f){f(cache[id])})},
   undefined,function(e){console.warn('BSGLB',id,e);wait[id]=null})}
 // wrap a procedural car g: same API (wheels, top, fly), swaps to the GLB when it is ready
-function wrap(id,g){if(!U[id]||!L())return null;var T=THREE,w=new T.Group();w.add(g);
+function wrap(id,g){if(!U[id]||!L()&&!CODE[id])return null;var T=THREE,w=new T.Group();w.add(g);
  w.wheels=(g.wheels||[]).slice();w.top=g.top;w.fly=g.fly;w.isGarage=g.isGarage;if(g.userData&&g.userData.garage)w.userData.garage=g.userData.garage;
- function put(tpl){if(g.parent===w)w.remove(g);var m=tpl.clone();m.name='glbcar';w.add(m);w.wheels.length=0;var gw=[];m.traverse(function(o){if(o.name==='glbwheel')gw.push(o)});gw.sort(function(p,q){return p.position.z-q.position.z});if(gw.length===4)gw.forEach(function(x){w.wheels.push(x)});else try{glbWheels(w,m)}catch(e){console.warn('glbWheels',e)}var nt=new T.Group();nt.anim=function(){};w.top=nt;w.fly=null;w.isGarage=false;w.userData.garage=null;w.glb=true;w.userData.fl=!!tpl.userData.fl;try{var fx9=fxFor(id,tpl);if(fx9)m.add(fx9)}catch(e){console.warn('fx9',e)}}
+ function put(tpl){if(g.parent===w)w.remove(g);var m=CODE[id]?CODE[id]():tpl.clone();m.name='glbcar';w.add(m);w.wheels.length=0;var gw=[];m.traverse(function(o){if(o.name==='glbwheel')gw.push(o)});gw.sort(function(p,q){return p.position.z-q.position.z});if(gw.length===4)gw.forEach(function(x){w.wheels.push(x)});else try{glbWheels(w,m)}catch(e){console.warn('glbWheels',e)}var nt=new T.Group();nt.anim=function(){};w.top=nt;w.fly=null;w.isGarage=false;w.userData.garage=null;w.glb=true;if(m.userData.anim9){w.isGarage=true;nt.anim=m.userData.anim9}w.userData.fl=!!tpl.userData.fl;try{var fx9=fxFor(id,tpl);if(fx9)m.add(fx9)}catch(e){console.warn('fx9',e)}}
  if(cache[id])put(cache[id]);else load(id,put);return w}
 /* spinning wheels on the GLB cars: the models are one solid mesh, so real wheels (tyre, 5-spoke rim, brake disc) are fitted over the baked ones and turn and steer like the brick cars */
 function glbWheels(w,m){var T=THREE,bx=new T.Box3().setFromObject(m),s=new T.Vector3();bx.getSize(s);var r=Math.max(.42,Math.min(.72,s.y*.25)),hw=s.x/2,hl=s.z/2,cz=(bx.min.z+bx.max.z)/2;
@@ -10748,6 +10784,8 @@ body:has(#s9P,#s9W,#psBuy,#wtPass.on,#oshop.on) #bsFCb{display:none!important}
 .pcE .pg u{position:absolute;left:0;bottom:0;height:5px;background:#fff;opacity:.85}.pcE .pg .t1{background:linear-gradient(180deg,#e39a5c,#a75c22)}.pcE .pg .t2{background:linear-gradient(180deg,#bccbe6,#7e92b8)}.pcE .pg .t3{background:linear-gradient(180deg,#ffcf3a,#e88f00)}.pcE .pg .t4{background:linear-gradient(120deg,#ff5fb0,#a24bff 52%,#35c8ff)}.pcE .pg .on{outline:3px solid #ffd23c;outline-offset:1px}.pcE .pg .on::after{content:"✓";position:absolute;right:5px;top:4px;width:16px;height:16px;border-radius:50%;background:#ffd23c;color:#0b1030;font:900 12px/16px system-ui;text-align:center}
 @media (max-width:560px){.pcE{flex-direction:column;align-items:center}}
 .bsl-top #bslLogo{display:none}
+.scArt{width:100%;height:100%;object-fit:contain;display:block}
+.abil .al.lg{transform:scale(.76)}
 #bslDrvInfo .dvAct{justify-content:center!important;text-align:center}
 @media (min-width:1100px){.bsl-top #bslLogo{display:flex}}
 @media (max-width:760px){#bslAdv span{display:none}}
@@ -11816,8 +11854,9 @@ function frostArt(){var c='#5fc3f5',dk='#1c4fa8',lt='#d8f6ff';return '<svg class
  '<g class="ceye"><path d="M28 52 L45 56 Q42 63 34 62 Q28 60 28 52Z M72 52 L55 56 Q58 63 66 62 Q72 60 72 52Z" fill="#eaffff" stroke="#0b2450" stroke-width="1.6"/><circle cx="38.5" cy="58" r="2.6" fill="#00b7ff"/><circle cx="61.5" cy="58" r="2.6" fill="#00b7ff"/></g>'+
  '<path d="M43 56 Q50 53 57 56 L56 70 Q55 84 58 92 Q50 100 43 92 Q46 84 44 70 Z" fill="'+c+'" stroke="'+dk+'" stroke-width="2.4"/><path d="M45 66 H55 M45 73 H55 M46 80 H54 M46 87 H56" stroke="'+dk+'" stroke-width="1.8" opacity=".55"/>'+
  '<path d="M33 70 Q18 74 15 90 Q14 101 25 103 Q19 96 25 88 Q31 81 41 79 Z M67 70 Q82 74 85 90 Q86 101 75 103 Q81 96 75 88 Q69 81 59 79 Z" fill="#fff6e2" stroke="#a88a5c" stroke-width="2" stroke-linejoin="round"/><path d="M34 71 Q38 74 40 79 M66 71 Q62 74 60 79" stroke="#ffc93c" stroke-width="4" fill="none"/></g></svg>'}
+function scrArt(){return '<img class="scArt" src="../season/scrooge.webp" alt="">'}
 function cdText(c){return c.cd==='passive'?'ALWAYS ON':c.cd==='once'?'ONCE PER RACE':'COOLDOWN '+c.cd}
-function rarOf(id){var i=padIdx(id);if(id==='x'||id==='frost')return 4;return i>=0?PADART.CH[i][2]:1}
+function rarOf(id){var i=padIdx(id);if(id==='x'||id==='frost'||id==='scrooge')return 4;return i>=0?PADART.CH[i][2]:1}
 function skinRow(c){var i=padIdx(c.id);if(i<0)return '';var h='<div class="bsl-skr"><button type="button" data-k="0" class="bsl-sk'+(skinIdx(c.id)<0?' on':'')+'" style="--fr:#8ea5cc"><b>NORMAL</b><small>'+c.name+'</small></button>';
  for(var k=1;k<=2;k++){var s=i*2+k-1,S=SKN[s],ow=skinOwned(s);h+='<button type="button" data-k="'+k+'" class="bsl-sk'+(skinIdx(c.id)===s?' on':'')+(ow?'':' lock')+'" style="--fr:'+FRC[S[1]]+';--c1:#'+('00000'+S[2].toString(16)).slice(-6)+'"><b>'+(ow?'':'🔒 ')+S[0]+'</b><small>'+(ow?RNAME[S[1]]:'PAD SHOP · '+SKIN_GEMS[S[1]]+' GEMS')+'</small></button>'}
  return h+'</div>'}
@@ -11827,15 +11866,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('bslDrvP
 /* where you get a season skin: the text on the button and what a tap on it does */
 function skFrom(s){var S=window.BSSeason;if(S&&S.from)return S.from(s);if(/\/tester\//.test(location.pathname))return ['TESTER: GET IT NOW',function(){s9Test(s)}];return ['THIS WINTER ONLY',function(){toast((SKN[s]?SKN[s][0]:'FROSTBITE')+' is part of the Frozen Heist season')}]}
 /* only on the test page: try the season cars without earning them */
-function s9Test(s){var d=storeData();if(s==='frost'){d.chars=d.chars||{};d.chars.frost=1}else{d.sk9=d.sk9||{};d.sk9[s]=1;if(!owned(SKO[s])){d.chars=d.chars||{};d.chars[SKO[s]]=1}}jset('bs-store',d);vib(30);unlCheck()}
+function s9Test(s){var d=storeData();if(s==='frost'||s==='scrooge'){d.chars=d.chars||{};d.chars[s]=1}else{d.sk9=d.sk9||{};d.sk9[s]=1;if(!owned(SKO[s])){d.chars=d.chars||{};d.chars[SKO[s]]=1}}jset('bs-store',d);vib(30);unlCheck()}
 function drvDraw(){var L=chars(),c0=cur(),c=(dvView&&L.filter(function(x){return x.id===dvView})[0])||c0,box=$('bslDrvList'),ban=$('bslDrvBan');
  ban.hidden=!!PROF;if(!PROF)ban.textContent='🎮 Press ONLINE on your BrickSpeed pad to bring your drivers, levels, coins and paints here. Without a pad you drive BLAZE.';
  var inf=$('bslDrvInfo'),pi=padIdx(c.id),L3=[-1].concat(skList(c.id));if(dvSel[c.id]==null)dvSel[c.id]=skinIdx(c.id);var sv=dvSel[c.id];
- var ik=c.id+'|'+sv+'|'+skinIdx(c.id)+'|'+(PROF?PROF.kn:0)+'|'+JSON.stringify(storeData().sk9||0)+'|'+level(c.id)+'|'+(function(){try{return wallet()+'/'+(storeData().pp||0)}catch(e){return ''}})();
+ var ik=c.id+'|'+(owned(c.id)?1:0)+'|'+sv+'|'+skinIdx(c.id)+'|'+(PROF?PROF.kn:0)+'|'+JSON.stringify(storeData().sk9||0)+'|'+level(c.id)+'|'+(function(){try{return wallet()+'/'+(storeData().pp||0)}catch(e){return ''}})();
  if(inf.__k!==ik){inf.__k=ik;
   var own=sv<0||skinOwned(sv),on=sv===skinIdx(c.id),fr=sv<0?'#8ea5cc':FRC[SKN[sv][1]];
   inf.style.setProperty('--dc',FRC[rarOf(c.id)]);inf.classList.toggle('sec',isSecret(c.id));
-  inf.innerHTML='<span class="bslart"></span><div class="dvCar'+(own?'':' lock')+'" style="--fr:'+fr+'"><button class="kArr l" type="button" aria-label="Previous skin">‹</button><button class="kArr r" type="button" aria-label="Next skin">›</button><div class="kNm"><b>'+(sv<0?'NORMAL':SKN[sv][0])+'</b><small>'+(sv<0?'THE CLASSIC CAR':RNAME[SKN[sv][1]])+' · '+(L3.indexOf(sv)+1)+'/'+L3.length+'</small></div><button class="dvAct'+(own?'':' buy')+'" type="button"'+(on?' disabled':'')+'>'+(on?'IN USE ✓':own?'USE THIS SKIN':sv>=32?'🔒 '+skFrom(sv)[0]:'🔒 PAD SHOP BUNDLES')+'</button>'+(S9.ts&&sv>=32&&!own?'<button type="button" class="s9t9" data-k="'+sv+'">TEST: UNLOCK</button>':'')+'</div><div class="dvTx"><b></b><span class="ab"></span><p></p><button class="bsl-btn dvGo'+(owned(c.id)?'':' lock')+'" type="button">'+(owned(c.id)?(c===c0?'RACE WITH IT':'PICK &amp; RACE'):(c.id==='x'?'🔒 FIND IT IN LEGENDARY CHESTS':c.id==='frost'?'🔒 '+skFrom('frost')[0]:'🔒 GET IT IN THE SHOP'))+'</button>'+(S9.ts&&c.id==='frost'&&!owned('frost')?'<button type="button" class="s9t9" data-k="frost">TEST: UNLOCK</button>':'')+(owned(c.id)&&(pi>=0||c.id==='frost')?'<button class="bsl-btn dvUp" type="button" style="flex-direction:column;align-items:stretch;white-space:normal;height:auto;min-height:0;padding:7px 10px;line-height:1.1;box-sizing:border-box;max-width:100%;overflow:hidden">'+(level(c.id)>=10?'⚡ ABILITY MAXED · LV 10':'<span>⚡ UPGRADE TO LV '+(level(c.id)+1)+'</span>'+upCost(c))+'</button>':'')+'</div>';
+  inf.innerHTML='<span class="bslart"></span><div class="dvCar'+(own?'':' lock')+'" style="--fr:'+fr+'"><button class="kArr l" type="button" aria-label="Previous skin">‹</button><button class="kArr r" type="button" aria-label="Next skin">›</button><div class="kNm"><b>'+(sv<0?'NORMAL':SKN[sv][0])+'</b><small>'+(sv<0?'THE CLASSIC CAR':RNAME[SKN[sv][1]])+' · '+(L3.indexOf(sv)+1)+'/'+L3.length+'</small></div><button class="dvAct'+(own?'':' buy')+'" type="button"'+(on?' disabled':'')+'>'+(on?'IN USE ✓':own?'USE THIS SKIN':sv>=32?'🔒 '+skFrom(sv)[0]:'🔒 PAD SHOP BUNDLES')+'</button>'+(S9.ts&&sv>=32&&!own?'<button type="button" class="s9t9" data-k="'+sv+'">TEST: UNLOCK</button>':'')+'</div><div class="dvTx"><b></b><span class="ab"></span><p></p><button class="bsl-btn dvGo'+(owned(c.id)?'':' lock')+'" type="button">'+(owned(c.id)?(c===c0?'RACE WITH IT':'PICK &amp; RACE'):(c.id==='x'?'🔒 FIND IT IN LEGENDARY CHESTS':c.set==='Season'?'🔒 '+skFrom(c.id)[0]:'🔒 GET IT IN THE SHOP'))+'</button>'+(S9.ts&&c.set==='Season'&&!owned(c.id)?'<button type="button" class="s9t9" data-k="'+c.id+'">TEST: UNLOCK</button>':'')+(owned(c.id)&&(pi>=0||c.set==='Season')?'<button class="bsl-btn dvUp" type="button" style="flex-direction:column;align-items:stretch;white-space:normal;height:auto;min-height:0;padding:7px 10px;line-height:1.1;box-sizing:border-box;max-width:100%;overflow:hidden">'+(level(c.id)>=10?'⚡ ABILITY MAXED · LV 10':'<span>⚡ UPGRADE TO LV '+(level(c.id)+1)+'</span>'+upCost(c))+'</button>':'')+'</div>';
   var dc=inf.querySelector('.dvCar');dc.insertBefore(dvCanvas(),dc.firstChild);dvSet(c,sv);
   inf.querySelector('.kArr.l').onclick=function(){var i=L3.indexOf(sv);dvSel[c.id]=L3[(i-1+L3.length)%L3.length];vib(6);drvDraw()};
   inf.querySelector('.kArr.r').onclick=function(){var i=L3.indexOf(sv);dvSel[c.id]=L3[(i+1)%L3.length];vib(6);drvDraw()};
@@ -11843,12 +11882,12 @@ function drvDraw(){var L=chars(),c0=cur(),c=(dvView&&L.filter(function(x){return
    var k=sv<0?0:(sv%2)+1,ks=String(PROF.ks||'0000000000000000');while(ks.length<16)ks+='0';ks=ks.slice(0,pi)+k+ks.slice(pi+1);PROF.ks=ks;jset('bs-prof',PROF);vib(10);drvDraw();draw();carSet();if(inRoom()&&window.BSMP.pickChar)window.BSMP.pickChar(chars().indexOf(cur()))};
   (function(){var up=inf.querySelector('.dvUp');if(up&&level(c.id)<10&&!inf.querySelector('.dvStats')){var st=document.createElement('div');st.className='dvStats';st.innerHTML='<span style="display:block;font:800 9px system-ui;letter-spacing:.1em;color:#b9a8ff;margin-top:2px">NEXT LEVEL</span>'+upInfo(c);up.parentNode.insertBefore(st,up)}})();
   (function(){var car=inf.querySelector('.dvCar'),go=inf.querySelector('.dvGo');if(car&&go&&!car.parentNode.classList.contains('dvMid')){var mid=document.createElement('div');mid.className='dvMid';car.parentNode.insertBefore(mid,car);mid.appendChild(car);mid.appendChild(go)}})();
-  inf.querySelector('.bslart').innerHTML=pi>=0?PADART.art(pi):(c.id==='skydrive'?skyArt():c.id==='chrono'?chronoArt():c.id==='x'?xArt():c.id==='frost'?frostArt():'');inf.querySelector('.dvTx b').textContent=c.name+'  LV '+level(c.id);inf.querySelector('.ab').textContent=RNAME[rarOf(c.id)]+' · '+c.ab+' · '+cdText(c);
-  inf.querySelector('.dvTx p').textContent=c.desc+(level(c.id)>1?' Level '+level(c.id)+': '+Math.round((1-window.BSLvK(c.id))*100)+'% shorter cooldown.':'');if(isSecret(c.id)&&!owned(c.id)){inf.querySelector('.dvTx b').textContent='???';inf.querySelector('.ab').textContent='SECRET DRIVER';inf.querySelector('.dvTx p').textContent=c.id==='chrono'?'A racer who bends time. Drive one lap of BRICK RING in 24 seconds or less in a solo race to unlock him.':'Someone is hiding somewhere in Story mode. Keep your eyes open around town…';var g0=inf.querySelector('.dvGo');if(g0)g0.textContent='🔒 SECRET';var dcv=inf.querySelector('.dvCar');if(dcv)dcv.style.filter='brightness(0)'}var upb=inf.querySelector('.dvUp');if(upb)upb.onclick=function(){var id=c.id,lv=level(id),k=osLvCost(lv),d2=storeData();if(lv>=10){toast('Max level');return}if((d2.pp||0)<k.pp){toast('You need '+(k.pp-(d2.pp||0))+' more power points · open boxes in the store');vib(30);return}if(!spend(k.c)){toast('Not enough online coins');vib(30);return}d2=storeData();d2.pp=(d2.pp||0)-k.pp;d2.lvl=d2.lvl||{};d2.lvl[id]=lv+1;jset('bs-store',d2);vib(lv+1==5||lv+1==10?[60,40,200]:[40,30,80]);toast(c.name+' is level '+(lv+1)+'!');try{drvDraw()}catch(e){}try{draw()}catch(e){}var nb=document.querySelector('.dvUp');if(nb){nb.animate([{transform:'scale(1.12)',filter:'brightness(1.8)'},{transform:'none',filter:'none'}],{duration:450})}};inf.querySelector('.dvGo').onclick=function(){if(!owned(c.id)){if(c.id==='frost'){skFrom('frost')[1]();return}toast(isSecret(c.id)?secretHint(c.id):c.name+' is locked: get it in the shop');vib(30);return}if(c!==c0&&!pickChar(L.indexOf(c)))return;drvPop(false);panel(null);draw()}}
+  inf.querySelector('.bslart').innerHTML=pi>=0?PADART.art(pi):(c.id==='skydrive'?skyArt():c.id==='chrono'?chronoArt():c.id==='x'?xArt():c.id==='frost'?frostArt():c.id==='scrooge'?scrArt():'');inf.querySelector('.dvTx b').textContent=c.name+'  LV '+level(c.id);inf.querySelector('.ab').textContent=RNAME[rarOf(c.id)]+' · '+c.ab+' · '+cdText(c);
+  inf.querySelector('.dvTx p').textContent=c.desc+(level(c.id)>1?' Level '+level(c.id)+': '+Math.round((1-window.BSLvK(c.id))*100)+'% shorter cooldown.':'');if(isSecret(c.id)&&!owned(c.id)){inf.querySelector('.dvTx b').textContent='???';inf.querySelector('.ab').textContent='SECRET DRIVER';inf.querySelector('.dvTx p').textContent=c.id==='chrono'?'A racer who bends time. Drive one lap of BRICK RING in 24 seconds or less in a solo race to unlock him.':'Someone is hiding somewhere in Story mode. Keep your eyes open around town…';var g0=inf.querySelector('.dvGo');if(g0)g0.textContent='🔒 SECRET';var dcv=inf.querySelector('.dvCar');if(dcv)dcv.style.filter='brightness(0)'}var upb=inf.querySelector('.dvUp');if(upb)upb.onclick=function(){var id=c.id,lv=level(id),k=osLvCost(lv),d2=storeData();if(lv>=10){toast('Max level');return}if((d2.pp||0)<k.pp){toast('You need '+(k.pp-(d2.pp||0))+' more power points · open boxes in the store');vib(30);return}if(!spend(k.c)){toast('Not enough online coins');vib(30);return}d2=storeData();d2.pp=(d2.pp||0)-k.pp;d2.lvl=d2.lvl||{};d2.lvl[id]=lv+1;jset('bs-store',d2);vib(lv+1==5||lv+1==10?[60,40,200]:[40,30,80]);toast(c.name+' is level '+(lv+1)+'!');try{drvDraw()}catch(e){}try{draw()}catch(e){}var nb=document.querySelector('.dvUp');if(nb){nb.animate([{transform:'scale(1.12)',filter:'brightness(1.8)'},{transform:'none',filter:'none'}],{duration:450})}};inf.querySelector('.dvGo').onclick=function(){if(!owned(c.id)){if(c.set==='Season'){skFrom(c.id)[1]();return}toast(isSecret(c.id)?secretHint(c.id):c.name+' is locked: get it in the shop');vib(30);return}if(c!==c0&&!pickChar(L.indexOf(c)))return;drvPop(false);panel(null);draw()}}
  var key=L.map(function(x){return x.id+owned(x.id)+level(x.id)}).join()+c0.id;if(box.__k===key)return;box.__k=key;box.innerHTML='';
  L.map(function(ch,i){return i}).sort(function(a,b){var ra=isSecret(L[a].id)?99:L[a].set==='Season'?-1:rarOf(L[a].id),rb=isSecret(L[b].id)?99:L[b].set==='Season'?-1:rarOf(L[b].id);return ra-rb||a-b}).forEach(function(i){var ch=L[i],pi2=padIdx(ch.id),b=document.createElement('button');b.type='button';b.className='bsl-dc'+(owned(ch.id)?'':' lock');b.style.setProperty('--dc',ch.col);b.style.setProperty('--fr',FRC[rarOf(ch.id)]);if(isSecret(ch.id))b.classList.add('sec');
   b.setAttribute('aria-pressed',ch===c0?'true':'false');b.innerHTML='<span class="bslart"></span><b></b><small></small>'+(owned(ch.id)?'<span class="lv">LV '+level(ch.id)+'</span>':'');
-  b.querySelector('.bslart').innerHTML=pi2>=0?PADART.art(pi2):(ch.id==='skydrive'?skyArt():ch.id==='chrono'?chronoArt():ch.id==='x'?xArt():ch.id==='frost'?frostArt():'');b.querySelector('b').textContent=isSecret(ch.id)&&!owned(ch.id)?'???':ch.name;b.querySelector('small').textContent=isSecret(ch.id)?'★ SECRET ★':owned(ch.id)?RNAME[rarOf(ch.id)]:'LOCKED';
+  b.querySelector('.bslart').innerHTML=pi2>=0?PADART.art(pi2):(ch.id==='skydrive'?skyArt():ch.id==='chrono'?chronoArt():ch.id==='x'?xArt():ch.id==='frost'?frostArt():ch.id==='scrooge'?scrArt():'');b.querySelector('b').textContent=isSecret(ch.id)&&!owned(ch.id)?'???':ch.name;b.querySelector('small').textContent=isSecret(ch.id)?'★ SECRET ★':owned(ch.id)?RNAME[rarOf(ch.id)]:'LOCKED';
   b.onclick=function(){dvView=ch.id;drvPop(true);vib(6);drvDraw()};box.appendChild(b)})}
 // mode + track in one place
 var MIMG2={drop:'../lv/1.webp',race:'https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261125_084143_41e79ba7-f291-4244-b476-656f837f3966.png',battle:'https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261125_084144_6868bbae-c626-42b3-8f43-57134f5f1ac1.png',tag:'https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261125_084142_6214fabe-0b9f-4e53-81aa-52215123161f.png',dozer:'https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261125_084143_3fd38e7f-77d7-4c5e-b8b3-e26f7bb356bb.png',bomb:'https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261125_084356_3dc1a45b-6470-4774-8110-26b907d4b3ce.png',potato:'https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261125_084353_c7c1027b-22a3-427a-9760-c940433dc68d.png',koth:'https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261125_084354_85948326-7957-4815-b30b-bb1977dc5f9c.png',loot:'../season/heist.webp',lava:'https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261125_084354_242343c2-92d6-42a8-a023-d14e560c35b9.png',story:'https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261125_084420_5a29a025-436f-4656-961d-145b3feb719c.png',lab:'https://d8j0ntlcm91z4.cloudfront.net/user_3Kpa9BCh8GgR0zYlkYjQ8JNSBnk/hf_20261125_084428_25bb7e8f-a540-44c3-a2a6-0dcfe2332f09.png'};function mImg(id){return MIMG2[id]||(typeof MIMG!=='undefined'&&MIMG[id])||''}
@@ -11942,7 +11981,7 @@ $('bslTutAgain').onclick=function(){panel(null);draw();setTimeout(function(){tut
 var frMsgT=0,frMsgL='';function frMsg(t){t=t||'';$('bslFrMsg').textContent=t;clearTimeout(frMsgT);if(t)frMsgT=setTimeout(function(){$('bslFrMsg').textContent=''},5000)}
 function frPop(k){var p=$('frPop');p.hidden=!k;[].forEach.call(p.querySelectorAll('section'),function(x){x.hidden=x.dataset.p!==k});$('frMine').textContent=myCode();var i=k&&p.querySelector('section:not([hidden]) input');if(i)i.focus()}
 var TC=['ROOKIE','SPEEDY','TURBO','BRICK BOSS','DRIFT KING','NO BRAKES','BRICK LEGEND','CHAMPION'];
-function artFor(id){var i=padIdx(id);if(i>=0)return PADART.art(i);if(id==='skydrive')return skyArt();if(id==='chrono')return chronoArt();if(id==='x')return xArt();if(id==='frost')return frostArt();return ''}
+function artFor(id){var i=padIdx(id);if(i>=0)return PADART.art(i);if(id==='skydrive')return skyArt();if(id==='chrono')return chronoArt();if(id==='x')return xArt();if(id==='frost')return frostArt();if(id==='scrooge')return scrArt();return ''}
 function teamDraw(){var el=$('bslTeam');if(!el)return;var n=NETo(),inr=inRoom(),L=chars(),h='',sl=[];
  if(inr)n.players.forEach(function(p){sl.push({name:p.name,char:p.char,me:p.pid===n.myPid,host:p.pid==='H',rd:p.rd,fc:p.fc&&p.fc!==myCode()?p.fc:''})});else{var c=cur();sl.push({name:myName(),char:c&&c.id,me:true,host:false,rd:true,solo:true})}
  sl.forEach(function(p){h+='<div class="bfs-slot'+(p.me?' me':'')+'">'+(p.host?'<span class="crown">👑</span>':'')+(p.me&&window.BSIconHtml?'<span class="myic2">'+window.BSIconHtml(window.BSMyIcon(),26)+'</span>':'')+'<span class="art">'+artFor(p.char)+'</span><b>'+esc(p.name||'PLAYER')+'</b><small class="'+(p.host?'h':p.rd?'y':'')+'">'+(p.solo?'YOU':p.host?'HOST':p.rd?'READY':'NOT READY')+'</small>'+(p.fc&&!p.me&&!isFriend(p.fc)?'<button class="af" type="button" data-af="'+esc(p.fc)+'" data-an="'+esc(p.name)+'">+ FRIEND</button>':'')+'</div>'});
@@ -13623,7 +13662,7 @@ return {make:make,env:env,PAL:PAL,lin:lin,rb:rb,ext:ext,bShape:bShape,star:star,
    Faces -z. userData.anim(t, state) moves claws, drills, rings; state.a = angry (0-1), state.h = just hit (0-1) */
 window.BSBoss=(function(){var T=window.THREE,X=window.BSBox3;if(!T||!X)return null;var PI=Math.PI,OUT=null;
 /* c body, d dark side, l light top, a second colour, g glow, k dark parts */
-var PAL=[{c:0xe5484d,d:0x8f1f2a,l:0xff7b6b,a:0xffd23c,g:0x7dffea,k:0x2a1c24},{c:0xf28a1c,d:0x9c4208,l:0xffb84a,a:0x3a2a5a,g:0x9dff3a,k:0x2a1a14},{c:0x4aa8f0,d:0x1c5cb0,l:0xa8e2ff,a:0xffffff,g:0x6af0ff,k:0x16244a},{c:0x9a3cff,d:0x4a14a8,l:0xd07aff,a:0x19e0ff,g:0xff4fd8,k:0x140c30},{c:0x3a3038,d:0x1a1216,l:0x5c4a50,a:0xff5a1f,g:0xffb01a,k:0x120c0e},{c:0x3fbf4f,d:0x17702f,l:0x86ea6a,a:0xd8572a,g:0xc8ff3a,k:0x16261c},{c:0xe8ecf6,d:0x8d97b4,l:0xffffff,a:0xffb81a,g:0x5ad8ff,k:0x262c3e},{c:0x5a1ec8,d:0x260a6a,l:0x8a4cff,a:0xffc21a,g:0xff5af0,k:0x0c0620}];
+var PAL=[{c:0xe5484d,d:0x8f1f2a,l:0xff7b6b,a:0xffd23c,g:0x7dffea,k:0x2a1c24},{c:0xf28a1c,d:0x9c4208,l:0xffb84a,a:0x3a2a5a,g:0x9dff3a,k:0x2a1a14},{c:0x4aa8f0,d:0x1c5cb0,l:0xa8e2ff,a:0xffffff,g:0x6af0ff,k:0x16244a},{c:0x9a3cff,d:0x4a14a8,l:0xd07aff,a:0x19e0ff,g:0xff4fd8,k:0x140c30},{c:0x3a3038,d:0x1a1216,l:0x5c4a50,a:0xff5a1f,g:0xffb01a,k:0x120c0e},{c:0x3fbf4f,d:0x17702f,l:0x86ea6a,a:0xd8572a,g:0xc8ff3a,k:0x16261c},{c:0xe8ecf6,d:0x8d97b4,l:0xffffff,a:0xffb81a,g:0x5ad8ff,k:0x262c3e},{c:0x5a1ec8,d:0x260a6a,l:0x8a4cff,a:0xffc21a,g:0xff5af0,k:0x0c0620},{c:0x2b2f42,d:0x171924,l:0x4a5069,a:0xffc21a,g:0xffc65a,k:0x12141d}];
 function rb(w,h,d,r,s){return X.rb(w,h,d,r==null?Math.min(w,h,d)*.18:r,s||1)}
 function cy(a,b,h,n){return new T.CylinderGeometry(a,b,h,n||14).toNonIndexed()}
 function sp(r,n){return new T.SphereGeometry(r,n||14,Math.round((n||14)*.7)).toNonIndexed()}
@@ -13632,7 +13671,7 @@ function to(R,r,a,n){return new T.TorusGeometry(R,r,7,n||20,a||PI*2).toNonIndexe
 function om(w){var m=new T.ShaderMaterial({side:T.BackSide,uniforms:{w:{value:w||.055}},vertexShader:'uniform float w;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*w;gl_Position=projectionMatrix*p;}',fragmentShader:'void main(){gl_FragColor=vec4(.043,.05,.13,1.);}'});return m}
 function make(w,k){var P=PAL[w],G=new T.Group(),U={},L=[],GL=[],W=[],an=[],big=k===4,c=P.c,d=P.d,l=P.l,a=P.a,g=P.g,kk=P.k,wh=0xffffff,bl=0x0d1020,st=0x8e98ac;
  var body=new T.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.06}),glow=new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}),line=om(big?.075:.06);U.body=body;U.glow=glow;U.line=line;
- var add=function(par,LL,noLine){var ge=X.join(LL),m=new T.Mesh(ge,body);par.add(m);if(!noLine){var o=new T.Mesh(ge,line);o.userData.ol=1;par.add(o)}return m},gl=function(par,LL){var m=new T.Mesh(X.join(LL),glow);par.add(m);return m},part=function(x,y,z,par){var q=new T.Group();q.position.set(x,y,z);(par||G).add(q);return q};
+ var add=function(par,LL,noLine){var ge=X.join(LL),m=new T.Mesh(ge,body);par.add(m);if(!noLine&&k!==5){var o=new T.Mesh(ge,line);o.userData.ol=1;par.add(o)}return m},gl=function(par,LL){var m=new T.Mesh(X.join(LL),glow);par.add(m);return m},part=function(x,y,z,par){var q=new T.Group();q.position.set(x,y,z);(par||G).add(q);return q};
  /* fat tyres with studs: every wheel is a group [axle, turning part] like the wheels of the cars */
  var wheel=function(x,z,r,wd,sp9){var q=new T.Group(),t=new T.Group(),V=[[cy(r,r,wd,20),0x1b1e2a,{rz:PI/2}],[cy(r*.62,r*.62,wd*1.1,16),sp9?a:c,{rz:PI/2,top:l}],[cy(r*.26,r*.26,wd*1.28,10),a===wh?st:a,{rz:PI/2}]],i,n=11;for(i=0;i<n;i++){var b=i/n*PI*2;V.push([rb(wd*1.06,r*.24,r*.34,.05),0x2b3042,{x:0,y:Math.cos(b)*r*.98,z:Math.sin(b)*r*.98,rx:b}])}for(i=0;i<5;i++){b=i/5*PI*2;[-1,1].forEach(function(s){V.push([sp9?co(r*.13,r*.42,6):cy(r*.08,r*.08,.1,8),sp9?0xdfe6f4:wh,{x:s*(wd*.56+(sp9?r*.16:0)),y:Math.cos(b)*r*.42,z:Math.sin(b)*r*.42,rz:-s*PI/2}])})}
   add(t,V);q.add(new T.Object3D());q.add(t);q.position.set(x,r,z);G.add(q);W.push(q);return q};
@@ -13688,7 +13727,33 @@ function make(w,k){var P=PAL[w],G=new T.Group(),U={},L=[],GL=[],W=[],an=[],big=k
  function(){V=[[rb(3.6,1.5,5.4,.34,2),d,{y:2,z:.7,top:c}],[rb(2.9,.5,5.4,.16),kk,{y:1.1,z:.6}],[rb(3.9,.3,.6,.1),gold,{y:2.6,z:-.6}],[rb(3.9,.3,.6,.1),gold,{y:2.6,z:2.6}]];[-1,1].forEach(function(s){V.push([rb(2.6,.42,2.3,.18),c,{x:s*2.5,y:2.7,z:1.9,ry:-s*.5,rz:s*.42,top:l}],[co(.55,2.9,4),a,{x:s*4,y:3.7,z:2.8,rx:.6,rz:-s*.8}],[co(.4,2.2,4),a,{x:s*3.2,y:2.8,z:.8,rx:-.9,rz:-s*.7}],[co(.44,2,5),0xff7af0,{x:s*.85,y:3.1,z:3.4,rx:.55,rz:-s*.25,top:0xffd0ff}],[co(.32,1.5,5),0xff7af0,{x:s*1.5,y:2.8,z:3,rx:.4,rz:-s*.6,top:0xffd0ff}])});add(G,V);
   H=part(0,2.75,-2.3);V=[[rb(3.3,1.9,2.2,.4,2),c,{y:.1,top:l}],[rb(2.1,1,1.6,.26),d,{y:-.62,z:-1.05,rx:.2,top:c}],[rb(3.6,.5,1.1,.18),gold,{y:1.05,z:-.35}],[sp(.27,10),0xff3a6a,{y:1.08,z:-.95}],[sp(.18,8),0x5af0ff,{x:-.95,y:1.08,z:-.9}],[sp(.18,8),0x5af0ff,{x:.95,y:1.08,z:-.9}]];for(i=0;i<5;i++)V.push([co(.34,i===2?1.7:1.3-Math.abs(i-2)*.1,4),gold,{x:(i-2)*.72,y:1.75+(i===2?.2:0),z:-.35,ry:PI/4,rz:-(i-2)*.1}]);[-1,1].forEach(function(s){V.push([co(.3,1.7,5),0xe9ddff,{x:s*1.85,y:.2,z:-.5,rz:-s*1.05,rx:-.7}])});add(H,V);eyes(H,.78,.18,-1.08,.92,.02,0xff5af0);teeth(H,6,1.9,-.55,-1.92,.46,false);an.push(function(t,s){H.rotation.z=Math.sin(t*1.7)*.05;H.rotation.x=s.a*.14-(s.sh||0)*.3});
   /* the hole itself */q=part(0,4.75,1.7);q.scale.setScalar(1.22);add(q,[[sp(1.28,24),0x05020c,{}]],true);var hm=new T.MeshBasicMaterial({color:0xff7af0,transparent:true,opacity:.5,side:T.BackSide,depthWrite:false,toneMapped:false}),hl=new T.Mesh(new T.SphereGeometry(1.62,24,16),hm);q.add(hl);var r1=part(0,0,0,q),r2=part(0,0,0,q);add(r1,[[to(2.05,.17,PI*2,38),gold,{rx:PI/2}]]);gl(r1,[[to(1.72,.07,PI*2,34),0xff5af0,{rx:PI/2}],[sp(.26,10),0x7dffea,{x:2.05}],[sp(.2,10),0xffe45a,{x:-2.05}]]);add(r2,[[to(2.5,.1,PI*2,40),0x8a4cff,{rx:PI/2}]]);r1.rotation.set(.45,0,.3);an.push(function(t,s){r1.rotation.y=t*(1.8+4*s.a);r2.rotation.set(1.1+Math.sin(t*.8)*.3,t*1.2,.4);hl.scale.setScalar(1+.07*Math.sin(t*5)+(s.sh||0)*.3)});
-  gl(G,[[rb(.12,.18,4.2,.05),0xff5af0,{x:-1.66,y:1.75,z:.4}],[rb(.12,.18,4.2,.05),0xff5af0,{x:1.66,y:1.75,z:.4}]]);wheel(-2.1,-.9,1.14,.9,1);wheel(2.1,-.9,1.14,.9,1);wheel(-2.1,2.5,1.24,.96,1);wheel(2.1,2.5,1.24,.96,1)}];
+  gl(G,[[rb(.12,.18,4.2,.05),0xff5af0,{x:-1.66,y:1.75,z:.4}],[rb(.12,.18,4.2,.05),0xff5af0,{x:1.66,y:1.75,z:.4}]]);wheel(-2.1,-.9,1.14,.9,1);wheel(2.1,-.9,1.14,.9,1);wheel(-2.1,2.5,1.24,.96,1);wheel(2.1,2.5,1.24,.96,1)},
+ /* 8 SCROOGE: the old miser from the book. A long cold nose, frosty eyebrows, a top hat, lanterns and an iron safe with all his gold */
+ function(){var sk=0xf0b78c,sd=0xc98262,sl=0xffd6b0,hr=0xf4f8ff,hs=0xb9c8e6,co1=0x171923,co2=0x343949,red=0xb0203c,rd=0x741428,iron=0x66708c,idk=0x353b50,br=[],lan=[],tail=[],hat,dial,HY=1.5;
+  /* the black car */V=[[rb(3.3,1.5,4.5,.44,3),co1,{y:2.12,z:1.3,top:co2}],[rb(2.8,.62,5.7,.2),kk,{y:1.12,z:.5}],[rb(3.44,.16,4.6,.07),gold,{y:1.6,z:1.3}],[rb(3.44,.16,4.6,.07),gold,{y:2.74,z:1.3}],[rb(4.9,.24,1.7,.1),co1,{y:.98,z:.65}],[rb(4.98,.1,1.6,.04),gold,{y:1.13,z:.65}]];
+  [-1,1].forEach(function(s){V.push([to(1.3,.16,PI,18),co1,{x:s*2.12,y:1.05,z:-1.45,ry:PI/2,sz:3.1,top:co2}],[to(1.3,.05,PI,18),gold,{x:s*2.6,y:1.05,z:-1.45,ry:PI/2}],[to(1.56,.17,PI,20),co1,{x:s*2.12,y:1.2,z:2.75,ry:PI/2,sz:3,top:co2}],[to(1.56,.05,PI,20),gold,{x:s*2.61,y:1.2,z:2.75,ry:PI/2}]);
+   /* coins on the step */for(i=0;i<4;i++)V.push([cy(.26,.26,.11,14),i%2?0xffd75e:gold,{x:s*2.12,y:1.24+i*.115,z:.35+(i%2)*.05}]);for(i=0;i<2;i++)V.push([cy(.26,.26,.11,14),i%2?0xffd75e:gold,{x:s*2.1,y:1.24+i*.115,z:.98}])});
+  /* the grille, the bumper and a chain with a lock */V.push([rb(1.9,.95,.42,.16),gold,{y:1.3,z:-2.55}],[rb(1.6,.7,.1,.05),bl,{y:1.3,z:-2.74}],[rb(4.2,.3,.36,.12),iron,{y:.74,z:-2.95,top:0xa9b3cc}]);for(i=0;i<6;i++)V.push([rb(.1,.72,.1,.04),0xffd75e,{x:(i-2.5)*.27,y:1.3,z:-2.8}]);
+  for(i=0;i<11;i++){var u9=(i-5)/5;V.push([to(.17,.055,PI*2,10),iron,{x:u9*1.85,y:.98+u9*u9*.5-.2,z:-3.2+Math.abs(u9)*.12,ry:i%2?PI/2:0,rx:i%2?0:.2,sx:1.25}])}V.push([rb(.56,.5,.28,.1),gold,{y:.46,z:-3.24,top:0xffe07a}],[rb(.12,.2,.1,.03),bl,{y:.44,z:-3.4}]);add(G,V);
+  /* sacks and gold on the roof */V=[];[[-.86,3.28,.5,.66,.2],[.8,3.24,.42,.62,-.3],[0,3.2,1.12,.6,0]].forEach(function(e,n){V.push([sp(e[3],14),0xb98a52,{x:e[0],y:e[1],z:e[2],sy:.92,top:0xe8c48c}],[co(e[3]*.5,.5,10),0xd9b078,{x:e[0]+e[4]*.3,y:e[1]+e[3]*1.02,z:e[2],rx:PI,rz:e[4]}],[to(e[3]*.24,.07,PI*2,12),red,{x:e[0]+e[4]*.15,y:e[1]+e[3]*.84,z:e[2],rx:PI/2}],[cy(e[3]*.42,e[3]*.42,.1,16),gold,{x:e[0]*1.62,y:e[1],z:e[2]+(n===2?.0:0),rz:PI/2,sy:n===2?0.01:1}])});
+  for(i=0;i<13;i++){var b9=i*2.4;V.push([cy(.24,.24,.09,12),i%3?gold:0xffe07a,{x:Math.sin(b9)*1.25,y:2.92+(i%3)*.05,z:.85+Math.cos(b9)*.7,rx:(i%4)*.22,rz:(i%3-1)*.3}])}add(G,V);
+  /* the iron safe */V=[[rb(2.5,2,1.5,.18,2),idk,{y:3.72,z:2.75,top:iron}],[rb(2.66,.2,1.66,.08),gold,{y:2.86,z:2.75}],[rb(2.66,.2,1.66,.08),gold,{y:4.62,z:2.75}],[rb(1.9,1.4,.16,.08),iron,{y:3.74,z:3.52,top:0x9aa5c2}],[rb(.22,.34,.24,.06),gold,{x:-1.0,y:4.12,z:3.56}],[rb(.22,.34,.24,.06),gold,{x:-1.0,y:3.36,z:3.56}],[rb(2.3,.12,1.3,.05),wh,{y:4.76,z:2.75}],[sp(.42,10),wh,{x:-.6,y:4.76,z:2.6,sy:.42}],[sp(.5,10),wh,{x:.45,y:4.76,z:2.9,sy:.4}]];for(i=0;i<4;i++)V.push([sp(.09,8),gold,{x:(i%2?1:-1)*.8,y:3.74+(i<2?.56:-.56),z:3.62}]);add(G,V);
+  dial=part(.05,3.74,3.72);V=[[to(.44,.075,PI*2,20),gold,{}],[cy(.17,.17,.2,12),0xffe07a,{rx:PI/2}]];for(i=0;i<5;i++){b9=i/5*PI*2;V.push([rb(.09,.62,.09,.03),gold,{x:Math.sin(b9)*.3,y:Math.cos(b9)*.3,rz:-b9}],[sp(.11,8),0xffe07a,{x:Math.sin(b9)*.62,y:Math.cos(b9)*.62}])}add(dial,V);
+  /* old carriage lanterns */[-1,1].forEach(function(s){var L9=part(s*2.32,3.22,-1.95);V=[[cy(.08,.1,.7,8),gold,{y:-.62}],[rb(.72,.14,.72,.05),kk,{y:-.36}],[rb(.72,.12,.72,.05),kk,{y:.38}],[co(.62,.46,4),co1,{y:.66,ry:PI/4,top:co2}],[to(.15,.05,PI*2,10),gold,{y:.98}],[co(.4,.16,4),wh,{y:.86,ry:PI/4}]];for(i=0;i<4;i++)V.push([rb(.09,.74,.09,.03),gold,{x:(i%2?1:-1)*.29,y:0,z:(i<2?1:-1)*.29}]);add(L9,V);var f9=part(0,-.02,0,L9);gl(f9,[[rb(.44,.6,.44,.12),0xffb43a,{}],[sp(.2,10),0xfff2c0,{y:-.02,z:-.16,sy:1.5}]]);lan.push(f9)});
+  /* the head */H=part(0,3.05,-1.75);V=[[rb(2.7,2.45,2.2,.86,4),sk,{y:.12,top:sl}],[co(.34,1.75,14),sk,{y:-.16,z:-1.88,rx:-PI/2-.24,top:0xee7a66}],[sp(.13,12),0xee7a66,{y:-.345,z:-2.62}],[sp(.36,12),sk,{y:.04,z:-1.05}],[sp(.2,10),sk,{x:-.24,y:-.1,z:-1.16}],[sp(.2,10),sk,{x:.24,y:-.1,z:-1.16}]];
+  [-1,1].forEach(function(s){V.push([sp(.46,12),0xf2937a,{x:s*.92,y:-.36,z:-.86,sz:.6}],[to(.4,.08,PI,12),sd,{x:s*.62,y:.26,z:-1.1,rz:PI}],
+   /* white whiskers and wild hair */[rb(.5,1.5,1.05,.24),hr,{x:s*1.4,y:-.3,z:-.42,rz:s*.06,top:hr}],[co(.36,1.1,7),hr,{x:s*1.5,y:-.95,z:-.8,rx:PI+.5,rz:s*-.32}],[co(.3,.95,7),hs,{x:s*1.62,y:-.7,z:-.3,rx:PI+.1,rz:s*-.55}],[co(.3,1,7),hr,{x:s*1.72,y:.5,z:.1,rz:-s*1.5}],[co(.28,.9,7),hs,{x:s*1.66,y:.86,z:.45,rz:-s*1.25,rx:.4}],[co(.28,.95,7),hr,{x:s*1.66,y:.12,z:.5,rz:-s*1.75,rx:.3}],
+   /* a mouth that hangs down */[rb(.86,.2,.5,.09),sd,{x:s*.36,y:-.82,z:-.98,rz:-s*.3}]) });
+  V.push([rb(1.4,.5,.4,.12),0x3a0a12,{y:-.98,z:-.84}],[rb(.24,.3,.14,.05),0xfff0b4,{x:-.3,y:-.93,z:-1.06,rz:.1}],[rb(.2,.24,.14,.05),0xffe9a0,{x:.14,y:-.9,z:-1.06,rz:-.12}],[rb(2.3,1,.6,.26),hs,{y:.15,z:1.0,top:hr}]);add(H,V);
+  /* eyes: half asleep, always angry */[-1,1].forEach(function(s){add(H,[[sp(.45,14),0xfffbe6,{x:s*.62,y:.42,z:-.96,sz:.62}]]);gl(H,[[sp(.21,12),0xffb01e,{x:s*.52,y:.36,z:-1.2,sz:.5}]]);add(H,[[sp(.11,10),bl,{x:s*.5,y:.36,z:-1.3,sz:.5}],[sp(.51,14),sd,{x:s*.62,y:.66,z:-.93,sy:.62,sz:.72,rz:s*.22}]],true);
+   var b8=part(s*.66,.94,-1.2,H);V=[[rb(1.1,.36,.52,.17),hr,{rz:s*.3}],[rb(.66,.3,.46,.14),hr,{x:s*.28,y:.24,z:.04,rz:s*.5}],[co(.2,.75,7),hr,{x:s*.66,y:.36,z:-.02,rz:-s*.9}],[co(.17,.6,7),hs,{x:s*.6,y:.14,z:-.1,rz:-s*1.25}]];for(i=0;i<3;i++)V.push([co(.065,.3+(i%2)*.14,5),0xbfeaff,{x:s*(-.26+i*.25),y:-.22+i*.075,z:-.16,rx:PI}]);add(b8,V);br.push(b8)});
+  /* the jaw with a thin beard */q2=part(0,-1.02,-.15,H);add(q2,[[rb(1.8,.52,1.5,.24),sk,{y:-.2,z:-.36}],[sp(.34,12),sk,{y:-.28,z:-1.0,sy:.8}],[rb(.2,.26,.14,.05),0xfff0b4,{x:.36,y:.1,z:-.86,rz:.08}],[co(.34,1.2,9),hr,{y:-.86,z:-1.22,rx:PI+.42}],[co(.2,.75,7),hs,{x:-.32,y:-.66,z:-1.08,rx:PI+.4,rz:.3}],[co(.2,.75,7),hs,{x:.32,y:-.66,z:-1.08,rx:PI+.4,rz:-.3}]]);
+  /* the scarf */V=[];for(i=0;i<2;i++)V.push([to(1.3+.06*i,.24,PI*2,24),i?rd:red,{y:1.86-i*.34,z:-1.12,rx:PI/2,sx:1.08}]);add(G,V);var pr=part(1.5,1.86,-.7);pr.rotation.y=.3;for(i=0;i<4;i++){var sg=part(0,0,i?.62:0,pr);add(sg,[[rb(.24,.62,.7,.09),i%2?rd:red,{z:.32}]]);tail.push(sg);pr=sg}
+  /* the top hat, a bit crooked, snow on top */hat=part(0,1.5,.12,H);V=[[cy(1.86,1.86,.17,32),co1,{}],[to(1.82,.13,PI*2,32),co2,{y:.06,rx:PI/2}],[cy(1.24,1.16,1.2,28),co1,{y:.62}],[cy(1.42,1.24,1.15,28),co1,{x:.05,y:1.7,rz:-.05,top:co2}],[cy(1.25,1.22,.5,28),red,{y:.38}],[rb(.76,.62,.18,.07),gold,{y:.38,z:-1.2}],[rb(.42,.3,.22,.05),rd,{y:.38,z:-1.21}],[to(1.4,.1,PI*2,28),co2,{x:.09,y:2.26,rx:PI/2,ry:0}],[cy(1.3,1.38,.2,26),wh,{x:.1,y:2.33}],[sp(.6,12),wh,{x:-.35,y:2.38,z:.1,sy:.42}],[sp(.5,12),wh,{x:.55,y:2.38,z:-.25,sy:.4}],[sp(.38,10),wh,{x:-1.5,y:.1,z:-.4,sy:.34}],[sp(.3,10),wh,{x:-1.25,y:.1,z:-.95,sy:.34}],[sp(.36,10),wh,{x:1.5,y:.1,z:.5,sy:.34}]];add(hat,V);if(k===5){hat.scale.y=.66;HY=1.42}
+  /* thin old wheels with gold spokes */var old=function(x,z,r,wd){var q=new T.Group(),t=new T.Group(),V=[[to(r*.85,r*.15,PI*2,28),0x1c1f2b,{ry:PI/2,sz:wd/(r*.3)}],[to(r*.7,r*.05,PI*2,28),0xf6eeda,{ry:PI/2,sz:wd*1.04/(r*.1)}],[to(r*.62,r*.05,PI*2,24),gold,{ry:PI/2,sz:wd*.7/(r*.1)}],[cy(r*.2,r*.2,wd*1.1,14),gold,{rz:PI/2}],[cy(r*.1,r*.1,wd*1.3,10),red,{rz:PI/2}]],i;for(i=0;i<5;i++)V.push([rb(.12,r*1.26,.12,.04),0xffd75e,{rx:i/5*PI}]);add(t,V);q.add(new T.Object3D());q.add(t);q.position.set(x,r,z);G.add(q);W.push(q)};
+  old(-2.12,-1.45,1.05,.72);old(2.12,-1.45,1.05,.72);old(-2.12,2.75,1.26,.8);old(2.12,2.75,1.26,.8);
+  an.push(function(t,s){var sh=s.sh||0,m=Math.max(0,Math.sin(t*.9))*Math.abs(Math.sin(t*8.5));q2.rotation.x=-(.02+m*.09+s.a*.1+sh*.6);H.rotation.x=Math.sin(t*1.3)*.03+sh*.16;H.rotation.z=Math.sin(t*.8)*.045;hat.position.y=HY+sh*.75;hat.rotation.z=.09+Math.sin(t*1.9)*.02-sh*.25;hat.rotation.x=.09-sh*.2;
+   br.forEach(function(b,n){var k=n?1:-1;b.rotation.z=k*(.04*Math.sin(t*1.1)+s.a*.2+sh*.15);b.position.y=.94-s.a*.09+Math.max(0,Math.sin(t*.7))*.05});lan.forEach(function(e,n){var f=1+.08*Math.sin(t*13+n*2)+.06*Math.sin(t*23+n);e.scale.set(f,f*1.03,f)});dial.rotation.z=t*.8;tail.forEach(function(e,n){e.rotation.y=(n?0:.1)+Math.sin(t*4-n*.9)*(.12+n*.05);e.rotation.x=Math.sin(t*3-n)*.06})})}];
 
  if(k===0){/* SPIKE: low and wide, a roller full of spikes in front */
   V=[[rb(3.1,.9,4.3,.24),d,{y:1.15,z:.35,top:c}],[rb(2.3,.8,2.2,.26),c,{y:1.85,z:.55,top:l}],[rb(3.5,.36,1.2,.14),kk,{y:.95,z:.4}],[rb(.4,.4,1.7,.1),st,{x:-1.62,y:1,z:-1.9}],[rb(.4,.4,1.7,.1),st,{x:1.62,y:1,z:-1.9}],[rb(2.9,.26,1,.1),a,{y:2.5,z:2.2,rx:-.18}],[rb(.2,.8,.5,.06),kk,{x:-1,y:2.05,z:2.2}],[rb(.2,.8,.5,.06),kk,{x:1,y:2.05,z:2.2}]];studs(V,0,2.25,.9,3,2,.62,l);for(i=0;i<4;i++)V.push([co(.2,.62,6),0xe8edf8,{x:(i-1.5)*.62,y:2.5,z:-.2+Math.abs(i-1.5)*.12,rx:-.3}]);add(G,V);eyes(G,.62,1.86,-.62,.72,.12);
@@ -13711,7 +13776,7 @@ function make(w,k){var P=PAL[w],G=new T.Group(),U={},L=[],GL=[],W=[],an=[],big=k
   gl(G,[[rb(1.7,.16,.12,.05),g,{y:2.02,z:-2.1}]]);wheel(-1.5,-1.35,1.12,.86);wheel(1.5,-1.35,1.12,.86);wheel(-1.5,1.5,1.12,.86);wheel(1.5,1.5,1.12,.86)}
  else BIG[w]();
  function hull(y,z,len,wd){return [[rb(wd,1.1,len,.26),d,{y:y,z:z,top:c}],[rb(wd+.5,.42,len*.86,.16),kk,{y:y-.62,z:z}]]}
- G.wheels=W;U.anim=function(t,s){s=s||{a:0};for(var i=0;i<an.length;i++)an[i](t,s);var h=s.h||0,p=.9+.25*Math.sin(t*6);glow.color.setRGB(p+s.a*.6+h,p*(1-s.a*.72)+h,p*(1-s.a*.78)+h);body.emissive.setRGB(h*.9+s.a*(.16+.1*Math.sin(t*14)),h*.9,h*.9)};G.userData=U;return G;
+ G.wheels=W;U.line=line;U.anim=function(t,s){s=s||{a:0};for(var i=0;i<an.length;i++)an[i](t,s);var h=s.h||0,p=.9+.25*Math.sin(t*6);glow.color.setRGB(p+s.a*.6+h,p*(1-s.a*.72)+h,p*(1-s.a*.78)+h);body.emissive.setRGB(h*.9+s.a*(.16+.1*Math.sin(t*14)),h*.9,h*.9)};G.userData=U;return G;
 }
 return {make:make,PAL:PAL}})();
 /* ===================== ❄️ FROZEN HEIST: the models of the winter season =====================
@@ -13909,6 +13974,19 @@ H.barrel=function(){return J([[cy(.72,.72,.7,14),0xa9693a,{y:.35,top:0xc98548}],
 H.garland=function(P,sag,step){var c=[0xff3b4e,0xffd23c,0x35e07a,0x4ab8ff,0xff7ad8],L=[],W=[],k=0;for(var i=1;i<P.length;i++){var a=P[i-1],b=P[i],n=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/(step||1.3))),p=a;for(var j=1;j<=n;j++){var u=j/n,q=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u-(sag||1.4)*4*u*(1-u),a[2]+(b[2]-a[2])*u];W.push(p[0],p[1],p[2],q[0],q[1],q[2]);L.push([sp(.17,6),c[k++%5],{x:q[0],y:q[1]-.16,z:q[2]}]);p=q}}
  var G=new T.Group(),g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(W,3));G.add(new T.LineSegments(g,new T.LineBasicMaterial({color:0x1c2844})));G.add(H.mesh(L,'glow'));return G};
 return H})();
+/* ===================== 🎩 the dark of SCROOGE: black over the picture, with holes where your headlights shine. One small drawing, so it works on every map ===================== */
+window.BSDark=function(host){var T=window.THREE,el=document.createElement('canvas'),g=el.getContext('2d'),a=0,v=new T.Vector3(),W=160,H=90,ct=0;el.className='hum9';el.setAttribute('aria-hidden','true');el.hidden=true;host.parentNode.insertBefore(el,host.nextSibling);
+ function P(c,x,y,z){v.set(x,y,z).applyMatrix4(c.matrixWorldInverse);if(v.z>-.5)v.z=-.5;v.applyMatrix4(c.projectionMatrix);return [Math.max(-900,Math.min(900,(v.x*.5+.5)*W)),Math.max(-900,Math.min(900,(.5-v.y*.5)*H))]}
+ function hole(c,x,y,z,r,k){v.set(x,y,z).applyMatrix4(c.matrixWorldInverse);if(v.z>-.5)return;var q=Math.max(1,r*H/(2*Math.tan(c.fov*Math.PI/360)*-v.z)),p=P(c,x,y,z),G=g.createRadialGradient(p[0],p[1],0,p[0],p[1],q);G.addColorStop(0,'rgba(0,0,0,'+k+')');G.addColorStop(.5,'rgba(0,0,0,'+k*.78+')');G.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=G;g.beginPath();g.arc(p[0],p[1],q,0,7);g.fill()}
+ /* lv 0-1, own = the one who shouted (he sees everything), c = camera, p = place, f = where the car looks, r = its right side, L = other lights [x,y,z,size,strength], at(d) = the road d metres ahead (in the dropper the light follows the ramp) */
+ return {el:el,lv:function(){return a},off:function(){a=0;el.hidden=true},tick:function(dt,lv,own,c,p,f,r,L,at){ct+=dt;a+=(lv-a)*Math.min(1,dt*(lv>a?12:4.5));if(a<.015&&!lv){a=0;if(!el.hidden)el.hidden=true;return}
+  el.hidden=false;var w=host.clientWidth||16,h=host.clientHeight||9,n=Math.max(50,Math.min(340,Math.round(W*h/w))),i;if(el.width!==W||el.height!==n){el.width=W;el.height=n}H=n;c.updateWorldMatrix(true,false);c.matrixWorldInverse.copy(c.matrixWorld).invert();
+  g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.fillStyle=own?'rgba(22,12,40,'+(.55*a).toFixed(3)+')':'rgba(2,3,14,'+(.975*a).toFixed(3)+')';g.fillRect(0,0,W,H);g.globalCompositeOperation='destination-out';
+  if(own){hole(c,p.x,p.y+1,p.z,16,.9);return}
+  var fl=ct%1.7<.05||ct%2.3<.04?.55:1;hole(c,p.x,p.y+.8,p.z,at?4.4:3.4,.93);
+  /* the beam: a row of round lights along the way the car looks, so it also works on hills, ramps and in the air */
+  [3,6,10,16,24,35,50].forEach(function(d,j){if(at)d*=1.75;var q=at&&at(d);hole(c,q?q[0]:p.x+f.x*d,(q?q[1]:p.y+f.y*d)+.6,q?q[2]:p.z+f.z*d,at?2.6+d*.38:1.2+d*.31,(j<5?.5:.42)*fl)});
+  (L||[]).forEach(function(e){hole(c,e[0],e[1],e[2],e[3],e[4])})}}};
 /* ===================== 🧊 the ice of FROSTBITE: a frozen road behind his car. Used on the tracks, in the arenas and in the dropper ===================== */
 window.BSFrostTrail=(function(){var T=window.THREE,H=window.BSHb;if(!T||!H)return null;var N=170,MAT=null,SH=null,IX=null;
 function mat(){if(MAT)return MAT;MAT=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,fog:true,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,uniforms:T.UniformsUtils.merge([T.UniformsLib.fog,{uN:{value:0},uL:{value:9},uX:{value:null}}]),
@@ -16292,7 +16370,7 @@ function ability(){if(!S||NT&&NT.spec||S.end&&!rwLast()||S.rw||!ME||!FX().on())r
  if(id==='starter'){if(R.launched)return;syncAll();R.startT=FX().now()-Math.max(0,S.t);FX().use(S.t<0?'count':'go');S.cd=S.cdM=999;vib(20);return}
  if(S.t<0||X.prep>now||X.cb)return;if(S.dead&&id!=='rewind')return;if(id!=='shifter'&&id!=='glider'&&S.cd>0){vib(8);return}
  l=syncAll();S.hits=0;S.abN=((S.abN||0)+1)%1000;var alone=l.length<2,cd=FX().CD(id),ahead=l.filter(function(q){return q!==ME&&q.prog>ME.prog}).sort(function(a,b){return a.prog-b.prog})[0];vib(20);
- var own={bomber:1,rewind:1,swap:1,skydrive:1,x:1,frost:1}[id];
+ var own={bomber:1,rewind:1,swap:1,skydrive:1,x:1,frost:1,scrooge:1}[id];
  if(!own){r=FX().use('go');S.cd=r.cd;S.cdM=Math.max(1,r.max);if(id==='snowman'){FX().ball();X.ball=now+9;X.bd=0;X.inv=now+9}if(id==='santa'){X.fly=now+4;X.fs=1.1;X.fh=5;X.sl=now+4}
   /* nobody to hit (alone, or friends too far): the same power works on the obstacles */
   if(!S.hits){if(id==='hunter'){n=nextObs(1,260);n.forEach(wake);if(n.length)FX().say('LOCK ON','Obstacle destroyed')}
@@ -16312,8 +16390,13 @@ function ability(){if(!S||NT&&NT.spec||S.end&&!rwLast()||S.rw||!ME||!FX().on())r
    else{var s=null,z=p.z-75;for(n=0;n<SEC.length;n++){if(z<=SEC[n].z0-6&&z>SEC[n].z0-SEC[n].len+12){s=SEC[n];break}if(z>SEC[n].z0-6&&SEC[n].z0<p.z){s=SEC[n];z=s.z0-9;break}}if(!s){S.cd=2;FX().say('SWAP','Not here');return}FX().show(ME,id,c.ab,col,true);place(s,z,Math.max(18,v.length()));FX().say('SWAP!','75 m further')}
    FX().comic('SWAP!',col);FX().flash('rgba(0,180,255,.35)')}
  else if(id==='skydrive'){X.fly=now+4.2;X.fs=1.08;X.fh=20;X.wg=1;FX().show(ME,id,c.ab,col);FX().tag(ME,'SKY LAUNCH',col,2);FX().say('SKY LAUNCH!','Glide down with your wings')}
+ else if(id==='scrooge'){var n8=0;X.fz=now+3.2;S.dkO=(S.rt||0)+3.2;R.selfMul=1.1;R.selfUntil=FX().now()+3.2;FX().show(ME,id,c.ab,col,true);FX().flash('rgba(255,201,60,.35)');FX().comic('BAH! HUMBUG!',col);FX().shock(p.x,p.y+.4,p.z,0xffc93c,26);FX().debris(p.x,p.y+.5,p.z,[0xffc21a,0xffe07a,0xd99a12],8);snd('humbug',1);l.forEach(function(q){if(q!==ME&&Math.abs(ME.prog-q.prog)*FX().DS<320){send1(q.pid,'dark',1,3.2);FX().tag(q,"I CAN'T SEE!",col,2.2);n8++}});FX().say('BAH! HUMBUG!',n8?n8+(n8>1?' rivals drive':' rival drives')+' in the dark':'Everything that moves stands still')}
  else if(id==='frost'){var n9=0;X.fz=now+4;X.ft=now+4;R.selfMul=1.1;R.selfUntil=FX().now()+3;FX().show(ME,id,c.ab,col,true);FX().flash('rgba(160,228,255,.4)');FX().comic('FREEZE!',col);FX().shock(p.x,p.y+.4,p.z,0x9fe6ff,26);snd('pling',6);snd('whoosh',.8);l.forEach(function(q){if(q!==ME&&q.prog<ME.prog+4&&(ME.prog-q.prog)*FX().DS<150){send1(q.pid,'lock',(Math.random()<.5?-1:1)*.34,1.5);FX().tag(q,'SLIPPING!',col,1.6);n9++}});try{frzBlocks()}catch(e){console.warn('frz',e)}FX().say('ICE TRAIL',n9?n9+(n9>1?' rivals slide':' rival slides')+' behind you':'Everything that moves stands still')}
  else if(id==='x'){X.prep=now+1.2;X.rk=1;snd('launch');FX().tag(ME,'3… 2… 1…',col,1.3);FX().comic('3… 2… 1…',col);FX().say('🚀 LAUNCH SEQUENCE','3… 2… 1… hold on!');FX().kick(.15,1.1)}}
+/* SCROOGE: the lights go out here too */
+var DK=null,DKR=null;
+function dkTick(dt){var on=S.dk>(S.rt||0)&&!S.end&&!S.rw&&!(NT&&NT.spec),own=!on&&S.dkO>(S.rt||0)&&!S.end&&!S.rw;if(!DK){if(!on&&!own||!window.BSDark)return;DK=window.BSDark(R.domElement);DKR=new T.Vector3()}if(!on&&!own&&!DK.lv())return;
+ DKR.crossVectors(S.f,S.n&&S.n.y>.2?S.n:new T.Vector3(0,1,0)).normalize();var hx=S.f.x,hz=S.f.z,hl=Math.hypot(hx,hz)||1,ly=S.p.y,ld=0;hx/=hl;hz/=hl;DK.tick(dt,on||own?1:0,own,cam,S.p,S.f,DKR,null,function(d){var x=S.p.x+hx*d,z=S.p.z+hz*d,q=null;try{q=surf(x,z)}catch(e){}ly=q&&q.y>S.p.y-90&&q.y<S.p.y+40?q.y:ly+S.f.y/hl*(d-ld)*.7;ld=d;return [x,ly,z]})}
 /* FROSTBITE: blocks of ice around the obstacles, and a frozen road on the ramps behind him */
 function frzBlocks(){if(!window.BSFrostTrail)return;if(S.frz)BSFrostTrail.thaw(S.frz.m);var m=[],p=[];LAY.filter(function(o){var d=S.p.z-o.g.position.z;return !o.hit&&!o.taken&&!/pad|fan|heart|twist/.test(o.k)&&d>-4&&d<420}).sort(function(a,b){return b.g.position.z-a.g.position.z}).slice(0,10).forEach(function(o){m=m.concat(BSFrostTrail.freeze(o.g));p.push(o)});S.frz={m:m,o:p,t0:S.ct}}
 function frzTick(dt){var L=S.frz,X=S.fx;if(L){var a=S.ct-L.t0,e=!(X.fz>S.ct);BSFrostTrail.coat(Math.min(1,a/.3),S.ct);if(e){L.o.forEach(function(o){if(!o.hit&&Math.abs(o.g.position.z-S.p.z)<260)puffs(4,o.g.position,0xdff6ff,2.4,3)});BSFrostTrail.thaw(L.m);S.frz=null;snd('pling',2)}}
@@ -16345,7 +16428,7 @@ function netFx(m){if(NT&&S&&S.mp&&m.k==='rew'){if(S.t<1||NT.over||S.end==='win'|
  if(S.dead||S.safe>0||X.inv>S.ct||X.cb)return;
  if(k==='mul'){if(v>=1){if(v>1){X.gm=S.rt+d;X.gv=Math.min(1.3,v)}else X.su=0;if(v<=1)return}else{X.su=S.rt+d;X.sv=Math.max(.25,v)}}
  else if(k==='stop'){X.su=S.rt+Math.min(1.5,d);X.sv=0}else if(k==='hop')X.hu=S.rt+d;
- else if(k==='lock'){X.lk=S.ct+Math.min(2,d);X.ld=Math.max(-.4,Math.min(.4,v*.5))}else if(k==='inv')X.fl=S.ct+d;
+ else if(k==='lock'){X.lk=S.ct+Math.min(2,d);X.ld=Math.max(-.4,Math.min(.4,v*.5))}else if(k==='inv')X.fl=S.ct+d;else if(k==='dark'){S.dk=(S.rt||0)+Math.min(3.6,d);S.dkF=String(m.from||'');FX().comic('LIGHTS OUT!','#ffc93c');snd('humbug',.8)}
  else if(k==='push'){S.v.x+=Math.max(-12,Math.min(12,(A||[0])[0]));S.v.z+=Math.max(-14,Math.min(10,(A||[0,0])[1]));if(S.v.z>-6)S.v.z=-6;S.shake=1;FX().comic((A||[0,0])[1]<0?'LAUNCHED!':'SHOCKWAVE!','#ff5a1f');vib(60);return}
  else if(k==='swap'&&A&&A.length===6&&S.k<S.L.N-1){S.p.set(A[0],A[1]+.2,A[2]);S.v.set(A[3],A[4],A[5]);S.k=Math.max(0,Math.min(S.L.N-1,m.k2|0));S.fell=0;S.safe=.6;snd('whoosh',1);FX().say('SWAP',who+' swapped places with you');FX().comic('SWAP!','#00b4ff');return}else return;
  vib([30,30,30]);FX().took(k,who,ab)}
@@ -16468,7 +16551,7 @@ function refAt(z){var a=REF.z,l=0,h=a.length-1;while(l<h){var m=(l+h)>>1;if(a[m]
 function rnd(a,b){return a+Math.random()*(b-a)}
 function slotP(ix,n){var s0=SEC[0],j=4+(2-Math.floor(ix/2))*5;return [s0.cx[j]+(n>1?(ix%2?2.2:-2.2):0),s0.y[j]+.05,s0.z0-j]}
 var BOK={shifter:1,blaze:1,hunter:1,police:1,techno:1,bomber:1,glider:1,starter:1,rally:1,swap:1,chase:1,santa:1,elf:1,reindeer:1},
- BAT={hunter:['mul',.55,1.2],police:['lock',.3,.9],techno:['inv',0,1.5],elf:['lock',-.3,.8],reindeer:['hop',0,1.3],santa:['mul',.6,1]};
+ BAT={hunter:['mul',.55,1.2],police:['lock',.3,.9],techno:['inv',0,1.5],elf:['lock',-.3,.8],reindeer:['hop',0,1.3],santa:['mul',.6,1],scrooge:['dark',1,3]};
 function rkBots(p){var sk=Math.min(1,p/3900),nm=RKN.slice(),cs=chars().filter(function(c){return BOK[c.id]}),out=[];for(var i=0;i<5;i++){var c=cs.splice(Math.floor(Math.random()*cs.length),1)[0]||chars()[0];
   out.push({pid:'B'+i,name:nm.splice(Math.floor(Math.random()*nm.length),1)[0]+(Math.random()<.35?Math.floor(rnd(2,99)):''),char:c.id,bot:1,q:Math.max(0,Math.min(1,sk+[-.16,-.09,-.03,.02,.07][i]+rnd(-.03,.03))),rp:Math.round(Math.max(0,Math.min(3999,p+rnd(-110,130)))),ti:Math.floor(Math.random()*Math.min(8,3+p/600)),bc:pcBot(p,0,trData().best)})}return out}
 /* start a ranked match */
@@ -16479,7 +16562,7 @@ function botInit(){refT();if(!Q9)Q9=new T.Quaternion();V3=V3||new T.Vector3();X3
 function botS(o){var b=o.B,q=b.Q,p=b.p,v=b.v;o.s=[p[0],p[1],p[2],q.x,q.y,q.z,q.w,v[0],v[1],v[2],b.life,b.e,b.f,b.k,b.e===1?2:0,b.dead>0?1:0,-1,0,0,0,b.safe>0?1:0,0,b.ix,(b.gr?1:0),0,b.abN,Math.round(S.t*1000)/1000];o.at=performance.now()}
 /* something you did to a bot */
 function botFx(pid,k,v,d,m){var o=NT.R[pid],b=o&&o.B,A=m&&m.s;if(!b||b.e)return;if(b.bs&&k!=='swap'){if(k==='rew'||k==='mul'&&v>=1)return;bsHurt(o,'power');if(k==='mul'){b.mul=Math.max(.72,v);b.mulT=d}return}if(k==='rew'){b.rt=Math.max(refAt(SEC[0].z0-6),b.rt-3);b.dead=0;b.miss=0;b.k=REF.s[refI(b.rt)];return}if(b.safe>0||b.dead>0)return;
- if(k==='mul'){b.mul=Math.max(.25,Math.min(1.3,v));b.mulT=d}else if(k==='stop'){b.mul=.02;b.mulT=Math.min(1.5,d)}else if(k==='hop'){b.mul=.85;b.mulT=d}else if(k==='lock'||k==='inv'){b.tu=-b.tu;b.vu+=rnd(-8,8);b.wt=Math.min(2,d)}
+ if(k==='mul'){b.mul=Math.max(.25,Math.min(1.3,v));b.mulT=d}else if(k==='stop'){b.mul=.02;b.mulT=Math.min(1.5,d)}else if(k==='hop'){b.mul=.85;b.mulT=d}else if(k==='dark'){b.mul=.82;b.mulT=Math.min(3.2,d);b.vu+=rnd(-7,7)}else if(k==='lock'||k==='inv'){b.tu=-b.tu;b.vu+=rnd(-8,8);b.wt=Math.min(2,d)}
  else if(k==='push'&&A){b.vu+=A[0]*1.4;b.imp+=-A[1]/40}else if(k==='swap'&&A){b.rt=refAt(A[2]);b.u=A[0]-pathX(A[2]);b.vu=0;b.k=REF.s[refI(b.rt)];b.safe=.5}}
 function botHurt(o,fall){var b=o.B;(b.why=b.why||[]).push((fall||'hit')+'@'+(REF.s[refI(b.rt)]+1)+(BW||''));b.life--;b.safe=1.6;if(b.life<=0){b.e=2;b.f=S.t;if(!fall)puffs(8,V3.set(b.p[0],b.p[1],b.p[2]),0xff8a2a,6,4);return}if(fall){b.dead=1.5;b.miss=0}else{b.mul=.6;b.mulT=.9}}
 var BW='',BM=null,BX,BY,BZ;
@@ -16914,7 +16997,7 @@ function result(){if(NT){return}$q('#cdRes [data-g=sel]').textContent='LEVELS';$
  $q('#cdRes .b').textContent=!w?(S.end==='wreck'?'Ride up the walls to get around things. DRIFT slows you down and turns harder.':S.end==='miss'?'Steer to the target in the air: the ring shows where you land.':'Be in the middle of the ramp when you jump.'):S.st===3?'All 3 stars!':'Missing: '+[S.falls?'keep all '+HMAX+' hearts':'',S.bull?'':'land in the yellow middle'].filter(Boolean).join(' · ');
  var nx=$q('#cdRes [data-g=nx]'),can=w&&S.i<LN-1&&open(S.i+1);nx.hidden=!can;$q('#cdRes [data-g=re]').className=can?'':'go';$q('#cdRes [data-g=re]').textContent=w?'AGAIN':'TRY AGAIN';bxBtn()}
 var acc=0;
-function loop(now){raf=requestAnimationFrame(loop);var dt=Math.min(S&&S.mp?.3:.05,(now-last)/1000);last=now;if(!S||document.hidden)return;frame(dt);if(!OS.busy)R.render(sc,cam)}
+function loop(now){raf=requestAnimationFrame(loop);var dt=Math.min(S&&S.mp?.3:.05,(now-last)/1000);last=now;if(!S||document.hidden)return;frame(dt);try{dkTick(dt)}catch(e){if(!window.__dkE){window.__dkE=1;console.warn('dark',e)}}if(!OS.busy)R.render(sc,cam)}
 function frame(dt){if(NT&&NT.spec){spPlay(dt);S.ct+=dt;if(BJ)bsWatch(Math.min(.1,dt));netTickD(dt);if(S)view(dt);if(S)hold.visible=false;return}var C=window.BSCtl?window.BSCtl.get():{s:0,b:false,d:false},ix=Math.max(-1,Math.min(1,C.s+joy.x+(keys.r?1:0)-(keys.l?1:0)));ctlTick2();
  if(S.mp){S.t=(Date.now()-NT.at)/1000;if(S.t<0){var c3=Math.ceil(-S.t);if(c3!==NT.n321){NT.n321=c3;if(c3<=3)msg(c3>3?'GET READY':String(c3),NT.rk?'':NT.pl.length+' players · '+(S.L.s9?'':'Level '+(S.i+1)+' ')+S.L.n,1.1);if(c3<=3)snd('beep',false)}netTickD(dt);if(S){view(dt);introTick(dt,ix)}return}if(NT.n321){NT.n321=0;S.v.set(0,0,-16);introOff(1);S.go=1;skyGo();snd('beep',true)}}
  if(!S.mp&&S.lit){if(S.t<0){S.t+=dt;var c4=Math.ceil(-S.t/.73);if(c4!==S.lit&&c4>0){S.lit=c4;msg(String(c4),'Press LAUNCH at GO',.8);snd('beep',false)}if(S.t<0){abTick(dt);view(dt);return}}S.t=0;S.lit=0;S.v.set(0,0,-9);msg('GO!','',1);snd('beep',true)}
@@ -17305,11 +17388,11 @@ function qClaim(i,el){var d=qGet(),rw;if(i===9){if(d.b||!d.q.every(function(q){r
 /* ===================== ❄️ FROZEN HEIST: the season around the game =====================
    the frozen pass (30 tiers, the last one is gold Frostbite), the season shelf in the shop, the Stolen Loot box,
    Captain Crush who drags you into Present Heist, and Santa for free from the 24th to the 26th */
-var S9P={32:['claus','CAPTAIN CLAUS','Skin for Santa'],33:['snow','SNOWMAN PIRATE','Skin for Snowman'],34:['ice','ICE BLAZE','Skin for Blaze'],35:['gold','GOLD FROSTBITE','Skin for Frostbite'],frost:['frost','FROSTBITE','New driver']};
+var S9P={32:['claus','CAPTAIN CLAUS','Skin for Santa'],33:['snow','SNOWMAN PIRATE','Skin for Snowman'],34:['ice','ICE BLAZE','Skin for Blaze'],35:['gold','GOLD FROSTBITE','Skin for Frostbite'],frost:['frost','FROSTBITE','New driver'],scrooge:['scrooge','SCROOGE','New driver']};
 function s9Img(k,c){return '<span class="s9i '+(c||'')+'" style="background-image:url(../season/'+S9P[k][0]+'.webp)"></span>'}
-function s9Has(k){return k==='frost'?!!((storeData().chars||{}).frost):skinOwned(+k)}
+function s9Has(k){return k==='frost'||k==='scrooge'?!!((storeData().chars||{})[k]):skinOwned(+k)}
 /* gives a season car. A skin always comes with its driver, so you can use it right away */
-function s9Give(k){var d=storeData();d.chars=d.chars||{};if(k==='frost')d.chars.frost=1;else{d.sk9=d.sk9||{};d.sk9[k]=1;var id=SKO[k];if(!(d.chars||{})[id]&&!owned(id))d.chars[id]=1}jset('bs-store',d)}
+function s9Give(k){var d=storeData();d.chars=d.chars||{};if(k==='frost'||k==='scrooge')d.chars[k]=1;else{d.sk9=d.sk9||{};d.sk9[k]=1;var id=SKO[k];if(!(d.chars||{})[id]&&!owned(id))d.chars[id]=1}jset('bs-store',d)}
 function s9Sale(){return Date.now()<Date.UTC(2026,11,31,23)}
 /* ---------- the icons of the season ---------- */
 OS_ICONS.push({id:'gift9',n:'PRESENT THIEF',e:'🎁',r:9,c1:'#c8102e',c2:'#ff8a8a',p:0,cd:1},{id:'peng9',n:'PENGUIN CAPTAIN',e:'🐧',r:9,c1:'#1f6ad0',c2:'#aef0ff',p:0,cd:1},{id:'crush9',n:'CAPTAIN CRUSH',e:'💀',r:9,c1:'#14324a',c2:'#9af6ff',p:0,cd:1,img:'../season/ic.webp'});
@@ -17393,7 +17476,7 @@ function s9Pop(){if(document.getElementById('s9P'))return;window.BSS9Pop=1;var o
  q('.go').onclick=function(e){e.stopPropagation();end(1)};q('.x').onclick=function(e){e.stopPropagation();vib(6);end(0)};
  o.onclick=function(){if(!o.classList.contains('rd')){smash();o.classList.add('ti','sp','rd');q('.bb b').textContent=say;T.forEach(function(x){clearInterval(x)})}}}
 window.BSS9Show=s9Pop;
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.s9t9');if(!b)return;e.stopPropagation();s9Test(b.dataset.k==='frost'?'frost':+b.dataset.k);try{drvDraw()}catch(x){}},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.s9t9');if(!b)return;e.stopPropagation();s9Test(isNaN(+b.dataset.k)?b.dataset.k:+b.dataset.k);try{drvDraw()}catch(x){}},true);
 /* is he still waiting for his moment? (new drivers get their show after him) */
 function s9Due(){if(!S9.on)return false;try{return !localStorage.getItem('bs-season-seen')&&+localStorage.getItem('bsTut')>0}catch(e){return false}}
 /* ---------- 🎅 Santa for free: a small button over the pass ---------- */
@@ -17406,8 +17489,10 @@ function s9Chip(){var b=$('s9S'),p=$('bslPassT'),ok=S9.on&&s9San()&&p&&!p.hidden
 window.BSSeason={loot:function(v,p){v=Math.max(0,v|0);if(S9.on)passXP(Math.round(Math.min(24,v*.8)+([0,14,9,6,4,3,2][p]||2)));
   try{if(v)qEv('gift',v);qEv('heist');if(p<=3)qEv('heist3')}catch(e){}
   if(v&&s9San()){var d=storeData(),a=d.s9g|0;d.s9g=Math.min(999,a+v);if(a<50&&d.s9g>=50){d.chars=d.chars||{};d.chars.santa=1;jset('bs-store',d);UQ.push({k:'drv',id:'santa'});setTimeout(function(){toast('🎅 50 presents! SANTA is yours forever')},1500)}else{jset('bs-store',d);setTimeout(function(){toast('🎅 '+Math.min(50,d.s9g)+' of 50 presents for Santa')},2200)}}},
- from:function(k){if(!S9.on&&!S9.p)return ['COMES ON 24 DECEMBER',function(){toast((k==='frost'?'FROSTBITE':S9P[k][1])+' comes with the Frozen Heist season on 24 December')}];if(!S9.on)return ['ONLY IN THE FROZEN HEIST SEASON',function(){toast((k==='frost'?'FROSTBITE':S9P[k][1])+' was part of the Frozen Heist season')}];
+ from:function(k){if(k==='scrooge')return s9Scr();if(!S9.on&&!S9.p)return ['COMES ON 24 DECEMBER',function(){toast((k==='frost'?'FROSTBITE':S9P[k][1])+' comes with the Frozen Heist season on 24 December')}];if(!S9.on)return ['ONLY IN THE FROZEN HEIST SEASON',function(){toast((k==='frost'?'FROSTBITE':S9P[k][1])+' was part of the Frozen Heist season')}];
   if(k===32)return ['GET IT IN THE SHOP',function(){panel(null);osGo('season');setTimeout(function(){s9Win(32)},300)}];if(k==='frost')return ['FREE IN THE FROZEN PASS',function(){panel(null);passOpen()}];return ['WIN IT IN THE FROZEN PASS',function(){panel(null);passOpen()}]}};
+/* 🎩 where do you get SCROOGE */
+function s9Scr(){var n=Date.now();if(!S9.ts&&n<BSS9.sa)return ['COMES ON 27 DECEMBER',function(){toast('SCROOGE comes on 27 December')}];if(n<BSS9.sb)return ['BEAT HIM 1v1',function(){if(window.BSScrooge)BSScrooge.open();else toast('SCROOGE is getting ready…')}];return ['HE WAS HERE IN DECEMBER 2026',function(){toast('SCROOGE is counting his gold. Maybe he comes back next winter')}]}
 /* season quests */
 if(S9.on){QP[0].push({e:'gift',n:15,t:'Grab 15 presents in Present Heist',g:'loot'});QP[1].push({e:'heist',n:2,t:'Play Present Heist 2 times',g:'loot'});QP[2].push({e:'heist3',n:1,t:'Get in the top 3 in Present Heist',g:'loot'})}
 /* once a second: the button of Santa, Crush when it is his moment, and the start of the season while the page is open */
