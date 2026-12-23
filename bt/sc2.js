@@ -3,7 +3,7 @@
 const S=window.__ST,F=__HF,T=THREE,HB=window.BSHb,PI=Math.PI,{E,mix,cl,k,eo,ei,nz}=S,SC=window.__SCN,TL=window.__TL,rnd=(a,b)=>S.rnd(a,b),dt=1/30;function add(n,o){o.f0=TL.sc[n][0];o.n=TL.sc[n][1];SC[n]=o}
 /* the board falls out of the sky, right in front of the ship */
 add('a4',{init(c){S.seed(201);c.bd=S.board(0,7.1,14.5,0,10.5);c.y0=c.bd.g.position.y;for(let j=0;j<20;j++){const x=(j%2?1:-1)*rnd(3.2,8.6),z=rnd(13.4,19.5);S.gift({k:j%6===1?5:j%5,x:x,y:.6*1.1,z:z,s:1.1*rnd(.85,1.2),ry:rnd(0,6)})}},
- go(i,u,c){const h=4,t=(i-h)/30;let y;if(i<h){y=c.y0+26*(1-i/h)}else{y=c.y0+Math.abs(Math.sin(t*15))*1.0*Math.exp(-t*7)}c.bd.g.position.y=y;c.bd.g.rotation.z=i<h?-.10:.05*Math.sin(t*13)*Math.exp(-t*4.4);c.bd.g.rotation.x=i<h?0:.05*Math.sin(t*10)*Math.exp(-t*4);c.bd();
+ go(i,u,c){const h=2,t=(i-h)/30;let y;if(i<h){y=c.y0+15*(1-i/h)}else{y=c.y0+Math.abs(Math.sin(t*15))*1.0*Math.exp(-t*7)}c.bd.g.position.y=y;c.bd.g.rotation.z=i<h?-.10:.05*Math.sin(t*13)*Math.exp(-t*4.4);c.bd.g.rotation.x=i<h?0:.05*Math.sin(t*10)*Math.exp(-t*4);c.bd();
   if(i===h){S.puff(-3.7,.4,15.2,46,{sp:11,up:6,s:.95,w:2});S.puff(3.7,.4,15.2,46,{sp:11,up:6,s:.95,w:2});S.shards(0,.4,15.6,26,{sp:10,up:9,s:.6,w:4});S.gi.forEach(q=>{q.fr=1;q.vy=rnd(5,10);q.vx=(q.x>0?1:-1)*rnd(.5,3);q.vz=rnd(-1,2);q.wx=rnd(-5,5);q.wy=rnd(-5,5);q.wz=rnd(-5,5)})}
   const e=E(u),a=[mix(-1.2,.7,e),mix(2.1,2.5,e),mix(35.5,31.0,eo(u)),0,mix(6.5,6.7,e),14,60,mix(-.05,.015,e)],b=S.hand(a,.08,31);return i>=h&&i<h+12?S.shake(b,.7*(1-(i-h)/12)):b}});
 /* everybody is there. The captain is a present now */
