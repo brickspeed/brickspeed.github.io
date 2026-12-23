@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>BrickSpeed players</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:14px;text-align:center;background:linear-gradient(#3f7cff,#152c8c);color:#fff;font:700 18px system-ui}b{display:block;font-size:64px;line-height:1.05;color:#ffd23c}.r{display:flex;gap:34px;justify-content:center;flex-wrap:wrap}.r b{font-size:40px}</style></head><body><div><b id="all">…</b>players in total</div><div class="r"><div><b id="day">…</b>last 24 hours</div><div><b id="week">…</b>last 7 days</div><div><b id="now">…</b>online now</div></div><div id="at"></div>
+<script>
+// only counts, no names and no codes
+var K='AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',D='https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents:runAggregationQuery?key='+K;
+function n(id,ms){var q={from:[{collectionId:'presence'}]};if(ms)q.where={fieldFilter:{field:{fieldPath:'ts'},op:'GREATER_THAN_OR_EQUAL',value:{timestampValue:new Date(Date.now()-ms).toISOString()}}};
+fetch(D,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:q,aggregations:[{alias:'n',count:{}}]}})}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){document.getElementById(id).textContent=j[0].result.aggregateFields.n.integerValue}).catch(function(e){document.getElementById(id).textContent='?';document.getElementById('at').textContent=e.message})}
+n('all');n('day',864e5);n('week',6048e5);n('now',7e4);document.getElementById('at').textContent=new Date().toLocaleString()
+</script></body></html>
