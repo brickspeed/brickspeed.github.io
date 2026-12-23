@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="bs-build" content="1798051753">
+<meta name="bs-build" content="1798054374">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preload" href="../season/bse.woff2?2" as="font" type="font/woff2" crossorigin>
@@ -2906,7 +2906,7 @@ function drive(c,dt,steerIn,vTarget){c.vTgt=vTarget;
   if(fly){c.model.rotation.set(c.pitch+.06*ff+Math.max(-.4,Math.min(.4,(c.flyVy||0)*.035))*ff,c.a+Math.PI,c.roll*(1-ff)-c.steer*.2*ff+(c.me&&race.swingUntil>t?Math.sin((t-c.flyStart)*3.4)*.35:0),'YXZ')}
   if(c.me&&race.on&&race.blastUntil>t){var bu=1-(race.blastUntil-t)/2.4;c.model.rotation.x+=Math.max(0,.32*(1-bu*3))}
   if(c.model.fly)c.model.fly(ff);
-  var spin=c.v*dt/.42;c.model.wheels.forEach(function(wg,i){wg.children[1].rotation.x-=spin;if(i<2)wg.rotation.y=c.steer*.45});
+  c.model.wheels.forEach(function(wg,i){BSWheel(wg,wg.children[1],c.v,dt,.42);if(i<2)wg.rotation.y=c.steer*.45});
   return lat;
 }
 function tramSmash(c,mv,p){c.obsCD=t+2.2;var hx=Math.sin(p.a),hz=Math.cos(p.a),dx=c.x-p.x,dz=c.z-p.z,side=(dx*hz-dz*hx)>=0?1:-1,ox=hz*side,oz=-hx*side;
@@ -6715,6 +6715,14 @@ var _rimT=0;function rimTick(day){var A=ARENA;if(!A||!A.rim)return;var nw=perfor
    it drifts through corners and fires its ability when it makes sense, with a human-ish delay */
 function partyCars(){if(['tag','bomb','potato','koth','lava','dozer'].indexOf(race.mode)<0||!window.BSChars||!makeCarExt)return;var P=['shifter','rally','hunter','bomber','police','techno','sumo','ghost','monster','santa','elf','reindeer','snowman'],L=P.map(function(i){return window.BSChars.filter(function(h){return h.id===i})[0]}).filter(Boolean),B=cars.filter(function(c){return !c.me&&!c.human&&!c.left}).sort(function(a,b){return a.slot-b.slot}),k=(N||0)%5;
  B.forEach(function(c){var ch=L[k++%L.length];if(!ch)return;if(race.ch&&ch.id===race.ch.id)ch=L[k++%L.length];if(!c.model0)c.model0=c.model;if(!c.d0)c.d0=c.d;var m=makeCarExt(Object.assign({},ch));if(!m)return;m.visible=c.model.visible;m.position.copy(c.model.position);m.rotation.copy(c.model.rotation);scene.remove(c.model);c.model0.visible=false;c.model=m;scene.add(m);c.d=Object.assign({},c.d0,{hex:ch.col,color:ch.body})})}
+/* one place that turns a wheel. More than half a radian per picture would look frozen or backwards (5 spokes), so the picture stays below that and a blur shows the real speed */
+window.BSWheel=(function(){var T=null,MT=null,GE=null,V9=null;
+function init(){T=THREE;var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d'),n=96,i,r;x.translate(64,64);for(i=0;i<n;i++){var a=i/n*6.2832,v=.5+.5*Math.sin(a*2+.6)*Math.sin(a*3);x.fillStyle='rgba('+[Math.round(70+150*v),Math.round(76+150*v),Math.round(92+150*v)].join()+',1)';x.beginPath();x.moveTo(0,0);x.arc(0,0,63,a,a+.09);x.fill()}
+ for(r=16;r<62;r+=5){x.strokeStyle='rgba(20,24,40,'+(r%2?.28:.14)+')';x.lineWidth=2;x.beginPath();x.arc(0,0,r,0,7);x.stroke()}x.globalCompositeOperation='destination-out';x.beginPath();x.arc(0,0,15,0,7);x.fill();
+ var t=new T.CanvasTexture(c);if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;MT=[.28,.5,.72].map(function(o){return new T.MeshBasicMaterial({map:t,transparent:true,opacity:o,depthWrite:false,side:T.DoubleSide,color:0xd0d4e0})});GE=new T.CircleGeometry(1,28);GE.rotateY(Math.PI/2)}
+function make(w,s){var bl=new T.Mesh(GE,MT[0]),b=new T.Box3(),q=new T.Box3(),m=new T.Matrix4(),rx=s.rotation.x,any=false;s.rotation.x=0;w.updateMatrixWorld(true);var inv=new T.Matrix4().copy(w.matrixWorld).invert();w.traverse(function(o){if(!o.isMesh||!o.geometry)return;var g=o.geometry,P=g.attributes.position,X=g.index,n=X?X.count:P.count,st=Math.max(1,Math.floor(n/900)),v=V9||(V9=new T.Vector3());m.multiplyMatrices(inv,o.matrixWorld);for(var i=0;i<n;i+=st){v.fromBufferAttribute(P,X?X.getX(i):i).applyMatrix4(m);b.expandByPoint(v)}any=true});s.rotation.x=rx;w.updateMatrixWorld(true);
+ if(!any){w.userData.bl=0;return null}var R=Math.max(b.max.y-b.min.y,b.max.z-b.min.z)/2,out=w.position.x>=0;bl.scale.set(1,R*.63,R*.63);bl.position.set(out?b.max.x+R*.02:b.min.x-R*.02,(b.max.y+b.min.y)/2,(b.max.z+b.min.z)/2);bl.renderOrder=1;bl.visible=false;bl.raycast=function(){};w.add(bl);w.userData.bl=bl;return bl}
+return function(w,s,v,dt,r){var x=v*dt/r,m=.46,d=m*Math.tanh(x/m);s.rotation.x-=d;try{if(!T)init();var bl=w.userData.bl;if(bl===undefined){if(Math.abs(v)<8)return;bl=make(w,s)}if(!bl)return;var a=Math.abs(v),on=a>9;if(bl.visible!==on)bl.visible=on;if(on){var q=MT[a>21?2:a>14?1:0];if(bl.material!==q)bl.material=q;bl.rotation.x-=d*.55}}catch(e){w.userData.bl=0}}})();
 var BOTPOOL=[];
 function botRaceOn(){return race.on&&!race.m2&&!race.mp&&(race.mode==='race'||!race.mode)}
 function botChar(c){if(c.me||c.remote||c.human||!botRaceOn()||!window.BSChars)return;
@@ -8623,7 +8631,7 @@ function remoteStep(c,dt){
   var f=Math.min(1,dt*14),age=Math.min(.3,t-(c.tT||t))+.05,pv=c.finished?0:c.v,px2=c.tx+Math.sin(c.ta)*pv*age,pz2=c.tz+Math.cos(c.ta)*pv*age;
   if(Math.hypot(px2-c.x,pz2-c.z)>25){c.x=px2;c.z=pz2}c.x+=(px2-c.x)*f;c.z+=(pz2-c.z)*f;c.a+=wrap(c.ta-c.a)*f;
   c.k=Math.max(0,Math.min(N-1,c.k|0));c.sc=false;c.air=false;var gy=groundY(c);c.y=c.ty!=null?(c.y==null?c.ty:c.y+(c.ty-c.y)*f):gy;pose(c);if(c.model.fly)c.model.fly(Math.max(0,Math.min(1,(c.y-gy-.6)/2.2)));
-  var spin=c.v*dt/.42;if(c.model.wheels)c.model.wheels.forEach(function(wg,i){if(wg.children[1])wg.children[1].rotation.x-=spin;if(i<2)wg.rotation.y=c.steer*.45});
+  if(c.model.wheels)c.model.wheels.forEach(function(wg,i){if(wg.children[1])BSWheel(wg,wg.children[1],c.v,dt,.42);if(i<2)wg.rotation.y=c.steer*.45});
   if(c.nameTag)c.nameTag.position.set(c.x,4.4+(c.y||0),c.z);
   if(c.model.top&&c.model.top.anim)c.model.top.anim(t,0);
 }
@@ -17289,7 +17297,7 @@ function live(o,dt,q){refit(o);var A=o.A||(o.A={st:0,ro:0,pi:0,ya:0,h:0,hv:0,sp:
  var tg=q.gr?Math.sin((o.dist=(o.dist||0)+q.sp*dt)*1.1)*.006*Math.min(1,q.sp/20):.11,n=Math.max(1,Math.ceil(dt/.012)),e=dt/n;for(var i=0;i<n;i++){A.hv+=((tg-A.h)*190-A.hv*12)*e;A.h+=A.hv*e;A.pv=(A.pv||0)+(-(A.px||0)*230-(A.pv||0)*10)*e;A.px=(A.px||0)+A.pv*e;A.rv=(A.rv||0)+(-(A.rx||0)*230-(A.rv||0)*10)*e;A.rx=(A.rx||0)+A.rv*e}if(A.h<-.33){A.h=-.33;A.hv*=-.3}
  var k=Math.min(1,dt*8);A.ro+=((q.gr?A.st*.085*Math.min(1,q.sp/18):0)-A.ro)*k;A.pi+=((q.gr?Math.max(-.07,Math.min(.06,A.ac*.005)):-.05)-A.pi)*k;A.ya+=(-A.st*(q.gr?(q.df?.42:.15):.06)-A.ya)*Math.min(1,dt*7);
  var f9=o.car.userData.fl?(o.bt=(o.bt||0)+dt):0;b.scale.set(1-A.h*.3,1+Math.max(-.3,Math.min(.1,A.h*.85)),1-A.h*.12);b.position.set(0,f9?Math.sin(f9*2.6)*.13+A.h*.5:A.h,0);b.rotation.set(A.pi+Math.max(-.16,Math.min(.16,A.px||0))+(f9?Math.sin(f9*1.9)*.025:0),A.ya,A.ro+Math.max(-.2,Math.min(.2,A.rx||0))+(f9?Math.sin(f9*1.5)*.03:0)+(o.spinZ||0));
- (o.wb||[]).forEach(function(W,i){var w=W.w,s=w.children[1],d=0;if(s)s.rotation.x-=q.sp*dt/W.r;if(i<2)w.rotation.y=-A.st*.5;
+ (o.wb||[]).forEach(function(W,i){var w=W.w,s=w.children[1],d=0;if(s)BSWheel(w,s,q.sp,dt,W.r);if(i<2)w.rotation.y=-A.st*.5;
   if(q.gr&&!o.ballG&&!o.car.userData.bs){w.getWorldPosition(V3);var u=surf(V3.x,V3.z);if(u)d=Math.max(-.2,Math.min(.24,u.y+wobY(V3.z)+W.r+.03-V3.y+W.o*W.f))}
   W.o+=(d/W.f-W.o)*Math.min(1,dt*22);w.position.y=W.y+Math.max(-.24/W.f,Math.min(.26/W.f,W.o))})}
 /* ===================== 🛞 WHEEL LANDINGS =====================
@@ -18553,7 +18561,7 @@ function flame(c,b,dt){c.fl.visible=!!b;var g=c.g,sp=c.v.length(),su=sp>37&&g.vi
 function carDraw(c,dt){if(c.g0!==!!c.car.glb){c.g0=!!c.car.glb;if(c.car.parent)c.car.parent.remove(c.car);var w9=c.car.userData.wings;if(w9){if(w9.parent)w9.parent.remove(w9);c.car.userData.wings=null}fit(c.car);c.body.add(c.car);c.wh=(c.car.wheels||[]).slice(0,4)}
  c.g.visible=!(c.dead>0);if(c.tag)c.tag.visible=c.g.visible;if(!c.g.visible)return;c.g.position.copy(c.p);c.g.quaternion.copy(c.q);
  /* springs: it dips when it lands and leans in a bend */c.hv=(c.hv||0)+(-(c.hh||0)*190-(c.hv||0)*13)*dt;c.hh=cl((c.hh||0)+c.hv*dt,-.32,.25);c.body.position.y=c.hh;c.ro=(c.ro||0)+((c.gr?(c.st||0)*.1*cl((c.vf||0)/20,-1,1):0)-(c.ro||0))*Math.min(1,dt*8);c.body.rotation.set(0,Math.PI,-c.ro);
- (c.wh||[]).forEach(function(w,i){var s=w.children[1];if(s)s.rotation.x-=(c.vf||0)*dt/.7;if(i<2)w.rotation.y=-(c.st||0)*.45});if(c.car.top&&c.car.top.anim)try{c.car.top.anim(performance.now()/1000,0)}catch(e){}
+ (c.wh||[]).forEach(function(w,i){var s=w.children[1];if(s)BSWheel(w,s,c.vf||0,dt,.7);if(i<2)w.rotation.y=-(c.st||0)*.45});if(c.car.top&&c.car.top.anim)try{c.car.top.anim(performance.now()/1000,0)}catch(e){}
  c.ring.visible=!!c.gr&&!c.dg;flame(c,c.bo,dt);if(c.tag){c.tag.position.set(c.p.x,c.p.y+3.1,c.p.z);var d=cam.position.distanceTo(c.p),k=cl(d/24,.75,2.4);c.tag.scale.set(5.6*k,1.26*k,1)}
  if(c.gr&&c.v&&Math.abs(c.v.dot(c.r))>9&&Math.random()<.6)smoke(V[10].copy(c.p).addScaledVector(c.f,-1.8).addScaledVector(c.u,-.6),V[11].set(0,2,0),0x9ab8a0,1.3,.5,1.6,.22);if(c.ld9!==!!c.gr){if(c.gr&&c.air9>.4)for(var i=0;i<8;i++)smoke(V[10].copy(c.p).addScaledVector(c.u,-.7),V[11].set(Math.cos(i*.785)*8,1,Math.sin(i*.785)*8),0xa8c8b0,1.4,.4,1.4,.25);c.ld9=!!c.gr}c.air9=c.gr?0:(c.air9||0)+dt}
 /* ---------- camera ---------- */
