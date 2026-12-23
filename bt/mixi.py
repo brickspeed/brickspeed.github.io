@@ -1,12 +1,13 @@
 # the sound of the new start, then the old sound behind it. Runs in the remote sandbox: mixi.py -> full.wav
 import sys, os
+LG = .5                                                                   # how loud he lands under his first word
 M9 = '/tmp/bt/'; sys.path.insert(0, M9); import tl
 tl.END = tl.INTRO; src = open(M9 + 'mix9.py').read(); sys.argv = ['mix9.py', '/tmp/bt']; exec(src[:src.index('# ---- 1 the theft')])
 # ---- he lands: BRICK TALK
-put(whoosh(.18, 500, 8000), -2, .8); fx('sign', 1.2, .75); put(boom(1.2, 150, 34, 4.5), 2.4, .8); put(crash(.7), 2.4, .2); brickS(30, 3, .3, .13)
-for q in range(5): put(slam(1.5 + .08 * q), 2 + q * .8, .12, -.4 + .2 * q)
-put(slam(.8), 10.8, .35); put(boom(.7, 165, 48, 8), 11, .5)
-for q in range(4): put(slam(1.35 + .08 * q), 11 + q * .8, .12, -.35 + .23 * q)
+put(whoosh(.18, 500, 8000), -2, .8); fx('sign', 1.2, .75 * LG); put(boom(1.2, 150, 34, 7), 2.4, .8); put(crash(.7), 2.4, .2 * LG); brickS(30, 3, .3, .13 * LG)
+for q in range(5): put(slam(1.5 + .08 * q), 2 + q * .8, .12 * LG, -.4 + .2 * q)
+put(slam(.8), 12.8, .35 * LG); put(boom(.7, 165, 48, 8), 13, .5 * LG)
+for q in range(4): put(slam(1.35 + .08 * q), 13 + q * .8, .12 * LG, -.35 + .23 * q)
 # ---- new characters
 put(whoosh(.32), 20, .55, -.7, .5); fx('wall', 24.5, 1.05); put(glass(.9), 25, .35); put(boom(1., 165, 40, 5), 25, .75); brickS(18, 26, .25, .16); put(whoosh(.25), 34, .4, .5, -.4); put(engine(.5, 90, 190, .4) * env(int(.5 * SR), .03, .15), 34, .26, -.5, .3); put(ping(1568), 37, .35)
 # ---- new maps
@@ -26,8 +27,18 @@ L += fftconvolve(L, ir[:, 0])[:N].astype(F32) * .13; R += fftconvolve(R, ir[:, 1
 # ---- the voice
 BOS = src[src.index("BOS = '") + 7:]; BOS = BOS[:BOS.index("'")]; K = 1.2; voice = np.zeros((N, 2), F32); lines = []
 def rms(x): k = int(.02 * SR); q = np.sqrt((x[:len(x) // k * k].reshape(-1, k) ** 2).mean(1) + 1e-12); return np.sqrt((q[q > q.max() * .12] ** 2).mean())
-for nm, a, b, f0, g9 in (('N0', .19, .99, 2, 2.), ('N1', 1.78, 2.69, 25, 0), ('N2', 3.23, 3.82, 48.5, 0), ('N3', 4.39, 5.19, 66, 0), ('N4', 5.75, 6.62, 85, 0), ('N5', 7.22, 8.64, 108.5, .5)):
-    x = dec(['-ss', '%.3f' % a, '-t', '%.3f' % (b - a + .03), '-i', M + 'n3.mp3', '-af', 'asetrate=44100*0.90,aresample=48000,atempo=%.4f,%s' % (K / .90, BOS)])[:, 0]; n = len(x); f = np.ones(n, F32); i, o = int(.006 * SR), int(.03 * SR); f[:i] = np.linspace(0, 1, i); f[-o:] = np.linspace(1, 0, o); x = x * f; x = x / rms(x) * db(-17.5 + g9); x = np.tanh(x * 1.15) / 1.15; s = int(t_(f0) * SR)
+raw = np.frombuffer(subprocess.run([FF, '-v', 'error', '-i', M + 'n3.mp3', '-ac', '1', '-ar', '44100', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+def cut(se, c=.010):
+    """joins the pieces of a line: the long tails inside a word go, the last consonant stays"""
+    o = np.zeros(0, F32); k = int(c * 44100); up = np.linspace(0, 1, k, dtype=F32)
+    for a, b in se:
+        x = raw[int(a * 44100):int(b * 44100)].copy(); x[:k] *= up; x[-k:] *= up[::-1]
+        if len(o): o[-k:] += x[:k]; x = x[k:]
+        o = np.concatenate([o, x])
+    return o
+for nm, se, K, f0, g9 in (('N0', ((.155, .915), (1.065, 1.215)), 1.2, 2.2, 1.5), ('N1', ((1.755, 2.575), (2.735, 2.90)), 1.25, 24.8, 0), ('N2', ((3.205, 3.825), (3.865, 4.03)), 1.25, 48, 0), ('N3', ((4.375, 4.95), (5.235, 5.42)), 1.25, 66.3, 0), ('N4', ((5.735, 6.06), (6.11, 6.56), (6.70, 6.88)), 1.22, 84.6, 0), ('N5', ((7.20, 8.64),), 1.2, 108.5, .5)):
+    x = subprocess.run([FF, '-v', 'error', '-f', 'f32le', '-ar', '44100', '-ac', '1', '-i', '-', '-af', 'asetrate=44100*0.90,aresample=48000,atempo=%.4f,%s,equalizer=f=5200:t=q:w=.8:g=3' % (K / .90, BOS), '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], input=cut(se).tobytes(), capture_output=True).stdout
+    x = np.frombuffer(x, np.float32).copy(); n = len(x); f = np.ones(n, F32); i, o = int(.004 * SR), int(.02 * SR); f[:i] = np.linspace(0, 1, i); f[-o:] = np.linspace(1, 0, o); x = x * f; x = x / rms(x) * db(-17.5 + g9); x = np.tanh(x * 1.15) / 1.15; s = int(t_(f0) * SR)
     lo = filt(x, 60, 700) * .35; y = np.zeros((n + int(.35 * SR), 2), F32); y[:n, 0] = x + np.roll(lo, int(.011 * SR)); y[:n, 1] = x + np.roll(lo, int(.017 * SR)); w = filt(x, 250, 3500)
     for dl, q in ((.043, .2), (.071, .15), (.113, .1), (.17, .06)): k = int(dl * SR); y[k:k + n, 0] += w * q; y[k + 300:k + 300 + n, 1] += w * q
     e = min(N, s + len(y)); voice[s:e] += y[:e - s]; lines.append((nm, s, min(N, s + n)))

@@ -24,7 +24,7 @@ def clip(f):
 
 def title(im, f):
     """BRICK TALK on toy bricks, letter by letter"""
-    for n, (t, y, f0, col, w) in enumerate((('BRICK', 300, 2, YB, 172), ('TALK', 520, 11, RB, 190))):
+    for n, (t, y, f0, col, w) in enumerate((('BRICK', 300, 2, YB, 172), ('TALK', 520, 13, RB, 190))):
         for q, ch in enumerate(t):
             k = f - f0 - q * .8
             if k < 0: continue
