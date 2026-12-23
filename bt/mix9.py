@@ -143,9 +143,9 @@ fx('bells', 1376, .4, -.2, 1.1, 1.3, 1.25); fx('bells', 1408, .36, .3, 1.1, 1.3,
 for k in range(10): put(popS(rng.uniform(300, 620)), 1378 + k * 7, .2, rng.uniform(-.7, .7))
 put(whoosh(.3), 1449, .4)
 for k in range(13): f = 1453 + k * 2.7; put(slam(rng.uniform(1.1, 1.7)), f, .3 + .02 * k, rng.uniform(-.5, .5)); put(tapS(), f + .3, .3, rng.uniform(-.5, .5))
-put(whoosh(.5, 200, 7000), 1482, .7); put(boom(1.2, 150, 38, 4), 1488, .8); fx('crowd', 1488, .75); fx('crowd', 1512, .5, .2, 1.08); fx('crowd', 1540, .4, -.2, .93)
-for k, f in enumerate((1500, 1503, 1512, 1524, 1530)): put(slam((1., .85, 1.1, 1.2, 1.3)[k]), f, .42); put(popS(340 + 50 * k), f, .5)
-put(shimmer(1.6), 1512, .3); fx('bells', 1500, .3, .4, 1.1, 1.3, 1.25, pan2=-.4); fx('bells', 1536, .28, -.4, 1.1, 1.3, 1.25, pan2=.4); put(boom(1.2, 140, 38, 4), 1560, .7); put(ping(2093), 1560, .35); put(ping(2637), 1561.5, .3)
+put(whoosh(.5, 200, 7000), 1482, .7); put(boom(1.2, 150, 38, 4), 1488, .8); fx('crowd', 1488, .75); fx('crowd', 1505, .3, .2, 1.08); fx('crowd', 1540, .4, -.2, .93)
+for k, f in enumerate((1500, 1503, 1512, 1524, 1530)): put(slam((1., .85, 1.1, 1.2, 1.3)[k]), f, (.42, .42, .3, .3, .3)[k]); put(popS(340 + 50 * k), f, .5)
+put(shimmer(1.4), 1498, .22); fx('bells', 1500, .3, .4, 1.1, 1.3, 1.25, pan2=-.4); fx('bells', 1536, .28, -.4, 1.1, 1.3, 1.25, pan2=.4); put(boom(1.2, 140, 38, 4), 1560, .7); put(ping(2093), 1560, .35); put(ping(2637), 1561.5, .3)
 # a small room for everything, then a soft ceiling
 ir = rng.standard_normal((int(.45 * SR), 2)) * np.exp(-np.arange(int(.45 * SR)) / SR * 9)[:, None]; ir = np.stack([filt(ir[:, k], 300, 5000) for k in (0, 1)], 1); ir /= np.sqrt((ir ** 2).sum(0))
 L += fftconvolve(L, ir[:, 0])[:N].astype(F32) * .13; R += fftconvolve(R, ir[:, 1])[:N].astype(F32) * .13; sfx = np.stack([L, R], 1); del L, R; sfx = np.tanh(sfx * .8) / np.tanh(.8 * 1.6); _fx.clear(); gc.collect(); print('sounds ready, peak %.2f' % np.abs(sfx).max(), flush=True)
@@ -153,7 +153,7 @@ L += fftconvolve(L, ir[:, 0])[:N].astype(F32) * .13; R += fftconvolve(R, ir[:, 1
 # ------------------------------------------------------------------ voices
 BOS = 'highpass=f=55,equalizer=f=150:t=q:w=1:g=4.5,equalizer=f=2700:t=q:w=1:g=3,acompressor=threshold=0.07:ratio=4:attack=3:release=80:makeup=2.2'
 SAN = 'highpass=f=70,equalizer=f=170:t=q:w=1:g=3.5,equalizer=f=3000:t=q:w=1:g=3,equalizer=f=8500:t=q:w=1:g=2,acompressor=threshold=0.06:ratio=3.5:attack=4:release=90:makeup=2.2'
-TK = {'c1': 'a1.mp3', 's1': 'b1.mp3'}; K = tl.K; LG = {'L16a': -2., 'L16b': -1, 'L17': 1., 'L10': .5, 'S1': .5, 'S2': .5, 'S3': .5}
+TK = {'c1': 'a1.mp3', 's1': 'b1.mp3'}; K = tl.K; LG = {'L16a': -2., 'L16b': -1, 'L17': 1., 'L10': .5, 'S1': .5, 'S2': .5, 'S3': 1.}
 voice = np.zeros((N, 2), F32); lines = []
 def rms(x): k = int(.02 * SR); q = np.sqrt((x[:len(x) // k * k].reshape(-1, k) ** 2).mean(1) + 1e-12); return np.sqrt((q[q > q.max() * .12] ** 2).mean())
 for v in tl.VO:
