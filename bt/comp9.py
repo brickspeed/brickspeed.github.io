@@ -142,7 +142,7 @@ def draw(f):
         k = i - 2
         if 0 <= k < 4: im = flash(im, .5 - .13 * k)
         if i >= 12: put(im, word('SEASON 1', WH, 120, 700), W / 2, 1330, pop(i - 12), -2)
-        if i >= 18: put(im, word('FROZEN HEIST', IC, 190, 1000), W / 2, 1490 + 4 * math.sin(f * .3), pop(i - 18) * (1 + .002 * (i - 18)), 1.4)
+        if i >= 18: put(im, word('FROZEN HEIST', IC, 190, 925), W / 2, 1490 + 4 * math.sin(f * .3), pop(i - 18) * (1 + .002 * (i - 18)), 1.4)
     if s == 'bc': tag(im, 'NEW: PLAYER CARDS', i - 3, 170, YE, sz=104) if i < 36 else None
     if s == 'b2' and i < 14: im = cards(im, 48 + i)
     if s == 'b7':
@@ -167,7 +167,7 @@ def draw(f):
         if i < 5: im = flash(im, .9 - .19 * i)
         tag(im, 'SANTA IS FREE', i - 44, 235, YE, sz=150); tag(im, 'UNTIL DECEMBER 26', i - 49, 370, WH, sz=112)
     if s == 'h1':
-        put(im, word('SEASON 1', WH, 110, 700), W / 2, 215, pop(i - 12), -2); put(im, word('FROZEN HEIST', IC, 184, 1000), W / 2, 365, pop(i - 15), 1.3); put(im, word('STARTS DECEMBER 24', YE, 128, 980), W / 2, 525, pop(i - 24), -1)
+        put(im, word('SEASON 1', WH, 110, 700), W / 2, 215, pop(i - 12), -2); put(im, word('FROZEN HEIST', IC, 184, 950), W / 2, 365, pop(i - 15), 1.3); put(im, word('STARTS DECEMBER 24', YE, 128, 980), W / 2, 525, pop(i - 24), -1)
         put(im, word('PLAY FREE IN YOUR BROWSER', WH, 96, 960), W / 2, 1400, pop(i - 36), -1); put(im, word('LINK IN BIO', YE, 150, 900), W / 2, 1520, pop(i - 42), 1.2)
     words(im, f)
     return cv2.addWeighted(im, 1, GRAIN[f % 5], .022, -2.8)
