@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1798044707">
+<meta name="bs-build" content="1798045285">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preload" href="../season/bse.woff2?2" as="font" type="font/woff2" crossorigin>
@@ -18092,7 +18092,7 @@ function adStep(c,dt,x,y){var A=c.ad,b=G.b,p=c.p,v=c.v,d;A.t+=dt;A.c-=dt;
  /* the nose comes up before every tap and drops a bit after it */A.nk+=((A.T<.15?.24:A.c>0?-.2:0)-A.nk)*Math.min(1,dt*14);var lx=(V[4].x*-dz+V[4].z*dx);
  Q1.setFromAxisAngle(V[2].set(0,1,0),A.h);Q2.setFromAxisAngle(V[2].set(-1,0,0),cl(.5+v.y*.03+A.nk,.1,1.15));Q1.multiply(Q2);Q2.setFromAxisAngle(V[2].set(0,0,1),cl(x*.4+lx*.35,-.7,.7));Q1.multiply(Q2);c.q.slerp(Q1,Math.min(1,dt*10));axes(c);c.st=x;c.vf=v.length();
  d=sdf(p.x,p.y,p.z)+1;if(d>0){nrm(p,V[3]);p.addScaledVector(V[3],d);var q=v.dot(V[3]);if(q<0)v.addScaledVector(V[3],-q)}
- d=gapB(c);if(d<=.05&&A.c<=.05&&V[2].y>.15){/* a tap: it hops off the car and comes back down on it */A.n++;var T9=.34+Math.random()*.15;A.T=T9;if(d<0)b.p.addScaledVector(V[2],-d);A.o=(Math.random()-.5)*.9;
+ d=gapB(c);if(d<=.05&&A.c<=.05&&V[2].y>.15&&b.v.y-v.y<1.2){/* a tap: it hops off the car and comes back down on it */A.n++;var T9=.34+Math.random()*.15;A.T=T9;if(d<0)b.p.addScaledVector(V[2],-d);A.o=(Math.random()-.5)*.9;
    var fw=1.75+(Math.random()-.5)*.7,ox=dx*fw-dz*A.o-(b.p.x-p.x),oz=dz*fw+dx*A.o-(b.p.z-p.z),sp=23;b.v.set(dx*sp+ox/T9*.45,ty+10.5*T9+.7,dz*sp+oz/T9*.45);b.w.set(-dz*(3+Math.random()*4)+(Math.random()-.5)*4,(Math.random()-.5)*5,dx*(3+Math.random()*4)+(Math.random()-.5)*4);v.y-=1.6;adHit(c,9);if(c.me){snd('tok',.8);snd('pling',Math.min(7,A.n));if(A.n>2)word('×'+A.n,'#ffd23c')}}
  if(c.b<=0||b.p.y<p.y-1.5||b.p.distanceTo(p)>9||A.t>.6&&p.y<1.3){var mt=c.b<=0;adEnd(c,0);if(c.me)word(mt?'NO BOOST':'LOST IT!','#ff8a5a')}}
 /* ---------- bots ---------- */
