@@ -6,7 +6,7 @@ let sd=5;const rnd=S.rnd=(a,b)=>{sd=(sd*16807+11)%2147483647;const q=sd/21474836
 const nz=S.nz=(t,s)=>(Math.sin(t*1.7+s*3.1)+Math.sin(t*2.9+s*7.7)*.6+Math.sin(t*5.3+s*1.3)*.3)/1.9;
 /* the mouth: loudness of his voice, one number per picture of the film */
 const V={};S.voice=(L)=>{Object.assign(V,L)};S.say=g=>{let m=0;for(const k in V){const q=V[k],i=g-q[0];if(i>=0&&i<q[1].length-1){const a=Math.floor(i),f=i-a;m=Math.max(m,(+q[1][a]*(1-f)+ +q[1][a+1]*f)/9)}}return m};
-S.open=function(){S.sc=window.__bsScene();S.G=new T.Group();S.G.userData.noToon=1;S.sc.add(S.G);S.t=0;S.items=[];mkfx()};
+S.open=function(sc){S.sc=sc||window.__bsScene();S.G=new T.Group();S.G.userData.noToon=1;S.sc.add(S.G);S.t=0;S.items=[];mkfx()};
 S.clean=function(){S.sc.remove(S.G);S.G=new T.Group();S.G.userData.noToon=1;S.sc.add(S.G);S.items=[];S.pa=[];S.ic=[];S.gi=[];S.tr=[];mkfx()};
 S.hide=function(){F.cars().forEach(c=>{if(c.model)c.model.visible=false;if(c.tag)c.tag.visible=false;if(c.model0)c.model0.visible=false});const m=F.D().race().m2;if(m&&m.g)m.g.visible=false;S.sc.children.forEach(o=>{if(o.isSprite&&!o.userData.mine)o.visible=false})};
 S.world=function(dt){const r=F.D().race();r.phase='count';r.t=.2;F.step(1,dt,null);S.hide()};
