@@ -4,7 +4,7 @@ from scipy.signal import butter, sosfilt, fftconvolve
 import imageio_ffmpeg
 M = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/bt').rstrip('/') + '/'; sys.path.insert(0, M); import tl
 FF = imageio_ffmpeg.get_ffmpeg_exe(); SR = 48000; END = tl.END; DUR = END / 30.; N = int(SR * DUR); A = {s: a for s, a, b in tl.SC}; F32 = np.float32
-HIT = dict(b3=12, b4=12); HIT.update(json.loads(os.environ.get('HIT', '{}')))
+HIT = dict(b3=12.6, b4=11); HIT.update(json.loads(os.environ.get('HIT', '{}')))
 def t_(f): return f / 30.
 def db(g): return 10 ** (g / 20.)
 
