@@ -8,12 +8,12 @@ function gl(c,k9,p,s){if(!c[k9])c[k9]=p.slice();for(let q=0;q<p.length;q++)c[k9]
 function seek(c,name,st,from,drive,cond,pre){let last=-9,ok=0,T=null;const run=(end)=>{st();c.m={};F.to(from);for(let s=from;s<(end==null?from+45:end);s+=1/30){F.to(s);if(drive)drive(s,c.m);if(end==null&&cond(s,c.m))return s}return null};
  for(let n=0;n<4&&!ok;n++){T=run();if(T==null)break;if(Math.abs(T-last)<.05)ok=1;last=T}if(last<0){console.warn('SEEK '+name+' nothing');return}run(last-pre);c.T=last;console.warn('SEEK '+name+' at '+last.toFixed(2)+(ok?' sure':' not sure')+' '+(c.m.w||''))}
 const len=c=>(c.lt||[]).length;
-/* I take three presents one after the other */
-add('b2',{start(c){seek(c,'b2',()=>F.start('blaze',{seed:7}),50,null,(s,m)=>{const n=len(F.me());m.p=(m.p||[]).filter(q=>q>s-1);if(m.n!=null&&n>m.n)m.p.push(s);m.n=n;return m.p.length>=3&&n>=6},.72)},
- go(i,u,c){const m=F.me(),p=at(m,mix(.62,.30,E(u)),mix(8.4,7.2,E(u)),mix(2.3,3.0,E(u))),l=[m.x,(m.y||0)+2.4,m.z];const P=gl(c,'p',p,.6),L=gl(c,'l',l,.7);return S.hand([P[0],P[1],P[2],L[0],L[1],L[2],66,.05-.1*u],.05,51)}});
 /* the game decides what happens: I only put the cars on their places and let them drive */
 const put=(c,x,z,a,v)=>{c.x=x;c.z=z;c.a=a;if(c.va!=null)c.va=a;c.v=v;c.y=0;c.vy=0;c.air=false;c.steer=0;c.slip=0;c.m2Imm=0},go=(seed,ch)=>{F.start(ch||'blaze',{seed:seed});F.to(9.2)},by=id=>F.cars().filter(c=>!c.me&&c.ltCh&&c.ltCh.id===id)[0]||F.cars().filter(c=>!c.me&&!c.used)[0];
 const pile=(c,n,g)=>{c.lt=[];for(let q=0;q<n;q++)c.lt.push(g&&q%g===g-1?5:(q*3+n)%5)},away=(keep)=>F.cars().forEach((c,n)=>{if(!c.me&&keep.indexOf(c)<0)put(c,-62+n*13,-64,0,3)});
+/* b2: four presents in a row, all mine */
+add('b2',{start(c){go(4);away([]);pile(F.me(),2);const Q=F.D().race().m2,t=F.D().t();for(let n=0;n<6;n++)Q.items.push({id:9000+n,k:n===3?5:(n*2+1)%5,x:-9+n*3.5,z:31+(n%2?.5:-.5),y:0,t0:t-3,tl:t-1,h:46,r:n})},go(i,u,c){const m=F.me(),p=at(m,mix(.55,.16,E(u)),mix(8.0,8.8,u),mix(1.7,2.7,E(u))),P=gl(c,'p',p,.8),L=gl(c,'l',[m.x+.6,2.5,m.z],.8);return S.hand([P[0],P[1],P[2],L[0],L[1],L[2],66,mix(.07,-.06,u)],.05,51)},
+ pre(i,c){put(F.me(),-15+i*.80,31,PI/2,24)}});
 /* b3: from the side, the ship behind us */
 add('b3',{start(c){go(5);c.v=by('reindeer');away([c.v]);pile(c.v,11,5);pile(F.me(),2);c.h=99},go(i,u,c){const m=F.me(),v=c.v,d=Math.hypot(m.x-v.x,m.z-v.z);if(c.h===99&&d<4.3)c.h=i;const b=S.hand([mix(-4.6,-1.4,E(u)),mix(2.6,3.4,u),mix(44.5,42.0,E(u)),mix(-1.6,1.6,E(u)),mix(3.6,4.4,u),27,58,mix(-.05,.04,u)],.07,52);return i>=c.h&&i<c.h+9?S.shake(b,.6*(1-(i-c.h)/9)):b},
  pre(i,c){const m=F.me();if(c.h===99){put(m,-12.4+i*.86,28.2,PI/2,25);put(c.v,2.6,26.6+i*.09,.25,4)}}});
