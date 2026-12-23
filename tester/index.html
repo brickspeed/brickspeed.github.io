@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1797988105">
+<meta name="bs-build" content="1797988379">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
@@ -7549,6 +7549,8 @@ function raceCards(){var B=window.BSCards,H=race.pcs;if(!B||!race.pre||H===2)ret
    else{var n=carName(c),h=rcSeed(n+(race.mp?NET.code:'')+new Date().getDate()),r=Math.max(0,Math.min(3999,Math.round(rp+(h%401)-200)));var d9=c.ltCh||c.ch||(window.BSChars||[]).filter(function(q){return q.name===n||q.id===n.toLowerCase()})[0];L.push({name:n,char:(d9||{}).id||'blaze',pic:d9?null:'b'+n.toLowerCase().replace(/[^a-z]/g,''),col:d9?null:c.d.hex,kk:c.ltKk||0,bc:B.bot(r,h),rp:r,ti:h%8})}});
   if(L.length<2){race.pcs=2;return}var big=L.length<7,nm=race.battle?'1 VS 1':race.mode==='race'?'RACE':modeName();
   B.show({el:document.body,list:L,dur:-race.t-.35,l:big?'<b>'+nm+'</b><small>'+L.length+' PLAYERS</small>':'',r:big?'<b>'+String(MAPS[curMap]&&MAPS[curMap].name||'').toUpperCase()+'</b>'+(race.mode==='race'?'<small>'+race.laps+(race.laps>1?' LAPS':' LAP')+'</small>':''):''})}
+ /* alone you do not have to wait: a tap and off you go */
+ if(race.pcs===1&&!race.mp&&!race.pcT){race.pcT=1;var f=function(){if(race.on&&race.phase==='intro'&&race.pcs===1&&race.t>-2.3&&race.t<-.45)race.t=-.36;else if(race.on&&race.phase==='intro'&&race.pcs===1&&race.t<=-2.3)return;window.removeEventListener('pointerdown',f);race.pcT=0};window.addEventListener('pointerdown',f)}
  if(!B.tick(race.t-race.pcU)&&!B.on())race.pcs=2}
 function raceUpdate(dt){
   if(race.mp&&race.syncAt&&(race.phase==='intro'||race.phase==='count')){ /* online: the intro and 3-2-1 follow the shared clock, not this device's frames */
