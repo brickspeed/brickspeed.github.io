@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1798118710">
+<meta name="bs-build" content="1798131897">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preload" href="../season/bse.woff2?2" as="font" type="font/woff2" crossorigin>
@@ -13128,7 +13128,13 @@ function opDrawOut(){var el=document.querySelector('.opOb');if(!el)return;var L=
    The notes have no names. Those come from the ranking, from friends and rooms, and from the player's own game while it is open. They stay on this device. */
 var OPX={P:{},off:0,ok:0,at:0,full:0,all:0,cap:0,fl:'all',q:'',tab:'pl',lim:50,ask:{},askT:0,err:'',busy:0,to:null,out:'',g:null},OPMO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function opG0(){return {coins:'0',pp:'0',ch:{},ic:{},port:false,t:OPX.g?OPX.g.t:'coins'}}OPX.g=opG0();
-function opIs(){var o=opKeyGet();return !!(o&&OP_PUBS.indexOf(o.pub)>=0)}
+/* the public key alone (everybody can read it) is not enough: the device signs a random number, and the signature has to fit */
+var OPV={ok:'',tr:''};
+function opProve(){var o=opKeyGet();if(!o||!o.priv||!OPC||OP_PUBS.indexOf(o.pub)<0||OPV.tr===o.pub)return;OPV.tr=o.pub;var r=crypto.getRandomValues(new Uint8Array(32));
+ OPC.importKey('jwk',o.priv,OPA,false,['sign']).then(function(k){return OPC.sign(OPS,k,r)}).then(function(g){return OPC.importKey('raw',ub64(o.pub.replace(/^BSOP-/,'')),OPA,false,['verify']).then(function(k){return OPC.verify(OPS,k,g,r)})}).then(function(ok){OPV.ok=ok?o.pub:''}).catch(function(){OPV.ok=''})}
+opProve();setInterval(opProve,1500);
+function opIs(){var o=opKeyGet();return !!(o&&OPV.ok&&OPV.ok===o.pub&&OP_PUBS.indexOf(o.pub)>=0)}
+function opNew(){return /[?&#]opnew\b/.test(location.search+location.hash)}
 function opNow(){return Date.now()+OPX.off}/* the clock of the database */
 function opOn(p){return p.act!=='off'&&opNow()-p.ts<70000}
 function n9(){return Object.keys(OPX.P).length+'+'}
@@ -13163,7 +13169,7 @@ function opDv(p){var v=String(p.dv||'');if(!v)return '';var d=OPDV[+v[0]]||'',i=
 function opSt(p){if(!opOn(p))return opAgo(p.ts)+opDv(p);var s=opDo(p);return s.charAt(0).toUpperCase()+s.slice(1)+(p.room?' · '+p.room:'')+opDv(p)}
 /* ---------- the screen ---------- */
 function opPanel(tab){var el=$('bslPOp');if(!el){el=document.createElement('div');el.className='bslp';el.id='bslPOp';
-  el.innerHTML='<div class="bslp-h"><button class="bsl-ib" type="button" data-back aria-label="Back">‹</button><h2>Operator</h2><span class="opLv"><i></i><b>–</b> online</span><div class="nvs"></div></div><div class="bslp-b"></div>';
+  el.innerHTML='<div class="bslp-h"><button class="bsl-ib" type="button" data-back aria-label="Back">‹</button><h2>Operator<small style="margin-left:10px;font:600 13px BSE,system-ui;opacity:.65">key '+(OP_PUBS.indexOf((opKeyGet()||{}).pub)+1)+' of '+OP_PUBS.length+'</small></h2><span class="opLv"><i></i><b>–</b> online</span><div class="nvs"></div></div><div class="bslp-b"></div>';
   [['pl','👥','PLAYERS'],['gi','🎁','GIFTS'],['se','📤','SENT']].forEach(function(x){var b=document.createElement('button');b.type='button';b.dataset.tab=x[0];b.innerHTML='<i aria-hidden="true">'+x[1]+'</i><b>'+x[2]+'</b>';el.querySelector('.nvs').appendChild(b)});
   $('bsl').appendChild(el);el.addEventListener('click',opClick);el.addEventListener('input',opInput)}
  panel('bslPOp');opTab(tab||'pl');if(Date.now()-OPX.full>20000)opLoad(true)}
@@ -13242,7 +13248,7 @@ setInterval(function(){try{var B=document.body.classList;if(!opIs()||document.vi
   if(op){if(n-OPX.full>(Object.keys(OPX.P).length>150?300000:90000))opLoad(true);else if(n-OPX.at>8000)opLoad(false)}else if(B.contains('bsl-on')&&n-OPX.at>45000)opLoad(false);opAsk();opPill();if(op)opDraw();
   var s=document.querySelector('#bslOpRow span');if(s)opPut(s,'⚙ Operator'+(OPX.ok?' · '+Object.keys(OPX.P).filter(function(c){return opOn(OPX.P[c])}).length+' online':''))}catch(e){}},1000);
 /* ---------- the gift inbox (for everybody), and making a device the operator ---------- */
-function opOpen(mode){var inboxOnly=mode==='inbox'||mode===true;if(!inboxOnly&&opIs()){opPanel();return}var o=opKeyGet(),el=document.getElementById('bsOp');if(el)el.remove();el=document.createElement('div');el.id='bsOp';
+function opOpen(mode){var inboxOnly=mode==='inbox'||mode===true;if(!inboxOnly&&opIs()){opPanel();return}if(!inboxOnly&&!opNew())return;var o=opKeyGet(),el=document.getElementById('bsOp');if(el)el.remove();el=document.createElement('div');el.id='bsOp';
   var h='<div class="bx"><div class="hd"><span class="ic">'+(inboxOnly?'🎁':'⚙')+'</span><div><h3>'+(inboxOnly?'GIFTS':'OPERATOR')+'</h3><small>'+(inboxOnly?'YOUR CODE · '+myCode():'WHO PLAYS · GIFTS FOR PLAYERS')+'</small></div><button class="x" type="button" aria-label="Close">✕</button></div><div class="bd">';
   if(inboxOnly){var L=inbox();h+='<div class="sec"><div class="lb">🎁 INBOX</div><div class="gl">'+(L.length?L.map(function(g){var d=giftDesc(g.r);return '<div class="gi"><span class="bxi">🎁</span><div>'+d.e+' '+d.t+'<small>From the operator</small></div><button type="button" data-open="'+g.n+'">OPEN</button></div>'}).join(''):'<p style="opacity:.6;margin:0">No gifts waiting.</p>')+'</div></div>'+
     '<div class="sec"><div class="lb">REDEEM A GIFT CODE</div><div class="row"><input class="rd" placeholder="BSG1.…"><button type="button" class="sm rdb">REDEEM</button></div></div>'}
@@ -13267,7 +13273,7 @@ setInterval(function(){try{coinsSync()}catch(x){}},400);
 
 function osGo(sec){osShow();var n=0;(function f(){var b=document.querySelector('#osTabs button[data-s="'+sec+'"]');if(b){b.click();return}if(++n<20)setTimeout(f,100)})()}
 
-setInterval(function(){var r=document.getElementById('bslOpRow');if(r)r.hidden=!opKeyGet()},1500);
+setInterval(function(){var r=document.getElementById('bslOpRow');if(r)r.hidden=!opIs()},1500);
 
 /* ===== profile pop-up: tap your name chip ===== */
 function profOpen(){var old=document.getElementById('bsProf');if(old)old.remove();var d=storeData(),cur=d.icon||'flag',el=document.createElement('div');el.id='bsProf';
@@ -13277,7 +13283,7 @@ function profOpen(){var old=document.getElementById('bsProf');if(old)old.remove(
    '<div class="bd"><div class="pcBox"></div><label>NAME</label><div class="row"><input class="ni" maxlength="11" value="'+esc(myBase())+'" autocomplete="off"><button type="button" class="sv">SAVE</button></div><p class="phn">Every name is unique: if someone already has it, pick another one.</p>'+
    '<div class="st"><div><b>'+wallet().toLocaleString()+'</b><span>ONLINE COINS</span></div><div><b>'+((PROF?PROF.t:0)).toLocaleString()+'</b><span>PAD COINS</span></div><div><b>'+own+'/'+CH.length+'</b><span>DRIVERS</span></div><div><b>'+sd+'/'+ST_COUNT()+'</b><span>STORY JOBS</span></div></div>'+
    '<label>PLAYER CODE</label><div class="row"><code>'+myCode()+'</code><button type="button" class="cp">COPY</button></div><p class="phn">Friends add you with this code, and gifts are sent to it.</p>'+
-   '<div class="row" style="gap:8px;margin-top:8px"><button type="button" class="goS" style="flex:1">⚙ SETTINGS</button>'+(opKeyGet()?'<button type="button" class="goO" style="flex:1">🎁 OPERATOR</button>':'')+'</div>'+(typeof accHtml==='function'?accHtml():'')+'<label>ICON</label><div class="ics">'+ics.map(function(ic){var o=typeof osIconOwned==='function'?osIconOwned(ic,d):true;return '<button type="button" class="ic'+(o?'':' lk')+(ic.id===cur?' on':'')+'" data-ic="'+ic.id+'" title="'+esc(ic.n||'')+'">'+(typeof osIconHtml==='function'?osIconHtml(ic,46):'★')+(o?'':'<em>🔒</em>')+'</button>'}).join('')+'</div></div></div>';
+   '<div class="row" style="gap:8px;margin-top:8px"><button type="button" class="goS" style="flex:1">⚙ SETTINGS</button>'+(opIs()?'<button type="button" class="goO" style="flex:1">🎁 OPERATOR</button>':'')+'</div>'+(typeof accHtml==='function'?accHtml():'')+'<label>ICON</label><div class="ics">'+ics.map(function(ic){var o=typeof osIconOwned==='function'?osIconOwned(ic,d):true;return '<button type="button" class="ic'+(o?'':' lk')+(ic.id===cur?' on':'')+'" data-ic="'+ic.id+'" title="'+esc(ic.n||'')+'">'+(typeof osIconHtml==='function'?osIconHtml(ic,46):'★')+(o?'':'<em>🔒</em>')+'</button>'}).join('')+'</div></div></div>';
   document.body.appendChild(el);try{accBind(el)}catch(x){}var q=function(x){return el.querySelector(x)};try{window.BSCards.edit(q('.pcBox'))}catch(x){}
   el.addEventListener('click',function(e){var b=e.target.closest('button');if(e.target===el||(b&&b.classList.contains('x'))){el.remove();return}if(!b)return;
     if(b.classList.contains('sv')){nmSet(q('.ni').value,function(){profOpen()});return}
