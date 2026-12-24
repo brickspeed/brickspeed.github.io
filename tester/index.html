@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1798108262">
+<meta name="bs-build" content="1798118710">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preload" href="../season/bse.woff2?2" as="font" type="font/woff2" crossorigin>
@@ -8322,13 +8322,20 @@ window.BSFriend={gift:fbGift,watch:fbWatch,live:fbLive,start:function(){if(!FB.s
 /* ===== FAST FRIEND STATUS through Firebase: every open game writes a tiny "presence" note; friends read all notes at once =====
    This is quick and works on every network. The peer beacon above stays for invites and gifts. */
 var FPZ={db:'https://firestore.googleapis.com/v1/projects/brickspeed-web/databases/(default)/documents',key:'AIzaSyB2_M3tjJkIOrisUGoGOyFqsFheA5GnQ5I',ok:true,fail:0,last:'',lastW:0,watch:{},st:{},readAt:0,reading:false,nBlocked:true};   /* names are not allowed in the notes, friends ask for them directly */
+/* kind of device: 1 iPhone 2 iPad 3 Android phone 4 Android tablet 5 Windows 6 Mac 7 other */
+var FPD=(function(){var u=navigator.userAgent||'',tp=navigator.maxTouchPoints||0;return /iPhone|iPod/.test(u)?1:/iPad/.test(u)||/Macintosh/.test(u)&&tp>1?2:/Android/.test(u)?(/Mobile/.test(u)?3:4):/Windows/.test(u)?5:/Macintosh/.test(u)?6:7})(),FPI={t:Date.now(),b:null,g:null};
+(function(){var a=function(){FPI.t=Date.now()};['pointerdown','touchstart','touchmove','keydown','wheel'].forEach(function(e){window.addEventListener(e,a,{passive:true,capture:true})});
+ window.addEventListener('mousemove',function(e){if(e.movementX||e.movementY)a()},{passive:true,capture:true});
+ /* steering by tilting is playing too */window.addEventListener('deviceorientation',function(e){if(e.beta==null)return;var d=function(x,y){x=Math.abs(x-y)%360;return Math.min(x,360-x)};if(FPI.b===null||d(e.beta,FPI.b)>9||d(e.gamma,FPI.g)>9){FPI.b=e.beta;FPI.g=e.gamma;a()}},{passive:true})})();
+/* 0 = playing, then: nothing touched for 1, 2, 5, 10, 15, 30, 60 minutes */
+function fpIdle(){var m=(Date.now()-FPI.t)/6e4;return m<1?0:m<2?1:m<5?2:m<10?3:m<15?4:m<30?5:m<60?6:7}
 function fpDoc(c){return 'projects/brickspeed-web/databases/(default)/documents/presence/'+c}
 function fpWrite(force,off){var code=window.BSMyCode&&window.BSMyCode();if(!code||!FPZ.ok)return;code=String(code).toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code))return;
-  var s=fbStatus(),f={room:{stringValue:s.room||''},race:{booleanValue:!!s.race},full:{booleanValue:!!s.full},qm:{booleanValue:!!s.qm},act:{stringValue:off?'off':String(s.act||'lobby').slice(0,10)},ic:{stringValue:String(s.ic||'').slice(0,10)}};if(!FPZ.nBlocked&&s.n)f.n={stringValue:String(s.n).slice(0,16)};if(FPZ.inv&&Date.now()-FPZ.inv.t<40000&&!off)f.ic={stringValue:'i'+FPZ.inv.to+FPZ.inv.room+(/\/fun\//.test(location.pathname)?'f':'t')};var hasInv=!!(FPZ.inv&&!off&&Date.now()-FPZ.inv.t<40000),hasN=!!f.n,js=JSON.stringify(f);
+  var s=fbStatus(),f={room:{stringValue:s.room||''},race:{booleanValue:!!s.race},full:{booleanValue:!!s.full},qm:{booleanValue:!!s.qm},act:{stringValue:off?'off':String(s.act||'lobby').slice(0,8)+(FPZ.nDev?'':''+FPD+fpIdle())},ic:{stringValue:String(s.ic||'').slice(0,10)}};if(!FPZ.nBlocked&&s.n)f.n={stringValue:String(s.n).slice(0,16)};if(FPZ.inv&&Date.now()-FPZ.inv.t<40000&&!off)f.ic={stringValue:'i'+FPZ.inv.to+FPZ.inv.room+(/\/fun\//.test(location.pathname)?'f':'t')};var hasInv=!!(FPZ.inv&&!off&&Date.now()-FPZ.inv.t<40000),hasN=!!f.n,js=JSON.stringify(f);
   if(!force&&js===FPZ.last&&Date.now()-FPZ.lastW<25000)return;FPZ.last=js;FPZ.lastW=Date.now();
   var body={writes:[{update:{name:fpDoc(code),fields:f},updateTransforms:[{fieldPath:'ts',setToServerValue:'REQUEST_TIME'}]}]};
   try{if(off&&navigator.sendBeacon){navigator.sendBeacon(FPZ.db+':commit?key='+FPZ.key,new Blob([JSON.stringify(body)],{type:'application/json'}));return}}catch(e){}
-  fetch(FPZ.db+':commit?key='+FPZ.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:!!off}).then(function(r){if((r.status===403||r.status===400)&&hasN){FPZ.nBlocked=true;FPZ.last='';return}if(r.ok&&hasInv&&FPZ.inv&&FPZ.inv.cb){var cb9=FPZ.inv.cb;FPZ.inv.cb=null;cb9()}if(r.status===403||r.status===404){FPZ.fail++;FPZ.last='';if(FPZ.fail>=3)FPZ.ok=false}else if(r.ok)FPZ.fail=0}).catch(function(){if(hasInv)FPZ.last=''})}
+  fetch(FPZ.db+':commit?key='+FPZ.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:!!off}).then(function(r){if((r.status===403||r.status===400)&&hasN){FPZ.nBlocked=true;FPZ.last='';return}if((r.status===403||r.status===400)&&!FPZ.nDev&&!off){FPZ.nDev=true;FPZ.last='';return}if(r.ok&&hasInv&&FPZ.inv&&FPZ.inv.cb){var cb9=FPZ.inv.cb;FPZ.inv.cb=null;cb9()}if(r.status===403||r.status===404){FPZ.fail++;FPZ.last='';if(FPZ.fail>=3)FPZ.ok=false}else if(r.ok)FPZ.fail=0}).catch(function(){if(hasInv)FPZ.last=''})}
 /* write when something changes (checked every second), and a heartbeat every 25 s */
 setInterval(function(){if(document.visibilityState==='visible')fpWrite(false)},1000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')fpWrite(true,true);else fpWrite(true)});
@@ -13136,7 +13143,7 @@ function opGet(since){var q={from:[{collectionId:'presence'}],select:{fields:['t
   /* the plain list as plan B */fetch(ACC_DB+'/presence?pageSize='+(since?40:300)+'&orderBy=ts%20desc&key='+ACC_KEY).then(function(r2){if(!r2.ok)throw new Error('HTTP '+r2.status);return r2.json()}).then(function(j){return (j.documents||[]).map(function(d){return {document:d}})})}).then(function(L){var n=0;
   (L||[]).forEach(function(x){var rt=Date.parse(x.readTime||''),d=x.document;if(rt)OPX.off=rt-Date.now();if(!d)return;n++;var F=d.fields||{},c=d.name.split('/').pop(),g=function(k){var v=F[k]||{};return v.stringValue!=null?v.stringValue:v.booleanValue!=null?v.booleanValue:v.timestampValue||''},ic=String(g('ic')),o=OPX.P[c];
    if(!/^[A-Z0-9]{4}$/.test(c))return;if(/^i[A-Z0-9]{8}[ft]$/.test(ic))ic=o?o.ic:'';/* an invitation, not his picture */
-   OPX.P[c]={c:c,ts:Date.parse(g('ts'))||0,t0:Date.parse(d.createTime)||0,act:String(g('act')).replace(/[^a-z]/g,'').slice(0,10),ic:ic.replace(/[^a-z0-9]/g,''),room:String(g('room')).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4),race:!!g('race'),full:!!g('full')}});
+   OPX.P[c]={c:c,ts:Date.parse(g('ts'))||0,t0:Date.parse(d.createTime)||0,act:String(g('act')).replace(/[^a-z]/g,'').slice(0,10),dv:(/\d\d$/.exec(String(g('act')))||[''])[0]||(o?o.dv:''),ic:ic.replace(/[^a-z0-9]/g,''),room:String(g('room')).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4),race:!!g('race'),full:!!g('full')}});
   OPX.ok=1;OPX.err='';return n})}
 function opLoad(full){if(OPX.busy)return;OPX.busy=1;OPX.at=Date.now();if(full)OPX.full=Date.now();
  opGet(full?0:opNow()-70000).then(function(n){if(!full)return;OPX.cap=n>=300&&n%100===0;opLb();if(OPX.cap)fetch(ACC_DB+':runAggregationQuery?key='+ACC_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'presence'}]},aggregations:[{alias:'n',count:{}}]}})}).then(function(r){return r.json()}).then(function(j){OPX.all=+j[0].result.aggregateFields.n.integerValue||0;opDraw()}).catch(function(){})},
@@ -13151,7 +13158,9 @@ window.BSWho=function(c,n){if(!opIs())return;c=String(c||'').toUpperCase();n=cle
 function opNames(){var N={},W=jget('bsWho')||{};(jget('bsMet')||[]).forEach(function(m){if(m&&m.n&&m.n!==m.c)N[m.c]=m.n});Object.keys(W).forEach(function(c){N[c]=W[c].n});friends().forEach(function(f){if(f.n&&f.n!==f.c&&!(W[f.c]&&W[f.c].t))N[f.c]=f.n});N[myCode()]=myBase();return N}
 var OPACT={lobby:'in the lobby',drop:'in the dropper',race:'racing',loot:'in Present Heist',story:'in the story',battle:'in a 1v1',lab:'in the test lab'};
 function opDo(p){return p.room?p.race?'racing with friends':'in a room':OPACT[p.act||'lobby']||'playing '+frSt({s:'on',act:p.act}).replace(/^Playing /,'')}
-function opSt(p){if(!opOn(p))return opAgo(p.ts);var s=opDo(p);return s.charAt(0).toUpperCase()+s.slice(1)+(p.room?' · '+p.room:'')}
+var OPDV=['','iPhone','iPad','Android','Android tablet','Windows','Mac','other device'],OPID=['',1,2,5,10,15,30,60];
+function opDv(p){var v=String(p.dv||'');if(!v)return '';var d=OPDV[+v[0]]||'',i=OPID[+v[1]];return (d?' · '+(+v[0]>4?'💻 ':'📱 ')+d:'')+(opOn(p)&&i?' · 😴 AFK '+(i===60?'1 h+':i+' min+'):'')}
+function opSt(p){if(!opOn(p))return opAgo(p.ts)+opDv(p);var s=opDo(p);return s.charAt(0).toUpperCase()+s.slice(1)+(p.room?' · '+p.room:'')+opDv(p)}
 /* ---------- the screen ---------- */
 function opPanel(tab){var el=$('bslPOp');if(!el){el=document.createElement('div');el.className='bslp';el.id='bslPOp';
   el.innerHTML='<div class="bslp-h"><button class="bsl-ib" type="button" data-back aria-label="Back">‹</button><h2>Operator</h2><span class="opLv"><i></i><b>–</b> online</span><div class="nvs"></div></div><div class="bslp-b"></div>';
