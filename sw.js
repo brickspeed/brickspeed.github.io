@@ -3,7 +3,7 @@ const VERSION = 'bs-1.44.1';
 const FILES = ['./', 'index.html', 'ble-web.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => /^bs-\d/.test(k) && k !== VERSION).map((k) => caches.delete(k)))));
   self.clients.claim();
 });
 // network first (so updates arrive), cache when offline
