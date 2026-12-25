@@ -1,0 +1,64 @@
+@@76,1
+5
+@@232474,0
+window.BSX=Object.keys(BSCIV.U).map(function(k){return BSCIV.U[k]}); /* all web files, for PLAY OFFLINE */
+
+@@90733,0
+CFL.ids.forEach(function(i){BSX.push(CFL.base+i+'.jpg')});
+
+@@84857,0
+'asphalt pave flats brick office grass corr'.split(' ').forEach(function(k){BSX.push(HFT.base+HFT[k]+'.png')});
+
+@@365057,0
+BSX.push(ST_CASE_SHEET,<<709664,131>>);
+
+@@15085,0
+BSX.push(SKY_PORTRAIT);
+
+@@49210,0
+LAB_GLB.forEach(function(s){BSX.push(labGlbUrl(s))});
+
+@@169946,0
+BSX.push(HFTX+'c11614ac-e8c0-4f39-ba46-8c7c73cd1f4c.jpg',HFTX+'d483bd47-5b12-44d5-ad21-44e87badeaa5.jpg',<<2602873,113>>);
+
+@@832364,0
+Object.keys(TG.U).forEach(function(k){BSX.push(TG.U[k])});
+
+@@254911,0
+,{cache:'force-cache'}
+@@285,10
+store?r?0:fetch(u,{cache:'force-cache'<<2870719,46>>car file '+r.status);return r.blob()}).then(function(b){return ca.put(u,new Response(b,{headers:{'content-type':'model/gltf-binary'}})).then(function(){return b.size})}):r?
+@@449457,0
+    <div class="r" id="offR"><span>✈️ Play offline<small id="offS">Saves the whole game on your phone</small></span><button class="bsl-btn go" id="offB" type="button">SAVE GAME</button></div>
+
+@@97647,0
+/^bslP(Fr|Top)$/.test(id)&&!inRoom()&&noNet())return;if(
+@@39575,0
+#offR{order:0}#bslPSet#bslPSet 
+@@7631,0
+css9('#offR{grid-column:1/-1}#offW{position:fixed;inset:0;z-index:97<<799535,51>>6,9,32,.74);color:#fff;font:400 15u/1.25 var(--f9);animation:s9In .18s}#offW .bx{position:relative;width:min(560u,94vw);box-sizing:border-box;padding:15u 20u 18u;border:4px solid #0b1030<<2667021,121>>8u 0 rgba(6,10,40,.5);text-align:center<<2360240,47>>#offW h3{margin:0;font:400 31u/1 var(--f9);text-shadow:var(--o9)}#offW p{margin:8u 0 0;font-size:16.5u;line-height:1.25}#offW .x{position:absolute;right:11u;top:11u;width:42u;height:40u;padding:0;<<2683851,46>>var(--gr);box-shadow:0 3u 0 #0b1030;color:#fff;font:400 18u/1 var(--f9)}'
++'#offW .c2{display:grid;grid-template-columns:1fr 1fr;gap:9u;margin-top:11u}#offW .c2 div{padding:9u 10u 10u;border:var(--b9);border-radius:15u;background:rgba(11,16,58,.6)}#offW .c2 b{display:block;margin-bottom:4u;font-weight:400;font-size:16u;line-height:1;color:#5dff9a}#offW .c2 div+div b{color:#ffdc50}#offW .c2 span{display:block;font-size:14u;line-height:1.3;color:#e6edff}#offW .bt{display:flex;justify-content:center;gap:9u;margin-top:13u}#offW .bt button{height:50u;padding:0 26u;border:var(--b9);border-radius:15u;background:var(--gg<<2669131,54>>var(--f9);text-shadow:0 2u 0 rgba(11,16,48,.85)}#offW .bt button{white-space:nowrap}#offW .bt .d{padding:0 16u;background:var(--gd);font-size:16u}#offW .bt .i{padding:0 18u;background:var(--gy);font-size:19u;text-shadow:var(--o9)}#offW button:active{transform:translateY(3u)}#offW small{display:block;margin-top:10u;font-size:13.5u;line-height:1.25;color:#cfdcff}'
++'#offW .pg{position:relative;height:50u;margin-top:13u;border:var(--b9);border-radius:15u;overflow:hidden;background:#0d1645}#offW .pg i{position:absolute;inset:0;transform-origin:0 0;transform:scaleX(0);background:var(--gg);transition:transform .25s}#offW .pg<<2319389,48>>content:center;font-weight:400;font-size:23u;text-shadow:0 2u 0 #0b1030}#offC{position:absolute;z-index:6;left:50%;top:max(8px,<<40004,57>>padding:8u 13u 7<<2682439,48>>var(--gr);box-shadow:0 3u 0 rgba(11,16,48,.6);color:#fff;font:400 15u/1 var(--f9);white-space:nowrap;pointer-events:none}#bsl:has(.bslp.on) #offC{display:none}');
+/* ✈️ PLAY OFFLINE: puts the whole game on the phone. sw.js opens this copy when there is no internet */
+var OF=(function(){var P=location.pathname.replace(/[^\/]*$/,''),C='bsoff'+P.replace(/\W+/g,'-'),B=+((document<<2122603,55>>can='serviceWorker' in navigator&&!!window.caches&&window.isSecureContext,run=0,pct=0,mb=0,inst=null,net=1,W=null,UA=navigator.userAgent,ios=/iP(hone|ad|od)/.test(UA)||<<1906964,59>>,<<1907032,127>>function st(v){try{if(v===undefined)return JSON.parse(localStorage.getItem(C)||'null');if(v)localStorage.setItem(C,JSON.stringify(v));else localStorage.removeItem(C)}catch(e){return null}}
+ function get(u,o){return fetch(u,o||{cache:'no-cache'<<2033194,53>>+' '+u);return r})}
+ /* step 1: the page, my own files, the libraries, the fonts and the car models. Step 2: the models and pictures of the story, the lab and the tracks. Only new or changed files are loaded */
+ function save(tell,quick){var c,map={},bad=[],tot=1,got=0,X=window.BSX||[],CO={mode:'cors',credentials:'omit',cache:'force-cache'},n=0;
+  var put=function(u,r){return r.blob().then(function(b){return c.put(u,new Response(b,{headers:{'content-type':r.headers.get('content-type')||b.type||'',etag:r.headers.get('etag')||''}})).then(function(){return b.size})})},
+   web=function(u){return c.match(u).then(function(o){return o?0:get(u,CO).catch(function(){return get(u,{mode:'cors',credentials:'omit',cache:'reload'})}).then(function(r){return put(u,r)})})},
+   nap=function(){return new Promise(function(r){setTimeout(r,1500)})},keepMap=function(){return c.put(P+'__map',new Response(JSON.stringify(map)))},
+   work=function(J){var go=function(){var q=J.shift();if(!q)return Promise.resolve();return q[1]().catch(function(){return nap().then(q[1])}).catch(function(){return nap().then(q[1])}).catch(function(e){if(!q[2])bad.push(e)}).then(function(z){got+=q[0];mb+=+z||0;if(tell)tell(Math.min(.99,got/tot));if(++n%40===0)return keepMap()}).then(go)};return Promise.all([go(),go(),go(),go()])};
+  return navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(){return caches.open(C)}).then(function(x){c=x;return c.match(P+'__map')}).then(function(r){return r?r.json():{}}).then(function(m){map=m;return get('off.json?'+Date.now(),{cache:'no-store'<<2820994,57>>var o=st(),J=[],K=[];if(quick&&o&&o.b===B&&o.h===j.h&&o.x===X.length)return;
+   J.push([44e5,function(){return c.match(P+'__build').then(function(r){return r?r.text():'0'}).then(function(b){if(+b>=B)return;return get(P+'?off='+B<<2124899,47>>text()}).then(function(t){var m=/name="bs-build" content="(\d+)"/.exec(t);if(!m||!/<\/html>\s*$/.test(t))throw new Error('page');return c.put(P,new Response(t,{headers:{'content-type':'text/html; charset=utf-8'}})).then(function(){return c.put(P+'__build',new Response(m[1]))}).then(function(){return t.length})})})}]);
+   j.f.forEach(function(f){var u=new URL(f[0],location.href).href;J.push([f[1],function(){return c.match(u).then(function(o){if(o&&map[u]===f[2])return;return get(u+'?off='+f[2]).then(function(r){return put(u,r)}).then(function(z){map[u]=f[2];return z})})}])});
+   j.x.forEach(function(u){J.push([4e5,function(){return web(u)}])});
+   [].forEach.call(document.querySelectorAll('link[rel=stylesheet][href*="fonts.googleapis"]'),function(l){J.push([2e5,function(){return get(l.href,CO).then(function(r){return r.text()}).then(function(t){return Promise.all((t.match(/https:\/\/fonts\.gstatic\.com\/[^)'"]+/g)||[]).map(web)).then(function(){return c.put(l.href,new Response(t,{headers:{'content-type':'text/css'}}))})})}])});
+   (window.BSGLB?BSGLB.ids:[]).forEach(function(i){J.push([2e6,function(){return BSGLB.store(i)},1])});X.forEach(function(u){K.push([/glb$/.test(u)?2e6:1e6,function(){return web(u)}])});
+   tot=J.concat(K).reduce(function(a,q){return a+q[0]},0);
+   return work(J).then(keepMap).then(function(){if(bad.length)throw bad[0];try{navigator.storage.persist().catch(function(){})}catch(e){}st({b:B,h:j.h,t:Date.now()});return work(K)}).then(function(){if(!bad.length)st({b:B,h:j.h,x:X.length,t:Date.now()})})})}
+ function del(){st(null);return navigator.serviceWorker.getRegistration('./').then(function(r){return r&&r.scope===location.origin+P&&r.unregister()}).catch(function(){}).then(function(){return caches.delete(C)})}
+ function row(){var o=st();$('offB').textContent=run?Math.round(pct*100)+'%':o?'SAVED ✓':'SAVE GAME';$('offS').textContent=run?'Saving…':o?'It opens without internet':'Saves the whole game on your phone'}
+ function shut(){if(W)W.remove();W=null}
+ var HS='Best on iPhone: open the game from the icon on your Home Screen<br>(Share, then Add to Home Screen) and save it there.',BIG='This is a big download. Use Wi-Fi if you can.';
+ function win(s){if(!W){W=document.createElement('div');W.id='offW';document.body.appendChild(W);W<<2639679,57>>e.target===W||b&&/x|k/.test(b.className)){vib(6);shut();return}if(!b)return;vib(10);if(b.className==='s')start();if(b.className==='d')del().then(function(){row();win()});if(b.className==='i'&&inst){var i=inst,h=function(){toast('Open the menu of your browser and tap "Add to Home screen"')};inst=null;try{var p=i.prompt();if(p&&p.catch)p.catch(h)}catch(x){h()}win('ok')}}}
+@@.
