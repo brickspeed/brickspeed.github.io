@@ -1,0 +1,54 @@
+# Temporary helper: puts the tested update into the game. It is deleted right after it has run.
+name: big-update
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/big-update.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH: ${{ github.token }}
+    steps:
+      - name: Check, apply, compare and save
+        run: |
+          set -e
+          git clone -q --depth 1 "https://x-access-token:$GH@github.com/$GITHUB_REPOSITORY.git" game
+          cd game
+          test "$(printf %s "$(cat up/a.py)" | sha256sum | cut -c1-64)" = 0c1954a043eedc4849d47ff5215110726bb115128bfbb9a57db8fc385db2c742 && echo "up/a.py arrived complete"
+          test "$(printf %s "$(cat up/b.py)" | sha256sum | cut -c1-64)" = 752bb0ff97c66b06cca4fc8478a38bbed93090260dde8009024689bde9be50d8 && echo "up/b.py arrived complete"
+          cat up/a.py up/b.py > ../patch.py
+          python3 ../patch.py fun/index.html fun/index.html 1798210001
+          python3 ../patch.py tester/index.html tester/index.html 1798210002
+          echo 1798210001 > fun/v.txt
+          echo 1798210002 > tester/v.txt
+          # save nothing unless every game file is exactly the tested version
+          sha256sum -c <<'SUMS'
+          b4abea3f0319b058c85f7e21d43b856427632d22ea42743fd6b8dfcafbcc0b72  fun/index.html
+          0b915c1fa42d032f96cdb55da93231bbd921e2d57009722fedd098eaeae55f7c  fun/v.txt
+          93247fd3dc75976c31beb38429603771e4489f52cf681bee3b6def663836b278  tester/index.html
+          0c7457766850aba07e299699ad70b1e75bdf191eba2665d884cc438dcb32ad0d  tester/v.txt
+          SUMS
+          python3 - <<'PROBE'
+          # does the database take times for dropper levels? A change to an entry that does not exist: nothing is ever saved by this
+          import json,re,urllib.request,urllib.error
+          h=open('fun/index.html',encoding='utf-8').read();K=re.search(r"KEY='(AIza[\w-]+)'",h).group(1);D='projects/brickspeed-web/databases/(default)/documents'
+          def go(m,pc,pre):
+              w={'update':{'name':D+'/lb/'+m+'_'+pc,'fields':{'map':{'stringValue':m},'pc':{'stringValue':pc},'n':{'stringValue':'TEST'},'ch':{'stringValue':'blaze'},'t':{'doubleValue':99.5}}},'updateTransforms':[{'fieldPath':'ts','setToServerValue':'REQUEST_TIME'}]}
+              if pre: w['currentDocument']={'exists':True}
+              r=urllib.request.Request('https://firestore.googleapis.com/v1/'+D+':commit?key='+K,json.dumps({'writes':[w]}).encode(),{'Content-Type':'application/json'})
+              try: return str(urllib.request.urlopen(r,timeout=20).status)
+              except urllib.error.HTTPError as e: return str(e.code)+' '+json.loads(e.read() or b'{}').get('error',{}).get('status','')
+              except Exception as e: return 'error '+str(e)[:80]
+          a,b=go('ring','ZZZ2',1),go('TDRPLAA','ZZZ2',1);print('LEADERBOARD race track:',a,'| dropper level:',b)
+          # no clear answer: one real entry for a level that does not exist
+          if '403' in a: print('LEADERBOARD real test entry:',go('TDRPLZZ','TEST',0))
+          PROBE
+          git rm -rq up
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Reward pop-ups, PLAY AGAIN, Brick Ball online and teams, dropper leaderboard, no advent calendar"
+          git push -q origin HEAD:main
