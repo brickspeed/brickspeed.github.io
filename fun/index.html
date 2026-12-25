@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="bs-build" content="1798131903">
+<meta name="bs-build" content="1798195358">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preload" href="../season/bse.woff2?2" as="font" type="font/woff2" crossorigin>
@@ -8246,7 +8246,20 @@ document.getElementById('mpCopy').addEventListener('click',function(){var txt='R
   if(navigator.share&&/Mobi|Android/i.test(navigator.userAgent)){navigator.share({title:'BrickSpeed',text:txt}).catch(function(){});return}
   try{navigator.clipboard.writeText(txt).then(function(){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy invite'},1500)})}catch(e){}});
 var BS_PEER={host:'',port:443,path:'/peerjs',key:'peerjs'};   /* <- our own room server, e.g. host:'brickspeed.synology.me' */
-function peerOpts(){var h=BS_PEER.host;try{var q=new URLSearchParams(location.search).get('peer');if(q)h=q;}catch(e){}if(!h)return {};return {host:h,port:BS_PEER.port,path:BS_PEER.path,key:BS_PEER.key,secure:true}}
+/* ===== RELAY: phones on mobile data or strict Wi-Fi often can't reach each other directly, then the game has to travel through a relay.
+   Our own relay is written in the small file relay.json next to the fun and tester folders: {"app":"<metered app name>","key":"<credential API key>"}.
+   While it is empty only the shared PeerJS relay is used, and that one is often too busy. Every connection uses this one ICE object. */
+var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],sdpSemantics:'unified-plan'},RLY={at:0,busy:false,q:[]};
+function iceSet(a){a=(Array.isArray(a)?a:[]).filter(function(x){return x&&x.urls});if(!a.length)return;ICE.iceServers=[{urls:'stun:stun.l.google.com:19302'}].concat(a).slice(0,7)}
+function iceLoad(cb){if(cb)RLY.q.push(cb);if(RLY.busy)return;
+  var fin=function(){RLY.busy=false;var q=RLY.q;RLY.q=[];q.forEach(function(f){f()})};if(RLY.at&&Date.now()-RLY.at<36e5){fin();return}RLY.busy=true;
+  fetch('../relay.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).then(function(j){RLY.at=Date.now();if(j.iceServers){iceSet(j.iceServers);return}
+    var app=String(j.app||'').trim().replace(/^https?:\/\//,'').replace(/\.metered\..*$/,'').replace(/[^a-z0-9-]/gi,''),key=String(j.key||'').trim();if(!app||!key)return;
+    return fetch('https://'+app+'.metered.live/api/v1/turn/credentials?apiKey='+encodeURIComponent(key)).then(function(r){return r.ok?r.json():[]}).then(iceSet)}).catch(function(){RLY.at=0}).then(fin)}
+/* go on as soon as the relay list is there, but never wait longer than 2.5 s for it */
+function iceWait(cb){var d=false,go=function(){if(d)return;d=true;cb()};setTimeout(go,2500);iceLoad(go)}
+iceLoad();
+function peerOpts(){var h=BS_PEER.host;try{var q=new URLSearchParams(location.search).get('peer');if(q)h=q;}catch(e){}if(!h)return {config:ICE};return {host:h,port:BS_PEER.port,path:BS_PEER.path,key:BS_PEER.key,secure:true,config:ICE}}
 function peerCtor(){return window.Peer||(window.peerjs&&(window.peerjs.Peer||window.peerjs.default))}
 function errText(e){var ty=e&&e.type;
   if(ty==='peer-unavailable')return 'Room not found. Check the code and try again.';
@@ -8401,7 +8414,9 @@ function renderLobby(){
 }
 function mpLeave(silent){
   document.getElementById('mpSettings').hidden=true;document.getElementById('mpFoot').hidden=true;
-  if(NET.peer){try{NET.peer.destroy()}catch(e){}}
+  if(JN){clearTimeout(JN.tm);JN=null}joinHide();if(!silent)roomKeep(false);NET.bye=false;
+  var p0=NET.peer,by=!silent&&NET.host&&Object.keys(NET.conns).length;if(by)broadcast({t:'bye'});NET.peer=null;   /* first forget the line, then close it: leaving is not "connection lost" */
+  if(p0){clearTimeout(p0.__rt);if(by)setTimeout(function(){try{p0.destroy()}catch(e){}},250);else try{p0.destroy()}catch(e){}}
   NET.on=false;NET.host=false;NET.peer=null;NET.conns={};NET.players=[];NET.hostConn=null;NET.racing=false;NET.qm=false;clearInterval(qmT);
   MPUI.start.hidden=false;MPUI.lobby.hidden=true;if(!silent)mpMsg('');
 }
@@ -8409,22 +8424,34 @@ function createRoom(retry,fixed,onTaken,mine){
   var PC=peerCtor();if(!PC){mpMsg('The online room service did not load. Check your internet.');return}
   saveName();mpLeave(true);mpMsg(fixed&&!mine?'Waiting for players…':'Creating a room…');
   var code=fixed||genCode(),peer=new PC(roomId(code),peerOpts());NET.peer=peer;
-  peer.on('open',function(){NET.on=true;NET.host=true;NET.code=code;NET.qm=!!fixed&&!mine;NET.myPid='H';NET.players=[Object.assign({pid:'H',name:NET.name,char:myChar().id},meCos(),{fc:window.BSMyCode?window.BSMyCode():''})];if(!NET.qm)roomOpts();if(fixed&&!mine)qmHostTimer();renderOpts();renderLobby();mpMsg(fixed&&!mine?'Waiting for players…':'')});
-  peer.on('error',function(e){if(e&&e.type==='unavailable-id'){if(onTaken){mpLeave(true);onTaken();return}if((retry||0)<3){createRoom((retry||0)+1);return}}mpMsg(errText(e));if(!NET.on)mpLeave(true)});
+  peer.on('open',function(){peer.__rn=0;if(NET.on&&NET.host&&NET.peer===peer){mpMsg('');return}   /* the line to the room server is back: everybody is still here */
+    NET.on=true;NET.host=true;NET.code=code;if(!fixed||mine)roomKeep(true);NET.qm=!!fixed&&!mine;NET.myPid='H';NET.players=[Object.assign({pid:'H',name:NET.name,char:myChar().id},meCos(),{fc:window.BSMyCode?window.BSMyCode():''})];if(!NET.qm)roomOpts();if(fixed&&!mine)qmHostTimer();renderOpts();renderLobby();mpMsg(fixed&&!mine?'Waiting for players…':'')});
+  peer.on('error',function(e){if(NET.peer!==peer||NET.on)return;   /* the room is open: a lost line comes back by itself */
+    if(e&&e.type==='unavailable-id'){if(onTaken){mpLeave(true);onTaken();return}if((retry||0)<3){createRoom((retry||0)+1);return}}mpMsg(errText(e));if(!NET.on)mpLeave(true)});
   peer.on('connection',function(conn){
     conn.on('data',function(m){hostData(conn,m)});
     conn.on('close',function(){hostDrop(conn.peer)});
     conn.on('error',function(){hostDrop(conn.peer)});
   });
-  peer.on('disconnected',function(){try{peer.reconnect()}catch(e){}});
+  peer.on('disconnected',function(){if(NET.peer!==peer)return;clearTimeout(peer.__rt);var n=peer.__rn=(peer.__rn||0)+1;peer.__rt=setTimeout(function(){lineBack(peer)},n<2?150:Math.min(8000,1000*n))});
 }
+function lineBack(p){try{if(!p.destroyed&&p.disconnected)p.reconnect()}catch(e){}}
+/* back from another app (sending the invite!): the phone cut the line to the room server. Get it back right away so friends find the room */
+var hidAt=0;
+function netWake(){var p=NET.peer,h=hidAt;hidAt=0;if(!NET.on||!NET.host||!p||p.destroyed)return;if(p.disconnected){p.__rn=0;lineBack(p)}else if(h&&Date.now()-h>8000)try{p.disconnect()}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')hidAt=Date.now();else netWake()});
+window.addEventListener('online',netWake);window.addEventListener('pageshow',netWake);
+/* a phone may also throw the whole page away meanwhile: after the reload your room opens again by itself */
+function roomKeep(on){try{if(on)sessionStorage.setItem('bs-room-open',NET.code+':'+Date.now());else sessionStorage.removeItem('bs-room-open')}catch(e){}}
+setInterval(function(){if(NET.on&&NET.host&&!NET.qm)roomKeep(true)},5000);
 function hostData(conn,m){
-  if(!m||typeof m!=='object')return;
+  if(!m||typeof m!=='object')return;conn.__last=Date.now();
   if(bombNet(m,conn.peer)||m2Net(m,conn.peer))return;
   if(m.t==='ping'){send(conn,{t:'pong',c:+m.c,h:Date.now()});return}
   if(m.t==='hello'){
-    if(NET.players.length>=6){send(conn,{t:'full'});setTimeout(function(){conn.close()},300);return}
+    if(NET.players.length>=6&&!NET.players.some(function(p){return p.fc&&p.fc===m.fc&&p.pid!=='H'})){send(conn,{t:'full'});setTimeout(function(){conn.close()},300);return}
     if(NET.racing){send(conn,{t:'busy'});setTimeout(function(){conn.close()},300);return}
+    var fc0=String(m.fc||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(fc0)NET.players.filter(function(p){var o=NET.conns[p.pid];return p.pid!=='H'&&p.fc===fc0&&p.pid!==conn.peer&&(!o||!o.open||Date.now()-(o.__last||0)>5000)}).forEach(function(p){hostDrop(p.pid)});   /* he is back: his old place goes */
     var c=charById(m.char);NET.conns[conn.peer]=conn;NET.players.push({pid:conn.peer,name:cleanName(m.name),char:c?c.id:'blaze',ti:cosm(m.ti,7),lv:Math.max(1,cosm(m.lv,10)),sk:cosm(m.sk,7),kk:cosm(m.kk,63),rp:cosm(m.rp,4000),bc:pcCl(m.bc||0),vr:cosm(m.vr,99),fc:String(m.fc||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4)});
     broadcast({t:'lobby',code:NET.code,players:NET.players,opts:NET.opts});renderLobby();return;
   }
@@ -8453,21 +8480,87 @@ function hostDrop(pid){
   broadcast({t:'lobby',code:NET.code,players:NET.players,opts:NET.opts});if(!race.on)renderLobby();
   broadcast({t:'left',pid:pid});if(window.BSBall)window.BSBall.left(pid);if(window.BSDrop)window.BSDrop.net.left(pid);
 }
+/* ===== JOINING A FRIEND'S ROOM =====
+   It keeps trying for two minutes, because the friend's phone is often asleep at that moment (they are just sending you the link).
+   A small card always says what is going on, and why it did not work. JN is the join that is running now. */
+var JN=null,jcEl=null,RO=/test/.test(roomId(''))?{id:'brickspeed-fun-',dir:'../fun/',n:'normal'}:{id:'brickspeed-test-',dir:'../tester/',n:'test'};
+function joinHide(){if(jcEl)jcEl.hidden=true}
+function joinCard(h,p,end,code){   /* end: 0 busy, 1 failed, 2 only a note */
+  if(!jcEl){jcEl=document.createElement('div');jcEl.id='joinCard';jcEl.className='bsl-ask';jcEl.style.zIndex=9000;
+    jcEl.innerHTML='<div class="bsl-ask-in" role="dialog" aria-live="polite" aria-label="Joining a room"><b></b><p style="min-height:3em"></p><i class="jcb"><u></u></i><div class="bsl-row" style="margin:0"><button class="bsl-btn dark" type="button" data-x></button><button class="bsl-btn" type="button" data-r>TRY AGAIN</button></div></div><style>#joinCard .jcb{display:block;height:8px;border-radius:9px;background:#050a18;overflow:hidden}#joinCard .jcb u{display:block;width:35%;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffe866,#ffaa00);animation:jcb 1.1s ease-in-out infinite alternate}#joinCard .jcb[hidden],#joinCard button[hidden]{display:none}@keyframes jcb{from{transform:translateX(-20%)}to{transform:translateX(205%)}}</style>';
+    (document.getElementById('bsl')||document.body).appendChild(jcEl);
+    jcEl.addEventListener('click',function(e){if(e.target.closest('[data-r]')){var c=jcEl.__c;joinHide();joinFriend(c)}else if(e.target.closest('[data-x]')){joinHide();if(JN){mpLeave(true);mpMsg('')}}})}
+  if(code)jcEl.__c=code;var q=function(x){return jcEl.querySelector(x)};q('b').textContent=h;q('p').textContent=p;q('.jcb').hidden=!!end;q('[data-r]').hidden=end!==1;q('[data-x]').textContent=end?'CLOSE':'CANCEL';jcEl.hidden=false}
+/* in the lobby the card shows it, in the old panel the message line does */
+function joinTell(h,p,end,code){if(document.body.classList.contains('bsl-on')){mpMsg('');joinCard(h,p,end,code)}else mpMsg(p)}
+function joinSay(p){if(JN)joinTell((JN.back?'BACK TO ROOM ':'JOINING ROOM ')+JN.code,p,0,JN.code)}
+function joinEnd(J,p){if(JN!==J)return;mpLeave(true);joinTell(J.back?'ROOM CLOSED':'COULD NOT JOIN',p,1,J.code)}
+function joinFriend(code,back){
+  if(JN&&JN.code===code)return;   /* already on it */
+  if(NET.on&&!NET.host&&NET.code===code)return;
+  if(window.BSMyCode&&window.BSMyCode()===code){joinTell('THIS IS YOUR OWN CODE','Press MAKE A ROOM to open your room, then send this code to your friend.',2);return}
+  saveName();mpLeave(true);roomKeep(false);NET.qmFail=null;NET.qm=false;
+  var J=JN={code:code,back:!!back,t0:Date.now(),n:0,net:0,srv:0};joinSay(back?'The connection was lost. Getting you back in…':'Looking for your friend\'s room…');
+  iceWait(function(){if(JN===J)joinPeer(J)})}
+/* our own line to the room server */
+function joinPeer(J){
+  var PC=peerCtor(),peer=new PC(peerOpts());NET.peer=peer;
+  peer.on('open',function(id){if(JN!==J||NET.peer!==peer)return;NET.myPid=id;J.srv=0;joinTry(J,peer)});
+  peer.on('error',function(e){if(JN!==J||NET.peer!==peer)return;var ty=e&&e.type;   /* once you are in, the game talks to the host directly: a lost line to the server doesn't matter */
+    if(ty==='peer-unavailable'){if(String(e.message||'').indexOf(RO.id)<0&&J.over)J.over('none');return}
+    if(ty==='webrtc'&&J.over){J.over('net');return}
+    if(ty==='browser-incompatible'||++J.srv>5){joinEnd(J,errText(e));return}
+    clearTimeout(J.tm);joinSay('The room server is busy. Trying again…');NET.peer=null;try{peer.destroy()}catch(x){}setTimeout(function(){if(JN===J)joinPeer(J)},1500*J.srv)})}
+/* one try */
+function joinTry(J,peer){
+  var c=peer.connect(roomId(J.code),{reliable:true}),done=false;if(!c)return;J.n++;
+  var over=J.over=function(why){if(done||JN!==J||NET.peer!==peer)return;done=true;clearTimeout(J.tm);try{c.close()}catch(e){}joinNext(J,peer,why)};
+  /* no answer at all = their phone is asleep; an answer but no link = the networks don't let the phones talk */
+  J.tm=setTimeout(function(){var pc=c.peerConnection;if(!(pc&&pc.remoteDescription)){over('none');return}J.tm=setTimeout(function(){over('net')},7000)},8000);
+  c.on('open',function(){if(done||NET.peer!==peer)return;NET.hostConn=c;NET.conns={H:c};c.__last=Date.now();send(c,Object.assign({t:'hello',name:NET.name,char:myChar().id},meCos(),{fc:window.BSMyCode?window.BSMyCode():''}))});
+  c.on('data',function(m){if(done||NET.peer!==peer)return;c.__last=Date.now();if(JN===J&&m&&(m.t==='busy'||m.t==='full')){over(m.t);return}clientData(m,J.code);if(JN===J&&NET.on){clearTimeout(J.tm);JN=null;joinHide();mpMsg('')}});
+  c.on('close',function(){if(done)return;if(JN===J)over('net');else hostGone(peer)});
+  c.on('error',function(){if(JN===J)over('net')});
+  /* the test version has its own rooms: is the friend in there? Then go to that version, like an invite does */
+  if(J.n%3===1&&!J.back){var o=peer.connect(RO.id+J.code.toLowerCase(),{reliable:true});if(o)o.on('open',function(){if(JN!==J)return;done=true;clearTimeout(J.tm);joinSay('Your friend plays the '+RO.n+' version. Taking you there…');setTimeout(function(){location.href=RO.dir+'?room='+J.code+'#lobby'},600)})}}
+function joinNext(J,peer,why){
+  var s=(Date.now()-J.t0)/1000,w=1500;
+  if(why==='full'){joinEnd(J,'This room is full (6 players).');return}
+  if(why==='busy'){J.t0=Date.now();J.bz=J.bz||Date.now();if(Date.now()-J.bz>9e5){joinEnd(J,'They are still racing. Try again later.');return}w=7000;joinSay('They are racing right now. You get in by yourself when the race is over.')}
+  else if(why==='net'){if(++J.net>=3){joinEnd(J,'Your phones can\'t reach each other. Put both on the same Wi-Fi, or switch between Wi-Fi and mobile data, then try again.');return}joinSay('Found your friend! The connection is slow, trying again…')}
+  else{if(s>120){joinEnd(J,J.back?'The host left the room.':'Room '+J.code+' is not open. Ask your friend to open BrickSpeed and press MAKE A ROOM.');return}
+    joinSay(J.back?'Your friend\'s phone is asleep or lost its signal. You get back in as soon as they return.':'The room isn\'t open right now. Ask your friend to open BrickSpeed and make a room. We keep trying…')}
+  setTimeout(function(){if(JN===J&&NET.peer===peer)joinTry(J,peer)},w)}
+/* the link to the host broke */
+function hostGone(peer){
+  if(!peer||NET.peer!==peer)return;var goOn=NET.on&&race.on&&race.mp,code=NET.code;
+  if(NET.on&&!goOn&&!NET.qm&&!NET.bye&&!inGame()){mpLeave(true);joinFriend(code,true);return}   /* in the lobby: just walk back in */
+  if(NET.on)mpMsg('The host left the room.');mpLeave(true);MPUI.box.hidden=race.on;
+  if(goOn){race.mp=false;race.syncAt=0;cars.forEach(function(c){if(c.me)return;if(String(c.pid||'').charAt(0)==='B'){c.remote=false;c.v=c.v||0;c.steer=c.steer||0;if(c.lane==null){c.lane=0;c.laneT=0;c.laneTimer=2}}else{c.left=true;c.model.visible=false;if(c.nameTag)c.nameTag.visible=false}});
+    try{toast3('HOST LEFT','The race goes on!')}catch(e){}}}
+function inGame(){try{return !!(race.on||window.BSDropOn||window.BSBall&&window.BSBall.on&&window.BSBall.on())}catch(e){return false}}
+/* is the other phone still there? One that fell asleep or was closed never says goodbye, and the host waited for its READY forever.
+   The host takes silent friends out (their game walks back in when they return); a friend asks the host a few times, then joins again */
+var tk0=Date.now(),hw=0;
+setInterval(function(){var n=Date.now(),nap=n-tk0>4000,c;tk0=n;if(!NET.on){hw=0;return}
+  if(NET.host){if(!NET.racing)Object.keys(NET.conns).forEach(function(k){c=NET.conns[k];if(!c.__last||nap)c.__last=n-9000;else if(n-c.__last>15000){hostDrop(k);try{c.close()}catch(e){}}});return}
+  c=NET.hostConn;if(!c||document.hidden||n-(c.__last||n)<5000){hw=0;return}
+  send(c,{t:'ping',c:n});if(++hw>=(inGame()?12:4)){hw=0;hostGone(NET.peer)}},1000);
+/* a typed code, a link or a friend: joinRoom(). FIND A RACE: joinRoom(code, what to do when that one doesn't work) */
 function joinRoom(qcode,onFail){
+  if(typeof qcode!=='string')qcode='';   /* the Join button hands over the tap itself */
   var PC=peerCtor();if(!PC){mpMsg('The online room service did not load. Check your internet.');return}
   var code=qcode||String(MPUI.code.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);
   if(code.length!==4){mpMsg('Type the 4-letter room code.');return}
-  saveName();mpLeave(true);mpMsg(qcode?'Looking for a race…':'Joining room '+code+'…');NET.qmFail=onFail||null;NET.qm=!!qcode;
+  if(!qcode){joinFriend(code);return}
+  saveName();mpLeave(true);mpMsg('Looking for a race…');NET.qmFail=onFail||null;NET.qm=true;
   var peer=new PC(peerOpts());NET.peer=peer;
-  peer.on('open',function(id){
+  peer.on('open',function(id){if(NET.peer!==peer)return;
     NET.myPid=id;var conn=peer.connect(roomId(code),{reliable:true});NET.hostConn=conn;NET.conns.H=conn;
     conn.on('open',function(){send(conn,Object.assign({t:'hello',name:NET.name,char:myChar().id},meCos(),{fc:window.BSMyCode?window.BSMyCode():''}))});
-    conn.on('data',function(m){clientData(m,code)});
-    conn.on('close',function(){if(NET.peer!==peer)return;var goOn=NET.on&&race.on&&race.mp;if(NET.on)mpMsg('The host left the room.');mpLeave(true);MPUI.box.hidden=race.on;
-      if(goOn){race.mp=false;race.syncAt=0;cars.forEach(function(c){if(c.me)return;if(String(c.pid||'').charAt(0)==='B'){c.remote=false;c.v=c.v||0;c.steer=c.steer||0;if(c.lane==null){c.lane=0;c.laneT=0;c.laneTimer=2}}else{c.left=true;c.model.visible=false;if(c.nameTag)c.nameTag.visible=false}});
-        try{toast3('HOST LEFT','The race goes on!')}catch(e){}}});
-  });
-  peer.on('error',function(e){if(NET.peer!==peer)return;var f=NET.qmFail;if(f&&e&&e.type==='peer-unavailable'){NET.qmFail=null;mpLeave(true);f('empty');return}mpMsg(errText(e));mpLeave(true)});
+    conn.on('data',function(m){conn.__last=Date.now();clientData(m,code)});
+    conn.on('close',function(){hostGone(peer)})});
+  peer.on('error',function(e){if(NET.peer!==peer||NET.on)return;var f=NET.qmFail;if(f&&e&&e.type==='peer-unavailable'){NET.qmFail=null;mpLeave(true);f('empty');return}mpMsg(errText(e));mpLeave(true)});
   if(onFail)setTimeout(function(){if(NET.qmFail===onFail&&!NET.on){NET.qmFail=null;mpLeave(true);onFail('slow')}},12000);
 }
 /* quick match: try QUICK rooms 1-4. Join one that is waiting; if nobody is in it, become its host and wait for others */
@@ -8494,6 +8587,7 @@ function clockPing(code){
 function clientData(m,code){
   if(!m||typeof m!=='object')return;
   if(bombNet(m,'H')||m2Net(m,'H'))return;
+  if(m.t==='bye'){NET.bye=true;return}   /* the host closed the room on purpose */
   if(m.t==='pong'){var now=Date.now(),rtt=now-(+m.c);if(rtt>=0&&rtt<5000){NET.syncs=(NET.syncs||[]).concat([{rtt:rtt,off:(+m.h)+rtt/2-now}]).slice(-10)}return}
   if(m.t==='lobby')clockPing(code);
   if(m.t==='lobby'){NET.on=true;NET.host=false;NET.code=code;if(m.opts&&MAPS[m.opts.map])NET.opts={map:m.opts.map,laps:Math.max(1,Math.min(99,Math.round(+m.opts.laps)||1)),real:!!m.opts.real,mode:['race','tag','dozer','bomb','potato','koth','lava','loot','drop','goal'].indexOf(m.opts.mode)>=0?m.opts.mode:'race',dl:Math.max(0,Math.min(((window.BSDrop||{}).LV||[]).length-1||45,m.opts.dl|0)),du:+m.opts.du?1:0,teams:+m.opts.teams?1:0,arena:m.opts.arena==='city'?'city':'fun'};NET.players=(m.players||[]).map(function(p){return{pid:String(p.pid),name:cleanName(p.name),char:(charById(p.char)||{id:'blaze'}).id,ti:cosm(p.ti,7),lv:Math.max(1,cosm(p.lv,10)),sk:cosm(p.sk,7),kk:cosm(p.kk,63),rp:cosm(p.rp,4000),bc:pcCl(p.bc||0),rd:!!p.rd,fc:String(p.fc||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4)}});
@@ -8605,7 +8699,7 @@ MPUI.box.addEventListener('click',function(e){if(e.target===MPUI.box)mpClose()})
 window.addEventListener('keydown',function(e){if(e.key==='Escape'&&!MPUI.box.hidden)mpClose()});
 ['mpOpen1','mpOpen2','mpOpen3'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',mpOpen)});
 /* player lobby hooks (bsl) */
-window.BSMP={sync:function(){if(!NET.on)return;if(NET.host){NET.players.forEach(function(p){if(p.pid==='H')Object.assign(p,meCos())});broadcast({t:'lobby',code:NET.code,players:NET.players,opts:NET.opts});renderLobby()}else send(NET.hostConn,Object.assign({t:'char',char:myChar().id},meCos()))},net:NET,create:function(n){MPUI.name.value=n;createRoom(0)},join:function(n,code){MPUI.name.value=n;MPUI.code.value=code;joinRoom()},start:hostStart,leave:function(){mpLeave()},setOpt:function(k,v){setOpt(k,v);renderOpts()},pickChar:function(i){var L=window.BSChars||[],c=myChar();changeChar(i-L.indexOf(c))},msg:function(){return MPUI.msg.textContent},find:function(n){MPUI.name.value=n;quickMatch(0,0)},createMine:function(n,code){MPUI.name.value=n;createRoom(0,code,function(){createRoom(0)},true)},ready:function(v){if(NET.on&&!NET.host&&NET.hostConn)send(NET.hostConn,{t:'ready',r:!!v})}};
+window.BSMP={sync:function(){if(!NET.on)return;if(NET.host){NET.players.forEach(function(p){if(p.pid==='H')Object.assign(p,meCos())});broadcast({t:'lobby',code:NET.code,players:NET.players,opts:NET.opts});renderLobby()}else send(NET.hostConn,Object.assign({t:'char',char:myChar().id},meCos()))},net:NET,create:function(n){MPUI.name.value=n;createRoom(0)},join:function(n,code){MPUI.name.value=n;MPUI.code.value=code;joinRoom()},joining:function(){return !!JN},start:hostStart,leave:function(){mpLeave()},setOpt:function(k,v){setOpt(k,v);renderOpts()},pickChar:function(i){var L=window.BSChars||[],c=myChar();changeChar(i-L.indexOf(c))},msg:function(){return MPUI.msg.textContent},find:function(n){MPUI.name.value=n;quickMatch(0,0)},createMine:function(n,code){MPUI.name.value=n;var k=0;(function go(){createRoom(0,code,function(){if(++k>3){createRoom(0);return}mpMsg('Creating a room…');setTimeout(function(){if(!NET.on&&!NET.peer)go()},2000)},true)})()},ready:function(v){if(NET.on&&!NET.host&&NET.hostConn)send(NET.hostConn,{t:'ready',r:!!v})}};
 
 /* ---------- cars from other players ---------- */
 function carByPid(pid){for(var i=0;i<cars.length;i++)if(cars[i].pid===pid)return cars[i];return null}
@@ -12807,7 +12901,7 @@ $('frDel').onclick=function(){var c=this.dataset.x;saveFriends(friends().filter(
 $('frPop').addEventListener('click',function(e){if(e.target===this||e.target.closest('.cl'))frPop(null)});
 [['bslFAddC','bslFAdd']].forEach(function(q){$(q[0]).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$(q[1]).click()}})});
 $('bslFAdd').onclick=function(){if(addByCode($('bslFAddC').value,frMsg)){$('bslFAddC').value='';frPop(null);flDraw()}};
-$('bslMyShare').onclick=function(){var c=myCode(),url=location.origin+location.pathname+'?room='+c+'#lobby',txt='Add me on BrickSpeed! My code: '+c;
+$('bslMyShare').onclick=function(){var c=myCode(),url=location.origin+location.pathname+'?add='+c+'#lobby',txt='Add me on BrickSpeed! My code: '+c;
  if(navigator.share){navigator.share({title:'BrickSpeed',text:txt,url:url}).catch(function(){});return}
  try{navigator.clipboard.writeText(txt+' · '+url).then(function(){toast('Your code is copied. Send it to your friends!')},function(){toast('Your code: '+c)})}catch(e){toast('Your code: '+c)}};
 $('bslTeam').addEventListener('click',function(e){var af=e.target.closest('[data-af]');if(af){if(addFriend(af.dataset.an,af.dataset.af)){toast(af.dataset.an+' is now your friend!');vib(15);frDraw()}return}var b=e.target.closest('[data-inv]');if(!b)return;vib(10);fdOpen()});
@@ -12992,6 +13086,10 @@ setInterval(function(){sync();var r=B.classList.contains('racing');if(!owned0&&c
  wasRacing=r;wasRoom=inRoom();if(B.classList.contains('bsl-on')&&!r)draw()},400);
 // invite links: ?room=ABCD#lobby joins that room
 if(Q.get('room')){var code=Q.get('room');var tries=0;(function tj(){if(window.BSMP&&window.BSChars){panel('bslPFr');$('bslCode').value=String(code).toUpperCase().slice(0,4);doJoin(code)}else if(++tries<40)setTimeout(tj,250)})()}
+// friend links: ?add=ABCD puts that friend in your list (older friend links say ?room=, those wait until the room opens)
+else if(Q.get('add'))(function(){panel('bslPFr');addByCode(Q.get('add'),frMsg);flDraw();try{var u=new URL(location.href);u.searchParams.delete('add');history.replaceState(history.state,'',u.href)}catch(e){}})();
+// the phone reloaded the page while you were sending the invite: open the same room again
+else(function(){var k=null;try{k=/^([A-Z0-9]{4}):(\d+)$/.exec(sessionStorage.getItem('bs-room-open')||'')}catch(e){}if(k&&Date.now()-k[2]<6e5&&window.BSMP&&window.BSMP.createMine){window.BSMP.createMine(myName(),k[1]);toast('Opening your room '+k[1]+' again…')}})();
 sync();draw();
 
 /* ===== FRIENDS POP-UP (slides in from the right): icon, name, what they're doing, INVITE / JOIN ===== */
@@ -13037,8 +13135,8 @@ window.BSOnInvite=function(name,fc,room,site){if(fc&&fc===myCode())return;var he
   var ex=document.getElementById('rexit');if(document.body.classList.contains('racing')&&ex)ex.click();try{if(CD.net.on())CD.net.back();else if(document.body.classList.contains('cdOn')){CD.back();if(document.body.classList.contains('cdOn'))CD.back()}}catch(e){}
   ['trRoad','wtPass','oshop','qDay','bfd','wtAdv'].forEach(function(q){var e=$(q);if(e)e.classList.remove('on')});toast('Joining '+(name||'your friend')+'…');
   var tries=0,n0=0,go=function(){if((document.body.classList.contains('racing')||document.body.classList.contains('cdOn'))&&tries++<20){setTimeout(go,250);return}doJoin(room);
-   /* watch it: three tries, then say what is wrong; when it worked you stand in the room */
-   var w=0,iv=setInterval(function(){var n=NETo();if(n&&n.on&&n.code===room&&!n.host){clearInterval(iv);try{panel(null);draw()}catch(e){}toast('You are in! Press READY');return}if(++w%14===0){if(++n0>=3){clearInterval(iv);toast('Could not join '+(name||'the room')+'. Is their room still open?')}else doJoin(room)}},500)};go()}};
+   /* the join keeps trying and says what is wrong; when it worked you stand in the room */
+   var w=0,iv=setInterval(function(){var n=NETo();if(n&&n.on&&n.code===room&&!n.host){clearInterval(iv);try{panel(null);draw()}catch(e){}toast('You are in! Press READY');return}if(++w>4&&!(window.BSMP&&window.BSMP.joining&&window.BSMP.joining()))clearInterval(iv)},500)};go()}};
 window.panel=panel;window.toast=window.toast||toast;
 /* HANGAR (Story): pick a driver without leaving the game */
 window.BSHangarPick=function(cb){var L=chars(),c0=cur(),d=document.createElement('div');d.id='hangPick';
