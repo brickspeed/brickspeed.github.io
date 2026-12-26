@@ -1,0 +1,137 @@
+  s.vertexShader='uniform mat4 uM9;<<2085292,109>>(uM9*vec4(position,1.)).xyz;vIn=mat3(uM9)*<<2085414,59>>)).xyz;vIv=mat3(uM9)*<<2085485,153>>,uW9;uniform vec2 uK9;float Q;\n'+PTL+'void pt9(vec3 g,vec3 P,vec3 N,vec3 E9,float W,float t,out vec3 oA,out vec3 oG){'+PTH+PT[i][1]+'\noA=A;oG=G;}\n'+s.fragmentShader
+   .replace('#include <map_fragment>','vec3 g9=texture2D(map,vUv).rgb,zA,zG;float v9=max(g9.r,max(g9.g,g9.b));g9*=clamp(uK9.x*pow(max(v9,.002),uK9.y),0.,1.)/max(v9,.002);vec3 f9=fwidth(vIp);Q=clamp(max(f9.x,max(f9.y,f9.z))*.8,.006,.07);pt9(g9,vIp,normalize(vIn),normalize(vIv),uW9,uT9,zA,zG);diffuseColor.rgb*=pow(clamp(zA,0.,1.3),vec3(2.2));')
+ <<2087181,46>><<3517981,56>>max(zG,0.<<2090354,51>>pt'+i};return n}}
+Object.keys(PT).forEach(function(i){U['sk'+i]=U[PT[i][0]];DER['sk'+i]=[PT[i][0],ptMat(i)]});
+/* 👑 extra parts of the legendary skins: one mesh with coloured corners. The graphics chip moves them: 1 flies around the car, 2 jumps with the beat */
+var AD9=null;function adPut(c,L){var T=THREE,P=[],N=[],C=[],A=[],k=new T.Color(),D=new T.Object3D(),v=new T.Vector3(),R<<3315879,51>>.index?q[0].toNonIndexed(<<3469799,53>>z=q[4]==null?1:q[4],i;D.position.fromArray(q[2]);D.rotation.fromArray((q[3]||[0,0,0]).concat('XYZ'));if(z.length)D.scale.fromArray(z);else D.scale.setScalar(z);D.updateMatrix();R.getNormalMatrix(D.matrix);k.set(q[1]);
+  <<3556273,49>><<3267564,84>>R).normalize();N.push(v.x,v.y,v.z);C.push(k.r,k.g,k.b);A.push(q[5]||0,q[6]||0,q[7]||0,q[8]||0<<3470222,172>>aC',new T.Float32BufferAttribute(C,3));g.setAttribute('aA',new T.Float32BufferAttribute(A,4));g.boundingBox=new T.Box3(new T.Vector3(0,.9,0),new T.Vector3(0,1,0));/* does not count for the size of the car */
+ if(!AD9){AD9=new T.ShaderMaterial({uniforms:{uT:UT},side:T.DoubleSide,vertexShader:'attribute vec3 aC;attribute vec4 aA;uniform float uT;varying vec3 vC,vN,vV;varying float vG;void main(){vec3 p=position,n=normal;if(aA.y>.5&&aA.y<1.5){float a=uT*aA.w+aA.z,s=sin(a),c=cos(a);p.xz=mat2(c,s,-s,c)*p.xz;n.xz=mat2(c,s,-s,c)*n.xz;p.y+=.13*sin(uT*2.3+aA.z*3.);}else if(aA.y>1.5)p+=n*.07*pow(abs(sin(uT*6.28)),6.);vG=aA.x;vC=aC<<945829,51>>n<<945900,48>>fragmentShader:'varying vec3 vC,vN,vV;varying float vG;void main(){vec3 n=normalize(vN),e=normalize(vV);if(dot(n,e)<0.<<952059,49>>,f=pow(max(0.,1.-abs(dot(n,e))),3.);vec3 c=d>.45?vC*1.06:d>.02?vC*.88:vC*.6;c=mix(c,vec3(1.),smoothstep(.93,.97,d)*.75+f*.3);c=mix(c,vC*1.15+.08,vG);gl_FragColor=vec4(c,1.);}'});AD9.toneMapped=false;AD9.color=new T.Color(1,1,1);AD9.emissive=new T.Color(0,0,0)}
+ var m=new T.Mesh(g,AD9);m.castShadow=true;m.frustumCulled=false;m.name='skadd';m.userData.noToon=m.userData.hasOut=m.userData.add=1;c.add(m)}
+function gB(x,y,z){return new THREE.BoxGeometry(x,y,z)}function gC(a,b,h,n,o){return new THREE.CylinderGeometry(a,b,h,n||12,1,!!o)}
+var ADD={
+ /* SKY KING: a golden crown on the cockpit */
+ 13:function(c){var L=[[gC(.42,.37,.3,20,1),0xffc21a,[0,1.8,-.62]],[gC(.44,.44,.07,20),0xfff0a0,[0,1.68,-.62]]],i,a;for(i=0;i<7;i++){a=i*.8976;L.push([gC(0,.2,.34,4),0xffc21a,[Math.sin(a)*.38,2.06,-.62+Math.cos(a)*.38],[0,a,0]],[new THREE.SphereGeometry(.07,8,6),0xfff3b8,[Math.sin(a)*.39,2.25,-.62+Math.cos(a)*.39]],[new THREE.OctahedronGeometry(.08),i%2?0xff2f55:0x2fa8ff,[Math.sin(a+.45)*.43,1.83,-.62+Math.cos(a+.45)*.43],0,1,.35])}adPut(c,L)},
+ /* HYPE: two party speakers on the roof */
+ 19:function(c){var L=[];[-1,1].forEach(function(s){var x=s*.86,y=2.62,z=.95;L.push([gB(.66,.86,.6),0x241046,[x,y+.12,z],[0,s*.18,0]],[gB(.72,.07,.66),0x19e8ff,[x,y+.57,z],[0,s*.18,0],1,.8]);[[.27,-.12],[.15,.3]].forEach(function(q,i){L.push([gC(q[0],q[0],.05,20),i?0x19e8ff:0xff2fb8,[x-s*.055,y+.12+q[1],z-.31],[Math.PI/2,0,s*.18],1,.7,2],[gC(q[0]*.72,q[0]*.5,.07,20),0x120626,[x-s*.06,y+.12+q[1],z-.325],[Math.PI/2,0,s*.18],1,0,2],[new THREE.SphereGeometry(q[0]*.32,10,8),0xffffff,[x-s*.065,y+.12+q[1],z-.35],0,1,.5,2])})});adPut(c,L)},
+ /* MIRROR WORLD: pieces of the mirror fly around the car */
+ 21:function(c){var L=[],i,a;for(i=0;i<9;i++){a=i*2.4;L.push([gC(.0,.26+.1*(i%3),.62+.16*(i%2),3),i%2?0xe6f2ff:0xb14cff,[Math.sin(a)*1.75,.75+(i*.37)%1.75,Math.cos(a)*2.55],[a,.4*i,.5+i],[1,1,.16],.45,1,i*.7,.55])}adPut(c,L)},
+ /* HEAT SEEKER: rockets on both sides */
+ 23:function(c){var L=[];[-1,1].forEach(function(s){L.push([gB(.52,.5,1.05),0x2a1a24,[s*1.02,1.86,.85]],[gB(.56,.09,.3),0xffa01a,[s*1.02,1.86,.85],0,1,.6]);[-.12,.12].forEach(function(o,i){var x=s*1.02+(i?o:o),y=1.86+(i?.12:-.12);L.push([gC(.105,.105,.5,12),0xf4f1ea,[x,y,.24],[Math.PI/2,0,0]],[gC(0,.105,.24,12),0xff2a1a,[x,y,-.12],[-Math.PI/2,0,0],1,.55],[gC(.112,.112,.07,12),0xffb01f,[x,y,.1],[Math.PI/2,0,0],1,.4])})});adPut(c,L)},
+ /* BLIZZARD: a ring of ice in the storm */
+ 31:function(c){var L=[],i,a;for(i=0;i<11;i++){a=i*.571;L.push([gC(0,.13+.05*(i%3),.42+.2*(i%2),5),i%3?0x9fe8ff:0xffffff,[Math.sin(a)*1.85,.5+.62*((i*.41)%1),Math.cos(a)*1.85],[.5*Math.cos(a),0,-.5*Math.sin(a)],1,.35,1,0,1.5])}adPut(c,L)}
+};
+Object.keys(ADD).forEach(function(i){DER['sk'+i][2]=ADD[i]});
+Object.keys(PT).forEach(function(i){FX9['sk'+i]=FX9['sk'+i]||{}})
+@@141,16
+<<938436,78>>Factor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor
+@@4025,0
+,DER[id][2]
+@@4609,0
+window.BSPainted=function(s){return !!PT[s]};
+
+@@258,0
+if(!cache[id]&&DER[id]&&cache[DER[id][0]])cache[id]=derive(cache[DER[id][0]],DER[id][1],DER[id][2]);
+@@394,0
+g=mk99(c);if(g)g.userData.sk=c&&c.skin!=null?c.skin:-1;return g};
+function mk99(c){var 
+@@512226,0
+window.BSSkR=function(s){return SKN[s]?SKN[s][1]:0};
+
+@@42427,0
+;shEnd(1)
+@@6082,0
++'.pv{display:inline-block;height:21u;margin:1u 0 -3u 2u;padding:0 8u;vertical-align:baseline;border:2px solid #0b1030;border-radius:8<<2669087,66>>2u 0 #0b1030;color:#fff;font:400 12.5u/1 var(--f9,"Lilita One",BSE,system-ui);text-shadow:0 1.5u 0 rgba(11,16,48,.75);white-space:nowrap}.pv:active{transform:translateY(2u);box-shadow:none}.dN button.pv.r{width:29u;height:27u;margin:-3u 0;padding:<<2661798,54>>ffe066,#ffab00);font-size:16u}.dN button.pv.r.k{background:linear-gradient(180deg,#ff8a5a,#e0342a);animation:pvK 1.5s ease-in-out infinite}.dS{grid-template-columns:minmax(0,1fr)}.dN>*{flex:none}@keyframes pvK{50%{transform:scale(1.13) rotate(-5deg)}}.dN i{cursor:pointer}.dvCv.fs9.fs9{left:0;right:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none}'
+
+@@46552,0
++' <button type="button" class="pv" data-s="a">▶ SHOW</button>'
+@@124,0
+>=0&&SKN[sv][1]>1&&!sec?'<button type="button" class="pv r" data-s="a" aria-label="Show the power">⚡</button>'+(SKN[sv][1]>3?'<button type="button" class="pv r k" data-s="k" aria-label="Show the knock-out">💥</button>':''):'')+(sv
+@@1866,0
+ var d9=inf.querySelector('.dN');if(d9&&d9.scrollWidth>d9.clientWidth+18)d9.style.transform='scale('+((d9.clientWidth+18)/d9.scrollWidth).toFixed(3)+')';
+
+@@296,0
+if(SH)shEnd();if(q>=0&&SKN[q][1]>3&&q!==sv){var n9=0,f9=function(){if(dvSel[id]!==q||dvView!==id)return;if(DV&&DV.car&&(DV.car.glb||++n9>12))shGo('a');else SHT=setTimeout(f9,250)};clearTimeout(SHT);SHT=setTimeout(f9,650)}
+@@336,0
+ on('.pv',function(e){vib(8);shGo(e.dataset.s)});on('.dN i',function(){toast(skGives(sv))});
+
+@@48362,57
+/* 👀 a power (a) or a knock-out (k) on the podium: the very same effects as in a race. The picture becomes as big as the page, the car stays where it is */
+var SH=null,SHT=0;
+/* the lobby uses the same effect machine for the Car Dropper: borrow it for a moment, then give it back */
+function shF(f){var F=window.BSRaceFx,o=F.swap(SH.D);try{return f(F)}finally{SH.D=F.swap(o)}}
+function shGo(k){if(!DV||!DV.car||!window.BSRaceFx||!window.PFX||$('dvUp'))return;var c=chars().filter(function(x){return x.id===dvView})[0];if(!c||isSecret(c.id)&&!owned(c.id))return;var cv=dvCanvas(),T=DV.T;if(SH)shOff();
+ if(!SH){SH={D:null,rg:new T.Object3D()};DV.hold.add(SH.rg);shF(function(F){var d=function(){return document.createElement('div')};F.open(DV.sc,{comic:d(),sfx:d(),afx:d()},function(){});SH.C=F.car({me:true,pid:'ME',name:'',col:c.col,body:SH.rg,car:DV.car})})}
+ SH.C.d.col=c.col;SH.C.car=DV.car;shF(function(F){F.reset(c);F.live([SH.C])});SH.k=k;SH.c=c;SH.w=.34;SH.t=k==='k'?2.75:Math.min(4.2,2.7+(/^(frost|santa|snowman|x|skydrive)$/.test(c.id)?1:0));SH.y=DV.hold.rotation.y;var g=(k==='k'?.72:.85),q=(g-SH.y)%6.2832;if(q>3.1416)q-=6.2832;if(q<-3.1416)q+=6.2832;SH.dy=q;
+ if(!DV.vo){var a=cv.getBoundingClientRect(),b;cv.classList.add('fs9');b=cv.getBoundingClientRect();DV.vo={x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}}DV.up=1;$('bslDrvPop').classList.add('sh9');vib(14)}
+function shRun(){var C=SH.C,id=SH.c.id;SH.w=0;if(SH.k==='k'){DV.y=DV.v=0;DV.car.position.y=-(DV.y1||0);SH.rg.position.y=.8;DV.hold.updateMatrixWorld(true);shF(function(F){F.pf('ko',C)});SH.hid=DV.car;DV.car.visible=false;DV.sh.visible=false;return}
+ var L=function(f,ms){setTimeout(function(){if(SH&&SH.C===C&&SH.t>0)shF(f)},ms)};DV.hop=1;if(id==='shifter'){[3,4,5].forEach(function(g,i){L(function(F){F.race().gear=g;F.pf('shift',C)},i*520)});return}shF(function(F){var r=F.race();r.glide=id==='glider';r.launchPct=100;F.pf('use',id,C,[],{quiet:1,d:2.2})});
+ if(id==='x')L(function(F){F.pf('lift',C)},700);if(id==='bomber')shF(function(F){F.pf('drop9',C)});if(id==='snowman')shF(function(F){F.pf('roll9',C)});if(id==='swap'||id==='rewind')DV.sp=1.6}
+function shOff(){if(!SH)return;if(SH.hid){SH.hid.visible=true;DV.sh.visible=true;if(SH.hid===DV.car){DV.y=3.4;DV.v=0}SH.hid=null}shF(function(F){if(F.race())F.race().glide=false});SH.t=0}
+function shEnd(all){clearTimeout(SHT);if(!SH)return;shOff();shF(function(F){F.pf('clear')});DV.up=0;DV.vo=null;dvCanvas().classList.remove('fs9');$('bslDrvPop').classList.remove('sh9');if(all){DV.hold.remove(SH.rg);DV.sc.remove(SH.C.tag);SH=null}}
+function shTick(dt){SH.rg.position.set(0,.8+DV.y,0);var C=SH.C;C.a=DV.hold.rotation.y+Math.PI;C.car=DV.car;C.x=C.y=C.z=0;
+ if(SH.t>0||SH.w>0){if(SH.w>0){SH.w-=dt;var u=Math.min(1,1-Math.max(0,SH.w)/.34);DV.hold.rotation.y=SH.y+SH.dy*u*u*(3-2*u);if(SH.w<=0)shRun()}else{SH.t-=dt;if(SH.k==='k')DV.hold.rotation.y=SH.y+SH.dy;if(SH.t<=0){shOff();SHT=setTimeout(function(){if(SH&&!(SH.t>0)&&!(SH.w>0))shEnd()},700)}}}shF(function(F){F.tick(dt)})}
+/* what a skin gives you */
+function skGives(s){var r=s<0?0:SKN[s][1];return r>3?'LEGENDARY: new look, own power show, own knock-out!':r>2?'EPIC: new look and own power effects':r>1?'SUPER RARE: new look and own power colours':'RARE: a cool new look'<<2758638,53>>{if(SH)shEnd(1);return}if(SH)shTick(dt)
+@@80,0
+if(DV.vo&&!cv.classList.contains('fs9'))DV.vo=null;var vo=DV.vo;
+@@96,1
+||DV.v0!==vo){DV.v0=vo;DV.R.setSize(w,h,false);if(vo)DV.cam.setViewOffset(vo.w,vo.h,-vo.x,-vo.y,w,h);else
+@@35,20
+cam.view=null
+@@51,0
+}if(vo){w=vo.w;h=vo.h}
+@@766,0
+SH&&SH.t>0?.16:
+@@164,12
+SH&&(SH.t>0||SH.w>0)?1.46:DV.up?1.24:1);DV.ly=(DV.ly||0)+((SH&&(SH.t>0||SH.w>0)?1.2:0)-(DV.ly||0))*Math.min(1,dt*6
+@@129,0
++DV.ly
+@@1158387,0
+  var kx=a[15]===2||a[11]===2&&a[15]!==1;if(kx&&!o.kx&&o.C&&o.sn&&!o.gone&&g.position.distanceTo(cam.position)<220)FX().pf('ko',o.C,[a[7]*.4,a[8]*.2,a[9]*.4]);o.kx=kx;
+
+@@143398,0
+/* the car is gone: the same show as in the races, the camera waits */
+var kz=0,kt=0,KQ=null,KM=null;function koCam(){if(!V3||S.end&&S.end!=='wreck'&&S.end!=='miss')return;KQ=KQ||[new T.Vector3(),new T.Quaternion()];var u=Math.max(0,Math.min(1,(kt-.05)*2)),a=Math.atan2(S.f.x,S.f.z)+2.45+kt*.3,p=S.p,v=KQ[0].set(p.x+Math.sin(a)*8.6,p.y+3.1,p.z+Math.cos(a)*8.6),h=surf(v.x,v.z);u=u*u*(3-2*u);if(h&&v.y<h.y+2)v.y=h.y+2;if(kt>2.6)u*=Math.max(0,1-(kt-2.6)*2);cam.position.lerp(v,u);KQ[1].copy(cam.quaternion);cam.lookAt(p.x,p.y+1.5,p.z);cam.quaternion.copy(KQ[1].slerp(cam.quaternion,u))}
+function koMe(){try{FX().pf('ko',ME,[S.v.x*.4,S.v.y*.2,S.v.z*.4]);hold.visible=false;kz=1;kt=0;KM=null;return !!(ME.car&&window.BSSkR&&window.BSSkR(ME.car.userData.sk)>3)}catch(e){console.warn('ko',e)}return false}
+
+@@384,0
+if(!koMe()){
+@@70,1
+}
+@@273,0
+if(!koMe()){
+@@70,1
+}
+@@70,0
+if(kz)KM=[w==='wreck'?'OUT OF HEARTS!':'MISSED THE AIRBAG<<4062319,49>>];else 
+@@6727,0
+if(kz)v.set(0,0,0);
+@@4487,0
+(kz?2:
+@@4,0
+)
+@@12640,0
+kz&&S)koCam();if(
+@@171,0
+if(kz&&S&&(!S.dead||S.rw)){kz=0;hold.visible=true}if(kz){kt+=dt;if(KM&&kt>1.35){msg(KM[0],KM[1],1);KM=null}}
+@@81928,34
+/* the show of the races, here in the arena */
+var KX=null;function koRun(f){var F=window.BSRaceFx,o=F.swap(KX.D);try{f(F)}catch(e){console.warn('ko',e)}finally{KX.D=F.swap(o)}}
+function koB(c){if(!window.BSRaceFx||!c.car||!sc)return false;if(!KX){KX={D:null,t:0};koRun(function(F){var d=function(){return document.createElement('div')};F.open(sc,{comic:d(),sfx:d(),afx:d()},function(){})})}
+ var h=c.g.visible;c.g.visible=true;koRun(function(F){F.live([]);F.pf('ko',{car:c.car,model:c.car,me:!!c.me,vol:.9,a:Math.atan2(c.f.x,c.f.z),x:c.p.x,y:c.p.y-H0,z:c.p.z,d:{col:'#'+(c.col||0xffd23c).toString(16).padStart(6,'0')}},[c.v.x*.4,0,c.v.z*.4])});c.g.visible=h;KX.t=3.4;return window.BSSkR(c.car.userData.sk)>3}
+function boomFx(c){snd('boom',.8);if(koB(c)){ringFx(c.p,0xffd23c);if(c.g)c.g.visible=false;return}
+@@19,2
+14
+@@68269,0
+if(KX&&KX.t>0){KX.t-=dt;koRun(function(F){F.tick(dt)})}
+@@SHAPE
+"""the shape behind every car picture: place and direction of every pixel (front = -z, ground y = 0). Used once to paint the new skin pictures"""
+import numpy as np,json,sys
+from PIL import Image,ImageDraw
+from scipy.ndimage import distance_transform_edt,gaussian_filter,binary_erosion
+Y,TH,DS=0.57264,0.20263,6.667
+D=json.loads('''{"shifter":[[505.281,131.809,114.846,0.995],0.62,[[40,66],[58,30],[95,9],[165,14],[188,45],[200,84],[258,90],[262,100]],[[52,60],[62,36],[86,22],[150,30],[162,66],[224,94]],[[-0.34,0.34,1.0,1.9,-1.35,-0.3]],[[-1.9,0.55,0.43],[1.43,0.745,0.735]],[]],
+"blaze":[[509.435,135.719,116.483,1.017],1.0,[[62,62],[95,62],[112,48],[140,38],[175,46],[205,96],[262,112],[292,152],[298,168]],[[5,68],[25,60],[60,76],[95,92],[122,104],[150,112],[172,138],[186,170]],[[-0.3,0.3,0.7,1.35,-1.15,-0.45],[-1.0,1.0,1.45,1.6,1.7,2.2]],[[-1.125,0.48,0.48],[1.67,0.515,0.515]],[]],
+"hunter":[[502.689,132.738,181.927,1.101],1.05,[[70,76],[98,78],[150,78],[180,136],[210,152],[242,184],[246,200]],[[8,112],[35,104],[62,126],[85,150],[115,154],[140,182],[148,205]],[[-0.45,0.45,1.7,2.05,0.1,0.9]],[[-1.125,0.55,0.48],[1.47,0.695,0.655]],[]],
+"police":[[496.415,134.576,133.458,1.105],1.05,[[20,62],[45,64],[85,37],[165,42],[182,101],[240,131],[248,150]],[[3,72],[28,70],[56,39],[96,50],[107,110],[155,141],[160,160]],[[-0.75,0.75,1.62,1.95,0.0,0.45]],[[-1.41,0.49,0.49],[1.425,0.49,0.49]],[]],
+@@.
