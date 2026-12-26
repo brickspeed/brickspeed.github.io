@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1798296764">
+<meta name="bs-build" content="1798297735">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>window.BSZ=(function(n){if(n>=Date.UTC(2027,0,31,23)||n<Date.UTC(2026,11,23,23)&&!/\/tester\//.test(location.pathname))return 0;var o={};'crush scrooge frost start gifts'.split(' ').forEach(function(k){(o[k]=new Image()).src='../season/'+k+'.webp'});return o})(Date.now())</script>
@@ -8592,7 +8592,16 @@ function place(id){var sr=16000,n=sr*9,b=ac.createBuffer(1,n+sr,sr),d=b.getChann
 var C={},ord=[],A0={},now={id:'',s:null,g:null},am={id:'',s:null,g:null},busy='',hot=0,want='';
 function fade(o,t){if(!o.s)return;var n=ac.currentTime;try{o.g.gain.cancelScheduledValues(n);o.g.gain.setTargetAtTime(0,n,t/3);o.s.stop(n+t+.1)}catch(e){}o.s=null;o.g=null}
 function put(o,b,bus,t,v){var s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.value=0;g.gain.setTargetAtTime(v||1,ac.currentTime,t);s.connect(g);g.connect(B[bus]);s.start();o.s=s;o.g=g}
+/* a song file: [name, seconds of one round, volume]. The file has .25 s of the end in front and .6 s of the start behind, so every seam can be mixed */
+var MF={race:['race',177.142857,1.05]},MB={},LEAD=.25,PCE=7.5;
+function mp3Fr(a){var u=new Uint8Array(a),o=[],p=0,BR=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320];while(p+4<u.length){if(u[p]!==255||(u[p+1]&0xE0)!==0xE0){p++;continue}var b=BR[u[p+2]>>4],r=[44100,48000,32000][(u[p+2]>>2)&3];if(!b||!r){p++;continue}o.push(p);p+=Math.floor(144000*b/r)+((u[p+2]>>1)&1)}o.push(Math.min(p,u.length));return {u:u,f:o}}
+function fileSong(id,cb){var q=MB[id];if(q){cb(q.f?q:null);return}q=MB[id]={};fetch('../snd/mu/'+MF[id][0]+'.mp3',{cache:'force-cache'}).then(function(r){if(!r.ok)throw r.status;return r.arrayBuffer()}).then(function(a){var x=mp3Fr(a);if(x.f.length<500)throw 0;q.u=x.u;q.f=x.f;cb(q)}).catch(function(e){console.warn('song file',id,e);delete MF[id];cb(null)})}
+function playFile(id,q){var FD=1152/44100,len=MF[id][1],g=ac.createGain(),X={stop:function(t){X.end=1;setTimeout(function(){clearInterval(iv);L.forEach(function(s){try{s.stop()}catch(e){}});try{g.disconnect()}catch(e){}},Math.max(0,(t-ac.currentTime)*1000))},playbackRate:{setTargetAtTime:function(){}}},L=[],pos=0,at=0,busy9=0,iv,O=.03;
+ function next(){if(busy9||X.end)return;busy9=1;var a=pos,d=Math.min(PCE,len-pos);if(len-pos-d<2)d=len-pos;var f0=Math.max(0,Math.floor((a+LEAD-.12)/FD)),f1=Math.min(q.f.length-1,Math.ceil((a+d+LEAD+.2)/FD)),cut=q.u.slice(q.f[f0],q.f[f1]).buffer;
+  ac.decodeAudioData(cut,function(b){busy9=0;if(X.end)return;var n=ac.currentTime;if(!at||at<n+.02)at=n+.08;var s=ac.createBufferSource(),e=ac.createGain(),off=a+LEAD-f0*FD;s.buffer=b;s.connect(e);e.connect(g);e.gain.setValueAtTime(0,at);e.gain.linearRampToValueAtTime(1,at+O);e.gain.setValueAtTime(1,at+d);e.gain.linearRampToValueAtTime(0,at+d+O);s.start(at,off,d+O+.02);L.push(s);s.onended=function(){L=L.filter(function(y){return y!==s});try{e.disconnect()}catch(z){}};X.log=(X.log||[]).concat([[+a.toFixed(3),+d.toFixed(3),+at.toFixed(3),+b.duration.toFixed(3)]]).slice(-6);at+=d;pos=a+d>=len-.001?0:a+d;setTimeout(tick9,20)},function(){busy9=0;X.end=1;delete MF[id];now.id='';now.s=null})}
+ function tick9(){if(!X.end&&at-ac.currentTime<4)next()}iv=setInterval(tick9,500);next();g.gain.value=0;g.gain.setTargetAtTime(MF[id][2],ac.currentTime,.05);g.connect(B.mu);now.s=X;now.g=g;now.id=id}
 function song(id){want=id;if(now.id===id&&(now.s||!id))return;if(!id||P.mu<.01){fade(now,.9);now.id='';return}
+ if(MF[id]){fade(now,.6);now.id='';if(MB[id]&&!MB[id].f)return;fileSong(id,function(q){if(want!==id)return;if(!q){song(id);return}fade(now,.4);playFile(id,q)});return}
  var b=C[id];if(b){fade(now,.9);now.id=id;put(now,b,'mu',SG[id].go?.06:.25,(b.v9||1)*(SG[id].go?1.35:1));speed();return}
  if(now.s)fade(now,.6);if(busy)return;busy=id;var safe=function(f){try{render(id,f)}catch(e){console.warn('song',id,e);f(null)}};safe(function(q){busy='';if(!q){C[id]=null;SG[id]=null;return}C[id]=q;ord=ord.filter(function(x){return x!==id});ord.push(id);if(ord.length>3){var z=ord.filter(function(x){return x!=='lobby'&&x!==id&&x!==now.id})[0];if(z){delete C[z];ord=ord.filter(function(x){return x!==z})}}if(want===id)song(id)})}
 function air(id){if(am.id===id)return;fade(am,.8);am.id=id;if(!id)return;if(!A0[id]){A0={};A0[id]=place(id)}put(am,A0[id],'am',.5)}
@@ -8623,7 +8632,7 @@ var X={vol:function(k,v){if(v==null)return k==='fx'?S.vol():P[k];if(k==='fx')S.s
   if(!ANN[k])return false;var ok=say('ann',k,{p:/three|two|one|go/.test(k)?4:3});if(ok&&(k==='win'||k==='podium'||k==='lose'))say(me(),k==='lose'?'lose':'win',{p:3,d:k==='lose'?2000:1500});return ok},
  pick:function(id){clearTimeout(pt);pt=setTimeout(function(){say(id,'pick',{p:2,w:2500})},380)},
  boss:function(d,k,o){if(!d)return;o=o||{};var n=d.ev?'scrooge':d.k===4?d.w===2?'frost':'b'+d.w+'4':'k'+d.k;o.p=o.p||3;if(d.k!==4&&!d.ev){o.r=[1,.95,1.05,1.08,.92,.97,1.04,.9][d.w]||1;if(k==='hi')k='w'+d.w}return say(n,k,o)},
- load:function(n){if(LI)get(n)},dbg:function(){return {ac:ac&&ac.state,want:want,now:now.id,am:am.id,hot:hot,songs:ord,voices:fo,li:!!LI,busy:busy,cur:cur.end>performance.now(),duck:duck}},render:function(id,f){boot();render(id,f)},SG:SG};
+ load:function(n){if(LI)get(n)},dbg9:function(){return now.s&&now.s.log},dbg:function(){return {ac:ac&&ac.state,want:want,now:now.id,am:am.id,hot:hot,songs:ord,voices:fo,li:!!LI,busy:busy,cur:cur.end>performance.now(),duck:duck}},render:function(id,f){boot();render(id,f)},SG:SG};
 /* the announcer and your own driver are loaded before the race starts */
 setInterval(function(){if(!LI||!ac||P.vo<.01||S.isMuted())return;var id=me();if(!F.ann)get('ann');else if(LI[id]&&!F[id]&&document.body.classList.contains('bsl-on'))get(id)},2500);
 return X})();
