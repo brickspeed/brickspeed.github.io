@@ -1,0 +1,119 @@
+@@76,1
+6
+@@439759,0
+koF(c);
+@@20812,0
+koF(c);
+@@5669,0
+koF(c);
+@@380012,0
+/* the show of a car that is out: the legendary skins have their own */
+function koF(c){try{var v=(c.v||0)*.5;PFX.ko(c,[Math.sin(c.a||0)*v,0,Math.cos(c.a||0)*v])}catch(e){console.warn('ko',e)}}
+
+@@176,0
+koF(c);
+@@848,32
+/* first your own ending, then you watch the others */
+var SPECI=0;function spectate(){if(me.outT!=null&&race.startT&&t-race.startT>=me.outT&&t-race.startT-me.outT<1.7&&race.phase==='go'){me.v=0;me.model.visible=false;return}
+@@83890,37
+/* TC = the three colours of the skin whose show runs right now: every colour is moved to them (dark, middle, light), white stays white */
+var TC=null;
+function col(c){var k=new T.Color(c);if(TC&&Math.min(k.r,k.g,k.b)<.93){var L=k.r*.3+k.g*.59+k.b*.11,a=L<.5?0:1,u=a?Math.max(0,Math.min(1,(L-.62)/.33)):Math.max(0,Math.min(1,(L-.08)/.36));k.set(TC[a]).lerp(new T.Color(TC[a+1]),u)}return k}
+function ts(a){return TC?'#'+col(a).getHexString():a
+@@2093,0
+512;
+@@9,3
+1024
+@@4349,0
+/* 17 leaf, 18 skull, 19 music, 20 feather, 22 glass, 23 gear, 24 candy cane, 25 radiation, 26 code, 28 drop, 30 bubble, 31 present */
+ put(17,function(){g.rotate(.5);g.beginPath();g.moveTo(0,-56);g.quadraticCurveTo(50,-8,0,50);g.quadraticCurveTo(-50,-8,0,-56);fs(R,9);g.strokeStyle=D;g.lineWidth=6;g.beginPath();g.moveTo(0,-36);g.lineTo(0,56);g.moveTo(0,-4);g.lineTo(15,-18);g.moveTo(0,16);g.lineTo(-16,2);g.stroke()});
+ put(18,function(){g.beginPath();g.rect(-20,14,40,32);fs(R,10);g.beginPath();g.arc(0,-12,40,0,7);fs(R,10);g.fillRect(-20,8,40,20);g.fillStyle=K;g.beginPath();g.arc(-16,-8,11,0,7);g.arc(16,-8,11,0,7);g.fill();g.fillRect(-8,30,4,16);g.fillRect(4,30,4,16)});
+ put(19,function(){[[K,18],[R,0]].forEach(function(q){g.strokeStyle=g.fillStyle=q[0];g.lineWidth=9+q[1];[[-24,34],[24,26]].forEach(function(p){g.beginPath();g.ellipse(p[0],p[1],15,11,-.3,0,7);g.fill();g.stroke()});g.beginPath();g.moveTo(-10,32);g.lineTo(-10,-36);g.lineTo(38,-44);g.lineTo(38,24);g.stroke();g.lineWidth=16+q[1];g.beginPath();g.moveTo(-10,-32);g.lineTo(38,-40);g.stroke()})});
+ put(20,function(){g.rotate(.5);g.beginPath();g.moveTo(0,-58);g.quadraticCurveTo(34,-20,12,38);g.lineTo(-10,38);g.quadraticCurveTo(-32,-14,0,-58<<935303,51>>0);g.quadraticCurveTo(-24,-12,-8,32);g.lineTo(0,32);g.fill();g.strokeStyle=K;g.lineWidth=7;g.beginPath();g.moveTo(0,30);g.lineTo(0,58);g.stroke()});
+ put(22,function(){g.beginPath();g.moveTo(-8,-56);g.lineTo(34,30);g.lineTo(-30,46);g.closePath();fs(R,7);g.fillStyle=G;g.beginPath();g.moveTo(-8,-50);g.lineTo(2,34);g.lineTo(-26,42);g.fill()});
+ put(23,function(){g.beginPath();for(var i=0;i<32;i++){var r=(i>>1)%2?38:54,a=i*Math.PI/16<<959931,53>>fs(R,9);g.fillStyle=H;g.beginPath();g.arc(0,0,27,0,7);g.fill();g.fillStyle=K;g.beginPath();g.arc(0,0,14,0,7);g.fill()});
+ put(24,function(){var p=function(c,w){g.beginPath();g.moveTo(-14,54);g.lineTo(-14,-18);g.arc(8,-18,22,Math.PI,0);g.lineTo(30,-2);g.strokeStyle=c;g.lineWidth=w;g.stroke()};p(K,34);p(G,20);g.lineCap='butt';g.setLineDash([14,14]);p(R,20);g.setLineDash([])});
+ put(25,function(){g.beginPath();g.arc(0,0,50,0,7);fs(R,9);g.fillStyle=K;for(var i=0;i<3;i++){g.beginPath();g.moveTo(0,0);g.arc(0,0,42,i*2.094-2.07,i*2.094-1.07);g.fill()}g.fillStyle=R;g.beginPath();g.arc(0,0,14,0,7);g.fill();g.fillStyle=K;g.beginPath();g.arc(0,0,8,0,7);g.fill()});
+ put(26,function(){g.font='900 78px monospace<<1804047,60>>2;g.strokeStyle=K;g.strokeText('01',0,0);g.fillStyle=R;g.fillText('01',0,0)});
+ put(28,function(){g.beginPath();g.moveTo(0,-54);g.bezierCurveTo(14,-20,36,-4,36,18);g.arc(0,18,36,0,Math.PI);g.bezierCurveTo(-36,-4,-14,-20,0,-54);fs(R,8);g.fillStyle=G;g.beginPath();g.ellipse(-13,20,8,14,.4,0,7);g.fill()});
+ put(30,function(){g.beginPath();g.arc(0,0,44,0,7);fs(R,9);g.fillStyle=H;g.beginPath();g.arc(-4,-4,32,0,7);g.fill();g.fillStyle=G;g.beginPath();g.ellipse(-16,-20,12,8,-.7,0,7);g.fill()});
+ put(31,function(){g.beginPath();g.rect(-38,-18,76,62);fs(R,9);g.beginPath();g.rect(-44,-32,88,22);fs(R,9);g.fillStyle=G;g.fillRect(-8,-30,16,72);[[K,16],[G,7]].f<<935795,55>>g.beginPath();g.ellipse(-16,-42,16,9,.5,0,7);g.stroke();g.beginPath();g.ellipse(16,-42,16,9,-.5,0,7);g.stroke()})});
+
+@@1117,1
+8
+@@1786,0
+th=TC;q.
+@@1154,12
+{TC=q.th;try{q.up(u,dt,q)}catch(e){q.stop=1;console.warn('fx',e)}TC=null}
+@@11948,0
+a=ts(a);b=ts(b);
+@@651,0
+a=ts(a);
+@@533,0
+a=ts(a);b=ts(b);
+@@599,0
+a=ts(a);b=ts(b);
+@@600,0
+a=ts(a);
+@@1425,0
+a=ts(a);
+@@29732,0
+s9=skOf(o),t9=rar(s9)>1?TM[s9]:null;var 
+@@284,0
+t9?'#'+new T.Color(t9[1]).getHexString():
+@@95,0
+TC=t9;try{
+@@17,0
+if(!(id==='glider'&&!race.glide))extra(id,o,L,m,d,q.hd);TC=t9;
+@@95,1
+}finally{TC=null}
+@@982,0
+var b9=new T.Mesh(new T.BoxGeometry(.1,.1,.1),new T.MeshStandardMaterial());b9.position.y=-900;[0,5].forEach(function(k){husk({model:b9},{m:k,l:1})});eq(o,1,1);wings(o,1,{t:wingTex('#ffb81a','#fff0a8')});
+@@1525,8
+/* ================= SKINS: super rare = own colours in the ability, epic = and an own effect, legendary = and an own show and an own knock-out ================= */
+var TM={0:[0x143cc8,0xe5243b,0xffffff],4:[0x2a5a80,0x59d8ff,0xf2fcff],6:[0x182c5a,0x2f8bff,0xffd21f],12:[0x3c78e6,0xff5a5a,0xffffff],18:[0xc0308a,0xff6ab8,0xffe08a],20:[0x1a1480,0x00b8ff,0xa8ffff],24:[0xb3101f,0xff3b4c,0xffffff],28:[0x7a0a12,0xff2a2a,0xffffff],30:[0x2a6ad0,0x7fd4ff,0xffffff],
+ 5:[0x123a10,0x5fc81f,0xe6ff3a],7:[0x0a1f8a,0x1f8bff,0xbff0ff],8:[0x02351a,0x1fe070,0xd8ffe4],14:[0x5a2c0c,0xd98a2a,0xffe6a0],17:[0x17240a,0x9ae01a,0xf2ffb0],22:[0x0a2f5a,0x2f8bd0,0xd8f4ff],27:[0xa00a1a,0x1fae4a,0xffd94a],33:[0x2a3050,0xc8d2ea,0xffc93c],
+ 3:[0x4a0d00,0xff5a0a,0xffd84a],9:[0x06406a,0x29d8ff,0xd8ffff],11:[0x1c3a08,0x6aff2a,0xf2ff9a],13:[0x9a5a00,0xffc21a,0xfff6c8],15:[0x16b6c0,0xff28c8,0xffffff],19:[0x5a14b0,0xff2fb8,0x3df0ff],21:[0x5a1fc0,0xc07dff,0xf4f0ff],23:[0x5a0a6a,0xff4a1a,0xffe34a],25:[0xb3101f,0xffb81a,0xfff3b0],29:[0x3a1f9a,0x2fe6a0,0xc8ffe8],31:[0x1f4ac0,0x66ccff,0xffffff],32:[0x7a0a16,0xe02030,0xffd23c],34:[0x1f5ad0,0x6fdcff,0xffb04a],35:[0x8a5200,0xffbe1a,0xfff2a8]};
+function skOf(o){var m=o&&(o.car||o.model);while(m){if(m.userData.sk!=null)return m.userData.sk;m=m.parent}return -1}
+function rar(s){return s>=0&&window.BSSkR?window.BSSkR(s):0}
+/* a stand-in that stays where the car is now: the show goes on when the car is gone */
+function still(o){var f=fr(o),m=new T.Object3D(),d=V.set(0,0,1).applyQuaternion(f.q),a=Math.atan2(d.x,d.z);m.position.copy(f.p);m.quaternion.copy(f.q);return {model:m,a:a,x:f.p.x,y:f.p.y,z:f.p.z,me:o.me,v:0}}
+/* the car once more, but the graphics chip moves every corner: 0 flies apart, 1 melts, 2 turns into squares of light, 3 slips in slices, 4 freezes and breaks, 5 floats up as a light, 6 burns to ash, 7 goes down in a whirl, 8 splits in two, 9 a ghost beside the car */
+var HVS='uniform mat4 uI,uBw;uniform float uK,uT,uM,uS,uW,uP;uniform vec3 uV,uO;varying vec2 vU;varying vec3 vN,vP,vE,vF;varying float vH;float hh<<2085655,95>>mat3 rt(vec3 a,float t){a=normalize(a);float c=cos(t),s=sin(t);vec3 k=a*(1.-c);return mat3(a.x*k.x+c,a.x*k.y+a.z*s,a.x*k.z-a.y*s,a.y*k.x-a.z*s,a.y*k.y+c,a.y*k.z+a.x*s,a.z*k.x+a.y*s,a.z*k.y-a.x*s,a.z*k.z+c);}\n'
++'void main(){vU=uv;vec3 P=(uI*vec4(position,1.)).xyz,N=normalize(mat3(uI)*normal),p=P;vP=P;vF=vec3(0.);vH=0.;float T=uT;'
++'if(uM<.5||uM>3.5&&uM<4.5){float w=max(0.,T-uW);vec3 q=P+(uM>1.?vec3(sin(P.y*3.1+P.z*2.),sin(P.x*2.7+P.z*1.7),sin(P.x*3.3+P.y*2.3))*.16:vec3(0.));vF=floor(q/uS);vec3 c=(vF+.5)*uS;if(w<=0.)vF=vec3(0.);float h=hh(c*7.1),i=hh(c*3.3+5.),j=hh(c+9.);vec3 d=normalize(vec3(c.x*1.2,c.y*.7+.3,c.z*.8)+(vec3(h,i,j)-.5)*1.2);mat3 R=rt(vec3(h-.5,i-.5,.3),w*(5.+9.*h));p=mix(P,R*(P-c)*(1.-smoothstep(.6,1.,uK))+c,min(1.,w*30.))+d*mix(5.,11.,i)*uP*w*(1.-.25*w)-vec3(0.,9.5*w*w,0.);if(w>0.){p.y=p.y<.05?.05+.55*sin(min(-p.y*1.1,3.1416)):p.y;N=R*N;}vH=h;}'
++'else if(uM<1.5){float n=hh(floor(vec3(P.x*3.,0.,P.z*3.))),k=smoothstep(0.,.72,uK*(1.1+.3*n));p.y=P.y*(1.-k)+.06+.07*sin(P.x*5.+T*5.)*sin(P.z*4.-T*4.)*k;p.xz*=1.+k*(.5+.22*sin(atan(P.x,P.z)*5.+T));N=normalize(mix(N,vec3(0.,1.,0.),k));vH=k;}'
++'else if(uM<2.5){vF=floor(P/.17);float h=hh(vF),k=clamp((uK*1.55-(1.-P.y/3.)*.5-h*.25)*2.6,0.,1.);p=P+vec3(h-.5,(2.+2.*h)*k,hh(vF+3.)-.5)*k*1.3;vH=k;}'
++'else if(uM<3.5){float s=floor(P.y*7.),b=floor(T*13.),a=step(.5,hh(vec3(s,b,4.)))*(hh(vec3(s,b,1.))-.5)*(.6+uK*4.5);p.x+=a;p.z+=a*.4;p.y+=uK*uK*step(.6,hh(vec3(s,3.,3.)))*.7;vH=hh(vec3(s,floor(T*9.),7.));}'
++'else if(uM<5.5){float k=smoothstep(.08,1.,uK);p=P*vec3(1.-.3*k,1.+.6*k,1.-.3*k);p.x+=sin(P.y*3.+T*5.)*.25*k;p.y+=k*k*6.5;vH=k;}'
++'else if(uM<6.5){p.y*=1.-.15*uK;vH=uK;}'
++'else if(uM<7.5){float k=smoothstep(.05,.95,uK),a=k*k*9.;mat2 r=mat2(cos(a),sin(a),-sin(a),cos(a));p.xz=r*P.xz*(1.-.35*k);p.y=P.y-k*k*3.5+p.z*.4*sin(k*3.14);N.xz=r*N.xz;vH=k;vF.x=p.y;}'
++'else if(uM<8.5){float s=P.x+.16*sin(P.z*5.)+.12*sin(P.y*7.)>0.?1.:-1.,w=max(0.,T-uW),a=-s*w*2.2;vF=vec3(s,0.,0.);mat2 r=mat2(cos(a),sin(a),-sin(a),cos(a));p.xy=r*P.xy;p.x+=s*w*(5.5-1.6*w);p.y+=w*6.-9.*w*w;p.y=p.y<.3?.3+.5*sin(min(-min(p.y,0.)*.9,3.1416)):p.y;N.xy=r*N.xy;vH=s;}'
++'else{float k=1.-pow(1.-uK,3.);p=P+uO*k;p.x+=(step(.8,hh(vec3(floor(P.y*8.),floor(T*12.),1.)))-.1)*.25*uP;vH=uK;}'
++'vec4 w=uBw*vec4(p,1.);w.xyz+=uV*T*max(.35,1.-.5*T);vN=mat3(uBw)*N;vE=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+HFS='uniform sampler2D uMap;uniform float uK,uT,uM,uX,uS,uW;uniform vec3 uCol,uCa,uCb,uCc;varying vec2 vU;varying vec3 vN,vP,vE,vF;varying float vH;\n'+NOI
++'void main(){if(uM<.5||uM>1.5&&uM<2.5||uM>3.5&&uM<4.5||uM>7.5&&uM<8.5){vec3 f=abs(fract(vF+.5)-.5);if(max(f.x,max(f.y,f.z))>.03)discard;}'
++'vec3 b=texture2D(uMap,vU).rgb*uCol;float L=dot(b,vec3(.3,.59,.11));vec3 g=L<.4?mix(uCa*.6,uCb,L/.4):mix(uCb,uCc,min(1.,(L-.4)/.45));b=mix(b,g,uX);vec3 n=normalize(vN),e=normalize(vE<<952039,69>>,f=max(0.,1.-abs(dot(n,e)));vec3 c=b*(d>.45?1.08:d>0.?.86:.6);float a=1.;'
++'if(uM>.5&&uM<1.5){float q=ns(vP.xz*2.4+vec2(uT*.8,-uT*.5))*.62+ns(vP.xz*6.-uT)*.38;vec3 l=mix(uCa,uCb,smoothstep(.22,.46,q));l=mix(l,uCc,smoothstep(.54,.7,q));c=mix(c,l,smoothstep(.05,.3,vH+q*.2-.05));if(q<(uK-.72)*3.6)discard;}'
++'else if(uM>1.5&&uM<2.5||uM>8.5){float s=step(.6,fract(vP.y*11.-uT*3.));c=mix(c,uCb,.72)+uCc*(pow(f,2.)*.8+s*.16);a=uM>8.5?(1.-uK)*(.35+.6*f+s*.15)*min(1.,uK*9.):.9;if(uM<3.&&vH>.93)discard;}'
++'else if(uM>2.5&&uM<3.5){c=vH<.33?vec3(c.r*.2,c.g,c.b)+uCa*.3:vH<.66?vec3(c.r,c.g*.2,c.b)+uCb*.3:c;c+=step(.7,fract(vP.y*24.))*.1;if(hs(vec2(floor(vP.y*7.),floor(uT*11.)))<uK*uK*1.05)discard;}'
++'else if(uM>3.5&&uM<4.5){float k=smoothstep(0.,uW*.55,uT+(vP.y-1.)*.12);vec3 r=mix(uCa,uCb,.5+.5*d);r=mix(r,uCc,max(step(.72,fract(dot(n,vec3(1.7,2.3,1.1))+L*.6+uT*.25)),smoothstep(.45,.9,f)));c=mix(c,r*(.55+.6*max(d,0.))+uCc*.12,k);vec3 z=abs(fract(vP/uS)-.5);c=mix(c,uCc*1.1,step(.465,max(z.x,max(z.y,z.z)))*smoothstep(uW*.45,uW*.8,uT));}'
++'else if(uM>4.5&&uM<5.5){vec3 w=mix(uCa,uCb,.5+.5*sin(vP.y*2.4+vP.x*1.4+uT*4.));w=mix(w,uCc,pow(f,1.5));c=mix(c,w*1.2,smoothstep(0.,.16,uK));a=(1.-uK*uK)*(.6+.4*f);}'
++'else if(uM>5.5&&uM<6.5){float q=ns(vP.zy*3.)*.6+ns(vP.xz*7.+3.)*.4,z=uK*1.2-.12;if(q<z)discard;c=mix(c,uCa*.2,smoothstep(z+.3,z+.12,q));c=mix(c,uCb*1.1,smoothstep(z+.13,z+.06,q));c=mix(c,uCc,smoothstep(z+.06,z,q));}'
++'else if(uM>6.5&&uM<7.5){if(vF.x<-.05)discard;c*=1.-.65*vH;}'
++'else if(uM>7.5&&uM<8.5){vec3 r=vH<0.?mix(uCa,uCb,.35+.65*L)+uCc.bgr*pow(f,2.)*.6:mix(vec3(.55,.05,.0),vec3(1.,.62,.1),clamp(L*1.4+ns(vP.zy*4.-vec2(0.,uT*5.))*.5,0.,1.));c=mix(c,r,smoothstep(0.,uW*.8,uT));}'
++'c+=uCc*pow(f,4.)*.22;if(uM<8.5)c=mix(vec3(1.),c,min(1.,.25+uT*9.));gl_FragColor=vec4(c,a);}';
+function white(){return tex('white',4,4,function(g){g.fillStyle='#fff';g.fillRect(-4,-4,8,8)})}
+function husk(o,q){var s=o.car||o.model;if(!s||!s.traverse)return null;s.updateWorldMatrix(true,true);var g=new T.Group(),B=new T.Matrix4().copy(s.matrixWorld),I=new T.Matrix4().copy(B).invert(),c=q.c||TM[skOf(o)]||[0x3a3f55,0xffb020,0xffffff],
+  U={uK:{value:0},uT:{value:0},uM:{value:q.m},uS:{value:q.s||.5},uW:{value:q.w||0},uP:{value:q.p==null?1:q.p},uV:{value:new T.Vector3().fromArray(q.v||[0,0,0])},uO:{value:new T.Vector3().fromArray(q.o||[0,0,0])},uBw:{value:B},uX:{value:q.x!=null?q.x:window.BSPainted&&window.BSPainted(skOf(o))?1:0},uCa:{value:new T.Color(c[0])},uCb:{value:new T.Color(c[1])},uCc:{value:new T.Color(c[2])}},tr=q.m===2||q.m===5||q.m===9;
+ s.traverse(function(x){if(!x.isMesh||x.isInstancedMesh||x.userData.isOut||x.userData.core||x.userData.pfx||!x.geometry.attributes.position||!x.geometry.attributes.normal)return;for(var p=x;p&&p!==s;p=p.parent)if(!p.visible)return;var m=Array.isArray(x.material)?x.material[0]:x.material;if(!m||m.transparent&&m.opacity<.35)return;var k=m.color?m.color.clone().convertLinearToSRGB():new T.Color(1,1,1);if(!m.map&&m.emissive&&m.emissiveIntensity>.3)k.add(m.emissive.clone().convertLinearToSRGB());
+  var h=new T.Mesh(x.geometry,new T.ShaderMaterial({uniforms:Object.assign({uI:{value:new T.Matrix4().multiplyMatrices(I,x.matrixWorld)},uMap:{value:m.map||white()},uCol:{value:x.userData.add?new T.Color(c[2]):k}},U),vertexShader:HVS,fragmentShader:HFS,side:T.DoubleSide,transparent:tr,depthWrite:q.m!==9}));h.material.toneMapped=false;h.frustumCulled=false;h.userData.pfx=1;h.renderOrder=tr?7:0;g.add(h)});
+ return add(g,{l:q.l||1.6,dl:q.dl,up:function(u,dt,e){U.uK.value=u;U.uT.value=Math.max(0,t-e.t0)}})}
+/* ---------- parts for the shows ---------- */
+
+/* a solid thing that pops up on the car: y = height, w = how fast it turns, up = extra motion */
+function prop(o,g,q){return add(g,{o:o,l:q.l||1.3,dl:q.dl,off:[q.x||0,q.y==null?3.4:q.y,q.z||0],rot:q.rot,turn:q.turn,up:function(u,dt,e){var a=u*e.l,k=(q.s||1)*back(a*(q.sp||4.5))*Math.min(1,(1-u)*e.l*6);g.scale.setScalar(Math.max(.001,k));if(q.w)g.rotateY(a*q.w);if(q.bob)g.position.y+=Math.sin(a*7)*q.bob;if(q.f)q.f(u,dt,g,a)}})}
+/* a thing that flies: from p with speed v, g pulls it down, it jumps on the road */
+function fly(o,g,q){var p=at(o,q.p[0],q.p[1],q.p[2]).clone(),v=new T.Vector3().fromArray(q.v).applyQuaternion(fr(o).q),y0=fr(o).p.y+(q.r||.2),r=[rr(-6,6),rr(-6,6)];if(q.turn)g.quaternion.copy(fr(o).q);return add(g,{l:q.l||1.6,dl:q.dl,up:function(u,dt,e){v.y-=(q.g==null?20:q.g)*dt;p.addScaledVector(v,dt);if(p.y<y0&&v.y<0){if(q.hit){q.hit(p);e.stop=1;return}p.y=y0;v.y*=-.42;v.x*=.6;v.z*=.6;r[0]*=.5;r[1]*=.5}g.position.copy(p);if(!q.turn){g.rotation.x+=r[0]*dt;g.rotation.z+=r[1]*dt}g.scale.setScalar((q.s||1)*Math.min(1,(1-u)*(q.l||1.6)*5));if(q.f)q.f(p,dt)}})}
+/* rain of particles around the car */
+@@.
