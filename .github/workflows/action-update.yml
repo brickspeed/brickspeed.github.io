@@ -1,0 +1,74 @@
+# Temporary helper: puts the tested update into the game. It is deleted right after it has run.
+name: action-update
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/action-update.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH: ${{ github.token }}
+    steps:
+      - name: Check, apply and save
+        run: |
+          set -e
+          git clone -q --depth 1 "https://x-access-token:$GH@github.com/$GITHUB_REPOSITORY.git" game
+          cd game
+          cat > ../do.py <<'PY'
+          import re,hashlib,zlib,sys
+          from hashlib import sha256
+          rd=lambda f:open(f,encoding='utf-8',newline='').read()
+          sha=lambda s:hashlib.sha256(s.encode()).hexdigest()
+          P=['85cc3904a67dee0f', 'c7eed567c09c5e4a', '2f636f52f27a8c2c']
+          bad=0;T=[]
+          for i,h in enumerate(P):
+              f='up/%d.txt'%(i+1);x=rd(f).replace('\r','').rstrip('\n')
+              if sha(x)[:16]!=h:
+                  bad=1;print(f,'IS NOT COMPLETE',len(x))
+                  print(' '.join('%d:%d'%(k,zlib.crc32(l.encode())%99991) for k,l in enumerate(x.split('\n'))))
+              else: print(f,'ok')
+              T.append(x[:-4])
+          if bad: sys.exit(1)
+          T,ls=('\n'.join(T)).split('\n@@LIST\n')
+          ls,*pics=ls.split('\n@@PIC ')
+          import base64,io
+          from PIL import Image
+          for p in pics:
+              n,b=p.split('\n',1);i=Image.open(io.BytesIO(base64.b64decode(b.replace('\n',''))));i.load();i.save('season/%s.webp'%n,'WEBP',quality={'start':62,'gifts':80}[n],method=6)
+              print(n,i.size,sha256(open('season/%s.webp'%n,'rb').read()).hexdigest()[:16])
+          a=rd('fun/index.html');t=rd('tester/index.html');ops=[];p=0
+          for m in re.finditer(r'(?ms)^@@(\d+),(\d+)\n(.*?)(?=\n@@\d|\Z)',T):
+              q=p+int(m[1]);p=q+int(m[2]);ops.append((q,int(m[2]),re.sub(r'<<(\d+),(\d+)>>',lambda k:a[int(k[1]):int(k[1])+int(k[2])],m[3])))
+          def put(b,L):
+              o=[];p=0
+              for q,n,s in L:o+=[b[p:q],s];p=q+n
+              return ''.join(o)+b[p:]
+          def find(q,n,sh,last):
+              if q+sh>=last and t[q+sh-24:q+sh+n+24]==a[q-24:q+n+24]:return q+sh
+              for w in(24,60,140,300):
+                  i=t.find(a[max(0,q-w):q+n+w],max(0,last-w))
+                  if i>=0:return i+min(w,q)
+              for w in(60,30,16):
+                  i=t.find(a[q-w:q+n],max(0,last-w))
+                  if i>=0:return i+w
+                  i=t.find(a[q:q+n+w],last)
+                  if i>=0:return i
+          L=[];sh=last=0
+          for q,n,s in ops:
+              z=find(q,n,sh,last);sh=z-q;last=z+n;L.append((z,n,s.replace('1798295348','1798295349')))
+          for d,x,v,h in(('fun',put(a,ops),'1798295348','04684c355938a1989de159ee74acd5961444de7f196579153791b98b45218046'),('tester',put(t,L),'1798295349','a5c557aa1bc3058e47ac9553cf59c6192809fcb553026955a30257e614bf1fb1')):
+              print(d,len(x),sha(x));assert sha(x)==h,'not the tested version'
+              open(d+'/index.html','w',encoding='utf-8',newline='').write(x);open(d+'/v.txt','w').write(v+'\n')
+          exec(ls)
+          PY
+          pip install -q --break-system-packages pillow==13.0.0
+          python3 ../do.py
+          git config user.name brickspeed && git config user.email brickspeed@users.noreply.github.com
+          git rm -rq up
+          git add -A
+          git commit -qm "Season start screen: Scrooge, Frostbite, Captain Crush and Present Heist"
+          git push -q
+          git log --stat -1 | tail -40
