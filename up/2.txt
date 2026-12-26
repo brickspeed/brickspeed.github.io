@@ -1,0 +1,213 @@
+Math.random()-.5});var h=P.pop();if(!h)break;o.push([h.id,botSkin(h.id),N.splice(Math.floor(Math.random()*N.length),1)[0]||h.name])}return o}
+/* in the room everybody loads the cars of the next game already */
+function botLoad(L){(Array.isArray(L)?L:[]).slice(0,5)
+@@18,89
+q){if(!Array.isArray(q))return;var h=charById(String(q[0])),k=(q[1]|0)-1;if(!h||h.id!==q[0]||!window.BSGLB)return;try{BSGLB.load(k>=0&&BSGLB.hasSkin(k)?'sk'+k:h.id)}catch(e){}})}
+function botDress(c,q){if(!c||c.me||c.human||!q)return;var h=charById(String(q[0]));if(!h||h.id!==q[0])return;var k=(q[1]|0)-1,spec=k>=0&&window.BSSkinOf?window.BSSkinOf(h,k):Object.assign({},h)
+@@49,0
+
+ try{
+@@16,36
+?makeCarExt(spec):null;if(m){
+@@94,0
+if(c.model!==c.model0)
+@@45,55
+<<1085994,73>>Dress',e)}
+ c.bch=<<1086086,71>>leanName(q[2])||h.name,hex:
+@@12,1
+
+@@9,2
+
+@@2520,46
+human||!window.BSChars)return;
+  if(race.mp){if(race.mode!=='loot'){if(!c.cst){if(!BOTC.length)BOTC=botCast(6);c.cst=BOTC.pop()}botDress(c,c.cst)}return}
+  if(PARTY9.indexOf(race.mode)>=0){if(!BOTC.length)BOTC=botCast(6);botDress(c,BOTC.pop());return}
+  if(c.remote||!botRaceOn()
+@@1821,0
+BOTC=[];
+@@898816,0
+md==='loot'?BSMoreCars(3,['frost','santa','snowman','elf','reindeer']):
+@@222,0
+  podClose();
+
+@@2562,0
+c.cst=r.char?[String(r.char),r.kk|0,r.name]:null;
+@@2564,0
+  podClose();
+
+@@46545,0
+if(m.t==='lobby'&&NET.host&&!NET.opts.bc&&!race.on)NET.opts.bc=botCast(5);
+@@33129,0
+{
+@@16,0
+if(m.opts)botLoad(m.opts.bc)}
+@@14452,0
+  var bc9=NET.opts.bc||botCast(5);NET.opts.bc=null;
+
+@@49,0
+{var b9=bc9[i]||[];
+@@40,3
+,char:b9[0],kk:b9[1]|0,name:b9[2]})}
+@@112102,5
+!!(window.BSCalm&&BSCalm())
+@@3868,17
+L.filter
+@@13,1
+return 
+@@28,47
+}),b=a;if(!a.length)return L.slice();while(b.length<6)b=b.concat(a);return b.slice(
+@@520464,0
+(mode==='goal'?[0,70,30]:[0,70,50,40,30,22,16])[place]||(
+@@12,0
+)
+@@1292,9
+00,200,30
+@@1514,107
+/* one price per rarity: starter, rare, super rare, epic, legendary. An icon costs a small part of a driver, a box less than a driver of its kind, a skin less than a driver too */
+var PRD=[200,300,450,700,1000],PRI=[30,40,60,100,150];function chPrice(c){return c.only?1200:PRD[rarOf(c.id)]||1000
+@@47768,0
+css9('#result#result.pod{background:linear-gradient(90deg,rgba(8,12,44,0) 42%,rgba(8,12,44,.4) 55%,rgba(8,12,44,.7))}#result#result.pod .rcard{width:100%!important;height:100%;grid-template-columns:auto auto minmax(0,1fr) minmax(0,44%);grid-template-rows:auto auto auto minmax(0,1fr) auto;align-content:stretch;align-items:start;column-gap:8u;row-gap:4u}#result#result.pod #rsub{grid-area:1/1/2/4}#result#result.pod h3{grid-area:2/1/3/4;font-size:clamp(30px,13.5vh,76px)!important}#result#result.pod .rt{grid-area:3/1/4/4;white-space:nowrap;font-size:clamp(14px,5.4vh,25px)}'
++'#result#result.pod #rTroph{grid-area:5/1/6/2;align-self:end}#result#result.pod #rchips{grid-area:5/2/6/4;align-self:end;flex-wrap:nowrap}#result#result.pod #rTroph small,#result#result.c9 #rTroph span{display:none!important}#result#result.pod #rchips span{flex:none}#result#result.pod ol{grid-area:1/4/5/5;align-self:center}#result#result.pod li{height:clamp(28px,10.2vh,54px)}#result#result.pod :is(#rTroph,#rchips){margin:0!important}#result#result.pod .btns{grid-area:5/4/6/5;align-self:end;flex-wrap:nowrap;gap:9u}#result#result.pod .btns .btn{flex:1;min-width:0;padding:2px 5u!important;white-space:nowrap;font-size:clamp(12px,min(5.5vh,2.6vw),25px)!important}@media (max-width:640px) and (max-height:420px){#result#result.pod li{gap:4px;padding-right:7px;font-size:clamp(12px,min(4.9vh,2.5vw),16px)}#result#result.pod li u{width:1.3em}#result#result.pod li img:not(.ico){width:40px}}'
++'<<2504561,49>>result#result.pod{background:linear-gradient(180deg,rgba(8,12,44,0) 45%,rgba(8,12,44,.7) 62%)}#result#result.pod .rcard{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto minmax(38vh,1fr) auto auto auto}#result#result.pod :is(#rsub,h3,.rt){grid-column:1/3}#result#result.pod ol{grid-area:5/1/6/3}#result#result.pod #rTroph{grid-area:6/1/7/2}#result#result.pod #rchips{grid-area:6/2/7/3}#result#result.pod .btns{grid-area:7/1/8/3}}');
+
+@@414805,2
+?
+@@13,0
+:[0,8,6,4,3,2,2][place]||3
+@@62524,0
+,A
+@@23,0
+(A||
+@@7,0
+)
+@@28,0
+G.ids.indexOf(id)>=0&&
+@@206,0
+A?2600:
+@@236287,18
+00,250,450,800,8
+@@22456,3
+145
+@@8099,19
+PRI
+@@137,0
+{var r9=PADART.CH[i][2];
+@@30,10
+Math.max(1,r9),p:PRI[r9]})}
+@@10177,1
+1
+@@190,1
+1
+@@367,15
+150,300,500,8
+@@752032,0
+if(c.af>G.t&&adFlip(c,x,y))return;
+@@8473,26
+
+@@173,0
+2
+@@29,0
+2
+@@21,32
+THE BALL IS FREE','Then DODGE into it to shoot',1.8
+@@16,0
+/* you let go (fr): the ball flies on exactly as it moved. The car can still dodge into it, that is your own shot */
+
+@@17,2
+fr
+@@29,0
+fr&&
+@@18,9
+fr&&A.k===1
+@@10,118
+){c.nb=G.t+.12;c.af=G.t+1.7;c.afn=A.n;if(A.n>1)b.tk=G.t+4;if(c.me){vib(8<<4289966,48>>
+@@35,1
+7
+@@913,86
+/* the shot after the dribble is yours: the dodge decides where it goes. The ball in front of the nose = flat and fast, the ball above you = a high lob, a late dodge = less power */
+function adFlip(c,x,y){var b=G.b,l=hy(x,y),d=b.p.distanceTo(c.p);if(l<.4||!(c.af>G.t)||d>6.4||G.ph!==1||b.ab&&b.ab!==c.id&&G.t<b.at)return false;axes(c);var <<4280130,57>>-fz*x)/l,dz=(fz*y+fx*x)/l,g
+@@27,359
+gz=(c.tm?-HZ:HZ)-b.p.z,g=hy(gx,gz)||1;gx/=g;gz/=g;if(dx*gx+dz*gz>.95){dx+=(gx-dx)*.4;dz+=(gz-dz)*.4;m=hy(dx,dz)||1;dx/=m;dz/=m}
+ c.ad={t:0,k:2,s:0,n:c.afn|0,c:0,nk:0,T:1,o:0,h:Math.atan2(dx,dz),dx:dx,dz:dz,pw:46+12*(1-cl((d-2.4)/4,0,1))};c.af=0;c.dj=0<<4280307,64>>;if(c.me){snd('whoosh',.9);vib(18)}return true}
+function adShot(c,n){var A=c.ad,b=G.b,up=cl(n.y,-1,1),sp=A.pw*(.62+.38*Math.sqrt(Math.max(0,1-up*up))),dx=A.dx,dz=A.dz
+@@15,13
+up*14+3.2
+@@144,1
+4
+@@78,0
+SKILL 
+@@1240,0
+,V[5]
+@@9602,7
+
+@@2956,84
+ it is over when all have tapped, until then it goes on as before
+@@576,7
+
+@@85355,8
+, then DODGE = your shot
+@@218,8
+, then DODGE = your shot
+@@64722,6
+500:10
+@@799,1
+0
+@@554,2
+6
+@@3027,6
+500:10
+@@33902,0
+,g:1
+@@1548,0
+
+ else if(d.t==='spg'){var g=SPG.indexOf(d.g|0)>=0?d.g|0:0,k=String(d.k||'').slice(0,12),D=jget('bs-don'),td=today();if(!D||D.d!==td)D={d:td,n:0};if(!g||!k)return;if((w.gk||[]).indexOf(k)>=0||now-(w.lg||0)<1500||D.n+g>1000){sphSend(w,{t:'spgn',k:k,r:D.n+g>1000?'max':''});return}
+  w.lg=now;w.gk=(w.gk||[]).concat([k]).slice(-20);D.n+=g;jset('bs-don',D);var s=storeData();s.gems=(s.gems||0)+g;jset('bs-store',s);try{gemChip()}catch(e){}var o={t:'spgo',id:++SPH.id,k:k,n:w.n,g:g,x:SPGT[d.x|0]||''};sphAll(o);spgShow(o)}};
+/* ---------- gems from the people who watch: gems of the game only, fixed amounts, ready-made words ---------- */
+var SPG=[5,10,25,50,100],SPGT=['GG!','YOU ARE THE BEST!','LET\'S GO!','FOR THE PASS!','WOW!'],SPGQ=[],SPGB=0;
+function spgShow(m){SPGQ.push(m);if(!SPGB)spgNext()}
+/* the big pop-up while you play: no box, so you still see the road */
+function spgNext(){var m=SPGQ.shift();if(!m){SPGB=0;return}SPGB=1;var k=m.g>=50?2:m.g>=25?1:0,e=document.createElement('div'),i,h='';e.id='spG';e.className='k'+k;for(i=0;i<[10,18,34][k];i++)h+='<img src="'+ICO.gem+'" alt="" style="left:'+(Math.random()*98).toFixed(1)+'%;--d:'+(Math.random()*1.5).toFixed(2)+'s;--s:'+(.6+Math.random()*.8).toFixed(2)+';--r:'+Math.round(Math.random()*720-360)+'deg">';
+ e.innerHTML='<div class="rn">'+h+'</div><div class="cd"><span class="gm">'+IC('gem',60)+'</span><span class="tx"><b><i>'+esc(m.n)+'</i> SENT YOU <u>'+m.g+' GEMS</u></b><small>'+esc(m.x)+'</small></span></div>';document.body.appendChild(e);vib(k?[40,30,40,30,120]:[30,30,60]);
+ try{[0,2,4,7].concat(k?[9,11]:[])<<3514475,70>>x){}},j*95)});if(k>1){BSSnd.fan9();BSSnd.cheer(.7)}else BSSnd.thud(.6)}catch(x){}
+ setTimeout(function(){e.classList.add('go')},k>1?4600:3600);setTimeout(function(){e.remove();spgNext()},k>1?5000:4000)
+@@1,1
+
+@@4528,0
+ class="gf" aria-label="Send gems">'+IC('gem',38)+'</button><button type="button"
+@@48,0
+<div class="gp" hidden></div>
+@@1127,0
+ W.gp={};q('.gf').onclick=function(){vib(10);if(!W.ok)return;if(!W.gm){toast(<<4501254,73>>);return}var p=q('.gp');p.hidden=!p.hidden;if(!p.hidden)spgPick(W,q)};
+
+@@1233,0
+Object.keys(W.gp).forEach(function(k){spgBack(W,k)});
+@@142,0
+/* pick how many gems and which words. The gems leave your bag at once and come back if they do not arrive */
+function spgBack(W,k,why){var g=W.gp[k];if(!g)return;clearTimeout(g.tm);delete W.gp[k];var d=storeData();d.gems=(d.gems||0)+g.g;jset('bs-store',d);try{gemChip()}catch(e){}toast((why||'The gems did not arrive')+' · you have them back')}
+function spgPick(W,q){var p=q('.gp'),have=storeData().gems||0,a=W.ga&&W.ga<=have?W.ga:SPG.filter(function(g){return g<=Math.min(have,10)}).pop()||0,x=W.gx|0;
+ p.innerHTML='<div class="h"><b>GEMS FOR '+esc(W.name)+'</b><span>YOU HAVE '+IC('gem',20)+' '+have+'</span><button type="button" class="c<<2964439,49>>a">'+SPG.map(function(g){return '<button type="button" data-g="'+g+'"'+(g>have?' disabled':'')+' class="'+(g===a?'on':'')+'">'+IC('gem',30)+'<b>'+g+'</b></button>'}).join('')+'</div><div class="m">'+SPGT.map(function(m,i){return '<button type="button" data-m="'+i+'" class="'+(i===x?'on':'')+'">'+esc(m)<<4499845,60>>s"'+(a?'':' disabled')+'>'+(a?'SEND '+IC('gem',26)+' '+a:'YOU NEED MORE GEMS. GET THEM IN THE SHOP')+'</button>';
+ p<<2742440,54>>e.stopPropagation();if(!b||b.disabled)return;vib(8);if(b.classList.contains('c')){p.hidden=true;return}if(b.dataset.g){W.ga=+b.dataset.g;spgPick(W,q);return}if(b.dataset.m){W.gx=+b.dataset.m;W.ga=a;spgPick(W,q);return}
+  var d=storeData(),k=Math.random().toString(36).slice(2,10);if((d.gems||0)<a||!W.ok)return;if(Date.now()-(W.lg||0)<1800){toast('A bit slower 🙂');return}W.lg=Date.now();d.gems-=a;jset('bs-store',d);try{gemChip()}catch(x){}W.gp[k]={g:a,tm:setTimeout(function(){spgBack(W,k)},9000)};W.net.send({t:'spg',g:a,k:k,x:x});p.hidden=true}}
+
+@@304,0
+;return l
+@@429,0
+gm=d.g?1:0;W.
+@@1931,0
+ if(d.t==='spgo'){var mine=W.gp[d.k];if(mine){clearTimeout(mine.tm);delete W.gp[d.k];vib([20,20,60]);try{[0<<3514470,81>>j*90)})}catch(e){}}var f9=spLine(W,cleanName(d.n)||'FRIEND','',0);f9.classList.add('dn');f9.innerHTML='<b>'+esc(cleanName(d.n)||'FRIEND')+'</b> '+IC('gem',18)+' <u>'+(d.g|0)+'</u> '+esc(spT(d.x));return}
+ if(d.t==='spgn'){if(W.gp[d.k])spgBack(W,d.k,d.r==='max'?W.name+' got enough gems for today':'Too fast. Try again');return}
+
+@@533,0
+spG{position:fixed;inset:0;z-index:2147483202;pointer-events:none;overflow:hidden;font-family:\"Lilita One\",BSE,system-ui;transition:opacity .35s}#spG.go{opacity:0}#spG .cd{position:absolute;left:50%;top:max(24vh,78px<<2472672,65>>clamp(8px,3vh,16px);animation:spgI .5<<2493807,46>>pgI<<2571000,48>>3) rotate(-7deg)}}#spG .cd{width:max-content}#spG .gm{flex:none}#spG .gm img{display:block;max-width:none!important;width:clamp(50px,19vh,96px)!important;height:auto!important;filter:drop-shadow(0 4px 0 #0b1030);animation:spg<<4424179,48>>spgG{0%{transform:rotate(-9deg)}100%{transform:rotate(9deg) scale(1.12)}}#spG .tx{white-space:nowrap;color:#fff;--o:#0b1030;text-shadow:-2px -2px 0 var(--o),2px -2px 0 var(--o),-2px 2px 0 var(--o),2px 2px 0 var(--o),0 -3px 0 var(--o),3px 0 0 var(--o),-3px 0 0 var(--o),0 5px 0 var(--o)}#spG b{display:block;font:400 clamp(16px,min(7.4vh,3.2vw),40px)/1.1 \"Lilita One\",BSE,system-ui}#spG b i{font-style:normal;color:#ffd23c}#spG b u{text-decoration:none;color:#6dff8e}#spG<<2469388,52>>4px,min(6vh,2.7vw),30px)/1.1 \"Lilita One\",BSE,system-ui}#spG.k1 .cd{scale:1.08}#spG.k2 .cd{scale:1.2}#spG .rn img{position:absolute;top:-40px;width:30px;height:30px;opacity:0;animation:spgR 1.9s var(--d) cubic-bezier(.4,.1,.8,.6) both}@keyframes spgR{0%{opacity:0;transform:scale(var(--s))}8<<2766760,51>>translateY(112vh) rotate(var(--r)) scale(var(--s))}}#spW .gf<<2452628,62>><<2614395,52>>76px);width:64px;height:56px;padding:0<<1911210,80>>b06bff,#6a22d8);box-shadow:0 4px 0 #0b1030;display:grid;place-items:center}#spW .gf:active{transform:scale(.92)}#spW .gp{position:absolute;left:50%;bottom:max(8px,env(saf<<3303574,57>>4;width:min(520px,72vw);box-sizing:border-box;padding:10px 12px 14<<2536686,83>>a7bff,#2646c4);box-shadow:0 6px 0 #0b1030;display:grid;gap:9px;pointer-events:auto;animation:spgP .28s cubic-bezier(.2,1.4,.4,1)}@keyframes spgP{0%{opacity:0;transform:translate(-50%,40px)}}#spW .gp button{font-family:\"Lilita One\",BSE,system-ui;border:3px solid #0b1030;color:#fff;text-shadow:0 2px 0 #0b1030}#spW .gp .h{display:flex;align-items:center;gap:10px;white-space:nowrap}#spW .gp .h b<<2611494,59>>font:400 clamp(17px,6vh,24px)/1.2<<4432222,57>>}#spW .gp .h<<2609713,50>>:400 15px/1 \"Lilita One\",BSE,system-ui;color:#d9e4ff}#spW .gp .c{width:36px;height:34px<<2554157,56>>f6a6a,#d8323f);font-size:16px}#spW .gp .a{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#spW .gp .a button{display:grid;justify-items:center;gap:1px;padding:5px 0 6<<2551641,57>>8f5bff,#5a1fc4)}#spW .gp .a b{font:400 clamp(17px,6vh,23px)/1 \"Lilita One\",BSE,system-ui}#spW .gp .a :disabled{filter:grayscale(.8);opacity:.5}#spW .gp .on{box-shadow:0 0 0 3px #ffd23c!important}#spW .gp .m{<<4509584,57>>;padding:3px}#spW .gp .m::-webkit-scrollbar{display:none}#spW .gp .m<<2508514,60>>2px;background:#1c2f86;font-size:14px}#spW .gp .s{height:clamp(40px,13vh,50px)<<2537226,55>>5dff8a,#1fb84e);font-size:clamp(17px,6vh,22px<<2486598,61>>6px}#spW .gp .s:disabled{background:#4a5590;font-size:15px}#spW .fd p.dn{background:linear-gradient(90deg,#8f3bff,#5a1fc4)}#spW .fd p.dn u{text-decoration:none;color:#7dff9a;font-weight:900}#spW .fd .dn .ico{vertical-align:-4px}#
+@@LIST
+import os,json,hashlib,sys
+for d,v in(('fun','1798285525'),('tester','1798285526')):
+    f=[]
+    for q in ('../car','../bx','../boss','../lv','../season','../snd/vo','.'):
+        p=os.path.normpath(os.path.join(d,q))
+        for n in sorted(os.listdir(p)):
+            if os.path.isfile(os.path.join(p,n)) and n.rsplit('.',1)[-1] in ('webp','woff2','png','jpg','mp3') or n in ('manifest.json','list.json'):
+                b=open(os.path.join(p,n),'rb').read();f.append([('' if q=='.' else q+'/')+n,len(b),hashlib.sha1(b).hexdigest()[:8]])
+    x=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js']
+    json.dump({'b':int(v),'h':hashlib.sha1(json.dumps([f,x]).encode()).hexdigest()[:10],'f':f,'x':x},open(d+'/off.json','w'),separators=(',',':'));print(d,len(f),'files',sum(q[1] for q in f))
+@@.
