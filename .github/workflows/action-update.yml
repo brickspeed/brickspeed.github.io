@@ -1,0 +1,71 @@
+# Temporary helper: puts the tested update into the game. It is deleted right after it has run.
+name: action-update
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/action-update.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH: ${{ github.token }}
+    steps:
+      - name: Check, apply, paint the pictures and save
+        run: |
+          set -e
+          git clone -q --depth 1 "https://x-access-token:$GH@github.com/$GITHUB_REPOSITORY.git" game
+          python3 -m venv v && v/bin/pip -q install numpy scipy pillow
+          npm i --silent --no-audit --no-fund puppeteer-core@23 three@0.128.0
+          cd game
+          cat > ../do.py <<'PY'
+          import re,hashlib,zlib,sys,subprocess as sp
+          rd=lambda f:open(f,encoding='utf-8',newline='').read()
+          sha=lambda s:hashlib.sha256(s.encode()).hexdigest()
+          P=['0d072e8e4423de2d', '8d6a148239a5e377', '37431f8affb82d97', 'aeb64dae6e1f01cb', 'de4b37307ad18909', '8a367e45aa5e3706', '9128fbeb98be76a1']
+          bad=0;T=[]
+          for i,h in enumerate(P):
+              f='up/%d.txt'%(i+1);x=rd(f).replace('\r','').rstrip('\n')
+              if sha(x)[:16]!=h:
+                  bad=1;print(f,'IS NOT COMPLETE',len(x))
+                  print(' '.join('%d:%d'%(k,zlib.crc32(l.encode())%99991) for k,l in enumerate(x.split('\n'))))
+              else: print(f,'ok')
+              T.append(x[:-4])
+          if bad: sys.exit(1)
+          T,ls=('\n'.join(T)).split('\n@@LIST\n');T,pics=T.split('\n@@PICS\n');T,shape=T.split('\n@@SHAPE\n')
+          a=rd('fun/index.html');t=rd('tester/index.html');ops=[];p=0
+          for m in re.finditer(r'(?ms)^@@(\d+),(\d+)\n(.*?)(?=\n@@\d|\Z)',T):
+              q=p+int(m[1]);p=q+int(m[2]);ops.append((q,int(m[2]),re.sub(r'<<(\d+),(\d+)>>',lambda k:a[int(k[1]):int(k[1])+int(k[2])],m[3])))
+          def put(b,L):
+              o=[];p=0
+              for q,n,s in L:o+=[b[p:q],s];p=q+n
+              return ''.join(o)+b[p:]
+          def find(q,n,sh,last):
+              if q+sh>=last and t[q+sh-24:q+sh+n+24]==a[q-24:q+n+24]:return q+sh
+              for w in(24,60,140,300):
+                  i=t.find(a[max(0,q-w):q+n+w],max(0,last-w))
+                  if i>=0:return i+min(w,q)
+              for w in(60,30,16):
+                  i=t.find(a[q-w:q+n],max(0,last-w))
+                  if i>=0:return i+w
+                  i=t.find(a[q:q+n+w],last)
+                  if i>=0:return i
+          L=[];sh=last=0
+          for q,n,s in ops:
+              z=find(q,n,sh,last);sh=z-q;last=z+n;L.append((z,n,s.replace('1798260001','1798260002')))
+          for d,x,v,h in(('fun',put(a,ops),'1798260001','7c4f7d1fc181a529d4effc46b110544b9b1f9225102cb7a8d8ac768852694279'),('tester',put(t,L),'1798260002','022b4b245cb014f8a6f0aac8e24ccb89a741e5d1b647f2e3f235ceb4c99e5780')):
+              print(d,len(x),sha(x));assert sha(x)==h,'not the tested version'
+              open(d+'/index.html','w',encoding='utf-8',newline='').write(x);open(d+'/v.txt','w').write(v+'\n')
+          open('../shape.py','w').write(shape+'\n');open('../pics.js','w').write(pics+'\n')
+          r=lambda *c:sp.run(c,check=True)
+          r('mkdir','-p','../px');r(sys.executable,'../shape.py','car/','../px/');r('node','../pics.js','fun/index.html','../px/','car/','car/')
+          exec(ls)
+          PY
+          ../v/bin/python ../do.py
+          git config user.name brickspeed && git config user.email brickspeed@users.noreply.github.com
+          git rm -rq up
+          git add -A
+          git commit -qm "Cooler skins, a big show for every power, own knock-outs for legendary skins"
+          git push -q
+          git log --stat -1 | tail -40
