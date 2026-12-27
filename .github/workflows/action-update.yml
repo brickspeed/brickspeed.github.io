@@ -1,0 +1,54 @@
+# Temporary helper: puts the tested update into the game. It is deleted right after it has run.
+name: action-update
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/action-update.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH: ${{ github.token }}
+    steps:
+      - name: Check, apply and save
+        run: |
+          set -e
+          git clone -q --depth 1 "https://x-access-token:$GH@github.com/$GITHUB_REPOSITORY.git" game
+          cd game
+          cat > ../do.py <<'PY'
+          import hashlib,re
+          from hashlib import sha256
+          rd=lambda f:open(f,encoding='utf-8',newline='').read()
+          sha=lambda s:hashlib.sha256(s.encode()).hexdigest()
+          css='''/* messages in the Dropper: the look of the game, and never on top of a button */
+          #cdrop#cdrop #cdMsg:not(:has(.rt)){box-sizing:border-box;border:3px solid #0d1230;border-radius:13px;background:rgba(13,18,48,.88);box-shadow:0 4px 0 rgba(13,18,48,.4);padding:5px 16px 8px}#cdrop#cdrop #cdMsg:not(:has(.rt)) small{font:400 clamp(13px,4.3vh,17px)/1.25 "Lilita One",BSE,system-ui;letter-spacing:.01em;color:#cfe0ff;margin-top:3px}
+          body:not(.upr) #cdrop#cdrop #cdMsg:not(:has(.rt)){width:max-content;max-width:calc(100vw - 2*(max(22px,env(safe-area-inset-left,0px)) + 104px));white-space:normal;text-wrap:balance;font-size:clamp(20px,7vh,34px)}
+          #cdrop#cdrop .afx{font:400 clamp(1.05rem,5.6vh,1.9rem)/1 "Lilita One",var(--display)!important;color:#fff;-webkit-text-stroke:6px #0b1240;paint-order:stroke fill;text-shadow:0 3px 0 #0b1240}#cdrop#cdrop .afx small{font:700 clamp(.72rem,3.6vh,.98rem)/1.2 var(--body)!important;letter-spacing:.01em;margin:5px auto 0;max-width:none;-webkit-text-stroke:4px #0b1240;paint-order:stroke fill;text-shadow:none}
+          body:not(.upr) #cdrop#cdrop .afx{left:70%;top:56%;width:26vw;white-space:normal;text-wrap:balance}
+          @media(max-width:760px){body:not(.upr) #cdrop#cdrop #cdWh{bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 84px)}}'''
+          R=[("'▲▼ lifts the nose: land on all 4 wheels! Your ability: '","'Land on all 4 wheels! Your power: '"),("(cur().ab?'Your ability: '+","(cur().ab?'Your power: '+"),("\n</style>\n</body>\n</html>","\n"+css+"\n</style>\n</body>\n</html>")]
+          for d,o,n,h0,h1 in(('fun','1798369661','1798372024','41d3bb9055bf3c5aabbe69404d5b82548ad005bbd4c511c624a491ec7745ee61','8a8d88f4e5758ddc2f6eb933edd9dfa0596b1cef215928bbfb420ef29c05d503'),('tester','1798369662','1798372025','2192212abbcbe043cf26cda47e7ada77eb9bfea5aed4e9fc7db7f9582ab4e5c4','f5544c77bff64f86aa156a00df0af3fdf982e7ae753da627ac90d3d559ab995c')):
+              s=rd(d+'/index.html');assert sha(s)==h0,'somebody changed the game: '+d
+              for a,b in [(o,n)]+R:
+                  assert s.count(a)==1,(d,a[:40]);s=s.replace(a,b)
+              print(d,len(s),sha(s));assert sha(s)==h1,'not the tested version'
+              open(d+'/index.html','w',encoding='utf-8',newline='').write(s);open(d+'/v.txt','w').write(n+'\n')
+          import os,json,hashlib,sys
+          for d,v in(('fun','1798372024'),('tester','1798372025')):
+              f=[]
+              for q in ('../car','../bx','../boss','../lv','../season','../snd/vo','.'):
+                  p=os.path.normpath(os.path.join(d,q))
+                  for n in sorted(os.listdir(p)):
+                      if os.path.isfile(os.path.join(p,n)) and n.rsplit('.',1)[-1] in ('webp','woff2','png','jpg','mp3') or n in ('manifest.json','list.json'):
+                          b=open(os.path.join(p,n),'rb').read();f.append([('' if q=='.' else q+'/')+n,len(b),hashlib.sha1(b).hexdigest()[:8]])
+              x=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js']
+              json.dump({'b':int(v),'h':hashlib.sha1(json.dumps([f,x]).encode()).hexdigest()[:10],'f':f,'x':x},open(d+'/off.json','w'),separators=(',',':'));print(d,len(f),'files',sum(q[1] for q in f))
+          PY
+          python3 ../do.py
+          git config user.name brickspeed && git config user.email brickspeed@users.noreply.github.com
+          git add -A
+          git commit -qm "Dropper: messages in the look of the game, nothing on top of a button any more"
+          git push -q
+          git log --stat -1 | tail -20
