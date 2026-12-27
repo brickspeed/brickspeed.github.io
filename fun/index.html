@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="bs-build" content="1798352982">
+<meta name="bs-build" content="1798353343">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>window.BSZ=(function(n){if(n>=Date.UTC(2027,0,31,23)||n<Date.UTC(2026,11,23,23)&&!/\/tester\//.test(location.pathname))return 0;var o={};'crush scrooge frost start gifts'.split(' ').forEach(function(k){(o[k]=new Image()).src='../season/'+k+'.webp'});return o})(Date.now())</script>
@@ -14174,7 +14174,7 @@ function drvDraw(){var L=chars(),c0=cur(),box=$('bslDrvList'),ban=$('bslDrvBan')
  ban.hidden=!!PROF;if(!PROF)ban.textContent='🎮 Have a BrickSpeed pad? Press ONLINE on it to bring your drivers here.';
  if(!$('bslDrvPop').hidden)dvPage(L.filter(function(x){return x.id===dvView})[0]||c0);
  var U9=upCan(),key=L.map(function(x){return x.id+owned(x.id)+level(x.id)+trChar(x.id)+'/'+trWins(x.id)}).join()+c0.id+U9;if(box.__k===key)return;box.__k=key;box.innerHTML='';
- L.map(function(ch,i){return i}).sort(function(a,b){var R=function(q){return isSecret(q.id)?99:q.set==='Season'?-1:rarOf(q.id)};return R(L[a])-R(L[b])||a-b}).forEach(function(i){var ch=L[i],id=ch.id,ow=owned(id),sc=isSecret(id),b=document.createElement('button');b.type='button';b.className='bsl-dc'+(ow?'':' lock')+(sc?' sec':'');b.style.setProperty('--dc',ch.col);b.style.setProperty('--fr',FRC[rarOf(id)]);
+ L.map(function(ch,i){return i}).sort(function(a,b){var R=function(q){return isSecret(q.id)?99:q.set==='Season'?100:rarOf(q.id)};return R(L[a])-R(L[b])||a-b}).forEach(function(i){var ch=L[i],id=ch.id,ow=owned(id),sc=isSecret(id),b=document.createElement('button');b.type='button';b.className='bsl-dc'+(ow?'':' lock')+(sc?' sec':'');b.style.setProperty('--dc',ch.col);b.style.setProperty('--fr',FRC[rarOf(id)]);
   b.setAttribute('aria-pressed',ch===c0?'true':'false');b.innerHTML='<span class="bslart">'+dArt(id)+'</span><b>'+(sc&&!ow?'???':ch.name)+'</b><small>'+(sc?'★ SECRET ★':ow?RNAME[rarOf(id)]:dGet(ch)[0])+'</small>'+(ow?'<span class="lv'+(U9.indexOf(id)>=0?' up">▲ ':'">')+'LV '+level(id)+'</span><span class="tw"><span>'+trChar(id)+IC('troph',16)+'</span>'+(trWins(id)?'<span>'+trWins(id)+PA('crown')+'</span>':'')+'</span>':'');
   b.onclick=function(){dvView=id;drvPop(true);vib(6);drvDraw()};box.appendChild(b)})}
 // mode + track in one place
