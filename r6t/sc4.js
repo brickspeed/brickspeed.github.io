@@ -1,0 +1,20 @@
+/* Daily Drop Reel: three tries against Santa's ghost. The real game, driven by an autopilot */
+(function(){
+var D=BSDrop.dbg,K=BSDrop.dbgK,s9=77;Math.random=function(){s9=(s9*16807)%2147483647;return s9/2147483647};
+window.requestAnimationFrame=function(){return 0};window.BSHold=0;
+var cur=-1,F0=0,LS=null,O={};
+function pilot(sw){var S=D.S(),Q=D.SEC(),tx=null,i,s,q,j;S.life=4;S.safe=1;for(i=0;i<Q.length;i++){s=Q[i];q=s.z0-S.p.z;if(q<=s.len){j=Math.max(0,Math.min(s.len,Math.round(q)));tx=s.cx[j]+s.dx+(sw||0)*Math.min(4,s.wf*.6);break}}if(tx==null)tx=0;S.p.x+=(tx-S.p.x)*(S.gr?.05:.04);S.ap=S.ar=0}
+function near(off){var S=D.S(),T=K.ref().T,u=K.refAt(S.p.z)+(S.gr||S.p.z<0?0:.0);BSDrop.gh().forEach(function(G,i){var o=off(i,G);G.t=o==null?1e6:Math.max(.02,S.t)*T/Math.max(.1,u+o)})}
+/* off: seconds ahead of you, by ghost: 0 santa 1 reindeer 2 elf 3.. the others */
+var B=[[.9,.45,-.5,1.35,1.7,.2,-.9],[.42,.15,-.35,.75,1.05,-.6,1.3],[.22,-.25,-.55,.5,.72,-.8,-1.1]];
+var SC=[
+ {k:2,pre:50,n:104,run:function(u,f){var S=D.S();if(!O.j&&S.k===2&&!S.gr&&S.at>.1&&u>.4)O.j=u;if(O.j){S.safe=1;if(!S.end&&!S.dead){S.v.x+=.95;S.ar=-.5}}else pilot(Math.sin(u*2)*.5);near(function(i){return B[0][i%7]+u*.03})}},
+ {k:7,pre:92,n:240,run:function(u,f){pilot(Math.sin(u*2.4)*.35);near(function(i){return B[1][i%7]-(i===0?Math.min(.2,u*.06):0)})}},
+ {k:6,pre:96,n:330,run:function(u,f){pilot(Math.sin(u*2.2)*.4);near(function(i){return i===0?(u<6?.2-Math.min(.3,u*.07)+Math.sin(u*2.1)*.1:.02):B[2][i%7]-u*.04})}}
+];
+function start(n){cur=n;O={};localStorage.removeItem('bs-gh');D.play(21);var c=SC[n],S,g=0;D.frame(1/60);S=D.S();S.in9=0;while(g++<9000){S=D.S();if(S.k>=c.k&&S.gr)break;pilot(0);near(function(i){return B[n][i%7]});D.frame(1/60)}for(g=0;g<c.pre;g++){pilot(0);near(function(i){return B[n][i%7]});D.frame(1/60)}F0=0}
+window.__fr=function(scn,f){if(cur!==scn)start(scn);var c=SC[scn],u=f/30,o={n:scn};var S=D.S();if(f>=c.n||scn>0&&S.p.z<60&&S.p.y<(scn===2?27:7))return null;if(S.end)o.x=1;var g0=S.gr;for(var i=0;i<2;i++){c.run(u+i/60,f);D.frame(1/60)}S=D.S();
+ if(scn>0&&!S.gr&&S.k>=7){O.d=(O.d||0)+1/30;var w9=Math.min(1,Math.max(0,(O.d-.5)/1.1));w9=w9*w9*(3-2*w9);if(w9>0){var g8=BSDrop.gh()[0],T=THREE,ah=scn===1?-3.2:-.4+Math.sin(O.d*3.1)*1.5;g8.g.position.lerp(new T.Vector3(S.p.x-3.7,S.p.y+ah,S.p.z-1.2),w9);g8.g.quaternion.slerp(S.q,w9);g8.g.visible=true;g8.m.material.opacity=.9;g8.tag.visible=true;g8.tag.material.opacity=1;g8.tag.position.y=2.4;g8.tag.scale.set(4,1,1)}}
+ o.g=S.gr;if(g0&&!S.gr)o.e='wh';if(!g0&&S.gr)o.e='thud';o.end=S.end;o.dead=S.dead;o.y=Math.round(S.p.y*10)/10;o.z=Math.round(S.p.z);var G=BSDrop.gh();o.p=1+G.filter(function(q){return q.dn||q.g.position.z<S.p.z}).length;o.N=G.length+1;o.sn=G[0].dn?1:0;o.sd=Math.round(Math.hypot(G[0].g.position.x-S.p.x,G[0].g.position.z-S.p.z)*10)/10;return o};
+window.__pic=function(){var C=D.cam(),w=cur>0&&O.d?Math.min(1,Math.max(0,(O.d-.35)/1.1)):0,x=C.position.x,z=C.position.z,f=C.fov;w=w*w*(3-2*w);C.position.x-=1.35*w;C.fov=f+15*w;C.updateProjectionMatrix();D.render();C.position.x=x;C.fov=f;C.updateProjectionMatrix();return CV.toDataURL('image/jpeg',.92)};
+})();
