@@ -1,0 +1,76 @@
+# Temporary helper: puts the tested update into the game. It is deleted right after it has run.
+name: action-update
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/action-update.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH: ${{ github.token }}
+    steps:
+      - name: Check, apply and save
+        run: |
+          set -e
+          git clone -q --depth 1 "https://x-access-token:$GH@github.com/$GITHUB_REPOSITORY.git" game
+          cd game
+          cat > ../do.py <<'PY'
+          import re,hashlib,zlib,sys
+          from hashlib import sha256
+          rd=lambda f:open(f,encoding='utf-8',newline='').read()
+          sha=lambda s:hashlib.sha256(s.encode()).hexdigest()
+          P=['8d55b8ed0d43c336', '1891f8773143aee8', '2188f9f7aec8d39b', '64f950912465a451', 'defa0223b6a0df4e', '99c586b3f8ed36d1', '5ae49c57336ad6e2', '8ded41fccee11ef6']
+          bad=0;T=[]
+          for i,h in enumerate(P):
+              f='up/%d.txt'%(i+1);x=rd(f).replace('\r','').rstrip('\n')
+              if sha(x)[:16]!=h:
+                  bad=1;print(f,'IS NOT COMPLETE',len(x))
+                  print(' '.join('%d:%d'%(k,zlib.crc32(l.encode())%99991) for k,l in enumerate(x.split('\n'))))
+              else: print(f,'ok')
+              T.append(x[:-4])
+          import base64
+          x=rd('up/pic.txt').replace('\r','').rstrip('\n');b=b''
+          try: b=base64.b64decode(x)
+          except Exception as e: print(e)
+          if hashlib.sha256(b).hexdigest()!='c7c558d353bc4bee376a1358bdf913baffed8eb4f34afef5d83f463734b8a5fd':
+              bad=1;print('up/pic.txt IS NOT COMPLETE',len(x));print(' '.join('%d:%d'%(k,zlib.crc32(l.encode())%99991) for k,l in enumerate(x.split('\n'))))
+          else: open('lv/t-fun2.webp','wb').write(b);print('picture ok')
+          if bad: sys.exit(1)
+          T,ls=('\n'.join(T)).split('\n@@LIST\n')
+          a=rd('fun/index.html');t=rd('tester/index.html');ops=[];p=0
+          for m in re.finditer(r'(?ms)^@@(\d+),(\d+)\n(.*?)(?=\n@@\d|\Z)',T):
+              q=p+int(m[1]);p=q+int(m[2]);ops.append((q,int(m[2]),re.sub(r'<<(\d+),(\d+)>>',lambda k:a[int(k[1]):int(k[1])+int(k[2])],m[3])))
+          def put(b,L):
+              o=[];p=0
+              for q,n,s in L:o+=[b[p:q],s];p=q+n
+              return ''.join(o)+b[p:]
+          def find(q,n,sh,last):
+              if q+sh>=last and t[q+sh-24:q+sh+n+24]==a[q-24:q+n+24]:return q+sh
+              for w in(24,60,140,300):
+                  i=t.find(a[max(0,q-w):q+n+w],max(0,last-w))
+                  if i>=0:return i+min(w,q)
+              for w in(60,30,16):
+                  i=t.find(a[q-w:q+n],max(0,last-w))
+                  if i>=0:return i+w
+                  i=t.find(a[q:q+n+w],last)
+                  if i>=0:return i
+              i=t.find(a[q-16:q],max(0,last-16))
+              if i>=0:return i+16
+          L=[];sh=last=0
+          for q,n,s in ops:
+              z=find(q,n,sh,last);sh=z-q;last=z+n;L.append((z,n,s.replace('1798369661','1798369662')))
+          for d,x,v,h in(('fun',put(a,ops),'1798369661','41d3bb9055bf3c5aabbe69404d5b82548ad005bbd4c511c624a491ec7745ee61'),('tester',put(t,L),'1798369662','2192212abbcbe043cf26cda47e7ada77eb9bfea5aed4e9fc7db7f9582ab4e5c4')):
+              print(d,len(x),sha(x));assert sha(x)==h,'not the tested version'
+              open(d+'/index.html','w',encoding='utf-8',newline='').write(x);open(d+'/v.txt','w').write(v+'\n')
+          exec(ls)
+          PY
+          python3 ../do.py
+          git config user.name brickspeed && git config user.email brickspeed@users.noreply.github.com
+          git rm -rq up
+          git add -A
+          git commit -qm "New start: driver license, two lessons with Coach Zip, free driver, rookie gifts, new buttons, new Funpark, REWIND for everybody"
+          git push -q
+          git log --stat -1 | tail -40
