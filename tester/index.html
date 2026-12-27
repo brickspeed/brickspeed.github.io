@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1798356680">
+<meta name="bs-build" content="1798357836">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>window.BSZ=(function(n){if(n>=Date.UTC(2027,0,31,23)||n<Date.UTC(2026,11,23,23)&&!/\/tester\//.test(location.pathname))return 0;var o={};'crush scrooge frost start gifts'.split(' ').forEach(function(k){(o[k]=new Image()).src='../season/'+k+'.webp'});return o})(Date.now())</script>
@@ -21508,5 +21508,16 @@ function alertMsg(t){var m=el('div','position:fixed;left:50%;top:40%;transform:t
   if(race){var n=+p||0;P.className='p'+(n&&n<4?' p'+n:'');set(P,'p',n?'<b style="font-weight:400">'+n+'<u>'+(['','ST','ND','RD'][n]||'TH')+'</u></b>':'–');Q.className='l';set(Q,'q','<small>LAP</small>'+ln9)}else{P.className='n';set(P,'p',ln9.replace(/^KING OF THE HILL$/,'KING').replace(/^FLOOR IS LAVA$/,'LAVA'));Q.className='l';set(Q,'q','')}Q.hidden=!race;Q.style.display=race?'':'none';set(b.children[1],'t',t);
   if(race&&last&&p!==last){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}last=race?p:'';var v=parseInt(g('spd').textContent)||0;set(sp.firstChild,'v',v);ln.classList.toggle('on',v>=128)},100)})();
 </script>
+<style id="btnFix">
+/* buttons: easier to hit (the finger area is bigger than the picture), nothing cut off, nothing on top of a pedal */
+#bslPrev::after,#bslNext::after,#bslCoins::after,.pv::after,#mmk .mm-r2 button::after{content:"";position:absolute;inset:-9px -7px}#bslPrev,#bslNext{overflow:visible!important}#bslCoins,.dS .pv,#bslDrvPop .pv,#mmk .mm-r2 button{position:relative;overflow:visible!important}#mmk .mm-r2 button::after{inset:-4px -2px}
+#bslPlayS{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mmk#mmk .mm-r2{gap:5px}#mmk#mmk .mm-r2 button{min-height:38px;padding:4px 2px;background:linear-gradient(180deg,#5a78ff,#2f49d0);font-size:12px;letter-spacing:0}#mmk#mmk .mm-r2 [data-a=pl]{background:linear-gradient(180deg,#5df08a,#17b84d)}#mmk#mmk .mm-r2 .sh{background:linear-gradient(180deg,#ffe04a,#ff9d00);color:#0b1030}#mmk#mmk .mm-r2 .del{background:linear-gradient(180deg,#ff6a6a,#d42a3a)}
+/* the same blue back button on every screen */
+#bsl .bslp-h>.bsl-ib[data-back]{background:linear-gradient(180deg,#5a78ff,#2f49d0)!important}
+/* the full screen hint sat on the DRIFT button */
+body.racing .fstip:not(.ios),body.cdOn .fstip:not(.ios){bottom:auto;top:calc(64px + env(safe-area-inset-top,0px))}
+#mmk#mmk .mm-rnd{color:#fff!important}
+</style>
 </body>
 </html>
