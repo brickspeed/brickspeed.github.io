@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="bs-build" content="1798353343">
+<meta name="bs-build" content="1798356365">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>window.BSZ=(function(n){if(n>=Date.UTC(2027,0,31,23)||n<Date.UTC(2026,11,23,23)&&!/\/tester\//.test(location.pathname))return 0;var o={};'crush scrooge frost start gifts'.split(' ').forEach(function(k){(o[k]=new Image()).src='../season/'+k+'.webp'});return o})(Date.now())</script>
@@ -615,7 +615,18 @@ body.racing{overflow:hidden}
 <body>
 <div id="bsBoot" aria-label="Loading BrickSpeed"><div class="bg"></div><div class="sh"></div>
  <div class="in"><div class="lg" id="bsBootLg"><span class="b">B</span><span class="t">BRICK<em>SPEED</em></span></div>
- <div class="bar"><i></i><b>0%</b></div><div class="tp">STARTING ENGINES…</div></div><button type="button" class="sk" hidden>PLAY NOW ›</button></div>
+ <div class="bar"><i></i><b>0%</b></div><div class="tp">STARTING ENGINES…</div></div><button type="button" class="sk" hidden>PLAY NOW ›</button><button type="button" class="go9"><span>START</span></button></div>
+<style>#bsBoot .go9{display:none}#bsBoot.wait .bar,#bsBoot.wait .tp,#bsBoot.wait .sk{visibility:hidden}#bsBoot.wait .go9{display:block;position:absolute;z-index:9;left:50%;bottom:max(20px,calc(env(safe-area-inset-bottom,0px) + 12px));margin:0;padding:0;border:0;background:none;transform:translateX(-50%);cursor:pointer;animation:goIn .45s cubic-bezier(.2,1.6,.4,1) both;-webkit-tap-highlight-color:transparent}#bsBoot .go9 span{display:block;box-sizing:border-box;min-width:clamp(190px,58vh,300px);padding:clamp(9px,3.4vh,16px) 30px clamp(8px,3vh,14px);border:4px solid #0b1030;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent 46%),linear-gradient(180deg,#ffe14a,#ff9d00);box-shadow:0 7px 0 #0b1030,0 0 0 3px rgba(255,255,255,.9),0 7px 0 3px rgba(255,255,255,.9);color:#fff;font:400 clamp(28px,10.4vh,46px)/1 "Lilita One",BSE,system-ui,Arial,sans-serif;letter-spacing:.03em;text-shadow:2px 0 #0b1030,-2px 0 #0b1030,0 2px #0b1030,0 -2px #0b1030,1.5px 1.5px #0b1030,-1.5px 1.5px #0b1030,1.5px -1.5px #0b1030,-1.5px -1.5px #0b1030,0 4px #0b1030;animation:goPu 1.1s ease-in-out .5s infinite alternate}#bsBoot .go9:active span{animation:none;transform:translateY(4px) scale(.98)}#bsBoot.wait .zrn{visibility:hidden}@media (orientation:landscape){#bsBoot.sz.wait .go9{bottom:max(13px,calc(env(safe-area-inset-bottom,0px)*.6 + 3px))}#bsBoot.sz .go9 span{padding:1.3vh 30px 1.1vh;border-width:3.5px;border-radius:16px;font-size:clamp(23px,8.6vh,40px);box-shadow:0 5px 0 #0b1030,0 0 0 3px rgba(255,255,255,.9),0 5px 0 3px rgba(255,255,255,.9)}}@media (orientation:portrait){#bsBoot .go9 span{min-width:200px;padding:11px 26px 10px;font-size:34px}}@keyframes goIn{from{opacity:0;transform:translateX(-50%) scale(.4)}}@keyframes goPu{to{transform:scale(1.06)}}</style>
+<script>/* START: a phone only allows sound after a tap, so the first tap is this button. The game loads behind it. New players and visitors from Instagram go straight on: their first button is PLAY */
+(function(){var B=document.getElementById('bsBoot'),AC=window.AudioContext||window.webkitAudioContext,c=null,vol=.8,ok=true;if(!AC||!/\/tester\/|\/fun\//.test(location.pathname))return;
+ try{if(!(+localStorage.getItem('bsTut')>0)||localStorage.getItem('bs-snd')==='0')ok=false;var v=parseFloat(localStorage.getItem('bs-sndv'));if(v>=0&&v<=1)vol=v;if(vol<.01)ok=false}catch(e){ok=false}
+ if(!ok||/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(navigator.userAgent||''))return;
+ try{c=window.__ac0=new AC()}catch(e){return}
+ /* where the browser allows sound without a tap (some computers) there is no button */
+ setTimeout(function(){if(c.state!=='running'&&!B.classList.contains('out'))B.classList.add('wait')},320);
+ var go=function(e){if(!B.classList.contains('wait'))return;try{c.resume().catch(function(){});var t=c.currentTime+.02;[[523,0],[784,.09],[1046,.18]].forEach(function(q){var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=q[0];g.gain.setValueAtTime(.0001,t+q[1]);g.gain.exponentialRampToValueAtTime(.26*vol+.0002,t+q[1]+.015);g.gain.exponentialRampToValueAtTime(.0001,t+q[1]+.3);o.connect(g);g.connect(c.destination);o.start(t+q[1]);o.stop(t+q[1]+.35)})}catch(x){}
+  try{navigator.vibrate&&navigator.vibrate(20)}catch(x){}B.classList.remove('wait')};
+ ['pointerup','touchend','click'].forEach(function(k){B.addEventListener(k,go)});window.addEventListener('keyup',function(e){if(e.key==='Enter'||e.key===' ')go(e)})})();</script>
 <style>
 #bsBoot,#bsLd{position:fixed;inset:0;z-index:2147483600;background:#0d1a5c;color:#fff;font-family:"Lilita One",BSE,system-ui,Arial,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 #bsBoot{display:grid;align-items:end;justify-items:center;transition:transform .5s cubic-bezier(.7,0,.8,.4)}#bsBoot.out{transform:translateX(-112%)}#bsBoot.out::after,#bsLd.out::after{opacity:1}#bsBoot::after,#bsLd::after{content:"";opacity:0;position:absolute;top:-2%;bottom:-2%;right:-46px;width:64px;background:linear-gradient(90deg,#ffd23c 0 34%,#ff7a1f 34% 68%,#0b1030 68%);transform:skewX(-7deg)}
@@ -8360,7 +8371,7 @@ var SND=(function(){
   try{muted=localStorage.getItem('bs-snd')==='0';var v=parseFloat(localStorage.getItem('bs-sndv'));if(v>=0&&v<=1)vol=v}catch(e){}
   function init(){
     if(ac)return;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-    try{ac=new AC()}catch(e){ac=null;return}
+    try{ac=window.__ac0||new AC()}catch(e){ac=null;return}
     master=ac.createGain();master.gain.value=muted?0:vol;
     var comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;master.connect(comp);comp.connect(ac.destination);
     var n=ac.sampleRate*2;noiseBuf=ac.createBuffer(1,n,ac.sampleRate);var d=noiseBuf.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;
@@ -12356,8 +12367,9 @@ body.mapbg #bsl .bsl-app::before{content:"";position:fixed;inset:0;z-index:-1;po
  window.BSBoot={on:function(){return !done},first:first,set:function(k,v){W[k]=Math.max(W[k]||0,Math.min(1,v))},dbg:function(){return W}};
  function end(){if(done)return;done=true;window.BSHold=0;clearInterval(iv);bar.style.transform='none';pc.textContent='100%';tp.textContent='GO!';try{if(!first&&window.BSEnter)BSEnter(1,330)}catch(e){}setTimeout(function(){B.classList.add('out');setTimeout(function(){B.remove();window.BSZ=0},620)},220)}
  sk.onclick=end;
- var iv=setInterval(function(){n++;var a=Date.now()-t0,s=Math.max(.04,window.BSEa||0),k;for(k in K)s+=K[k]*W[k]*.96;s=Math.max(s,Math.min(.88,a/MAX*.6));sh+=(s-sh)*.16;bar.style.transform='translateX('+(sh*100-100).toFixed(1)+'%)';if(rn)rn.style.transform='translateX('+(sh*97+1).toFixed(1)+'%)';pc.textContent=Math.round(sh*100)+'%';if(n%16===0)tp.textContent=st[Math.min(st.length-1,Math.floor(sh*5))];if(a>7000&&W.lob>=1&&sk.hidden)sk.hidden=false;
+ var iv=setInterval(function(){n++;var a=Date.now()-t0,s=Math.max(.04,window.BSEa||0),k;for(k in K)s+=K[k]*W[k]*.96;s=Math.max(s,Math.min(.88,a/MAX*.6));sh+=(s-sh)*.16;bar.style.transform='translateX('+(sh*100-100).toFixed(1)+'%)';if(rn)rn.style.transform='translateX('+(sh*97+1).toFixed(1)+'%)';pc.textContent=Math.round(sh*100)+'%';if(n%16===0)tp.textContent=st[Math.min(st.length-1,Math.floor(sh*5))];if(a>7000&&W.lob>=1&&sk.hidden)sk.hidden=false;var wt=B.classList.contains('wait');
   if(document.body&&(document.body.classList.contains('racing')||document.body.classList.contains('cdOn'))||window.BSLoad&&BSLoad.on()){end();return}
+  if(wt)return;
   if(a>MAX||a>2200&&W.lob>=1&&W.car>=1&&(first||W.bots>=1&&W.pics>=1)&&(t1=t1||a)&&a-t1>250)end()},60);
  
  window.bsBootDone=function(){W.lob=1;if(!done&&game)window.BSHold=1}})();
