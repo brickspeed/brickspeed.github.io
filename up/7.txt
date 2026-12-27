@@ -1,0 +1,89 @@
+function rgChip(){var b=$('rgC'),N=nb(),B9=document.body.classList,ls=N.n===1&&!(N.r&&N.d&&N.c),gf=N.n===1&&rgNext()<7,ok=(ls||gf)<<4301145,80>>;if(!ok){if(b)b.hidden=true;return}
+ var t9<<3141927,46>>9)return<<4757707,61>>id='rgC';b.className='bsl-chip';b.onclick=function(){vib(12);if(window.BSCoach.on()){window.BSCoach.off();rgHint.w=0}var N=nb();if(rgReady()||!(N.n===1&&!(N.r&&N.d&&N.c)))rgOpen();else licOpen(N.nm?'hub':'new')}}
+ var sp=t9.querySelector('.sp')||$('bslCoins'),rd=rgReady(),k=(rd?'g'+rgNext():ls?'l'+(N.r|0)+(N.d|0):'t'+rgNext());if(b.parentNode!==t9){var a9=$('s9S')||$('rkN');t9.insertBefore(b,a9&&a9.parentNode===t9?a9.nextSibling:sp)}
+ if(b.__k!==k){b.__k=k;b.className='bsl-chip'+(rd?' rd':'');b.setAttribute('aria-label',rd?'Rookie gift '+(rgNext()+1):ls?'Your license':'Rookie gifts');b.innerHTML=rd||!ls?'<span class="p9">'+rgPic(NBG[Math.min(6,rgNext())],34)+'</span><b>'+(rd?'GIFT '+(rgNext()+1):'DAY '+(rgNext()+1))+'</b>'+(rd?'<i>!</i>':''):'<span class="p9 l9">'+LCI+'</span><b>LICENSE</b><i>'+((N.r|0)+(N.d|0))+'/2</i>'}b.hidden=false}
+var LCI='<svg viewBox="0 0 60 44" aria-hidden="true"><rect x="3" y="3" width="54" height="38" rx="7<<3414893,48>>4"/><path d="M5 9a4 4 0 0 1 4-4h42a4 4 0 0 1 4 4v4H5z" fill="#2f6bff"/><rect x="9" y="17" width="16" height="18" rx="3" fill="#fff" stroke="#0b1030" stroke-width="2.500"/><circle cx="17" cy="24" r="4" fill="#ff4a2e"/><path d="M11 34q6-8 12 0z" fill="#ff4a2e"/><path d="M30 20h20M30 27h20M30 34h11" stroke="#0b1030" stroke-width="3.200" stroke-linecap="round"/></svg>';
+/* Coach Zip shows the first two things in the lobby: your gift, then PLAY. Only in your very first lobby */
+function rgHint(){var N=nb(),C=window.BSCoach;if(N.n!==1||N.ht>1||!window.BSNbHold||inRoom())return;var B9=document.body.classList;if(!B9.contains('bsl-on')||B9.contains('racing')||B9.contains('cdOn')||UN||UQ.length||OS.busy||$('lic')||$('rgW')||document.querySelector('.wt-rfx,.bslp.on,#oshop.on,#bsProf,#unl'))return;
+ var w=rgReady()&&!N.ht?1:2;if(rgHint.w===w)return;rgHint.w=w;if(w===1){C.say('','Your first <em>GIFT</em> is here!','Tap it');C.hand('#rgC','tap')}else{nbSet({ht:2});C.say('','Ready? Press <em>PLAY</em>!','You find me again in Settings');C.hand('#bslPlay','tap');setTimeout(function(){if(rgHint.w===2)C.off()},9000)}C.prog(null);C.low()}
+<<2913778,48>>(e){if(!rgHint.w||!window.BSCoach.on()||document.body.classList.contains('bsSch'))return;var t=e.target.closest&&e.target.closest('#bsl button');if(t&&t.id!=='rgC'){window.BSCoach.off();if(rgHint.w===1)nbSet({ht:2});rgHint.w=9}},true);
+setInterval(function(){try{rgChip();rgHint()}catch(e){if(!window.__rgE){window.__rgE=1;console.warn('rookie',e)}}},600);
+
+@@1245,0
+===0&&!nb().n)nbSet({n:1,t0:Date.now()});if(tutStage()
+@@7636,0
+$('lic')||
+@@168,11
+licOpen(nb().nm?'hub':'new'
+@@8545,0
+<script>
+/* ===================== 🎛 THE BUTTONS YOU DRIVE WITH: an own picture for everything =====================
+   White pictures with a dark edge, 48 x 48. The power button shows the picture of your driver's power, the places and sizes stay as they were */
+window.BSPic=(function(){var K='#0b1030',W='fill="#fff" stroke="'+K+'" stroke-width="3.4<<4462055,48>> paint-order="stroke"',L=function(d,w,c){return '<path d="'+d+'" fill="none" stroke="'+K+'" stroke-width="'+(w+4.6)+'" str<<4287326,54>>'+d+'" fill="none" stroke="'+(c||'#fff')+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'},
+ P=function(d,c){return '<path d="'+d+'" '+(c?W.replace('#fff',c):W)+'/>'},C=function(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+(c?W.replace('#fff',c):W)+'/>'},D=function(d,c){return '<path d="'+d+'" fill="'+(c||K)+'"/>'},O=function(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(c||K)+'"/>'};
+ var I={
+ boost:P('M24 20 42 37V45L24 31 6 45V37Z')+P('M24 3 42 20V29L24 14 6 29V20Z'),
+ drift:L('M5 44C5 32 10 26 19 22',4.2)+L('M17 45C17 38 20 34 26 31',4.2)+'<g transform="translate(32 17) rotate(58)"><rect x="-11.500" y="-12" width="5" height="8" rx="2" fill="'+K+'"/><rect x="6.500" y="-12" width="5" height="8" rx="2" fill="'+K+'"/><rect x="-11.500" y="4" width="5" height="8" rx="2" fill="'+K+'"/><rect x="6.500" y="4" width="5" height="8" rx="2" fill="'+K+'"/><rect x="-8" y="-15" width="16" height="30" rx="6" '+W+'/><rect x="-5.500" y="-6" width="11" height="6" rx="2" fill="'+K+'"/><rect x="-5" y="7" width="10" height="4" rx="1.500" fill="'+K+'"/></g>',
+ cam:P('M31 21 43 14V35L31 28Z')+'<rect x="4" y="12" width="28" height="25" rx="7" '+W+'/>'+O(18,24.5,6.5)+O(18,24.5,2.6,'#fff'),
+ stick:'<path d="M7 38Q7 31 14 31H34Q41 31 41 38V42H7Z" '+W+'/>'+L('M24 31V16',4.6)+C(24,12,8.5,'#ff4b4b')+O(21,9.5,2.4,'#fff'),
+ wheel:'<circle cx="24" cy="24" r="17" fill="none" stroke="'+K+'" stroke-width="10.500"/><circle cx="24" cy="24" r="17" fill="none" stroke="#fff" stroke-width="5.500"/>'+L('M8 23H40M24 24V40',4)+C(24,24,5),
+ gyro:'<g transform="rotate(-24 24 24)"><rect x="9" y="14" width="30" height="20" rx="5" '+W+'/><rect x="13" y="18" width="22" height="12" rx="2" fill="'+K+'"/></g>'+L('M6 34Q10 42 19 43M42 14Q38 6 29 5',3.2),
+ 'TURBO':P('M26 2C28 11 20 15 15 22 9 31 13 45 26 46 39 46 44 35 39 24 38 19 35 17 34 12 31 15 30 18 28 19 30 12 30 6 26 2Z')+D('M26 25C27 30 20 32 20 38 20 43 24 45 27 45 32 45 35 41 33 35 32 32 28 31 26 25Z','#ffb21a'),
+ 'LOCK ON':'<circle cx="24" cy="24" r="14" fill="none" stroke="'+K+'" stroke-width="9.500"/>'+L('M24 3V14M24 34V45M3 24H14M34 24H45',4.4)+'<circle cx="24" cy="24" r="14" fill="none" stroke="#fff" stroke-width="4.600"/>'+C(24,24,3.6,'#ff4b4b'),
+ 'SIREN':L('M24 3V8M7 9 11 13M41 9 37 13',3.6)+P('M12 35V26A12 12 0 0 1 36 26V35Z','#5fc0ff')+D('M17 32V26A7 7 0 0 1 22 20','rgba(255,255,255,0)')+L('M18 28A6 6 0 0 1 22 21',2.4)+'<rect x="7" y="34" width="34" height="10" rx="4" '+W+'/>',
+ 'FLIP':L('M12 14A15 15 0 0 1 38 19M36 34A15 15 0 0 1 10 29',4.6)+P('M44 14 39 28 28 19Z')+P('M4 34 9 20 20 29Z'),
+ 'TRAP':L('M31 15 36 9',4)+C(21,29,15)+P('M37 2 39 7 44 8 40 12 41 17 36 14 31 16 33 11 29 7 35 7Z','#ffc21a')+D('M12 27A9 9 0 0 1 19 20','none')+L('M13 27A9 9 0 0 1 19 21',2.4,'#9aa6c8'),
+ 'SMOOTH':L('M4 17H29A6 6 0 1 0 23 11',4.4)+L('M4 25H38A6 6 0 1 1 32 31',4.4)+L('M4 33H20A5.500 5.500 0 1 1 15 39',4.4),
+ 'TIME BACK':L('M12 12A17 17 0 1 1 7 27',4.6)+P('M4 6 19 7 9 20Z')+L('M24 15V25L31 29',4),
+ 'LAUNCH':'<rect x="13" y="3" width="22" height="42" rx="8" '+W+'/>'+O(24,12,5,'#ff4b4b')+O(24,24,5,'#ffc21a')+O(24,36,5,'#25c94c'),
+ 'RALLY':P('M5 19H15L35 7V41L15 29H5Z')+P('M11 30H19L22 43H14Z')+L('M41 17Q45 24 41 31',3.6),
+ 'SWAP':P('M5 16 17 5V11H42V21H17V27Z')+P('M43 33 31 22V28H6V38H31V44Z','#7fe0ff'),
+ 'TRACTOR':'<g transform="rotate(38 24 24)">'+P('M8 6H18V25A6 6 0 0 0 30 25V6H40V25A16 16 0 0 1 8 25Z')+D('M9.500 7.500H16.500V14H9.500ZM31.500 7.500H38.500V14H31.500Z','#ff4b4b')+'</g>',
+ 'GEARS':P('M20 3H28L29.500 9 34 11 39.500 8 45 14 41.500 19.500 43 24 48 26 46.500 33 40.500 34 38 38 40 44 33 47 29 42.500 24 43 20 47.500 13 44.500 14 38.500 10.500 34.500 4 34.500 2 27.500 7 24.500 7.500 19.500 4 14.500 9 9 14.500 11.500 18.500 9.500Z')+O(25,26,7.5),
+ 'SLEIGH':'<rect x="7" y="20" width="34" height="25" rx="4" '+W+'/>'+'<rect x="4" y="13" width="40" height="11" rx="4" '+W+'/>'+D('M20 13H28V45H20Z','#ff4b4b')+P('M24 13C20 3 10 3 12 9 13 12 20 13 24 13 28 13 35 12 36 9 38 3 28 3 24 13Z','#ff4b4b'),
+ 'TANGLE':L('M8 38C2 26 12 10 26 10S44 22 36 30 16 36 16 27 30 18 32 25 20 40 42 42',4.2),
+ 'HOP':L('M4 42Q10 14 18 36Q26 8 36 14',4.6)+P('M30 6 46 12 34 24Z'),
+ 'SNOWBALL':C(22,26,17)+D('M33.500 14A17 17 0 0 1 14 41 15 15 0 0 0 34 33 16 16 0 0 0 33.500 14Z','#a9cdf2')+L('M12 25A10 10 0 0 1 20 16',2.6,'#d7e8fb').replace(/<path[^>]*stroke="#0b1030"[^>]*>/,'')+C(40,9,4.4)+C(43,21,2.6),
+ 'SKY LAUNCH':P('M24 3 38 19H30V33H18V19H10Z')+L('M9 41H39M15 33V34M33 33V34',4.4),
+ 'SLOW TIME':'<path d="M11 4H37V9Q37 18 27 24 37 30 37 39V44H11V39Q11 30 21 24 11 18 11 9Z" '+W+'/>'+D('M15 40Q16 33 24 30 32 33 33 40ZM17 12H31Q29 18 24 21 19 18 17 12Z','#ffb21a'),
+ 'ROCKET':P('M24 2C34 9 36 21 33 33H15C12 21 14 9 24 2Z')+P('M14 23 5 34V41L15 35ZM34 23 43 34V41L33 35Z','#ff4b4b')+C(24,17,4.6,'#5fc0ff')+P('M19 34H29L24 46Z','#ffc21a'),
+ 'ICE TRAIL':L('M24 4V44M6.500 14 41.500 34M41.500 14 6.500 34M18 7 24 13 30 7M18 41 24 35 30 41M6 22 14 18.500 13 10M42 26 34 29.500 35 38M42 22 34 18.500 35 10M6 26 14 29.500 13 38',3.4),
+ 'BAH! HUMBUG!':P('M8 5H40Q45 5 45 10V29Q45 34 40 34H25L14 45V34H8Q3 34 3 29V10Q3 5 8 5Z')+D('M14 11H20L19 23H15ZM28 11H34L33 23H29Z','#e0341e')+O(17,28,2.8,'#e0341e')+O(31,28,2.8,'#e0341e')},M={};
+ return {has:function(k){return !!I[k]},svg:function(k){return I[k]?'<svg viewBox="0 0 48 48" aria-hidden="true">'+I[k]+'</svg>':''},url:function(k){return M[k]||(M[k]=I[k]?"url('data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">'+I[k]+'</svg>').replace(/[()']/g,function(c){return '%'+c.charCodeAt(0).toString(16)})+"')":'none')}}})();
+(function(){var D=document,r=D.documentElement.style,a=D.getElementById('alab'),b=D.getElementById('abil'),m=D.getElementById('stkM');[['boost','--i-bo'],['drift','--i-dr'],['cam','--i-ca']].forEach(function(q){r.setProperty(q[1],BSPic.url(q[0]))});
+ /* the name on the power button tells which picture it is */
+ if(a&&b){var f=function(){var n=(a.firstChild&&a.firstChild.nodeType===3?a.firstChild.nodeValue:'').trim(),k=BSPic.has(n);b.classList.toggle('abp',k);b.classList.toggle('lg',n.length>7);b.classList.toggle('xl',n.length>10);b.style.setProperty('--ai',k?BSPic.url(n):'none')};new MutationObserver(f).observe(a,{childList:true,characterData:true,subtree:true});f()}
+ if(m&&!m.querySelector('svg')){var t=m.textContent.replace(/[^A-Z]/g,'');m.innerHTML=BSPic.svg(t==='WHEEL'?'wheel':t==='GYRO'?'gyro':'stick')+t}})();
+</script>
+<style id="look19">
+/* race and Dropper buttons (same places, same sizes) */
+#driftb#driftb,#camb#camb<<3102473,82>>0;overflow:hidden}#driftb#driftb{padding:0 0 3%;font-size:.78rem!important;line-height:1;border:5px solid #d3baff<<1980265,52>>24%,#b58aff,#8344f2 52%,#5a22c4)!important}#boost#boost .bl,#camb#camb{line-height:1;letter-spacing:0}#boost#boost .bl{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:.76rem!important}#camb#camb{padding:0;font-size:.72rem!important}
+#driftb#driftb::before,#boost#boost::before,#camb#camb::before,#abil#abil.abp::before{content:"";pointer-events:none;background:center/contain no-repeat var(--ic)}#boost#boost::before,#abil#abil.abp::before{position:absolute;z-index:1}#driftb#driftb::before{--ic:var(--i-dr);flex:none;width:76%;height:62%;margin:0 0 -2%}#boost#boost::before{--ic:var(--i-bo);left:16%;right:16%;top:7%;bottom:31%}#camb#camb::before{--ic:var(--i-ca);flex:none;width:62%;height:56%;margin:0 0 3%}
+#abil#abil{border-color:#fff!important;border-width:5px<<1981682,57>>4c5583,#262c50 70%)!important}#abil#abil .afill{background:var(--rc,#ff7a14<<1980264,53>>22%,color-mix(in srgb,var(--rc,#ff7a14) 62%,#fff),var(--rc,#ff7a14) 55%,color-mix(in srgb,var(--rc,#ff7a14) 72%,#000))!important;opacity:1!important}#abil#abil.abp::before{--ic:var(--ai);left:20%;right:20%;top:9%;bottom:33%}#abil#abil.abp .al{position:absolute;z-index:2;left:4%;right:4%;bottom:12%;text-align:center;line-height:.92;font-size:.86rem!important}#abil#abil.abp.lg .al{left:14%;right:14%;bottom:8%;font-size:.6rem!important}#abil#abil.abp.lg::before{top:7%;bottom:37%}#abil#abil.abp:not(.ready):not(.on)::before{opacity:.62}#abil#abil.abp.ready{animation:lkRe 1.1s ease-in-out infinite alternate}@keyframes lkRe{from{<<2587933,46>>0,0,0,.45)}to{<<2587933,46>>0,0,0,.45),0 0 22px 7px var(--rc,#ff7a14)}}
+#stkR#stkR::before{content:"";position:absolute;left:12%;right:12%;top:50%;height:24%;transform:translateY(-50%);border-radius:99px;background:rgba(6,9,34,.55);box-shadow:inset 0 3px 0 rgba(0,0,0,.35)}#stkR#stkR>b,#stkR#stkR>em{z-index:1;font-size:1.05rem!important;color:#fff!important;opacity:.95}
+#stkR#stkR>i,#stkL#stkL>i{z-index:2<<2631061,46>>#fff0a0 0,#ffd23c 36%,#ffb000 74%)!important;box-shadow:0 0 0 3px #0b1030,0 5px 0 2px #0b1030,inset 0 -4px 0 rgba(150,70,0,.28)!important}#stkR#stkR>i::after,#stkL#stkL>i::after{content:"";position:absolute;inset:21%;border-radius:50%;background:linear-gradient(180deg,#ffe27a,#ffc21<<3404604,46>>85),0 2px 0 rgba(150,70,0,.45)}
+#stkM#stkM{display:flex;align-items:center;gap:6px}#stkM#stkM svg{width:21px;height:21px;margin:-3px 0 -2px -3px}
+
+/* the top row of the Dropper looks like the one of the races */
+#cdrop#cdrop #cdHud .l,#cdrop#cdrop #cdHud .t{box-sizing:border-box;border:3px solid #0d1230;border-radius:13<<4769059,56>>45)}#cdrop#cdrop #cdHud .l{padding:3px 10px 5px}#cdrop#cdrop #cdHud .t{padding:0;overflow:hidden;line-height:1}#cdrop#cdrop #cdHud .t #cdNm{display:block;padding:5px 13px 4px}#cdrop#cdrop #cdHud .t small{margin:0;padding:3px 10px;border-radius:0 0 9px 9px;background:linear-gradient(180deg,#4f93ff,#2a63e8);font:400 12.5px/1 "Lilita One",BSE,system-ui}#cdrop#cdrop #cdHud .t small:empty{display:none}
+#cdrop#cdrop #cdX{<<4767196,53>>;background:linear-gradient(180deg,#ff6a5a,#d92b20);box-shadow:0 4px 0 rgba(13,18,48,.55);width:46px;height:44px}#cdrop#cdrop #cdAlt{height:9px;border:3px solid #0d1230;background:#3c4a8c;box-shadow:none}#cdrop#cdrop #cdAlt i{border:3px solid #0d1230;width:17px;height:21px;margin:-10.5px 0 0 -8px}#cdrop#cdrop #cdAlt b{background:#0d1230;padding:3px 8px;font-size:14px}
+#abil#abil.abp.xl .al{font-size:.52rem!important}
+/* PICK A GAME: the cards go to the edge of the screen, the tabs fit next to the title */
+#bslPMode#bslPMode .bslp-b{padding-left:0;padding-right:0}#bslPMode#bslPMode #bslTabs.mdT{gap:5px}#bslPMode#bslPMode #bslTabs.mdT button{padding:0 7px}
+#bslPMode#bslPMode #bslModes{scroll-padding:0 max(12px,env(safe-area-inset-left,0px))}
+#abil#abil{outline:0!important}
+/* little messages: always on top, same look as the rest */
+#toast#toast{z-index:9720<<76554,80>>3a4ab0,#1b2464);color:#fff;font:900 14px/1.15 <<71097,47>>2px;padding:9px 16px 10px<<2597878,60>>2);text-align:center}
+</style>
+
+@@LIST
+import os,json,hashlib,sys
+for d,v in(('fun','1798369661'),('tester','1798369662')):
+    f=[]
+    for q in ('../car','../bx','../boss','../lv','../season','../snd/vo','.'):
+        p=os.path.normpath(os.path.join(d,q))
+        for n in sorted(os.listdir(p)):
+            if os.path.isfile(os.path.join(p,n)) and n.rsplit('.',1)[-1] in ('webp','woff2','png','jpg','mp3') or n in ('manifest.json','list.json'):
+                b=open(os.path.join(p,n),'rb').read();f.append([('' if q=='.' else q+'/')+n,len(b),hashlib.sha1(b).hexdigest()[:8]])
+    x=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js']
+@@.
