@@ -1,0 +1,82 @@
+/* ===================== 🪪 THE START FOR NEW PLAYERS =====================
+   First your license (nickname + picture), then two lessons with Coach Zip, then you pick a free driver. After that a rookie gift every day, seven of them.
+   bs-nb keeps it: n 1 = new player · nm 1 = license made · r, d 1 = race / drop lesson done · c = your free driver · g = gifts taken, gd = the day of the last one.
+   Old players get none of this by itself, they find the lessons in Settings */
+var NBD=['police','rally','glider','shifter','hunter','starter'],NBC=150,NBG=[{c:150},{box:1},{pp:60},{gems:10},{box:2},{c:400},{box:3,ic:'zip'}];
+function nb(){var o=jget('bs-nb');return o&&typeof o==='object'?o:{}}
+function nbSet(o){jset('bs-nb',Object.assign(nb(),o))}
+/* new = nothing played yet and no license */
+function nbNew(){return tutStage()===0}
+/* three drivers you do not have yet */
+function nbDrv(){return NBD.filter(function(i){return sh2Char(i)&&!owned(i)}).slice(0,3)}
+window.BSNew=nbNew;
+/* Coach Zip is a profile picture too, the last rookie gift */
+(function(){try{OS_ICONS.push({id:'zip',n:'COACH ZIP',e:'🎓',r:4,c1:'#1f55e0',c2:'#7fd0ff',p:0,cd:1,img:"'data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2f7bff"/><circle cx="50" cy="52" r="44" fill="#5fb4ff"/><g transform="translate(3 4) scale(.94)">'+BSCoach.art().replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g></svg>').replace(/[()']/g,function(c){return '%'+c.charCodeAt(0).toString(16)})+"'"})}catch(e){console.warn('zip',e)}})();
+var NBA=['TURBO','NITRO','BRICK','DRIFT','FLASH','NEON','MEGA','CRAZY','STORM','PIXEL','ROCKY','LUCKY','COSMO','ZOOM'],NBB=['FOX','BEAR','WOLF','CAT','PANDA','EAGLE','SHARK','TIGER','KOALA','HAWK','NINJA','DUCK','COMET','ROBOT','YETI'];
+function nbName(){var a,b;do{a=NBA[Math.random()*NBA.length|0];b=NBB[Math.random()*NBB.length|0]}while((a+b).length>9);return a+b+(10+(Math.random()*90|0))}
+/* your name without pop-ups: ok(name) or no(text) */
+function nbClaim(v,ok,no<<2885022,60>>||v==='PLAYER'){no('Type a nickname first');return}
+ nmClaim(v).then(function(r){if(r==='taken'){no(v+' is taken, try another one',v);return}if(r==='ok')store('bs-name-ok',v);if(r==='ok'&&LI&&LI.own&&LI.own!==v)nmRelease(LI.own);if(LI)LI.own=r==='ok'?v:LI.own;store('bs-mp-name',v);['mpName','lbName'].forEach(function(i){var e=$(i);if(e)e.value=v});try{draw()}catch(e){}ok(v)})}
+var LI=null;
+function nbBox(r,s){return '<img class="bxP" src="../bx/'+r<<4299630,71>>alt="">'}
+function licSnd(n,a,b){try{BSSnd[n](a,b)}catch(e){}}
+function licIc(id){var ic=osIconById(id);return ic?osIconHtml(ic,64):''}
+function licDate(){var t=nb().t0,d=t?new Date(t):new Date(),z=function(n){return (n<10?'0':'')+n};return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()}
+var LSIG='<svg class="sg" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 27C14 7 25 4 23 14S9 33 15 31 30 13 36 14 27 28 33 28 44 14 48 15 42 27 47 27C58 26 62 8 74 8 84 8 60 29 68 30 78 31 86 18 90 18S84 30 90 29 100 17 104 19 96 38 94 38" fill="none" stroke="#1c3fb8" stroke-width="2.6<<4287461,53>>/svg>',
+ LDICE='<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="8" fill="#fff" stroke="#0b1030" stroke-width="3"/><g fill="#0b1030"><circle cx="13" cy="13" r="3"/><circle cx="27" cy="13" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="13" cy="27" r="3"/><circle cx="27" cy="27" r="3"/></g></svg>';
+function licCard(nw){var N=nb(),d=storeData(),st=function(k,t){return '<div class="stp '+k+(N[k]?' on':'')+'"><small>'+t+'</small><b>'+(N[k]?'PASSED':'LESSON')+'</b></div>'};
+ return '<div class="lc"><i class="gl"></i><header><b>BRICKSPEED</b><span>'+(nw?'DRIVER ':'')+'LICENSE</span><em>'+(N.r&&N.d||!nw&&N.n!==1?'DRIVER':'ROOKIE')+'</em></header><div class="ph">'+licIc(LI&&LI.ic||d.icon||'flag')+'</div><div class="fd">'
+  +(nw?'<label for="licN">NICKNAME</label><div class="in"><input id="licN" maxlength="11<<2791856,68>>enterkeyhint="done"><button type="button" class="dc" aria-label="Another random name">'+LDICE+'</button></div><p class="hn">Not your real name!</p>':'<label>NICKNAME</label><h3></h3>')
+  +'<div class="rw"><div><label>NUMBER</label><u>BS-'+myTag()+'</u></div><div><label>SINCE</label><u>'+licDate()+'</u></div></div></div>'+(nw?LSIG:'<div class="sts">'+st('r','RACE')+st('d','DROP')+'</div>')+'</div>'}
+function licZip(t){return '<div class="zp">'+BSCoach.art()+'<div class="sp"><b>'+t+'</b></div></div>'}
+/* m: new = make it · hub = the two lessons · pick = your free driver. s = the stamp that comes down now */
+function licOpen(m,s){var o=$('lic'),N=nb();BSCoach.off();if(matchMedia('(orientation:portrait)').matches&&innerWidth<innerHeight*.9){toast('Turn your phone sideways first');return}if(!unlSeen())try{jset('bs-unl',unlNow())}catch(e){}if(m==='pick'&&!nbDrv().length){/* you have them all already */wtCoins(600);nbSet({c:'coins'});m='hub'}N=nb();if(!LI)LI={ic:storeData().icon||'flag'}<<4416814,48>>lic';o.innerHTML='<i class="ry"></i><i class="bk"></i><div class="w"></div>';document.body.appendChild(o);o.onclick=licTap;setTimeout(function(){o.classList.add('on')},20)}
+ o.className='on '+m;o.style.display='';o.style.pointerEvents='';LI.m=m;var w=o.querySelector('.w'),h;
+ if(m==='new'){LI.ic=['flame','bolt','flag','rocket','d0'].indexOf(LI.ic)<0||LI.ic==='flag'?'flame':LI.ic;h=licZip("Hi, I'm COACH ZIP! First we make your license.")+licCard(1)+'<div class="ft"><div class="pk">'+['flame','bolt','rocket','flag','d0']<<3134042,59>>+'" class="'+(i===LI.ic?'on':'')+'" aria-label="Picture">'+licIc(i<<4733519,61>>go" data-a="mk">DONE</button></div><button type="button" class="ac" data-a="acc">I HAVE AN ACCOUNT</button>'}
+ else if(m==='hub'){var a=N.r&&N.d,nx=!N.r?'r':!N.d?'d':'c',mine=N.n===1,row=function(k,t,sb,rw,im){var on=nx===k,dn=k==='c'?!!N.c:N[k];return '<div class="ls '+k+(on?' nx':'')+(dn?' dn':'')+'">'+im+'<div class="tx"><b>'+t+'</b><span>'+sb+'</span></div>'+(dn&&k==='c'?'<i class="ck">✓</i>':'<div class="rt">'+(dn?'<i class="ck">✓</i>':rw)+'<button type="button" data-a="'+k+'"'+(k==='c'&&!a?' disabled':'')+' class="'+(on?'go':'')+'">'+(k==='c'?a?'CHOOSE':'🔒':dn?'AGAIN':'START')+'</button></div>')+'</div>'};
+  h=licCard(0)+'<div class="lss">'+row('r','RACE LESSON','Steer, boost, drift, win',N.rr?'':'<span class="rwd">'+IC('coin',22)+NBC+'</span>','<div class="im" style="background-image:url(../lv/r.webp)"<<2795821,46>>path d="M14 8v50" stroke="#0b1030" stroke-width="6" stroke-linecap="round"/><path d="M14 10h40v28<<3706837,51>> stroke-linejoin="round"/><path d="M14 10h10v9H14zM34 10h10v9H34zM24 19h10v10H24zM44 19h10v10H44zM14 29h10v9H14zM34 29h10v9H34z" fill="#0b1030"/></svg></div>')
+   +row('d','DROP LESSON','Ramps, tricks, the big jump',N.dr?'':'<span class="rwd">'+nbBox(1,24)+'</span>','<div class="im" style="background-image:url(../lv/1.webp)"></div>')
+   +(mine?row('c',N.c?N.c==='coins'?'600 COINS':(sh2Char(N.c)||{name:''}).name+' IS YOURS':'FREE DRIVER',N.c?'Have fun with it!':a?'Pick 1 of 3!':'Finish both lessons, pick 1 of 3','<span></span>','<div class="im tr">'+NBD.slice(0,3).map(function(i){return '<img src="../car/'+i+'.webp" alt="">'}).join('')+'</div>'):'')+'</div>'
+   +licZip(a?mine&&!N.c?'You did it! Now pick your driver.':'You are a real driver!':N.r?'Great race! One more lesson.':N.d?'One more lesson, then the license is yours!':'Two short lessons, then the license is yours!')+'<button type="button" class="lt" data-a="x">'+(!mine?'BACK':a&&N.c?'TO THE LOBBY':'LATER')+'</button>'}
+ else{h='<h2><small>LICENSE COMPLETE!</small>PICK YOUR FREE DRIVER</h2><div class="dv">'+nbDrv().map(function(i,k){var c=sh2Char(i)||{},T={police:'The siren locks the steering of cars near you',rally:'Cars near you get slower, you get faster',glider:'Glides through every corner by itself',shifter:'Five gears, you shift them yourself',hunter:'Locks on to the car ahead and slows it',starter:'The perfect start: fast from second one'}[i];return '<button type="button" data-d="'+i+'" class="'+(LI.d===i||!LI.d&&!k?'on':'')+'" style="--c:'+c.col+';--i:'+k+'"><b>'+c.name+'</b><img src="../car/'+i+'.webp" alt=""><u>'+esc(c.ab||'')+'</u><span>'+T+'</span><<4729543,59>>o" data-a="tk"></button>';if(!LI.d)LI.d=nbDrv()[0]}
+ w.innerHTML=h;
+ if(m==='new'){var f=$('licN');f.value=LI.nm||(LI.nm=myBase()!=='PLAYER'?myBase():nbName());if(!LI.own&&store('bs-name-ok'))LI.own=store('bs-name-ok');f.oninput=function(){var p=f.selectionStart;f.value=String(f.value).toUpperCase().replace(/[^A-Z0-9 _-]/g,'').slice(0,11);LI.nm=f.value;try{f.setSelectionRange(p,p)}catch(e){}licErr('')};f.onkeydown=<<2119135,51>>f.blur()}}}
+ else if(m==='hub'){var h3=w.querySelector('h3'),nm=myBase();h3.textContent=nm;h3.className=nm.length>10?'l':nm.length>8?'m':''}
+ else licPick();
+ if(s){var e=w.querySelector('.stp.'+s);if(e){e.classList.add('now');setTimeout(function(){licSnd('slam',4,1);vib([50,30,90]);var c=w.querySelector('.lc');if(c)c.classList.add('hit')},620)}}}
+function licErr(t){var p=document.querySelector('#lic .hn');if(!p)return;p.textContent=t||'Not your real name!';p.classList.toggle('er',!!t);if(t){var i=document.querySelector('#lic .in');i.classList.remove('sk');void i.offsetWidth;i.classList.add('sk');vib(40)}}
+function licPick(){var c=sh2Char(LI.d),b=document.querySelector('#lic [data-a=tk]');if(b)b.textContent='TAKE '+(c?c.name:'')+'!'}
+function licClose(){var o=$('lic');LI=null;if(!o)return;o.classList.remove('on');o.style.pointerEvents='none';setTimeout(function(){o.remove()},280)}
+function licTap(e){var b=e.target.closest('button');if(!b||b.disabled||!LI||LI.bz)return;vib(12);var w=$('lic').querySelector('.w'),a=b.dataset.a;
+ if(b.dataset.ic){LI.ic=b.dataset.ic;licSnd('pling',2);[].forEach.call(w.querySelectorAll('.pk button'),function(q){q.classList.toggle('on',q===b)});var p=w.querySelector('.ph');p.innerHTML=licIc(LI.ic);p.classList.remove('nw');void p.offsetWidth;p.classList.add('nw');return}
+ if(b.classList.contains('dc')){licSnd('pling',4);b.classList.remove('rl');void b.offsetWidth;b.classList.add('rl');$('licN').value=LI.nm=nbName();licErr('');return}
+ if(b.dataset.d){LI.d=b.dataset.d;licSnd('pling',3);[].forEach.call(w.querySelectorAll('.dv button'),function(q){q.classList.toggle('on',q===b)});licPick();return}
+ if(a==='acc'){profOpen();var P9=$('bsProf');if(P9)P9.style.zIndex=9695;setTimeout(function(){var q=document.querySelector('#bsProf .acc'),d=document.querySelector('#bsProf .bd');if(q&&d)d.scrollTop+=q.getBoundingClientRect().top-d.getBoundingClientRect().top-40},60);return}
+ if(a==='mk'){LI.bz=1;b.textContent='…';nbClaim($('licN').value,function(v){var d=storeData(),i=LI.ic;d.icons=d.icons||{};if(i!=='d0')d.icons[i]=1;d.icon=i;jset('bs-store',d);nbSet({n:1,nm:1,t0:Date.now()});LI.bz=0;licSnd('fan3'<<3147086,48>>try{if(!localStorage.getItem('bsSteer'))localStorage.setItem('bsSteer','stick')}catch(x){}
+   var c=w.querySelector('.lc');c.classList.add('ok');licSnd('slam',3,.8);setTimeout(function(){if(LI)licOpen('hub')},900)},function(t){LI.bz=0;b.textContent='DONE';licErr(t)});return}
+ if(a==='r'||a==='d'){licSnd('whoosh',.8);licGo(a);return}
+ if(a==='c'){LI.d='';licOpen('pick');licSnd('fan9','win');return}
+ if(a==='tk'){var id=LI.d,s=storeData();s.chars=s.chars||{};s.chars[id]=1;jset('bs-store',s);nbSet({c:id});licSnd('fan3');licEnd();return}
+ if(a==='x')licEnd()}
+/* a lesson starts, afterwards the license comes back with the stamp */
+function licGo(k){var ok=k==='r'?window.BSSchool&&BSSchool.race(function(w){licBack('r',w)}):CD.school(function(w){licBack('d',w)});if(!ok<<4234654,48>>o=$('lic');if(o)o.style.display='none'}
+function licBack(k,won){var N=nb(),o,u={},first=won&&!N[k];if(won)u[k]=1;if(won&&!N[k+'r'])u[k+'r']=1;if(won)nbSet(u);
+ if(!LI)LI={ic:storeData().icon||'flag'};licOpen('hub',first?k:'');o=$('lic');o.style.display='';o.style.pointerEvents='';o.classList.add('on');
+ setTimeout(function(){try{if(k==='r')BSSchool.end();else CD.schoolEnd()}catch(e){console.warn(e)}},380);
+ if(won&&!N[k+'r'])setTimeout(function(){if(k==='r'){wtCoins(NBC);wtRewardFx(IC('coin',150),NBC+' coins',false,{t:'LESSON 1 DONE!',cb:function(){}})}else{CD.bx.add(1);CD.bx.open(1)}},first?1700:700)}
+/* to the lobby. The story of the season waits until you have played a bit */
+function licEnd(){window.BSNbHold=1;if(!nb().nm&&nb().n!==0&&tutStage()===0)nbSet({n:1,nm:0,t0:Date.now()});if(tutStage()<2)tutSet(2);try{if(!localStorage.getItem('bsSteer'))localStorage.setItem('bsSteer','stick')}catch(x){}try{panel(null);draw()}catch(e){}licClose()}
+/* ===================== 🎁 ROOKIE GIFTS: one a day, seven of them. A day off costs nothing, the next gift waits for you ===================== */
+function rgNext(){return Math.min(7,nb().g|0)}
+function rgReady(){var N=nb();return N.n===1&&rgNext()<7&&N.gd!==sh2Day()}
+function rgPic(g,s){return g.box?nbBox(g.box,s*.86):IC(g.c?'coin':g.pp?'pp':'gem',s)}
+function rgTx(g){return g.box?['','RARE','SUPER','EPIC'][g.box]+' BOX':(g.c||g.pp||g.gems)+(g.c?' COINS':g.pp?' POWER':' GEMS')}
+function rgOpen(){var o=$('rgW'),n=rgNext(),rd=rgReady(<<1204201,47>>rgW<<4757061,76>>20<<4416894,58>>;if(e.target===o||b&&b.dataset.a==='x'){vib(8);rgClose();return}if(b&&b.dataset.a==='t'&&!b.disabled)rgTake()}}
+ var card=function(i){var g=NBG[i],dn=i<n,nw=i===n&&rd,tm=i===n&&!rd;return '<div class="gf g'+(i+1)+(dn?' dn':nw?' nw':'')+'"'+(nw?' data-a="t"':'')+' style="--i:'+i+'"><small>DAY '+(i+1)+'</small><div class="pc">'+(i===6?'<span class="z9">'+licIc('zip')+'</span>'+rgPic(g,92):rgPic(g,54))+'</div><b>'+rgTx(g)+(g.ic?'<br>+ ZIP PICTURE':'')+'</b>'+(dn?'<i class="ck">✓</i>':tm?'<em>TOMORROW</em>':'')+'</div>'};
+ o.innerHTML='<div class="w"><i class="ry"></i><button ty<<4417581,63>>h2>ROOKIE GIFTS<small>7 days, 7 gifts. Miss a day? Your gift waits!</small></h2><div class="gs"><div class="gg">'+[0,1,2,3,4,5].map(card).join('')+'</div>'+card(6)+'</div><button type="button" class="go" data-a="t"'+(rd?'':' disabled')+'>'+(rd?'TAKE GIFT '+(n+1):n>6?'ALL DONE!':'BACK TOMORROW!')+'</button></div>'}
+function rgClose(){var o=$('rgW');if(!o)return;o<<3079563,46>>o.remove();rgHint()},240)}
+function rgTake(){if(!rgReady())return;var i=rgNext(),g=NBG[i],o=$('rgW'),c=o&&o.querySelector('.g'+(i+1));nbSet({g:i+1,gd:sh2Day()});vib([30,40,80]);licSnd('fan3');if(c)c.classList.add('pop');
+ if(g.ic){var d=storeData();d.icons=d.icons||{};d.icons[g.ic]=1;d.icon=g.ic;jset('bs-store',d);try{iconChip()}catch(e){}}
+ setTimeout(function(){if(g.box){CD.bx.add(g.box);rgClose();CD.bx.open(1)}else{if(g.c)wtCoins(g.c);if(g.pp)wtPP(g.pp);if(g.gems){var s=storeData();s.gems=(s.gems||0)+g<<3363226,49>>}var w=(g.c||g.pp||g.gems);rgOpen();wtRewardFx(IC(g.c?'coin':g.pp?'pp':'gem',150),w+(g.c?' coins':g.pp?' power':' gems'),false,{cb:function(){rgClose()}})}rgChip()},420)}
+/* the button in the top row of the lobby: first your license, then the gifts. It goes away when you have everything */
+@@.
