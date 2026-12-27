@@ -1,2 +1,0 @@
-    json.dump({'b':int(v),'h':hashlib.sha1(json.dumps([f,x]).encode()).hexdigest()[:10],'f':f,'x':x},open(d+'/off.json','w'),separators=(',',':'));print(d,len(f),'files',sum(q[1] for q in f))
-@@.
