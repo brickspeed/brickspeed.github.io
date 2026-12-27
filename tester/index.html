@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="bs-build" content="1798383050">
+<meta name="bs-build" content="1798383293">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>window.BSZ=(function(n){if(n>=Date.UTC(2027,0,31,23)||n<Date.UTC(2026,11,23,23)&&!/\/tester\//.test(location.pathname))return 0;var o={};'crush scrooge frost start gifts'.split(' ').forEach(function(k){(o[k]=new Image()).src='../season/'+k+'.webp'});return o})(Date.now())</script>
@@ -20425,7 +20425,7 @@ function ghGeo(id){if(GHM[id])return GHM[id];var ch=chars().filter(function(c){r
  g.traverse(function(o){if(!o.isMesh||!o.visible||!o.geometry||!o.geometry.attributes.position)return;var G=o.geometry,p=G.attributes.position,q=G.attributes.normal,ix=G.index,n=ix?ix.count:p.count,k,j;nm.getNormalMatrix(o.matrixWorld);for(k=0;k<n;k++){j=ix?ix.getX(k):k;v.fromBufferAttribute(p,j).applyMatrix4(o.matrixWorld);P.push(v.x,v.y,v.z);if(q)v.fromBufferAttribute(q,j).applyMatrix3(nm).normalize();else v.set(0,1,0);N.push(v.x,v.y,v.z)}});
  return GHM[id]={P:new Float32Array(P),N:new Float32Array(N),c:ch.col||'#ffffff'}}
 function ghMesh(G){var d=ghGeo(G.ch),g=GHT[G.ch];if(!g){g=GHT[G.ch]=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(d.P,3));g.setAttribute('normal',new T.BufferAttribute(d.N,3))}
- G.g=new T.Group();G.m=new T.Mesh(g,new T.MeshLambertMaterial({color:G.col||d.c,emissive:G.col||d.c,emissiveIntensity:.5,transparent:true,opacity:.5}));G.m.renderOrder=4;G.g.add(G.m);G.tag=new T.Sprite(new T.SpriteMaterial({map:tagTex(G.n,G.tc||'#ffffff'),transparent:true,depthTest:false,fog:false,toneMapped:false}));G.tag.scale.set(5.4,1.35,1);G.tag.position.y=2.7;G.tag.renderOrder=8;G.g.add(G.tag);G.g.visible=false;G.g.rotation.order='YXZ';sc.add(G.g)}
+ G.g=new T.Group();G.m=new T.Mesh(g,new T.MeshLambertMaterial({color:G.col||d.c,emissive:G.col||d.c,emissiveIntensity:.5,transparent:true,opacity:.5}));G.m.renderOrder=4;G.m.material.color.convertSRGBToLinear().multiplyScalar(.75);G.m.material.emissive.convertSRGBToLinear();G.g.add(G.m);G.tag=new T.Sprite(new T.SpriteMaterial({map:tagTex(G.n,G.tc||'#ffffff'),transparent:true,depthTest:false,fog:false,toneMapped:false}));G.tag.scale.set(5.4,1.35,1);G.tag.position.y=2.7;G.tag.renderOrder=8;G.g.add(G.tag);G.g.visible=false;G.g.rotation.order='YXZ';sc.add(G.g)}
 function ghClear(){GH.forEach(function(G){if(G.g&&sc)sc.remove(G.g);if(G.tag){G.tag.material.map.dispose();G.tag.material.dispose()}if(G.m)G.m.material.dispose()});GH=[];GHT=null;var c=el&&$q('#ddP');if(c)c.hidden=true}
 function ghAdd(o){var i=GH.length;o.ph=i*2.4;o.ln=[-.55,.55,-.2,.75,-.8,.25][i%6];GH.push(o);try{ghMesh(o)}catch(e){console.warn('ghost',e);GH.pop()}}
 /* who drives along on level i */
@@ -20441,7 +20441,7 @@ function ghTick(dt){if(!GH.length||!S||NT)return;if(!GHF){GHF=new T.Vector3();GH
  GH.forEach(function(G,i){var v=G.g,on=ghAt(G,t,GHF);if(!on){/* he is down: he waits next to the airbag */var an=1.1+i*.42,r=B+(i%2)*4;v.position.set(Math.cos(an)*r,.95,Math.sin(an)*r);v.rotation.set(0,-an+Math.PI/2,0);G.dn=1;al++;v.visible=S.p.z<260;G.m.material.opacity=.7;G.tag.visible=S.p.y<90;return}
   G.dn=0;if(GHF.z<S.p.z)al++;var d=GHF.distanceTo(cam.position),f=surf(GHF.x,GHF.z);if(f&&!f.hole&&GHF.y<f.y+1.2)GHF.y=f.y;v.visible=d<210&&!S.end&&n9<24;if(!v.visible)return;n9++;v.position.copy(GHF);v.position.y+=.8;if(ghAt(G,t+.09,GHV)){GHV.sub(GHF);if(f&&GHV.y>-.001)GHV.y=f.nz?0:GHV.y;if(GHV.lengthSq()>.02){GHV.normalize();v.quaternion.slerp(airQ(GHV,0,f?-Math.max(-.7,Math.min(.7,f.nx||0)):0,GHQ),1-Math.exp(-dt*12))}}
   /* close to the camera he fades, so he never hides the ramp from you */
-  G.m.material.opacity=Math.max(.16,Math.min(.72,(d-5)*.06));G.tag.visible=d>9&&d<120;G.tag.material.opacity=Math.min(1,(d-9)*.12)});
+  G.m.material.opacity=Math.max(.2,Math.min(.8,(d-5)*.07));G.tag.visible=d>9&&d<120;G.tag.material.opacity=Math.min(1,(d-9)*.12)});
  var c=$q('#ddP');if(!c)return;var p=1+al,h=GH.length?'<b>#'+p+'</b><i>of '+(GH.length+1)+'</i>':'';if(low){c.hidden=true;return}c.hidden=false;if(c.__h!==h){if(c.__p&&p<c.__p){c.classList.remove('up');void c.offsetWidth;c.classList.add('up')}c.__h=h;c.__p=p;c.innerHTML=h}
  var sn=GH[0];if(DD&&sn&&sn.k==='santa'&&S.gr&&!S.end){var d9=sn.dn?-1:0;if(!sn.dn){var ah=sn.g.position.z<S.p.z;if(DD.ah!=null&&DD.ah!==ah&&!(DD.cd>S.t)){DD.cd=S.t+6;msg(ah?'SANTA PASSES YOU!':'YOU PASS SANTA!','',1.1);if(!ah)snd('pling',4)}DD.ah=ah}}}
 /* your own drive, for your friends and for your next try */
