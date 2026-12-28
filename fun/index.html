@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="bs-build" content="1798443267">
+<meta name="bs-build" content="1798445648">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>window.BSZ=(function(n){if(n>=Date.UTC(2027,0,31,23)||n<Date.UTC(2026,11,23,23)&&!/\/tester\//.test(location.pathname))return 0;var o={};'crush scrooge frost start gifts'.split(' ').forEach(function(k){(o[k]=new Image()).src='../season/'+k+'.webp'});return o})(Date.now())</script>
@@ -20416,10 +20416,10 @@ var DD=null,GH=[],GHM={},GHS=.4,DDP=[21,23,20,4,25,24,27,5,22,26,28,29,21,30,6,3
 function ddDay(){return Math.floor((Date.now()+36e5)/864e5)-20814}
 function ddLv(d){var n=DDP.length;return DDP[((d%n)+n)%n]}
 function ddGet(){var o=jget('bs-dd');if(!o||typeof o!=='object')o={};if(o.d!==ddDay())o={d:ddDay(),n:0,f:0,w:0,b:0,st:Math.max(0,Math.min(2,o.st|0))};return o}
-function ddHard(i){return LV[i].N>=11||!LV[i].rail&&LV[i].N>=9?'HARD':'MEDIUM'}
+function ddHard(i){return ddDay()===1||LV[i].N>=11||!LV[i].rail&&LV[i].N>=9?'HARD':'MEDIUM'}
 function ddLeft(){var m=Math.ceil((864e5-(Date.now()+36e5)%864e5)/6e4);return m>=60?Math.floor(m/60)+' h':m+' min'}
 /* the pace of the three ghosts of the game, from the level itself */
-function ddPace(i){var T0=REF&&REF.T||60;return {santa:T0/GHP[0],reindeer:T0/GHP[1],elf:T0/GHP[2]}}
+function ddPace(i){var T0=REF&&REF.T||60;return {santa:T0/(DD&&DD.d===1?.96:GHP[0]),reindeer:T0/GHP[1],elf:T0/GHP[2]}}
 var GHP=[.93,.84,.74];
 /* a recorded drive as short text (it also has to fit in a link) */
 var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
@@ -20465,7 +20465,7 @@ var _f18=frame;frame=function(dt){if(S&&!NT&&!DS9){if(DD&&!DD.ct&&!S.end&&S.t>2)
 var _o18=over;over=function(w){var was=S&&S.end;_o18(w);if(was||!S||!S.end||NT||DS9)return;if(w==='win'){try{ghWin()}catch(e){console.warn('gh',e)}}
  if(DD&&!DD.done){DD.done=1;var g=ddGet(),L=[];if(!DD.ct){DD.ct=1;g.n++}DD.win=w==='win';DD.bs=DD.win&&GH[0]&&S.fin<GH[0].t;DD.pr=g.b;DD.pc=1+GH.filter(function(q){return q.k!=='own'&&q.t<(S.fin||1e9)}).length;if(DD.win){if(!g.b||S.fin<g.b)g.b=Math.round(S.fin*100)/100;if(!g.f){g.f=1;L.push('fin')}if(DD.bs&&!g.w&&DD.try<=3){g.w=1;g.st=(g.st|0)+1;L.push('sack');if(g.st>=3){g.st=0;L.push('santa')}}}DD.st=g.st;DD.rw=L;DD.n=g.n;jset('bs-dd',g);ddBtn()}};
 function ddPay(L){if(!L.length)return;var k=L.shift(),nx=function(){if(!L.length)return;var n=0,iv=setInterval(function(){if(!document.querySelector('.wt-rfx')&&!OS.busy||++n>240){clearInterval(iv);setTimeout(function(){ddPay(L)},250)}},250)};
- try{if(k==='fin')rwGive({c:80},wtGive,false);else if(k==='sack'){wtGive({c:200});boxAdd(2);wtRewardFx(boxPic(2,150),"SANTA'S SACK: 200 COINS + RARE BOX",false);bxBtn()}else if(k==='santa'){if(!owned('santa'))trGive({drv:'santa',c:600}),unlCheck();else rwGive({gems:40},wtGive,false)}}catch(e){console.warn('dd',e)}nx()}
+ try{if(k==='fin')rwGive({c:80},wtGive,false);else if(k==='sack'){wtGive({c:1000});boxAdd(2);wtRewardFx(boxPic(2,150),"SANTA'S SACK: 1000 COINS + RARE BOX",false);bxBtn()}else if(k==='santa'){if(!owned('santa'))trGive({drv:'santa',c:600}),unlCheck();else rwGive({gems:40},wtGive,false)}}catch(e){console.warn('dd',e)}nx()}
 function ddStamps(n){return '<span class="ddS">'+[0,1,2].map(function(k){return '<u class="'+(k<n?'on':'')+'">🎅</u>'}).join('')+'</span>'}
 var _r18=result;result=function(){_r18();if(!DD||!S||NT||DS9)return;var r=$q('#cdRes'),w=DD.win,g=ddGet(),lf=Math.max(0,3-DD.n),sn=GH[0]?GH[0].t:0,h=$q('#cdRes h3'),re=$q('#cdRes [data-g=re]');r.classList.add('dd');
  h.textContent=w?DD.bs?'You beat Santa!':'Daily Drop done!':'So close!';$q('#cdRes [data-g=nx]').hidden=true;$q('#cdRes [data-g=sel]').textContent='LOBBY';re.className='go';re.textContent=lf?'TRY '+(DD.n+1)+' OF 3':'PLAY AGAIN';
@@ -21611,7 +21611,7 @@ setInterval(function(){try{rgChip();rgHint()}catch(e){if(!window.__rgE){window._
 /* one screen, one button: you are falling a second later */
 window.BSUpOk=function(){return document.body.classList.contains('bsl-on')&&!inRoom()&&!$('bsBoot')};
 function nwShow(ch,nb9){if($('nwW'))return;var D9=CD.day(),i=ch?ch.i:D9.i,L=CD.LV[i],g9=D9.g,lf9=Math.max(0,3-g9.n),o=document.createElement('div');o.id='nwW';o.className=ch?'ch':'dd';o.style.setProperty('--p','url(../lv/'+(L.s9?46:i+1)+'.webp)');
- o.innerHTML='<i class="bg"></i><i class="ry"></i><div class="c">'+(ch?'<small>⚔ CHALLENGE</small><h1></h1><p>Level '+(i+1)+' · '+L.n+'</p><div class="tm">⏱ <b>'+ch.t.toFixed(1)+' s</b></div><button type="button" class="go">BEAT IT!</button><button type="button" class="no">NOT NOW</button>':'<small>📅 DAILY DROP #'+(g9.d+1)+'</small><h1>BEAT SANTA!</h1><p class="lv"><b>'+L.n.toUpperCase()+'</b><i class="'+D9.h.toLowerCase()+'">'+D9.h+'</i><span>Same level for everybody. New one in '+D9.left+'</span></p><p class="rw"><img src="../bx/2.webp" alt=""><span>Beat him and take his sack.<br>3 stamps = <b>SANTA for free</b></span>'+D9.st+'</p><button type="button" class="go">'+(g9.w?'PLAY AGAIN':lf9?g9.n?'TRY '+(g9.n+1)+' OF 3':'PLAY':'PLAY FOR FUN')+'</button><button type="button" class="no">'+(nb9==='lob'?'BACK':window.BSIab?'OPEN THE FULL GAME':'NOT NOW')+'</button><div class="who" hidden></div>')+'</div>';
+ o.innerHTML='<i class="bg"></i><i class="ry"></i><div class="c">'+(ch?'<small>⚔ CHALLENGE</small><h1></h1><p>Level '+(i+1)+' · '+L.n+'</p><div class="tm">⏱ <b>'+ch.t.toFixed(1)+' s</b></div><button type="button" class="go">BEAT IT!</button><button type="button" class="no">NOT NOW</button>':'<small>📅 DAILY DROP #'+(g9.d+1)+'</small><h1>BEAT SANTA!</h1><p class="lv"><b>'+L.n.toUpperCase()+'</b><i class="'+D9.h.toLowerCase()+'">'+D9.h+'</i><span>Same level for everybody. New one in '+D9.left+'</span></p><p class="rw"><img src="../bx/2.webp" alt=""><span>Beat him = <b>1000 COINS</b> + a rare box<br>3 stamps = <b>SANTA for free</b></span>'+D9.st+'</p><button type="button" class="go">'+(g9.w?'PLAY AGAIN':lf9?g9.n?'TRY '+(g9.n+1)+' OF 3':'PLAY':'PLAY FOR FUN')+'</button><button type="button" class="no">'+(nb9==='lob'?'BACK':window.BSIab?'OPEN THE FULL GAME':'NOT NOW')+'</button><div class="who" hidden></div>')+'</div>';
  if(ch)o.querySelector('h1').textContent=ch.n+' SAYS: BEAT ME!';document.body.appendChild(o);setTimeout(function(){o.classList.add('on')},30);
  var end=function(go){if(o.dataset.x)return;o.dataset.x=1;vib(go?[20,30,60]:8);window.BSIabX=1;if(!ch&&!window.BSIab&&!window.BSUp){}else{if(tutStage()===0&&!nb().n)nbSet({n:1,t0:Date.now()});if(tutStage()<2)tutSet(2)}if(!inRoom())try{pickMode('drop')}catch(e){}if(go){CHL=window.BSChal=ch||null;try{panel(null)}catch(e){}if(!owned(cur().id))ensureOwned();if(ch&&i!==D9.i)CD.chal(i);else CD.daily(ch)}o.classList.add('out');setTimeout(function(){o.remove()},300)};
  o.querySelector('.go').onclick=function(){end(1)};o.querySelector('.no').onclick=function(){if(nb9==='lob'){o.classList.add('out');setTimeout(function(){o.remove()},300);return}end(0)};
