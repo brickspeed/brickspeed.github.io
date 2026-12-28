@@ -7,6 +7,14 @@ Films challenge videos inside the browser game and posts them. Folder `dailytask
 - Trailers, ads, stories, "beat santa", rematch story: 120 to 150 views. Do not make those.
 - Three challenges on one day, hours apart, all did well (25 Dec). Five in one evening: the last ones got almost nothing on TikTok.
 
+## Why videos win or stop (numbers of 52 posts, 28 Dec 2026)
+- Instagram shows a Reel to about 120 people first. If they stay, it goes on to 1000 to 1300 people. Then it stops, because almost nobody shares, comments or saves (0 to 2 shares each). Shares are the thing to win now.
+- skip = `reels_skip_rate`, watch = `ig_reels_avg_watch_time` in ms. All but one of the challenge winners had a skip rate of 54 or less, the best ones 35 to 42, and 8 to 11 s of watch time. Below 5 s of watch time few go far.
+- Fast screenshot / pause tricks: skip about 70, 136 to 148 views. Do not make those.
+- So: the question and moving action in the very first frame, no intro. Level 1 solved after 3 s so people feel smart. Level 3 without the answer.
+- Give a real reason to send it: a duel for two ("you take left, your friend takes right"), "who is faster, you or your friend", a score to compare. The answer of the last level comes as a follow-up video the next day ("the answer to yesterday"), so people come back.
+- Read `views, reach, shares, comments, saved, ig_reels_avg_watch_time, reels_skip_rate` every day, write them to LOG.md and copy what the best ones do.
+
 ## Rules
 - One video = one idea, 13 to 20 s, 1080x1920, 30 fps. Hook text on screen in the first frame. Levels 1, 2, then 3 / 99 (impossible). The last level has no answer: ask for ONE number or yes/no in the comments.
 - Every puzzle must be solvable and the shown answers must be correct. Work the answer out in code.
