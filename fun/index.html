@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="bs-build" content="1798398127">
+<meta name="bs-build" content="1798443267">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>window.BSZ=(function(n){if(n>=Date.UTC(2027,0,31,23)||n<Date.UTC(2026,11,23,23)&&!/\/tester\//.test(location.pathname))return 0;var o={};'crush scrooge frost start gifts'.split(' ').forEach(function(k){(o[k]=new Image()).src='../season/'+k+'.webp'});return o})(Date.now())</script>
@@ -10061,7 +10061,11 @@ function submit(name,time,ch,map){
 var tabEl=document.getElementById('lbTabs');
 function tabs(){if(tabEl)[].forEach.call(tabEl.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.map===lbMap?'true':'false')})}
 if(tabEl)tabEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lbMap=b.dataset.map;tabs();load()});
-window.BSLB={submit:submit,load:load,why:why,top:top,fmt:fmtT};
+/* how many people try the Daily Drop: one entry per player and day, no name */
+function tryKey(d){var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return 'TTRY'+A.charAt((d>>10)&31)+A.charAt((d>>5)&31)+A.charAt(d&31)}
+function tried(d,ch){var k=tryKey(d),pc=String(window.BSMyCode&&window.BSMyCode()||'').toUpperCase();if(!/^[A-Z0-9]{4}$/.test(pc))return Promise.resolve(false);return fetch(DB+':commit?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name:'projects/brickspeed-web/databases/(default)/documents/lb/'+k+'_'+pc,fields:{map:{stringValue:k},pc:{stringValue:pc},n:{stringValue:'PLAYER'},ch:{stringValue:String(ch||'').slice(0,16)},t:{doubleValue:60}}},updateTransforms:[{fieldPath:'ts',setToServerValue:'REQUEST_TIME'}]}]})}).then(function(r){return r.ok})}
+function tries(d){return all(tryKey(d)).then(function(l){return l.length})}
+window.BSLB={tried:tried,tries:tries,submit:submit,load:load,why:why,top:top,fmt:fmtT};
 load();
 var vis=false;if('IntersectionObserver' in window)new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!vis)load();vis=v},{threshold:.2}).observe(table);
 })();
@@ -20457,7 +20461,7 @@ var _p18=play0;play0=function(i){if(DD&&(NT||DS9||DD.i!==i))DD=null;_p18(i);if(!
  if(DD){var g=ddGet();DD.ct=0;DD.ah=null;DD.cd=3;DD.try=g.n+1;DD.done=0;$q('#cdNm').textContent='DAILY DROP · '+S.L.n.toUpperCase()}
  try{if(DD||window.BSChal&&window.BSChal.i===i||(jget('bs-gh')||{})[i])ghStart(i);else ghClear()}catch(e){console.warn('ghosts',e);ghClear()}
  if(DD&&!window.BSChal)msg('GO!',DD.try<=3?'Try '+DD.try+' of 3 · Beat SANTA: '+GH[0].t.toFixed(1)+' s':'Beat SANTA: '+GH[0].t.toFixed(1)+' s',3)};
-var _f18=frame;frame=function(dt){if(S&&!NT&&!DS9){if(DD&&!DD.ct&&!S.end&&S.t>2){DD.ct=1;var g=ddGet();g.n++;jset('bs-dd',g)}try{ghRec()}catch(e){}}_f18(dt);if(GH.length)try{ghTick(dt)}catch(e){if(!window.__ghE){window.__ghE=1;console.warn('gh',e)}}};
+var _f18=frame;frame=function(dt){if(S&&!NT&&!DS9){if(DD&&!DD.ct&&!S.end&&S.t>2){DD.ct=1;var g=ddGet();g.n++;jset('bs-dd',g);if(g.n===1&&window.BSLB&&window.BSLB.tried)window.BSLB.tried(g.d,cur().id).catch(function(){})}try{ghRec()}catch(e){}}_f18(dt);if(GH.length)try{ghTick(dt)}catch(e){if(!window.__ghE){window.__ghE=1;console.warn('gh',e)}}};
 var _o18=over;over=function(w){var was=S&&S.end;_o18(w);if(was||!S||!S.end||NT||DS9)return;if(w==='win'){try{ghWin()}catch(e){console.warn('gh',e)}}
  if(DD&&!DD.done){DD.done=1;var g=ddGet(),L=[];if(!DD.ct){DD.ct=1;g.n++}DD.win=w==='win';DD.bs=DD.win&&GH[0]&&S.fin<GH[0].t;DD.pr=g.b;DD.pc=1+GH.filter(function(q){return q.k!=='own'&&q.t<(S.fin||1e9)}).length;if(DD.win){if(!g.b||S.fin<g.b)g.b=Math.round(S.fin*100)/100;if(!g.f){g.f=1;L.push('fin')}if(DD.bs&&!g.w&&DD.try<=3){g.w=1;g.st=(g.st|0)+1;L.push('sack');if(g.st>=3){g.st=0;L.push('santa')}}}DD.st=g.st;DD.rw=L;DD.n=g.n;jset('bs-dd',g);ddBtn()}};
 function ddPay(L){if(!L.length)return;var k=L.shift(),nx=function(){if(!L.length)return;var n=0,iv=setInterval(function(){if(!document.querySelector('.wt-rfx')&&!OS.busy||++n>240){clearInterval(iv);setTimeout(function(){ddPay(L)},250)}},250)};
@@ -21612,7 +21616,7 @@ function nwShow(ch,nb9){if($('nwW'))return;var D9=CD.day(),i=ch?ch.i:D9.i,L=CD.L
  var end=function(go){if(o.dataset.x)return;o.dataset.x=1;vib(go?[20,30,60]:8);window.BSIabX=1;if(!ch&&!window.BSIab&&!window.BSUp){}else{if(tutStage()===0&&!nb().n)nbSet({n:1,t0:Date.now()});if(tutStage()<2)tutSet(2)}if(!inRoom())try{pickMode('drop')}catch(e){}if(go){CHL=window.BSChal=ch||null;try{panel(null)}catch(e){}if(!owned(cur().id))ensureOwned();if(ch&&i!==D9.i)CD.chal(i);else CD.daily(ch)}o.classList.add('out');setTimeout(function(){o.remove()},300)};
  o.querySelector('.go').onclick=function(){end(1)};o.querySelector('.no').onclick=function(){if(nb9==='lob'){o.classList.add('out');setTimeout(function(){o.remove()},300);return}end(0)};
  /* the real players who already drove this level: their ghosts are waiting */
- if(!ch&&window.BSLB)window.BSLB.top('drop'+i).then(function(A){var w=o.querySelector('.who');if(!w||!A.length)return;w.hidden=false;w.textContent='👻 '+A.length+(A.length===1?' player ghost':' player ghosts')+' + Santa on the ramp'}).catch(function(){})}
+ if(!ch&&window.BSLB)window.BSLB.top('drop'+i).then(function(A){var w=o.querySelector('.who');if(!w)return;w.hidden=false;w.textContent=!A.length?'🏆 The leaderboard is EMPTY. Be the first name!':'👻 '+A.length+(A.length===1?' player ghost':' player ghosts')+' + Santa on the ramp'}).catch(function(){})}
 window.BSDayPop=function(){nwShow(null,'lob')};
 /* the result of a level: your own time goes into the link */
 window.BSChRes=function(win,i,t){var r=$('cdRes'),b=r.querySelector('.chB'),h=r.querySelector('.chT');if(!b){b=document.createElement('button');b.type='button';b.className='chB';r.querySelector('.ln').appendChild(b);h=document.createElement('div');h.className='chT';r.querySelector('.ln').parentNode.insertBefore(h,r.querySelector('.ln'))}
