@@ -3,6 +3,10 @@
 |---|---|---|---|---|
 | until 27 Dec | will it land, where is the car (boxes 1-5), which car moves first, golden car screenshot, which car gets the balls, finger on the ball, count the cars (garage), double tap every car, tilt your phone, air dribble, pause challenge | yes | see below | see below |
 | 28 Dec | goalie (10:00), 1 car 10 games (14:30), write any word (19:00) | planned in the chat | planned in Buffer | goalie only |
+| already in Buffer | TikTok: will it land + which car gets the balls + X ep 3 (28 Dec), which car moves first + X ep 4 (29 Dec), where is the car (30 Dec), golden car (31 Dec) | was on Instagram | planned | which box 29 Dec, level 99 30 Dec, 1 car 10 games 31 Dec, write any word 1 Jan |
+
+X Born to Rocket episodes 5 to 8 (ep5/ to ep8/final.mp4, AI voices: isAiGenerated true) are not on TikTok yet: one per day at 21:00 from 30 Dec, if ep 1 to 4 do well.
+Three more scheduled Instagram posts on 28 Dec run from another chat.
 
 Buffer already holds planned TikTok and YouTube posts: always read the Buffer queue first and never plan the same video twice.
 

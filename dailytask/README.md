@@ -19,7 +19,7 @@ Films challenge videos inside the browser game and posts them. Folder `dailytask
 1. Clone main somewhere (`SITE`), copy this folder to a work folder.
 2. Write a scene in `sc2.js`: `__sc.NAME(frame)` sets everything for that frame and returns events (`e:'win'|'pop'|'bad'|'in'|'ot'|'thud'|'wh'|'boom'...`, `len`). `garage` and `whack` are examples, `sc.js` holds five more (shell, pen, dri, fin, word).
 3. Write the overlay function with the same name in `comp.py`, and the tempo line for it in `snd.py`.
-4. `SITE=/path ./run.sh NAME 600` (about 5 minutes for 575 frames; run it with a long timeout). For a quick look: `node film2.cjs NAME URL 864 1536 600 30,200,400` and `comp.py NAME 30,200,400`.
+4. `SITE=/path bash run.sh NAME 600` (about 5 minutes for 575 frames; run it with a long timeout). For a quick look: `node film2.cjs NAME URL 864 1536 600 30,200,400` and `comp.py NAME 30,200,400`.
 5. Look at a contact sheet and at 3 full frames. Fix, then post.
 
 ## Files on this branch
