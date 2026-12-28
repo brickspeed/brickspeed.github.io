@@ -8,6 +8,8 @@
 28 Dec 09:20: daily challenge video (Coconut Beach, 0 names, beat Santa = 1000 coins) on Instagram and TikTok. YouTube showed it as deleted a minute after the upload: do not upload it there again, and do not write "win coins" in YouTube titles.
 Real numbers for such videos (read only): in the live game `BSLB.top('drop'+BSDrop.day().i)` = names on today's leaderboard, `BSLB.tries(BSDrop.day().g.d)` = players who tried today (counted since 28 Dec 09:18). Never use an invented number.
 
+YouTube in Buffer: 1 post per rolling 24 HOURS, a post that comes earlier fails with an error. Shorts are planned at 20:45 (28 Dec), 20:55, 21:05, 21:15, 21:25 (1 Jan): plan each new one at least 24 h and 5 min after the one before, not at 16:00.
+
 X Born to Rocket episodes 5 to 8 (ep5/ to ep8/final.mp4, AI voices: isAiGenerated true) are not on TikTok yet: one per day at 21:00 from 30 Dec, if ep 1 to 4 do well.
 Three more scheduled Instagram posts on 28 Dec run from another chat.
 
