@@ -30,5 +30,8 @@ Films challenge videos inside the browser game and posts them. Folder `dailytask
 4. `SITE=/path bash run.sh NAME 600` (about 5 minutes for 575 frames; run it with a long timeout). For a quick look: `node film2.cjs NAME URL 864 1536 600 30,200,400` and `comp.py NAME 30,200,400`.
 5. Look at a contact sheet and at 3 full frames. Fix, then post.
 
+Since 29 Dec: `world({sky,ground,stud})` in sc2.js hides the stadium and makes an own brick world, `car('police',7)` gives any driver's car (nose to +z with rotation.y = PI), `spin(car,t)` turns the wheels. `fit`, `road`, `race` use them. film2.cjs loads 15 cars now. Filming takes 3 to 5 minutes per video, two at once is slower. Look at the numbers in NAME.json (`ans`) to check the answers.
+In a prediction puzzle check that no label still follows a hidden car: it gives the answer away.
+
 ## Files on this branch
 `r9/` holds older Instagram winners. `LOG.md` = what is posted where, and the ideas that are used.
