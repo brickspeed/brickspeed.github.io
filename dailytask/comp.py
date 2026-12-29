@@ -102,6 +102,44 @@ def whack(im,f,J):
             if u>.62:
                 v=u-.62;heart(im,x,y,150*(1.25-.25*min(1,v/.15) if v>.08 else v/.08*1.25),1 if v<.6 else max(0,1-(v-.6)/.25),-8)
     return im
+LV=['#1fa84a','#e09a00','#d92b20']
+def fit(im,f,J):
+    j=J[f];t=f/30;ri=j['ri'];u=j['u'];q=t-j['ask']
+    d=ImageDraw.Draw(im);z=1+.2*max(0,1-t/.15);v=u-j['done']
+    if v>0:T(d,540,300,'YES!' if j['ok'] else 'NOPE!',250*pop(v),G if j['ok'] else R)
+    elif q<=0:T(d,540,235,'WILL IT FIT?',158*z);T(d,540,375,'YES OR NO?',112*z,Y)
+    if q<=0:chip(d,540,500,'LEVEL %d'%[1,2,3,99][ri],int(56*min(1.15,pop(u+.03))),['#1fa84a','#e09a00','#e8541a','#d92b20'][ri])
+    else:
+        T(d,540,235,'COMMENT',130*pop(q));T(d,540,385,'YES OR NO',165*pop(q),Y)
+        if q>.7:T(d,540,520,'does your friend say the same?',60*pop(q-.7))
+        if q>1.4:T(d,540,600,'free game, link in bio',48*pop(q-1.4),G)
+    return im
+def road(im,f,J):
+    j=J[f];t=f/30;li=j['li'];u=j['u'];d=ImageDraw.Draw(im);z=1+.2*max(0,1-t/.15);w=u-j['go']-j['dr'] if li<2 else -1
+    if w>0:T(d,540,275,'CAR %d!'%j['a'],210*pop(w),G)
+    elif li==2 and u>4.3:
+        T(d,540,215,'COMMENT',122*pop(u-4.3));T(d,540,335,'YOUR NUMBER',122*pop(u-4.3),Y)
+    elif li==2 and u>2.7:
+        T(d,540,215,'WHO IS FASTER,',104*pop(u-2.7));T(d,540,330,'YOU OR YOUR FRIEND?',88*pop(u-2.7),G)
+    else:T(d,540,215,'WHICH CAR GETS',100*z);T(d,540,330,'THE GIFT?',124*z,Y)
+    chip(d,540,440,'LEVEL %d'%[1,2,99][li],int(46*min(1.15,pop(u+.03))),LV[li])
+    for i,(x,y) in enumerate(j['nm']):
+        if u>.12+i*.05:T(d,x,y,str(i+1),(84 if li<2 else 78)*pop(u-.12-i*.05),G if li<2 and u>j['go'] and i==j['a']-1 else '#ffffff')
+    return im
+def race(im,f,J):
+    j=J[f];t=f/30;li=j['li'];u=j['u'];d=ImageDraw.Draw(im);z=1+.2*max(0,1-t/.15);w=u-j['out']-.12 if li<2 else -1;e=u-j['all'] if li==2 else -1
+    for i,(x,y,on) in enumerate(j['nm']):
+        if on and y<1840 and not(li==2 and y<900) and not(w>0 and y<400):T(d,x,y,str(i+1),(92 if li<1 else 84 if li<2 else 74)*min(1,.8+u*3))
+    if w>0:T(d,540,275,'CAR %d!'%j['w'],210*pop(w),G)
+    elif e>0:
+        T(d,540,215,'COMMENT',124*pop(e));T(d,540,340,'YOUR NUMBER',128*pop(e),Y)
+        for i,(x,y) in enumerate(j['ex']):
+            if e>.15+i*.07:T(d,x,y,str(i+1),130*pop(e-.15-i*.07)*(1+.05*abs(((t*2+i*.2)%1)-.5)),['#ffffff',BL,G,'#ff9ad2',R][i])
+        if e>.9:T(d,540,1180,'you pick one,',84*pop(e-.9));T(d,540,1280,'your friend picks one',84*pop(e-.9),G)
+        if e>1.7:T(d,500,1480,'free game, link in bio',52*pop(e-1.7),Y)
+    else:T(d,540,215,'WHICH CAR COMES',92*z);T(d,540,330,'OUT FIRST?',128*z,Y)
+    if e<=0 and w<=0:chip(d,540,440,'LEVEL %d'%[1,2,99][li],int(48*min(1.15,pop(u+.03))),LV[li])
+    return im
 def run(n):
     J=json.load(open(B+n+'.json'));N=len(J)-(1 if J[-1].get('stop') else 0);fr=lambda f:globals()[n](Image.open(B+'%s/%04d.jpg'%(n,f)).convert('RGB').resize((1080,1920),Image.LANCZOS),f,J)
     if len(sys.argv)>2:
