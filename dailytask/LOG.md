@@ -30,9 +30,28 @@ TikTok on 29 Dec 05:50: 27 Dec first six posts 216 to 254 views each, everything
 
 YouTube: the goalie Short of 28 Dec 20:45 FAILED in Buffer (daily limit). On 29 Dec Buffer refused every new YouTube post, also for 3 and 4 Jan ("maximum number of posts YouTube allows in a day (0)"). Still planned: 29 Dec to 2 Jan. "will it fit" and goalie are not on YouTube yet: try again next run.
 
+## 30 Dec 2026, run at 05:45
+| Video (d30-12/) | Instagram | TikTok | Scene in sc2.js |
+|---|---|---|---|
+| which car changed (whichcarchanged, memory, 3 / 6 / 12 cars) | 10:00 | 10:10 | changed |
+| which car gets hit (whichcargetshit, ball on slanted bricks) | 14:30 | 14:40 | hit |
+| find the wrong car (findthewrongcar, grid, comment the row) | 19:00 | 19:10 | odd |
+| where is the car (boxes), was already in Buffer | - | 12:15 | |
+
+Answers of the last levels: changed = 8 (shifter became frost), hit = car 6 (16 bounces, checked with a second solver), wrong car = row 6. Levels before: changed 2 / 4, hit 2 / 2, wrong car row 3 / 2.
+
+Instagram on 30 Dec 05:50 (views, watch s, skip %), videos of 29 Dec:
+- which road gets the gift 2609, 10.1, 35 (BEST EVER) | will it fit 1800, 8.2, 39 | which car comes out first 1377, 8.4, 36 | will it land / daily challenge (20:03) 1177, 7.3, 42 | be honest how many videos (other chat) 174, 7.2, 54
+- 28 Dec now: goalie 1178 | daily challenge 256 | 1 car 10 games 154 | write any word 147
+- Shares 0, saves 0 on all of them. Top view "follow the line" puzzles win: make more of those, always with a new look.
+
+TikTok on 30 Dec 05:50, 29 Dec: gift 262, will it fit 241, how many videos 236, X ep 4 218 | which car moves first (12:15) 2, out first (19:00) 1. A post is either about 220 to 260 or almost 0.
+
+YouTube: the Shorts of 28 Dec AND 29 Dec both FAILED (daily posting limit). New posts are refused now: "Automatic publishing to YouTube is not available on the Free plan right now." Still in the queue: 30 Dec to 2 Jan, they may fail too. Not on YouTube yet: goalie, which box, will it fit, gift, out first, hit, changed, wrong car.
+
 ## Unused ideas
-- spot the car that is different (grid, 3 levels)
-- memory: which car disappeared
+- answer to yesterday: the gift road level 99 (car 5), the ball level 99 (car 6)
+- hit again with other bricks: which ball reaches the car, 3 balls at once
 - odd wheel out / find the hidden driver in the crowd
 - how many bricks fall, count them
 - which rope / pipe holds the car
