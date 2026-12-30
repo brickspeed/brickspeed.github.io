@@ -140,6 +140,41 @@ def race(im,f,J):
     else:T(d,540,215,'WHICH CAR COMES',92*z);T(d,540,330,'OUT FIRST?',128*z,Y)
     if e<=0 and w<=0:chip(d,540,440,'LEVEL %d'%[1,2,99][li],int(48*min(1.15,pop(u+.03))),LV[li])
     return im
+def hit(im,f,J):
+    j=J[f];t=f/30;li=j['li'];u=j['u'];d=ImageDraw.Draw(im);z=1+.2*max(0,1-t/.15);w=u-j['go']-j['dr'] if li<2 else -1
+    if w>0:T(d,540,275,'CAR %d!'%j['a'],210*pop(w),G)
+    elif li==2 and u>5.1:T(d,540,215,'COMMENT',122*pop(u-5.1));T(d,540,335,'YOUR NUMBER',122*pop(u-5.1),Y)
+    elif li==2 and u>3.2:T(d,540,215,'WHO IS FASTER,',104*pop(u-3.2));T(d,540,330,'YOU OR YOUR FRIEND?',88*pop(u-3.2),G)
+    else:T(d,540,205,'WHICH CAR',112*z);T(d,540,322,'GETS HIT?',134*z,Y)
+    chip(d,540,424,'LEVEL %d'%[1,2,99][li],int(46*min(1.15,pop(u+.03))),LV[li])
+    for i,(x,y) in enumerate(j['nm']):
+        if u>.0+i*.04:T(d,x,y,str(i+1),(88 if li<2 else 78)*pop(u-i*.04+.06),G if w>0 and i==j['a']-1 else '#ffffff')
+    return im
+def changed(im,f,J):
+    j=J[f];t=f/30;li=j['li'];u=j['u'];d=ImageDraw.Draw(im);z=1+.2*max(0,1-t/.15);a=j['a'] if li<2 else -1;e=j['after'];hid=0<j['v']<1
+    if not(.3<j['v']<.7):
+        for i,(x,y) in enumerate(j['nm']):
+            y-=[110,125,88][li];x+=[14,16,10][li]
+            if not hid:T(d,x,y,str(i+1),(84 if li<2 else 72)*(1.35 if a>0 and i==j['an']-1 else 1),G if a>0 and i==j['an']-1 else '#ffffff')
+    if a>0:T(d,540,275,'NUMBER %d!'%j['an'],168*pop(a),G)
+    elif li==2 and e>2.2:T(d,540,215,'COMMENT',122*pop(e-2.2));T(d,540,335,'ONE NUMBER',126*pop(e-2.2),Y)
+    elif li==2 and e>1.1:T(d,540,215,'NO REWATCH!',118*pop(e-1.1),R);T(d,540,335,'does your friend see it?',76*pop(e-1.1))
+    elif e<0 and u>.0 and (li or t>.9):T(d,540,215,'REMEMBER',118*pop(u if li else t-.9));T(d,540,335,'THE CARS!',130*pop(u if li else t-.9),Y)
+    else:T(d,540,215,'WHICH CAR',112*z);T(d,540,335,'CHANGED?',138*z,Y)
+    chip(d,540,440,'LEVEL %d'%[1,2,99][li],int(46*min(1.15,pop(u+.03))),LV[li])
+    return im
+def odd(im,f,J):
+    j=J[f];t=f/30;li=j['li'];u=j['u'];w=j['w'];d=ImageDraw.Draw(im);z=1+.2*max(0,1-t/.15)
+    for i,(x,y) in enumerate(j['rw']):T(d,x,y,str(i+1),(76 if li<2 else 62)*(1.3 if w>0 and i==j['a']-1 else 1),G if w>0 and i==j['a']-1 else '#ffffff')
+    if w>0:
+        x,y=j['xy'];r=j['rad']*(1.6-.6*min(1,w/.15))
+        for k,c in((30,'#0b1030'),(16,G)):d.ellipse((x-r-k/2,y-r-k/2,x+r+k/2,y+r+k/2),outline=c,width=k)
+        T(d,540,275,'ROW %d!'%j['a'],210*pop(w),G)
+    elif li==2 and u>5.4:T(d,540,215,'COMMENT',122*pop(u-5.4));T(d,540,335,'THE ROW NUMBER',108*pop(u-5.4),Y)
+    elif li==2 and u>3.6:T(d,540,215,'WHO FINDS IT FIRST,',84*pop(u-3.6));T(d,540,330,'YOU OR YOUR FRIEND?',88*pop(u-3.6),G)
+    else:T(d,540,215,'ONE CAR IS',112*z);T(d,540,335,'WRONG!' if li==0 or u<.9 else 'FIND IT!',140*z,Y)
+    chip(d,540,440,'LEVEL %d'%[1,2,99][li],int(46*min(1.15,pop(u+.03))),LV[li])
+    return im
 def run(n):
     J=json.load(open(B+n+'.json'));N=len(J)-(1 if J[-1].get('stop') else 0);fr=lambda f:globals()[n](Image.open(B+'%s/%04d.jpg'%(n,f)).convert('RGB').resize((1080,1920),Image.LANCZOS),f,J)
     if len(sys.argv)>2:
