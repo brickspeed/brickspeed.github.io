@@ -49,8 +49,32 @@ TikTok on 30 Dec 05:50, 29 Dec: gift 262, will it fit 241, how many videos 236, 
 
 YouTube: the Shorts of 28 Dec AND 29 Dec both FAILED (daily posting limit). New posts are refused now: "Automatic publishing to YouTube is not available on the Free plan right now." Still in the queue: 30 Dec to 2 Jan, they may fail too. Not on YouTube yet: goalie, which box, will it fit, gift, out first, hit, changed, wrong car.
 
+## 31 Dec 2026, run at 05:45
+| Video (d31-12/) | Instagram | TikTok | Scene in sc2.js |
+|---|---|---|---|
+| which exit is the way out (whichexit, brick maze) | 10:00 | 10:10 | maze |
+| which car gets wet (whichcargetswet, water pipes with plugs) | 14:30 | 14:40 | pipe |
+| which rocket flies up (whichrocket, tangled fuses, happy new year) | 19:00 | 19:10 | fuse |
+| golden car screenshot, was already in Buffer | - | 12:15 | |
+
+Answers of the last levels: exit = 2, wet = car 2, rocket = 5. Levels before: exit 1 / 4, wet 2 / 4, rocket 3 / 1. Checked a second time with `verify.py` (run it after filming: it reads maze.json and pipe.json).
+
+Instagram on 31 Dec 05:50 (views, watch s, skip %), videos of 30 Dec:
+- which car gets hit 2337, 15.4, 33 (best of the day, longest watch time ever) | wrong car 2083, 8.9, 45 | which car changed 1429, 10.4, 43
+- 29 Dec now: gift 2653 (best ever) | will it fit 1806 | out first 1401 | will it land / daily challenge 1229
+- Shares 0, saves 0 on all, 1 comment (which car changed).
+- So: "follow the way" puzzles from above win again. In "hit" the ball starts to move in level 99 and then stops: people keep watching. All three videos of today do that.
+
+TikTok on 31 Dec 05:50, 30 Dec: hit 266, changed 261, wrong car 250, where is the car 9. 29 Dec: X ep 4 249. The old Instagram videos in 720x1280 (where is the car, which car moves first) get almost nothing there, the new ones in 1080x1920 get about 250. "Out first" is the one 1080 video that got 1.
+
+YouTube: the Short of 30 Dec FAILED too (daily posting limit), like 28 and 29 Dec. Tried "which car gets wet" for 3 Jan: refused, "Automatic publishing to YouTube is not available on the Free plan right now". In the queue: 31 Dec 21:15, 1 Jan 21:25, 2 Jan 21:35, they will probably fail. Not on YouTube yet: goalie, which box, will it fit, gift, out first, hit, changed, wrong car, count the cars, exit, wet, rocket.
+
+Tools: `trace()` in comp.py is the shared text for follow-the-way puzzles. New mazes / pipes: change `sd` (seed) in the scene. New fuses: `node fusegen.cjs LEVEL SEED MINCROSS SECONDS`, put the result in the scene. The car `snowman` takes 70 s to load here and then gives up: do not use it.
+
 ## Unused ideas
-- answer to yesterday: the gift road level 99 (car 5), the ball level 99 (car 6)
+- answer to yesterday: the gift road level 99 (car 5), the ball level 99 (car 6), the pipes level 99 (car 2)
+- maze again with two cars: which car gets out
+- which switch turns on the light (tangled wires), which slide ends at the finish (marble run)
 - hit again with other bricks: which ball reaches the car, 3 balls at once
 - odd wheel out / find the hidden driver in the crowd
 - how many bricks fall, count them
