@@ -1,0 +1,16 @@
+/* node fusegen.cjs LEVEL SEED MINCROSS SECONDS : tangled fuses for the scene "fuse". every crossing at a big angle, no two fuses side by side */
+const fs=require('fs');let [,,lv,sd,mn,sec]=process.argv.map(Number);const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},ru=(a,b)=>a+(b-a)*rnd();sd=sd*7919+13;
+const C=[{n:3,k:[1,2],W:26,D:1.7,c:.75,lo:24,hi:42},{n:4,k:[2,3],W:28,D:1.6,c:.78,lo:26,hi:60},{n:5,k:[2,4],W:29,D:1.4,c:.8,lo:28,hi:85}][lv-1],Zb=-10.5,Zt=13.5,ST=.4;
+function curve(P){const q=[];for(let i=1;i<P.length-2;i++){const [a,b,c,d]=P.slice(i-1,i+3);for(let u=0;u<1;u+=.02)q.push([0,1].map(m=>.5*(2*b[m]+(c[m]-a[m])*u+(2*a[m]-5*b[m]+4*c[m]-d[m])*u*u+(3*b[m]-a[m]-3*c[m]+d[m])*u*u*u)))}q.push(P[P.length-2]);
+ const o=[q[0]];let need=ST;for(let i=1;i<q.length;i++){let [x,z]=q[i-1],dx=q[i][0]-x,dz=q[i][1]-z,l=Math.hypot(dx,dz),p=0;while(l-p>=need){p+=need;o.push([x+dx*p/l,z+dz*p/l]);need=ST}need-=l-p}o.push(q[q.length-1]);return o}
+const tang=q=>q.map((p,i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[0]-a[0])/l,(b[1]-a[1])/l]});
+const seg=(a,b,c,d)=>{const x=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return x(a,b,c)*x(a,b,d)<0&&x(c,d,a)*x(c,d,b)<0};
+function check(q,t,g,h,same){const X=[];for(let i=0;i<q.length;i++)for(let j=0;j<g.length;j++){if(same&&i-j<C.D*2.4/ST)continue;const d=Math.hypot(q[i][0]-g[j][0],q[i][1]-g[j][1]);if(d>1.8)continue;if(d<C.D&&Math.abs(t[i][0]*h[j][0]+t[i][1]*h[j][1])>C.c)return null;if(i<q.length-1&&j<g.length-1&&seg(q[i],q[i+1],g[j],g[j+1]))X.push([i,j,q[i]])}return X}
+let best=null,t0=Date.now(),tries=0;const sx=i=>-(i-(C.n-1)/2)*C.W/C.n;
+while(Date.now()-t0<sec*1000){tries++;const e=[...Array(C.n).keys()];for(let i=C.n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[e[i],e[j]]=[e[j],e[i]]}if(e.filter((v,i)=>v===i).length>(lv===3?1:0))continue;
+ const F=[],T=[],XA=[];let ok=true;for(let i=0;i<C.n&&ok;i++){let f=0;for(let tr=0;tr<900;tr++){const k=Math.floor(ru(C.k[0],C.k[1]+1)),w=[];for(let m=0;m<k;m++)w.push([ru(-13.6,13.6),Zb+3.5+(m+.5)/k*(Zt-Zb-7)+ru(-4.5,4.5)]);const a=sx(i),b=sx(e[i]),q=curve([[a,Zb-3],[a,Zb],[a,Zb+2.2],...w,[b,Zt-2.2],[b,Zt],[b,Zt+3]]);
+  if(q.length*ST<C.lo||q.length*ST>C.hi||q.some(p=>Math.abs(p[0])>14.4||p[1]<Zb-.01||p[1]>Zt+.01))continue;const t=tang(q);let cu=0;for(let m=2;m<t.length-1;m++)cu=Math.max(cu,Math.hypot(t[m][0]-t[m-1][0],t[m][1]-t[m-1][1])/ST);if(cu>.72)continue;
+  const s=check(q,t,q,t,1);if(!s)continue;let N=s.map(c=>[i,c[0],i,c[1],c[2]]),bad=false;for(let j=0;j<i&&!bad;j++){const c=check(q,t,F[j],T[j],0);if(!c)bad=true;else c.forEach(v=>N.push([i,v[0],j,v[1],v[2]]))}if(bad)continue;const A=XA.concat(N);for(let x=0;x<A.length&&!bad;x++)for(let y=Math.max(x+1,XA.length);y<A.length;y++)if(Math.hypot(A[x][4][0]-A[y][4][0],A[x][4][1]-A[y][4][1])<2.4){bad=true;break}if(bad)continue;
+  F.push(q);T.push(t);XA.push(...N);f=1;break}if(!f)ok=false}
+ if(!ok)continue;if(!best||XA.length>best.X.length){best={n:C.n,end:e,F:F.map(q=>q.map(p=>p.map(v=>+v.toFixed(2)))),X:XA.map(c=>c.slice(0,4))};if(lv<3&&XA.length>=mn)break}}
+console.log('level',lv,'tries',tries,best&&[best.end,best.X.length,best.F.map(q=>Math.round(q.length*ST))]);if(best)fs.writeFileSync('fl'+lv+'_'+process.argv[3]+'.json',JSON.stringify(best));

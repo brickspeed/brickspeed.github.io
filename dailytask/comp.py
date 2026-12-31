@@ -175,6 +175,24 @@ def odd(im,f,J):
     else:T(d,540,215,'ONE CAR IS',112*z);T(d,540,335,'WRONG!' if li==0 or u<.9 else 'FIND IT!',140*z,Y)
     chip(d,540,440,'LEVEL %d'%[1,2,99][li],int(46*min(1.15,pop(u+.03))),LV[li])
     return im
+def trace(im,f,J,a,b,sa,sb,ans,col=0,cta=5.1):
+    # shared text for the "follow it" puzzles: question, answer, then the duel and the comment line
+    j=J[f];t=f/30;li=j['li'];u=j['u'];d=ImageDraw.Draw(im);z=1+.2*max(0,1-t/.15);w=u-j['go']-j['dr'] if li<2 else -1
+    if w>0:T(d,540,275,ans%j['a'],(210 if len(ans)<9 else 160)*pop(w),G)
+    elif li==2 and u>cta:T(d,540,215,'COMMENT',122*pop(u-cta));T(d,540,335,'YOUR NUMBER',122*pop(u-cta),Y)
+    elif li==2 and u>3.2:T(d,540,215,'WHO IS FASTER,',104*pop(u-3.2));T(d,540,330,'YOU OR YOUR FRIEND?',88*pop(u-3.2),G)
+    else:T(d,540,208,a,sa*z);T(d,540,326,b,sb*z,Y)
+    chip(d,540,430,'LEVEL %d'%[1,2,99][li],int(46*min(1.15,pop(u+.03))),LV[li])
+    for i,(x,y) in enumerate(j['nm']):
+        if w>.02 and f and col and i==j['a']-1:continue
+        T(d,x,y,str(i+1),(88 if li<2 else 78)*(1 if li==0 else pop(u-i*.04+.06)),G if w>0 and i==j['a']-1 else '#ffffff')
+    return im
+def maze(im,f,J):return trace(im,f,J,'WHICH EXIT','IS THE WAY OUT?',118,108,'EXIT %d!')
+def pipe(im,f,J):return trace(im,f,J,'WHICH CAR','GETS WET?',118,140,'CAR %d!')
+def fuse(im,f,J):
+    im=trace(im,f,J,'WHICH ROCKET','FLIES UP?',112,140,'ROCKET %d!',1);j=J[f]
+    if j['li']==2 and j['u']>5.1:T(ImageDraw.Draw(im),540,1550,'happy new year!',70*pop(j['u']-5.1),G)
+    return im
 def run(n):
     J=json.load(open(B+n+'.json'));N=len(J)-(1 if J[-1].get('stop') else 0);fr=lambda f:globals()[n](Image.open(B+'%s/%04d.jpg'%(n,f)).convert('RGB').resize((1080,1920),Image.LANCZOS),f,J)
     if len(sys.argv)>2:
