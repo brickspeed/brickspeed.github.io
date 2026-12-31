@@ -71,6 +71,17 @@ YouTube: the Short of 30 Dec FAILED too (daily posting limit), like 28 and 29 De
 
 Tools: `trace()` in comp.py is the shared text for follow-the-way puzzles. New mazes / pipes: change `sd` (seed) in the scene. New fuses: `node fusegen.cjs LEVEL SEED MINCROSS SECONDS`, put the result in the scene. The car `snowman` takes 70 s to load here and then gives up: do not use it.
 
+## TO DO ON 1 JAN 2027 (Luka said yes to this on 31 Dec, 21:10)
+Two of the videos of that day are water videos. Remove this block when they are planned.
+1. **Water part 2**: scene `pipe` again with NEW pipes (other `sd` seeds, other colours of the ground, more cars or plugs in level 99). Check with `verify.py`.
+2. **The answer to level 99 of "which car gets wet"**: same pipes as d31-12/whichcargetswet.mp4 (seeds 5, 5, 33 in sc2.js). Question first ("did you get it right?"), then the water runs all the way: the answer is CAR 2. Then a new harder one at the end without an answer, so people comment again.
+Not both right after each other: keep some hours between them, and the third video is another idea.
+
+Numbers on 31 Dec 21:06 (videos of 31 Dec; Instagram views, watch s, skip %):
+- which car gets wet **13449** in 7.5 hours, 11.7, 30 (BEST EVER, 5 times the old best; reach 8646, 49 likes, 2 saves) | which rocket 2272 in 3 hours, 10.8, 23 (lowest skip rate so far) | which exit 1763, 11.2, 31
+- Shares 0 on all three, 3 comments together.
+- TikTok: exit 252, wet 253, golden car 181, rocket 145 (after 3 hours).
+
 ## Unused ideas
 - answer to yesterday: the gift road level 99 (car 5), the ball level 99 (car 6), the pipes level 99 (car 2)
 - maze again with two cars: which car gets out
