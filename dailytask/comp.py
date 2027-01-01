@@ -189,6 +189,34 @@ def trace(im,f,J,a,b,sa,sb,ans,col=0,cta=5.1):
     return im
 def maze(im,f,J):return trace(im,f,J,'WHICH EXIT','IS THE WAY OUT?',118,108,'EXIT %d!')
 def pipe(im,f,J):return trace(im,f,J,'WHICH CAR','GETS WET?',118,140,'CAR %d!')
+def pipeb(im,f,J):return trace(im,f,J,'WHICH CAR','GETS WET?',118,140,'CAR %d!')
+def pipea(im,f,J):
+    # first the answer to level 99 of the day before, then a new level
+    j=J[f];t=f/30;li=j['li'];u=j['u'];d=ImageDraw.Draw(im);z=1+.2*max(0,1-t/.15);w=u-j['go']-j['dr'] if li<2 else -1
+    if w>0:T(d,540,265,'CAR %d!'%j['a'],210*pop(w),G)
+    elif li<2 and u>j['go']+.3:T(d,540,208,'DID YOU GET',112*pop(u-j['go']-.3));T(d,540,326,'IT RIGHT?',140*pop(u-j['go']-.3),G)
+    elif li==2 and u>5.3:T(d,540,215,'COMMENT',122*pop(u-5.3));T(d,540,335,'YOUR NUMBER',122*pop(u-5.3),Y)
+    elif li==2 and u>3.4:T(d,540,215,'WHO IS FASTER,',104*pop(u-3.4));T(d,540,330,'YOU OR YOUR FRIEND?',88*pop(u-3.4),G)
+    else:T(d,540,208,'WHICH CAR',118*z);T(d,540,326,'GETS WET?',140*z,Y)
+    chip(d,540,430,"YESTERDAY'S LEVEL 99" if li<2 else 'NEW · LEVEL 100',int(46*min(1.15,pop(u+.03))),'#e09a00' if li<2 else '#d92b20')
+    for i,(x,y) in enumerate(j['nm']):T(d,x,y,str(i+1),78*(1 if f<3 else pop(u-i*.04+.06)),G if w>0 and i==j['a']-1 else '#ffffff')
+    return im
+def curl(d,x,y,r,ccw,c):
+    import math
+    for w,k in((34,'#0b1030'),(18,c)):
+        P=[(x+(-1 if ccw else 1)*r*math.cos(a),y+r*math.sin(a)) for a in [-2.5+i*.1 for i in range(37)]];d.line(P,fill=k,width=w,joint='curve')
+        a=1.1;e=9 if w>20 else 0;s=-1 if ccw else 1;cx,cy=x+s*r*math.cos(a),y+r*math.sin(a);R=[(-28-e,-4-e*.5),(28+e,-4-e*.5),(0,34+e*1.4)];d.polygon([(cx+s*(px*math.cos(a)-py*math.sin(a)),cy+px*math.sin(a)+py*math.cos(a)) for px,py in R],fill=k)
+def gear(im,f,J):
+    j=J[f];t=f/30;li=j['li'];u=j['u'];d=ImageDraw.Draw(im);z=1+.2*max(0,1-t/.15);w=u-j['go']-j['dr'] if li<2 else -1
+    if w>0:T(d,540,265,j['a']+'!',260*pop(w),BL if j['a']=='A' else R)
+    elif li==2 and u>5.1:T(d,540,215,'COMMENT',122*pop(u-5.1));T(d,540,335,'A OR B',150*pop(u-5.1),Y)
+    elif li==2 and u>3.2:T(d,540,215,'WHO IS FASTER,',104*pop(u-3.2));T(d,540,330,'YOU OR YOUR FRIEND?',88*pop(u-3.2),G)
+    else:T(d,540,208,'WHICH WAY DOES',98*z);T(d,540,326,'THE CAR SPIN?',116*z,Y)
+    chip(d,540,430,'LEVEL %d'%[1,2,99][li],int(46*min(1.15,pop(u+.03))),LV[li])
+    for k,x,c in(('A',300,BL),('B',780,R)):
+        if w>0 and k!=j['a']:continue
+        q=1.25 if w>0 else 1+.05*abs(((t*1.6+(k=='B')*.5)%1)-.5)*2;T(d,x-75,1480,k,170*q,c);curl(d,x+75,1480,58*q,k=='A',c)
+    return im
 def fuse(im,f,J):
     im=trace(im,f,J,'WHICH ROCKET','FLIES UP?',112,140,'ROCKET %d!',1);j=J[f]
     if j['li']==2 and j['u']>5.1:T(ImageDraw.Draw(im),540,1550,'happy new year!',70*pop(j['u']-5.1),G)
