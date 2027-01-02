@@ -97,10 +97,30 @@ YouTube: the Short of 31 Dec FAILED too (daily posting limit, 4 days in a row). 
 
 Tools: `PIPE(f,key,{world,ids,tank,part,L})` in sc2.js is now shared: a new water video = one new line with seeds (`sd`). Good seeds for n:6,m:7,d:.74,p:[18,27],np:[9,15],mo:2 that are not used yet: 35 (car 1), 373 (car 1), 172 (car 6), 239 (car 2). Gears: change `sd`, `be` (belts: 1 plain, -1 crossed, key = gear number) and `dir`. Look at every car's pipe: some seeds give a loose piece of pipe at the bottom, do not use those.
 
+## 2 Jan 2027, run at 05:45
+| Video (d02-01/) | Instagram | TikTok | Scene in sc2.js |
+|---|---|---|---|
+| the answer to level 100 of "which car gets wet" + a new level 101 (wetanswer2) | 10:00 | 10:10 | pipec |
+| which car stays dry, the water reaches all cars but one (whichcarstaysdry) | 14:30 | 14:40 | dry |
+| which car gets power, tangled cables (whichcargetspower) | 19:00 | 19:10 | power |
+
+Answers of the last levels: level 101 = car 1, stays dry = car 5, power = car 2. Levels before: dry 2 / 4, power 3 / 1. All checked a second time with `verify.py`.
+
+Instagram on 2 Jan 05:50 (views, watch s, skip %), videos of 1 Jan:
+- wet answer + level 100 **7385**, 12.0, 34 (best of the day, second best ever, 10 comments from 5 people, all said 5 = right) | wet part 2 4245 in 11 hours, 11.3, 33 | which way does the car spin 1454, 9.2, 37
+- 31 Dec now: wet **17092** (best ever, 65 likes) | rocket 4627 | exit 1770. 30 Dec: hit 2371
+- Shares 0 on all of them. "The answer to yesterday" gets people to comment: keep doing it.
+
+TikTok on 2 Jan 05:50, 1 Jan: spin 264, wet part 2 261, wet answer 254. 31 Dec: wet 256, golden car 256, exit 252, rocket 234. Still nothing past about 265.
+
+YouTube: the Short of 1 Jan FAILED too (daily posting limit, 5 days in a row). Tried "which car stays dry" for 3 Jan 21:45: refused again ("Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade"). Only 2 Jan 21:35 is left in the queue, it will probably fail.
+
+Tools: `PIPE(...,{dry:1,plug:COLOR})` makes a "stays dry" level: p = corners in the dry part, tp = how high it goes, dc = plugs that change nothing. Good unused seeds for n:5,m:7,d:.8,p:[7,11],tp:1,dc:5: 374 (car 2), 10 (car 3). Do not use a seed with a plug right above the dry car, it gives the answer away. `power` takes cables from `fusegen.cjs` (b = the top place of the battery); unused: run `node fusegen.cjs 3 73 99 60`. Wet seed 373 is used now; still free: 35 (car 1), 172 (car 6), 239 (car 2).
+
 ## Unused ideas
-- answer to yesterday: the gift road level 99 (car 5), the ball level 99 (car 6), the gears level 99 (B), wet part 2 level 99 (car 6), wet level 100 (car 5)
+- answer to yesterday: stays dry level 99 (car 5), wet level 101 (car 1), power level 99 (car 2), the gears level 99 (B), wet part 2 level 99 (car 6), the gift road level 99 (car 5), the ball level 99 (car 6)
 - maze again with two cars: which car gets out
-- which switch turns on the light (tangled wires), which slide ends at the finish (marble run)
+- which slide ends at the finish (marble run)
 - hit again with other bricks: which ball reaches the car, 3 balls at once
 - odd wheel out / find the hidden driver in the crowd
 - how many bricks fall, count them
