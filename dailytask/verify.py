@@ -8,7 +8,7 @@ for L in json.load(open('maze.json'))[0]['puz'] if os.path.exists('maze.json') e
             w=b if a==v else a if b==v else None
             if w is not None and w not in seen:seen.add(w);q.append(w)
     print('maze open exits',[i+1 for i,c in enumerate(L['ex']) if (m-1)*n+c in seen],'shown',L['ans'],'path',L['plen'])
-for nm in('pipe','pipeb','pipea'):
+for nm in('pipe','pipeb','pipea','pipec','dry'):
   if not os.path.exists(nm+'.json'):continue
   for L in json.load(open(nm+'.json'))[0]['puz']:
     N=L['n']*L['m'];seen={L['c0']};ch=1
@@ -17,9 +17,14 @@ for nm in('pipe','pipeb','pipea'):
         for i,(a,b) in enumerate(L['E']):
             if i in L['pl']:continue
             if (a in seen)!=(b in seen):seen|={a,b};ch=1
-    print('pipe wet',[v-N+1 for v in seen if v>=N],'shown',L['ans'],'path',L['plen'],'plugs',L['plugs'])
+    print(nm,'wet',[v-N+1 for v in seen if v>=N],'shown',L['ans'],'path',L['plen'],'plugs',L['plugs'])
 if os.path.exists('fuse.json'):print('fuse',json.load(open('fuse.json'))[0]['ans'])
 
+# power: the cable that starts at the battery slot, from the end points only
+if os.path.exists('power.json'):
+    for L in json.load(open('power.json'))[0]['puz']:
+        n=L['n'];xs=sorted({p[1][0] for p in L['F']},reverse=True);bx=sorted({p[0][0] for p in L['F']},reverse=True)
+        print('power car',[bx.index(p[0][0])+1 for p in L['F'] if xs.index(p[1][0])==L['b']],'shown',L['ans'],'crossings',L['cross'])
 # gears: find out who touches who from the positions only, then walk from the motor to the car
 if os.path.exists('gear.json'):
     for L in json.load(open('gear.json'))[0]['puz']:

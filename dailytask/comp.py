@@ -190,7 +190,7 @@ def trace(im,f,J,a,b,sa,sb,ans,col=0,cta=5.1):
 def maze(im,f,J):return trace(im,f,J,'WHICH EXIT','IS THE WAY OUT?',118,108,'EXIT %d!')
 def pipe(im,f,J):return trace(im,f,J,'WHICH CAR','GETS WET?',118,140,'CAR %d!')
 def pipeb(im,f,J):return trace(im,f,J,'WHICH CAR','GETS WET?',118,140,'CAR %d!')
-def pipea(im,f,J):
+def pipea(im,f,J,c1="YESTERDAY'S LEVEL 99",c2='NEW · LEVEL 100'):
     # first the answer to level 99 of the day before, then a new level
     j=J[f];t=f/30;li=j['li'];u=j['u'];d=ImageDraw.Draw(im);z=1+.2*max(0,1-t/.15);w=u-j['go']-j['dr'] if li<2 else -1
     if w>0:T(d,540,265,'CAR %d!'%j['a'],210*pop(w),G)
@@ -198,9 +198,12 @@ def pipea(im,f,J):
     elif li==2 and u>5.3:T(d,540,215,'COMMENT',122*pop(u-5.3));T(d,540,335,'YOUR NUMBER',122*pop(u-5.3),Y)
     elif li==2 and u>3.4:T(d,540,215,'WHO IS FASTER,',104*pop(u-3.4));T(d,540,330,'YOU OR YOUR FRIEND?',88*pop(u-3.4),G)
     else:T(d,540,208,'WHICH CAR',118*z);T(d,540,326,'GETS WET?',140*z,Y)
-    chip(d,540,430,"YESTERDAY'S LEVEL 99" if li<2 else 'NEW · LEVEL 100',int(46*min(1.15,pop(u+.03))),'#e09a00' if li<2 else '#d92b20')
+    chip(d,540,430,c1 if li<2 else c2,int(46*min(1.15,pop(u+.03))),'#e09a00' if li<2 else '#d92b20')
     for i,(x,y) in enumerate(j['nm']):T(d,x,y,str(i+1),78*(1 if f<3 else pop(u-i*.04+.06)),G if w>0 and i==j['a']-1 else '#ffffff')
     return im
+def dry(im,f,J):return trace(im,f,J,'WHICH CAR','STAYS DRY?',118,128,'CAR %d!',cta=5.3)
+def power(im,f,J):return trace(im,f,J,'WHICH CAR','GETS POWER?',118,118,'CAR %d!',cta=5.3)
+def pipec(im,f,J):return pipea(im,f,J,"YESTERDAY'S LEVEL 100",'NEW · LEVEL 101')
 def curl(d,x,y,r,ccw,c):
     import math
     for w,k in((34,'#0b1030'),(18,c)):
